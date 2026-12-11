@@ -48,7 +48,8 @@ select {
 .skip {
   position: absolute;
   left: 8px;
-  top: -40px;
+  top: 0;
+  transform: translateY(-200%);
   padding: 8px 12px;
   background: var(--site-accent);
   color: var(--site-on-accent);
@@ -56,6 +57,7 @@ select {
   z-index: 10;
 }
 .skip:focus {
+  transform: none;
   top: 8px;
 }
 .btn {
