@@ -1,0 +1,16 @@
+/* すべての見本（Declarative Shadow DOM の中）が読む共通 CSS
+   - 画面内にある間だけ data-playing が付き、再生される
+   - ページの html[data-paused] は CSS 変数 --dc-play の継承で影の中まで届く */
+:host {
+  display: block;
+  contain: content;
+  --dc-state: paused;
+}
+:host([data-playing]) {
+  --dc-state: var(--dc-play, running);
+}
+*,
+*::before,
+*::after {
+  animation-play-state: var(--dc-state) !important;
+}

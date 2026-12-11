@@ -1,0 +1,8 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { url } from "../lib/url";
+---
+<BaseLayout title="ページが見つかりません" noindex>
+  <h1>ページが見つかりません</h1>
+  <p><a class="btn" href={url()}>トップへ戻る</a></p>
+</BaseLayout>

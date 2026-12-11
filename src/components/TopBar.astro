@@ -1,0 +1,63 @@
+---
+import { url } from "../lib/url";
+---
+<header class="bar">
+  <a class="logo" href={url()}><span class="mark" aria-hidden="true"></span>dev-base <span class="sub">カタログ</span></a>
+  <div class="seg" role="group" aria-label="媒体">
+    <button type="button" data-media="all" aria-pressed="true">すべて</button>
+    <button type="button" data-media="web" aria-pressed="false">Web</button>
+    <button type="button" data-media="print" aria-pressed="false">紙</button>
+  </div>
+  <button type="button" class="btn" id="stop-all" aria-pressed="false">すべて停止</button>
+</header>
+<style>
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    padding: 10px max(2vw, 16px);
+    background: color-mix(in srgb, var(--site-surface) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--site-line);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: auto;
+    font-weight: 700;
+    font-size: 17px;
+    text-decoration: none;
+  }
+  .sub {
+    font-weight: 400;
+    color: var(--site-mute);
+  }
+  .mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    background: conic-gradient(#8c6f5a 0 25%, #a7c4b2 0 50%, #1f3a5f 0 75%, #3d5afe 0);
+  }
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .seg button {
+    border: 0;
+    background: none;
+    min-height: 40px;
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] {
+    background: var(--site-accent);
+    color: var(--site-on-accent);
+  }
+</style>

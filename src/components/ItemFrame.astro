@@ -1,0 +1,21 @@
+---
+// 見本1件を Declarative Shadow DOM で隔離して出す枠。
+// css・html は「許可リスト検査を通した文字列」だけを渡す（M1 で検査器を入れるまでは手書きの見本のみ）
+import { url } from "../lib/url";
+
+interface Props {
+  id: string;
+  css: string;
+  html: string;
+  loop?: boolean;
+  label: string;
+}
+const { id, css, html, loop = false, label } = Astro.props;
+---
+<dc-item data-id={id} data-loop={loop ? "" : undefined} role="img" aria-label={label}>
+  <template shadowrootmode="open">
+    <link rel="stylesheet" href={url("item-base.css")} />
+    <style set:html={css} />
+    <Fragment set:html={html} />
+  </template>
+</dc-item>

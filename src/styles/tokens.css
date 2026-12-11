@@ -1,0 +1,35 @@
+/* サイト自体のトークン（見本のトークンとは別）。基調は依頼者の初期4色 */
+:root {
+  color-scheme: light dark;
+  --site-bg: light-dark(#f2ece4, #17181b);
+  --site-surface: light-dark(#ffffff, #222327);
+  --site-ink: light-dark(#22252b, #ece7e0);
+  --site-mute: light-dark(#5b5750, #a8a39b);
+  --site-line: light-dark(#d8cfc3, #3a3b40);
+  --site-accent: light-dark(#1f3a5f, #a9c3e6);
+  --site-on-accent: light-dark(#ffffff, #10203a);
+  --site-font: "Zen Kaku Gothic New", system-ui, sans-serif;
+  --site-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --site-radius: 10px;
+  --site-motion-fast: 160ms;
+  --site-motion-base: 280ms;
+  --site-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+/* すべて停止・視差効果を減らす：サイトの演出も止める */
+:root[data-paused] {
+  --dc-play: paused;
+  --site-motion-fast: 0ms;
+  --site-motion-base: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --site-motion-fast: 0ms;
+    --site-motion-base: 0ms;
+  }
+}

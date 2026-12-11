@@ -1,0 +1,228 @@
+---
+import data from "../../catalog/groups.json";
+import ItemFrame from "../components/ItemFrame.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { samples } from "../lib/samples";
+
+const total = data.groups.reduce((n, g) => n + g.categories.length, 0);
+const chips = [
+  "#8c6f5a",
+  "#d7bca1",
+  "#a7c4b2",
+  "#4a3b2f",
+  "#1f3a5f",
+  "#b8b0a6",
+  "#3d5afe",
+  "#e8b04b",
+];
+---
+<BaseLayout title="dev-base カタログ">
+  <section class="cover" aria-labelledby="cover-title">
+    <div class="intro">
+      <h1 id="cover-title">見本で探す、<br />デザインの部品帳。</h1>
+      <p class="lead">
+        Web と紙もののデザイン要素を、実物で並べています。番号と数値で見分け、コードや値をそのまま持ち帰れます。
+      </p>
+      <p class="count num">
+        <b>{String(data.groups.length).padStart(2, "0")}</b> 大分類 · <b>{total}</b> 分類
+      </p>
+    </div>
+    <div class="board" aria-label="見本の例">
+      <div class="cell chips" style="--i:0">
+        {chips.map((c) => <i style={`background:${c}`} />)}
+      </div>
+      {
+        samples.map((s, i) => (
+          <div class="cell" style={`--i:${i + 1}`}>
+            <ItemFrame id={s.id} css={s.css} html={s.html} loop={s.loop} label={s.label} />
+          </div>
+        ))
+      }
+      <div class="cell type" style="--i:5"><span>永</span><span class="num">Aa</span></div>
+      <div class="cell radius" style="--i:6">
+        {[0, 6, 14, 99].map((r) => <i style={`border-radius:${r}px`} />)}
+      </div>
+      <div class="cell paper" style="--i:7"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="groups-title">
+    <h2 id="groups-title" class="sec">分類</h2>
+    <ol class="groups">
+      {
+        data.groups.map((g) => (
+          <li class="group">
+            <span class="no num">{String(g.no).padStart(2, "0")}</span>
+            <h3>{g.name}</h3>
+            <p>{g.categories.join("・")}</p>
+            <span class="soon">準備中</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</BaseLayout>
+<style>
+  .cover {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(20px, 4vw, 48px);
+    align-items: center;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--site-line);
+  }
+  h1 {
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  .lead {
+    margin: 0 0 18px;
+    color: var(--site-mute);
+    max-width: 30em;
+  }
+  .count {
+    margin: 0;
+    font-size: 14px;
+  }
+  .count b {
+    font-size: 22px;
+    color: var(--site-accent);
+  }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .cell {
+    background: var(--site-surface);
+    border: 1px solid var(--site-line);
+    border-radius: var(--site-radius);
+    min-height: 96px;
+    overflow: hidden;
+    animation: cell-in calc(var(--site-motion-base) * 2) var(--site-ease) both;
+    animation-delay: calc(var(--i) * 90ms);
+  }
+  @keyframes cell-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+  }
+  :root[data-paused] .cell {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cell {
+      animation: none;
+    }
+  }
+  .chips {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .chips i,
+  .radius i,
+  .paper i {
+    display: block;
+  }
+  .type {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: 700;
+  }
+  .radius {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+  }
+  .radius i {
+    flex: 1;
+    height: 30px;
+    border: 1.5px solid var(--site-accent);
+    background: color-mix(in srgb, var(--site-accent) 14%, transparent);
+  }
+  .paper {
+    display: flex;
+    gap: 6px;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 18px;
+  }
+  .paper i {
+    border: 1.5px solid var(--site-ink);
+    background: var(--site-bg);
+  }
+  .paper i:nth-child(1) {
+    width: 30px;
+    height: 42px;
+  }
+  .paper i:nth-child(2) {
+    width: 21px;
+    height: 30px;
+  }
+  .paper i:nth-child(3) {
+    width: 30px;
+    height: 18px;
+  }
+  .sec {
+    font-size: 20px;
+    margin: 32px 0 14px;
+  }
+  .groups {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  .group {
+    position: relative;
+    background: var(--site-surface);
+    border: 1px solid var(--site-line);
+    border-radius: var(--site-radius);
+    padding: 14px 16px;
+  }
+  .no {
+    font-size: 26px;
+    color: var(--site-accent);
+    line-height: 1;
+  }
+  .group h3 {
+    margin: 6px 0 4px;
+    font-size: 17px;
+  }
+  .group p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--site-mute);
+  }
+  .soon {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 12px;
+    color: var(--site-mute);
+    border: 1px solid var(--site-line);
+    border-radius: 99px;
+    padding: 0 8px;
+  }
+  @media (max-width: 900px) {
+    .cover {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .board {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
