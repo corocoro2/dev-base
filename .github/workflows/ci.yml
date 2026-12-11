@@ -13,8 +13,9 @@ permissions:
   contents: read
 
 env:
-  # 公開先が決まったら base を設定する（GitHub Pages なら /dev-base）
-  PUBLIC_BASE: /
+  # GitHub Pages（プロジェクトページ）で公開する。テストも本番と同じ base で行う
+  PUBLIC_BASE: /dev-base
+  PUBLIC_SITE: https://corocoro2.github.io
 
 jobs:
   static:
@@ -85,3 +86,26 @@ jobs:
           key: pw-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ matrix.browsers }}
       - run: pnpm exec playwright install --with-deps ${{ matrix.browsers }}
       - run: pnpm e2e ${{ matrix.projects }}
+
+  deploy:
+    name: 公開（GitHub Pages）
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [static, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v5
