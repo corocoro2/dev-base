@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>デザインカタログ試作</title>
+<meta name="claude:search" content="Web と紙もののデザイン要素を、色見本・書体見本・動き・部品の状態として実物で並べたカタログの試作画面。番号と数値で探し、コードや値をコピーし、お気に入りをページやA4チラシの見本に当てはめてプレビューし、tokens.css を書き出せる。デザインシステムのカタログ、UI パーツ集、配色辞典に近い。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Klee+One:wght@400;600&family=M+PLUS+Rounded+1c:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&family=Shippori+Mincho:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: 道具としての静けさ。主役は並んだ見本で、外枠は退く
+   IDEA 色見本帳・書体見本帳。マスそのものが見本、ラベルは番号と数値だけ
+   PICTURE 各分類の実物の格子（色のマス、動くタイル、状態の横並び）とA4チラシ
+   COLOUR 依頼者の初期色：地 #f2ece4、面 #fff、文字 #22252B、要 #1F3A5F
+   TYPE Zen Kaku Gothic New（UI）＋ 数値は tabular-nums
+   LAYOUT PC：上部バー＋左に分類ツリー＋右に格子。スマホ：ツリーは上の横スクロールに */
+:root{color-scheme:light dark;--bg:light-dark(#f2ece4,#18191c);--sf:light-dark(#fff,#232428);--ink:light-dark(#22252B,#ece7e0);--mute:light-dark(#5d5a55,#a9a49c);--line:light-dark(#d9d0c4,#3a3b40);--ac:light-dark(#1F3A5F,#a9c3e6);--on-ac:light-dark(#fff,#10203a);--warn:light-dark(#9a3412,#fdba74)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Zen Kaku Gothic New","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px max(2vw,16px);background:var(--sf);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:17px;margin-right:auto;text-decoration:none;color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:8px 12px;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--on-ac)}
+.btn{border:1px solid var(--line);background:var(--sf);border-radius:8px;padding:8px 12px;min-height:40px}
+.btn.pri{background:var(--ac);color:var(--on-ac);border-color:var(--ac)}
+#jump{width:13em;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;min-height:40px}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100% - 62px)}
+nav.tree{border-right:1px solid var(--line);padding:14px 10px 40px;position:sticky;top:62px;align-self:start;max-height:calc(100vh - 62px);overflow:auto}
+.tree h3{font-size:12px;color:var(--mute);margin:14px 8px 4px;font-weight:700}
+.tree a{display:flex;gap:8px;justify-content:space-between;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px}
+.tree a.off{color:var(--mute)}
+.tree a.cur{background:var(--ac);color:var(--on-ac)}
+.tree a small{opacity:.7}
+main{padding:22px max(3vw,16px) 60px}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}
+.lead{color:var(--mute);margin:0 0 16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 18px;padding:10px 12px;background:var(--sf);border:1px solid var(--line);border-radius:10px}
+.tools label{display:flex;gap:6px;align-items:center;font-size:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.meta{padding:8px 10px;font-size:13px;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}
+.meta b{font-size:14px}
+.meta .x{margin-left:auto;display:flex;gap:4px}
+.ic{border:1px solid var(--line);background:var(--sf);border-radius:6px;min-width:34px;min-height:34px;padding:0 6px;font-size:13px}
+.ic[aria-pressed=true]{background:var(--ac);color:var(--on-ac);border-color:var(--ac)}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:0 7px;color:var(--mute);white-space:nowrap}
+.tag.w{border-color:var(--warn);color:var(--warn)}
+.sw{height:96px;border:0;width:100%;display:flex;align-items:flex-end;padding:8px 10px;font-size:13px;text-align:left}
+.hue{appearance:none;width:220px;height:14px;border-radius:7px;background:linear-gradient(90deg,#e05252,#e0b052,#9ad052,#52d08a,#52c4d0,#5274d0,#8a52d0,#d052b0,#e05252)}
+.hue::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--sf);border:2px solid var(--ink)}
+.hue::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--sf);border:2px solid var(--ink)}
+.spec{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.spec .s{font-size:28px;line-height:1.5;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;align-items:center}
+.st{display:flex;flex-direction:column;gap:6px;align-items:center;font-size:12px;color:var(--mute)}
+.tok{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.tok .box{height:84px;margin:12px;background:color-mix(in srgb,var(--ac) 14%,var(--sf));border:1.5px solid var(--ac)}
+.stage{height:120px;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 60%,var(--sf));overflow:hidden;position:relative}
+.ball{width:40px;height:40px;border-radius:10px;background:var(--ac)}
+.mv{animation-play-state:paused!important}
+.card.on .mv{animation-play-state:running!important}
+.ease{width:44px;height:30px}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--ac)}
+.skel{width:120px;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--line) 0,color-mix(in srgb,var(--line) 30%,var(--sf)) 50%,var(--line) 100%) 0 0/200px 100%}
+.lift{transition:transform calc(200ms*var(--k,1)) ease-out,box-shadow calc(200ms*var(--k,1)) ease-out;padding:14px 18px;border-radius:10px;background:var(--sf);border:1px solid var(--line)}
+.lift:hover,.force .lift{transform:translateY(-4px);box-shadow:0 8px 20px rgb(0 0 0/.15)}
+.ul{position:relative;padding-bottom:4px}.ul::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform calc(250ms*var(--k,1)) ease-out}
+.ul:hover::after,.force .ul::after{transform:scaleX(1)}
+.scbox{width:100%;height:100%;overflow:auto;font-size:12px;padding:0 10px}
+.scbar{position:sticky;top:0;height:4px;background:var(--ac);transform-origin:left;transform:scaleX(0)}
+@keyframes k-fade{from{opacity:0}to{opacity:1}}
+@keyframes k-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes k-pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes k-slide{from{transform:translateX(-120%)}to{transform:none}}
+@keyframes k-spin{to{transform:rotate(360deg)}}
+@keyframes k-dot{0%,80%,100%{transform:scale(.4);opacity:.4}40%{transform:scale(1);opacity:1}}
+@keyframes k-shim{from{background-position:-200px 0}to{background-position:200px 0}}
+@keyframes k-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes k-breath{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes k-shake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes k-press{0%,100%{transform:scale(1)}40%{transform:scale(.92)}}
+/* 部品（ボタン）。状態は data-s で静的にも再現 */
+.b{border:0;font-weight:700;padding:10px 18px;min-height:44px;display:inline-flex;gap:8px;align-items:center;justify-content:center;background:var(--p,#1F3A5F);color:#fff;transition:filter .15s,transform .1s}
+.b.v1{border-radius:8px}.b.v2{border-radius:999px}.b.v3{border-radius:4px;background:transparent;color:var(--p,#1F3A5F);box-shadow:inset 0 0 0 1.5px var(--p,#1F3A5F)}.b.v4{border-radius:0;box-shadow:0 3px 0 rgb(0 0 0/.35)}
+.b:hover,.b[data-s=hover]{filter:brightness(1.15)}
+.b:active,.b[data-s=active]{transform:translateY(1px);filter:brightness(.9)}
+.b[data-s=focus]{outline:3px solid color-mix(in srgb,var(--p,#1F3A5F) 45%,transparent);outline-offset:2px}
+.b:disabled{opacity:.4;cursor:not-allowed}
+.b[data-s=error]{background:#b42318;color:#fff}.b.v3[data-s=error]{background:transparent;color:#b42318;box-shadow:inset 0 0 0 1.5px #b42318}
+.spin{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:k-spin .8s linear infinite}
+.narrow{max-width:360px}
+.narrow .b{width:100%}
+/* プレビュー */
+.pv{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}
+.slots{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:10px;position:sticky;top:76px}
+.slot{display:grid;grid-template-columns:5.5em 34px minmax(0,1fr) 34px;gap:6px;align-items:center;font-size:13px}
+.slot output{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--t-bg);color:var(--t-ink);font-family:var(--t-body)}
+.site header{display:flex;gap:16px;align-items:center;padding:14px 20px;background:var(--t-sf);border-bottom:1px solid color-mix(in srgb,var(--t-ink) 12%,transparent)}
+.site header b{font-family:var(--t-head);margin-right:auto}
+.site .hero{padding:40px 24px;display:grid;gap:14px;justify-items:start}
+.site h2{font-family:var(--t-head);font-size:clamp(24px,3vw,34px);line-height:1.2;margin:0}
+.site .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;padding:0 24px 30px}
+.site .cards div{background:var(--t-sf);padding:16px;border-radius:var(--t-r);box-shadow:var(--t-sh)}
+.site .acc{color:var(--t-ac);font-weight:700}
+.sheet{width:min(100%,460px);aspect-ratio:210/297;margin:0 auto;position:relative;background:var(--t-sf);color:var(--t-ink);font-family:var(--t-body);box-shadow:0 2px 10px rgb(0 0 0/.18);container-type:inline-size;overflow:hidden}
+.sheet .in{position:absolute;inset:4.76cqw;display:grid;grid-template-rows:auto auto 1fr auto;gap:3cqw}
+.sheet .band{background:var(--t-main);color:#fff;margin:-4.76cqw -4.76cqw 0;padding:7cqw 4.76cqw 5cqw}
+.sheet h2{font-family:var(--t-head);font-size:8.5cqw;line-height:1.15;margin:0}
+.sheet p{margin:0;font-size:3.1cqw;line-height:1.7}
+.sheet .info{display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw}
+.sheet .info div{border:.4cqw solid var(--t-main);border-radius:var(--t-r);padding:2.5cqw;font-size:3cqw}
+.sheet .info b{display:block;font-size:4.6cqw;font-family:var(--t-head);color:var(--t-main)}
+.sheet .foot{display:flex;justify-content:space-between;align-items:end;font-size:2.8cqw}
+.sheet .qr{width:16cqw;height:16cqw;background:repeating-conic-gradient(#999 0 25%,#ddd 0 50%) 0 0/4cqw 4cqw}
+.sheet .ph{background:repeating-linear-gradient(45deg,#ccc 0 6px,#ddd 6px 12px);border-radius:var(--t-r);display:grid;place-items:center;color:#666;font-size:3cqw}
+.guide{position:absolute;pointer-events:none;inset:0;display:none}
+.showg .guide{display:block}
+.g-trim{inset:0;border:2px solid #e11d48}
+.g-safe{inset:4.76cqw;border:1px dashed #2563eb}
+.legend{font-size:12px;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+pre{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.5;margin:0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.v{opacity:1}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.tile{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile h2{font-size:16px;margin:0 0 8px}
+.tile a{display:inline-block;margin:0 6px 6px 0;font-size:13px;color:var(--ink);padding:2px 8px;border:1px solid var(--line);border-radius:99px;text-decoration:none}
+.tile a.on{background:var(--ac);color:var(--on-ac);border-color:var(--ac)}
+.mini{display:flex;height:28px;border-radius:6px;overflow:hidden;margin-bottom:10px}.mini i{flex:1}
+.note{font-size:13px;color:var(--mute)}
+.paper{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}
+.paper div{background:var(--sf);border:1.5px solid var(--ink);display:grid;place-items:center;font-size:12px;text-align:center}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--sf);color:var(--ink);width:min(640px,94vw);padding:18px}
+dialog::backdrop{background:rgb(0 0 0/.4)}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}nav.tree{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;gap:4px;padding:8px 12px}.tree h3{display:none}.tree a{flex:none;border:1px solid var(--line)}.pv{grid-template-columns:1fr}.slots{position:static}}
+@media(prefers-reduced-motion:reduce){.lift,.ul::after,.b{transition:none}.spin:not(.mv){animation:none}}
+.stopped .spin:not(.mv){animation-play-state:paused}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="logo" href="#top">dev-base カタログ <span class="note">試作</span></a>
+  <div class="seg" role="group" aria-label="媒体">
+    <button data-m="all" aria-pressed="true">すべて</button><button data-m="web" aria-pressed="false">Web</button><button data-m="print" aria-pressed="false">紙</button>
+  </div>
+  <input id="jump" list="jl" placeholder="/ 分類名・番号へ" aria-label="分類名か番号へ移動"><datalist id="jl"></datalist>
+  <button class="btn" id="stop" aria-pressed="false">すべて停止</button>
+  <a class="btn" href="#preview" style="text-decoration:none;color:var(--ink)">お気に入り <b id="favn" class="num">0</b> でプレビュー</a>
+</div>
+<div class="wrap">
+  <nav class="tree" id="tree" aria-label="分類"></nav>
+  <main id="main"></main>
+</div>
+<dialog id="dlg"><div id="dlgb"></div><p style="text-align:right;margin:12px 0 0"><button class="btn" id="dlgx">閉じる</button></p></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let media=store.get('media:v1','all'),stopped=store.get('paused:v1',false),pins=store.get('pins:v1',[]),speed=1;
+
+/* ---- 色の計算（OKLCH・コントラスト） ---- */
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const lin=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
+const lum=h=>{const[r,g,b]=rgb(h).map(lin);return .2126*r+.7152*g+.0722*b};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const oklch=h=>{const[r,g,b]=rgb(h).map(lin);const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);const L=.2104542553*l+.793617785*m-.0040720468*s,A=1.9779984951*l-2.428592205*m+.4505937099*s,B=.0259040371*l+.7827717662*m-.808675766*s;return[L,Math.hypot(A,B),(Math.atan2(B,A)*180/Math.PI+360)%360]};
+const mix=(a,b,t)=>'#'+rgb(a).map((v,i)=>Math.round((v*(1-t)+rgb(b)[i]*t)*255).toString(16).padStart(2,'0')).join('');
+const fixText=(fg,bg,need=4.5)=>{let t=0,c=fg;const to=lum(bg)>.4?'#000000':'#ffffff';while(cr(c,bg)<need&&t<1){t+=.04;c=mix(fg,to,t)}return c};
+
+/* ---- データ（1要素＝1データの想定） ---- */
+const COLORS=['#8c6f5a','#d7bca1','#a7c4b2','#4a3b2f','#f2ece4','#1f3a5f','#b8b0a6','#22252b','#3d5afe','#c2410c','#e8b04b','#6b8f3a','#2f7f7a','#5b6fb5','#8e5aa8','#c2577a','#d94f3d','#f4d9c6','#dfe8d2','#d6e4ef','#3c3c3c','#ffffff','#0f766e','#7c2d12'].map((hex,i)=>{const[L,C,H]=oklch(hex);return{id:'c'+i,no:i+1,hex,L,C,H}});
+const FONTS=[['Noto Sans JP','ゴシック'],['Zen Kaku Gothic New','ゴシック'],['BIZ UDPGothic','UDゴシック'],['M PLUS Rounded 1c','丸ゴシック'],['Zen Maru Gothic','丸ゴシック'],['Noto Serif JP','明朝'],['Shippori Mincho','明朝'],['Klee One','教科書体']].map(([f,k],i)=>({id:'f'+i,no:i+1,f,k}));
+const RADIUS={web:[0,2,4,8,12,16,24,999],print:[0,.5,1,2,3,4,6,10]};
+const SHADOW=['none','0 1px 2px rgb(0 0 0/.12)','0 2px 6px rgb(0 0 0/.12)','0 4px 12px rgb(0 0 0/.14)','0 8px 24px rgb(0 0 0/.16)','0 3px 0 rgb(0 0 0/.3)','inset 0 0 0 1px rgb(0 0 0/.12)','0 12px 32px -8px rgb(0 0 0/.3)'];
+const BUTTONS=[1,2,3,4].map(v=>({id:'b'+v,no:v,v}));
+const EZ={'ease':[.25,.1,.25,1],'ease-out':[0,0,.58,1],'ease-in-out':[.42,0,.58,1],'linear':[0,0,1,1],'cubic-bezier(.34,1.56,.64,1)':[.34,1.56,.64,1]};
+const MOTIONS=[
+ {kf:'k-fade',tr:'出現',p:['opacity'],d:600,e:'ease-out',el:'ball',it:1,poster:1},
+ {kf:'k-up',tr:'出現',p:['opacity','transform'],d:500,e:'ease-out',el:'ball',it:1,poster:1},
+ {kf:'k-pop',tr:'出現',p:['opacity','transform'],d:450,e:'cubic-bezier(.34,1.56,.64,1)',el:'ball',it:1,poster:1},
+ {kf:'k-slide',tr:'画面切替',p:['transform'],d:400,e:'ease-in-out',el:'ball',it:1,poster:1},
+ {kf:'k-spin',tr:'ループ',p:['transform'],d:900,e:'linear',el:'spinner',it:'infinite',poster:.2},
+ {kf:'k-dot',tr:'ループ',p:['opacity','transform'],d:1200,e:'ease-in-out',el:'dots',it:'infinite',poster:.4},
+ {kf:'k-shim',tr:'ループ',p:['background-position'],d:1300,e:'linear',el:'skel',it:'infinite',poster:.5},
+ {kf:'k-bar',tr:'ループ',p:['transform'],d:1600,e:'ease-in-out',el:'bar',it:'infinite',poster:.6},
+ {kf:'k-breath',tr:'ループ',p:['transform'],d:2400,e:'ease-in-out',el:'ball',it:'infinite',poster:.5},
+ {kf:'k-shake',tr:'クリック',p:['transform'],d:400,e:'ease-in-out',el:'ball',it:1,poster:0},
+ {kf:'k-press',tr:'クリック',p:['transform'],d:220,e:'ease-out',el:'btn',it:1,poster:0},
+ {hover:'lift',tr:'ホバー',p:['transform','box-shadow'],d:200,e:'ease-out'},
+ {hover:'ul',tr:'ホバー',p:['transform'],d:250,e:'ease-out'},
+ {scroll:1,tr:'スクロール',p:['transform'],d:0,e:'linear'}
+].map((m,i)=>({...m,id:'m'+i,no:i+1}));
+const SETS=[{bg:'#f2ece4',sf:'#ffffff',ink:'#4a3b2f',main:'#8c6f5a',ac:'#a7c4b2'},{bg:'#f2ece4',sf:'#ffffff',ink:'#22252b',main:'#1f3a5f',ac:'#b8b0a6'},{bg:'#f2ece4',sf:'#ffffff',ink:'#22252b',main:'#3d5afe',ac:'#e8b04b'}];
+const PAPERS=[['A4',210,297],['B5',182,257],['A5',148,210],['はがき',100,148],['名刺',91,55]];
+/* 分類（大分類→小分類）。v=このビュー名、m=媒体 */
+const GROUPS=[
+ ['色',[['カラー','color','both'],['グラデーション',0,'both'],['ダークモード',0,'web'],['グラフ配色',0,'both']]],
+ ['文字',[['フォント','font','both'],['文字サイズと行間',0,'both'],['見出し組み',0,'both']]],
+ ['形',[['余白',0,'both'],['角丸','radius','both'],['線',0,'both'],['影','shadow','web'],['レイアウト',0,'both']]],
+ ['部品',[['ボタン','button','web'],['入力欄',0,'web'],['チェック・スイッチ・プルダウン',0,'web'],['カード',0,'web'],['表',0,'both'],['タグ・バッジ',0,'both']]],
+ ['移動',[['ヘッダー',0,'web'],['メニュー',0,'web'],['サイドバー',0,'web'],['フッター',0,'web'],['タブ',0,'web'],['パンくず',0,'web'],['ページ送り',0,'web'],['進行ステップ',0,'web']]],
+ ['通知・状態',[['モーダル',0,'web'],['トースト',0,'web'],['ツールチップ',0,'web'],['吹き出し',0,'both'],['空の画面',0,'web'],['エラー画面',0,'web'],['読み込み中の仮表示',0,'web']]],
+ ['動き',[['動き（全種）','motion','web']]],
+ ['装飾',[['アイコン',0,'both'],['背景模様',0,'both'],['区切り装飾',0,'both'],['写真の切り抜き・加工',0,'both']]],
+ ['ページの型',[['トップ',0,'web'],['ログイン',0,'web'],['一覧',0,'web'],['詳細',0,'web'],['フォーム',0,'web'],['管理画面',0,'web'],['料金表',0,'web'],['FAQ',0,'web']]],
+ ['紙面',[['用紙サイズと仕上がり','paper','print'],['紙面レイアウト',0,'print'],['情報ブロック',0,'print'],['チラシのひな形',0,'print']]]
+];
+const COUNT={color:COLORS.length,font:FONTS.length,radius:8,shadow:SHADOW.length,button:BUTTONS.length,motion:MOTIONS.length,paper:PAPERS.length};
+const NAMES={color:'カラー',font:'フォント',radius:'角丸',shadow:'影',button:'ボタン',motion:'動き',paper:'用紙サイズと仕上がり'};
+const vis=m=>media==='all'||m==='both'||m===media;
+
+/* ---- 共通UI ---- */
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('v');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('v'),1400)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('コピーしました')}catch{toast('コピーできませんでした')}};
+const pinned=id=>pins.includes(id);
+const pinBtn=id=>`<button class="ic" data-pin="${id}" aria-pressed="${pinned(id)}" aria-label="お気に入り">★</button>`;
+const setPins=()=>{store.set('pins:v1',pins);$('#favn').textContent=pins.length};
+const unit=v=>media==='print'?v+'mm':(v===999?'999px（完全な丸）':v+'px');
+
+function tree(cur){
+ $('#tree').innerHTML=`<a href="#top" class="${cur==='top'?'cur':''}">トップ</a>`+GROUPS.map(([g,cs])=>{const l=cs.filter(c=>vis(c[2]));return l.length?`<h3>${g}</h3>`+l.map(([n,v])=>v?`<a href="#${v}" class="${cur===v?'cur':''}">${n}<small class="num">${COUNT[v]}</small></a>`:`<a class="off" href="#soon" title="試作では未作成">${n}<small>—</small></a>`).join(''):''}).join('')+`<h3>作る</h3><a href="#preview" class="${cur==='preview'?'cur':''}">プレビュー</a><a href="#export" class="${cur==='export'?'cur':''}">書き出し</a>`;
+ $('#jl').innerHTML=GROUPS.flatMap(g=>g[1]).filter(c=>c[1]).map(c=>`<option value="${c[0]}">`).join('');
+}
+const head=(t,l)=>`<h1>${t}</h1><p class="lead">${l}</p>`;
+
+/* ---- ビュー ---- */
+const V={};
+V.top=()=>head('分類から探す','見本は実物です。番号と数値だけで見分けます。★で入れたものはプレビューと書き出しに使えます。')+`<div class="tiles">`+GROUPS.map(([g,cs])=>{const l=cs.filter(c=>vis(c[2]));if(!l.length)return'';const v=l.find(c=>c[1])?.[1];let mini='';if(v==='color')mini=`<div class="mini">${COLORS.slice(0,8).map(c=>`<i style="background:${c.hex}"></i>`).join('')}</div>`;if(v==='font')mini=`<div style="font:700 22px 'Shippori Mincho';margin-bottom:8px">永あア Aa</div>`;if(v==='radius')mini=`<div class="mini" style="gap:6px;background:none">${[0,6,14,99].map(r=>`<i style="border-radius:${r}px;background:color-mix(in srgb,var(--ac) 25%,transparent);border:1.5px solid var(--ac)"></i>`).join('')}</div>`;if(v==='button')mini=`<div style="margin-bottom:8px"><span class="b v2" style="min-height:34px;padding:4px 14px">ボタン</span></div>`;if(v==='motion')mini=`<div style="margin-bottom:8px;display:flex;gap:10px;align-items:center"><span class="ball" style="width:26px;height:26px"></span><span class="spin" style="width:20px;height:20px;color:var(--ac)"></span><span class="note">静止表示</span></div>`;if(v==='paper')mini=`<div style="display:flex;gap:6px;align-items:end;margin-bottom:8px">${[[21,30],[18,26],[10,15]].map(([w,h])=>`<i style="width:${w}px;height:${h}px;border:1.5px solid var(--ink);display:block"></i>`).join('')}</div>`;return`<div class="tile"><h2>${g}</h2>${mini}${l.map(([n,v])=>`<a href="#${v||'soon'}" class="${v?'on':''}">${n}</a>`).join('')}</div>`}).join('')+`</div><p class="note" style="margin-top:14px">色付きの分類が試作済み。灰色は枠だけ（本番では1〜2件から開始）。</p>`;
+
+let hueMin=0,hueRange=360,csort='H';
+V.color=()=>{const pr=media==='print';const l=COLORS.filter(c=>hueRange>=360||((c.H-hueMin+360)%360)<=hueRange).sort((a,b)=>csort==='L'?b.L-a.L:csort==='C'?b.C-a.C:a.H-b.H);
+ return head('カラー','マスをクリックで HEX をコピー。並び順と色相の範囲は数値で決まります。')+`<div class="tools"><label>並び <select id="csort"><option value="H"${csort==='H'?' selected':''}>色相（°）</option><option value="L"${csort==='L'?' selected':''}>明度（L）</option><option value="C"${csort==='C'?' selected':''}>彩度（C）</option></select></label><label>色相 <input type="range" class="hue" id="hue" min="0" max="359" value="${hueMin}" aria-label="色相の起点"></label><label>幅 <select id="hr">${[360,90,60,30].map(v=>`<option value="${v}"${hueRange===v?' selected':''}>${v===360?'すべて':'±'+v/2+'°'}</option>`).join('')}</select></label><span class="note num">${l.length}件</span></div><div class="grid">`+l.map(c=>{const w=cr(c.hex,'#ffffff'),k=cr(c.hex,'#000000'),fg=w>=k?'#fff':'#000';return`<div class="card" id="${c.id}"><button class="sw num" style="background:${c.hex};color:${fg}" data-copy="${c.hex.toUpperCase()}" aria-label="${c.hex}をコピー">${c.hex.toUpperCase()}</button><div class="meta num"><b>#${String(c.no).padStart(2,'0')}</b><span>L ${c.L.toFixed(2)}</span><span>C ${c.C.toFixed(2)}</span><span>H ${Math.round(c.H)}°</span><span class="x">${pinBtn(c.id)}<button class="ic" data-det="${c.id}" aria-label="詳細">詳</button></span><span style="width:100%">白文字 ${w.toFixed(2)}・黒文字 ${k.toFixed(2)}</span>${pr?`<span class="tag">CMYK 未確認</span>${c.C>.15?'<span class="tag w">印刷でくすみやすい目安</span>':''}`:''}</div></div>`}).join('')+`</div>`};
+
+let fsample='永遠の夏、あいうえお、アイウエオ、Aa 0123',fkind='すべて';
+V.font=()=>{const kinds=['すべて',...new Set(FONTS.map(f=>f.k))];return head('フォント','文を入力すると全書体に反映します。分類は書体の種類（定義の決まった用語）です。')+`<div class="tools"><label style="flex:1 1 280px">見本の文 <input id="fs" value="${esc(fsample)}" style="flex:1;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px"></label><div class="seg">${kinds.map(k=>`<button data-fk="${k}" aria-pressed="${k===fkind}">${k}</button>`).join('')}</div></div>`+FONTS.filter(f=>fkind==='すべて'||f.k===fkind).map(f=>`<div class="spec" id="${f.id}"><div class="meta" style="padding:0 0 6px"><b class="num">#${String(f.no).padStart(2,'0')}</b><span>${f.f}</span><span class="tag">${f.k}</span><span class="tag">OFL-1.1</span><span class="tag">Web可</span><span class="tag">印刷可</span><span class="tag">PDF埋込可</span><span class="tag">ロゴ可</span><span class="x">${pinBtn(f.id)}</span></div><div class="s fsx" style="font-family:'${f.f}'">${esc(fsample)}</div><div style="font-family:'${f.f}';font-size:15px">本文の大きさ：日本の文字は漢字・ひらがな・カタカナ・英数字が混ざります。<b>太字はこう見えます。</b></div></div>`).join('')+`<p class="note">出典：Google Fonts（配布元）。本番は自サイトに同梱し、文字範囲ごとに分割して読み込みます。</p>`};
+
+V.radius=()=>{const pr=media==='print',vals=RADIUS[pr?'print':'web'];return head('角丸',pr?'紙の値（mm）。Web の値から換算せず、紙用の段階を別に持ちます。':'同じ箱に値だけ変えて並べています。')+`<div class="tok">`+vals.map((v,i)=>`<div class="card" id="r${i}"><div class="box" style="border-radius:${pr?v*3.78:v}px"></div><div class="meta num"><b>#${String(i+1).padStart(2,'0')}</b><span>${unit(v)}</span><span class="x">${pinBtn('r'+i)}<button class="ic" data-copy="border-radius: ${pr?v+'mm':v+'px'};">写</button></span></div></div>`).join('')+`</div>`};
+
+V.shadow=()=>head('影','Web のみ。紙では影より罫や面の色で区切るのが一般的です。')+`<div class="tok">`+SHADOW.map((s,i)=>`<div class="card" id="s${i}"><div class="box" style="background:var(--sf);border:0;border-radius:10px;box-shadow:${s}"></div><div class="meta num"><b>#${String(i+1).padStart(2,'0')}</b><span class="x">${pinBtn('s'+i)}<button class="ic" data-copy="box-shadow: ${s};">写</button></span><code style="width:100%;font-size:11px">${s}</code></div></div>`).join('')+`</div>`;
+
+let bw='pc';
+V.button=()=>{const S=[['通常',''],['ホバー','hover'],['押下','active'],['フォーカス','focus'],['無効','dis'],['エラー','error'],['読み込み中','load']];return head('ボタン','状態を横に並べています。実際にマウスやキーボードで触っても同じ見た目になります。')+`<div class="tools"><div class="seg"><button data-bw="sp" aria-pressed="${bw==='sp'}">スマホ 360px</button><button data-bw="pc" aria-pressed="${bw==='pc'}">PC</button></div></div>`+BUTTONS.map(b=>`<div class="spec" id="${b.id}"><div class="meta" style="padding:0 0 10px"><b class="num">#${String(b.no).padStart(2,'0')}</b><span class="tag">${['','塗り・角丸 8px','塗り・角丸 999px','線のみ・角丸 4px','塗り・角丸 0・影'][b.v]}</span><span class="x">${pinBtn(b.id)}<button class="ic" data-copy='${btnCss(b.v)}'>写</button></span></div><div class="row ${bw==='sp'?'narrow':''}">${S.map(([n,s])=>`<div class="st"><button class="b v${b.v}" ${s==='dis'?'disabled':''} data-s="${s}">${s==='load'?'<span class="spin"></span>送信中':'送信する'}</button>${n}</div>`).join('')}</div></div>`).join('')};
+function btnCss(v){return['','.btn{border-radius:8px;background:var(--color-primary);color:var(--color-on-primary)}','.btn{border-radius:999px;background:var(--color-primary);color:var(--color-on-primary)}','.btn{border-radius:4px;background:transparent;color:var(--color-primary);box-shadow:inset 0 0 0 1.5px var(--color-primary)}','.btn{border-radius:0;background:var(--color-primary);color:var(--color-on-primary);box-shadow:0 3px 0 rgb(0 0 0/.35)}'][v]+' .btn:focus-visible{outline:3px solid currentColor;outline-offset:2px}'}
+
+let mtr='すべて',mprop='すべて';
+const easeSvg=e=>{const[a,b,c,d]=EZ[e];return`<svg class="ease" viewBox="0 -4 44 38" aria-label="イージング ${e}"><path d="M2 32 C${2+a*40} ${32-b*28} ${2+c*40} ${32-d*28} 42 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>`};
+const mEl=m=>{if(m.hover)return m.hover==='lift'?'<div class="lift">カード</div>':'<span class="ul">リンクの文字</span>';if(m.scroll)return'<div class="scbox" tabindex="0" aria-label="スクロールして確認"><div class="scbar"></div>'+'<p>この枠の中をスクロールすると、上の線が伸びます。</p>'.repeat(8)+'</div>';const an=`style="animation:${m.kf} calc(${m.d}ms * var(--k,1)) ${m.e} ${m.it==='infinite'?'infinite':'1 both'};animation-delay:-${m.poster*m.d}ms"`;if(m.el==='spinner')return`<span class="spin mv" ${an.replace('style="','style="width:34px;height:34px;color:var(--ac);border-width:4px;')}></span>`;if(m.el==='dots')return`<div class="dots">${[0,1,2].map(i=>`<i class="mv" style="animation:${m.kf} calc(${m.d}ms * var(--k,1)) ${m.e} infinite;animation-delay:${i*160-m.poster*m.d}ms"></i>`).join('')}</div>`;if(m.el==='skel')return`<div style="display:grid;gap:8px"><div class="skel mv" ${an}></div><div class="skel mv" ${an} ></div></div>`;if(m.el==='bar')return`<div style="width:70%;height:6px;background:var(--line);border-radius:3px;overflow:hidden"><div class="mv" ${an.replace('style="','style="height:100%;background:var(--ac);transform-origin:left;')}></div></div>`;if(m.el==='btn')return`<span class="b v1 mv" ${an}>押す</span>`;return`<div class="ball mv" ${an}></div>`};
+const mCss=m=>m.hover?(m.hover==='lift'?`.lift{transition:transform ${m.d}ms ${m.e},box-shadow ${m.d}ms ${m.e}}\n.lift:hover,.lift:focus-visible{transform:translateY(-4px);box-shadow:0 8px 20px rgb(0 0 0/.15)}\n@media (prefers-reduced-motion:reduce){.lift{transition:none}.lift:hover{transform:none}}`:`.ul{position:relative}.ul::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform ${m.d}ms ${m.e}}\n.ul:hover::after{transform:scaleX(1)}\n@media (prefers-reduced-motion:reduce){.ul::after{transition:none}}`):m.scroll?`/* スクロール量に合わせて伸びる線 */\n.bar{transform-origin:left;animation:grow linear both;animation-timeline:scroll()}\n@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}`:`.el{animation:${m.kf} ${m.d}ms ${m.e} ${m.it==='infinite'?'infinite':'1 both'}}\n@media (prefers-reduced-motion:reduce){.el{animation:none}}`;
+V.motion=()=>{const trs=['すべて',...new Set(MOTIONS.map(m=>m.tr))],ps=['すべて',...new Set(MOTIONS.flatMap(m=>m.p))];const l=MOTIONS.filter(m=>(mtr==='すべて'||m.tr===mtr)&&(mprop==='すべて'||m.p.includes(mprop)));return head('動き',RM?'OS で「視差効果を減らす」が有効なので自動再生していません。▶ で本物を再生できます。':'画面内に見えているものだけ自動で再生します（最大12件）。ホバー系はマウスかフォーカス、または「状」で再現。')+`<div class="tools"><label>きっかけ <select id="mtr">${trs.map(t=>`<option${t===mtr?' selected':''}>${t}</option>`).join('')}</select></label><label>変化するプロパティ <select id="mprop">${ps.map(t=>`<option${t===mprop?' selected':''}>${t}</option>`).join('')}</select></label><div class="seg" aria-label="速度">${[1,.5,.25].map(s=>`<button data-spd="${s}" aria-pressed="${s===speed}">${s}x</button>`).join('')}</div><span class="note num">${l.length}件</span></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr))">`+l.map(m=>`<div class="card motion" id="${m.id}" data-loop="${m.it==='infinite'?1:0}" data-kind="${m.hover?'hover':m.scroll?'scroll':'anim'}"><div class="stage">${mEl(m)}</div><div class="meta num"><b>#${String(m.no).padStart(2,'0')}</b><span class="tag">${m.tr}</span>${m.d?`<span>${m.d}ms</span>`:''}${m.d?easeSvg(m.e):''}<span class="x">${m.hover?`<button class="ic" data-force="${m.id}">状</button>`:m.scroll?'':`<button class="ic" data-play="${m.id}" aria-label="最初から再生">▶</button>`}${pinBtn(m.id)}<button class="ic" data-mcopy="${m.id}">写</button></span><span style="width:100%">${m.p.join(', ')}</span></div></div>`).join('')+`</div>`};
+
+V.paper=()=>head('用紙サイズと仕上がり','寸法（mm）の比で並べています。チラシ見本はプレビューの「紙」タブで確認できます。')+`<div class="paper">`+PAPERS.map(([n,w,h],i)=>`<div id="p${i}" style="width:${w*1.3}px;height:${h*1.3}px"><span><b>${n}</b><br><span class="num">${w}×${h}mm</span></span></div>`).join('')+`</div><table style="margin-top:20px;max-width:560px"><tr><th>項目</th><th>値</th></tr><tr><td>塗り足し</td><td class="num">仕上がりの外側 3mm</td></tr><tr><td>安全域</td><td class="num">仕上がりの内側 3〜5mm（文字はこの内側）</td></tr><tr><td>最小文字</td><td class="num">6pt 未満は不可、7pt 未満は注意</td></tr><tr><td>最小の線</td><td class="num">0.1mm 未満は注意</td></tr></table>`;
+
+V.soon=()=>head('この分類は枠だけです','試作では、カラー・フォント・角丸・影・ボタン・動き・用紙サイズだけ中身を入れています。本番も各分類1〜2件から始め、少しずつ増やします。')+`<p><a class="btn" href="#top" style="text-decoration:none">トップへ</a></p>`;
+
+/* ---- プレビュー：お気に入りを枠に当てはめる ---- */
+let pvTab='web',showG=true,set0=0,slot=store.get('slot:v1',{});
+const fav=(arr,pre)=>{const f=arr.filter(x=>pinned(x.id));return f.length?{l:f,fromFav:true}:{l:arr,fromFav:false}};
+const colorPool=()=>fav(COLORS).l.map(c=>c.hex);
+const SL=[['main','メイン色','c'],['ac','アクセント色','c'],['ink','文字色','c'],['head','見出し書体','f'],['body','本文書体','f'],['btn','ボタン','b'],['r','角丸','r'],['sh','影','s']];
+const poolOf=k=>k==='c'?colorPool():k==='f'?fav(FONTS).l.map(f=>f.f):k==='b'?fav(BUTTONS).l.map(b=>b.v):k==='r'?RADIUS.web.slice(0,7):SHADOW.slice(0,5);
+const theme=()=>{const s=SETS[set0],g=(k,d)=>slot[k]??d;return{bg:s.bg,sf:s.sf,ink:g('ink',s.ink),main:g('main',s.main),ac:g('ac',s.ac),head:g('head','Zen Maru Gothic'),body:g('body','Noto Sans JP'),btn:g('btn',1),r:g('r',8),sh:g('sh',SHADOW[2])}};
+const tvars=t=>`--t-bg:${t.bg};--t-sf:${t.sf};--t-ink:${t.ink};--t-main:${t.main};--t-ac:${fixText(t.ac,t.sf,3)};--t-head:'${t.head}';--t-body:'${t.body}';--t-r:${t.r}px;--t-sh:${t.sh};--p:${t.main}`;
+V.preview=()=>{const t=theme();const anyFav=pins.length>0;return head('プレビュー','★を付けた要素を、ページやチラシの枠に当てはめます。‹ › で枠ごとに差し替えて見比べます。')+`<div class="tools"><div class="seg">${[['web','Web トップ'],['print','紙 A4縦 告知型']].map(([k,n])=>`<button data-pv="${k}" aria-pressed="${pvTab===k}">${n}</button>`).join('')}</div><span class="note">初期の色セット</span>${SETS.map((s,i)=>`<button class="ic" data-set="${i}" aria-pressed="${i===set0}" aria-label="色セット${i+1}" style="display:inline-flex;gap:0;padding:0;overflow:hidden;width:60px">${[s.main,s.ac,s.ink].map(c=>`<i style="flex:1;align-self:stretch;background:${c}"></i>`).join('')}</button>`).join('')}${pvTab==='print'?`<label><input type="checkbox" id="g" ${showG?'checked':''}> 仕上がり線・安全域</label>`:''}</div><div class="pv"><div style="${tvars(t)}">${pvTab==='web'?`<div class="site"><header><b>山の上の珈琲店</b><span>メニュー</span><span>アクセス</span></header><div class="hero"><span class="acc">12月の新しい豆</span><h2>朝の一杯を、ゆっくり選ぶ。</h2><p style="margin:0;max-width:34em">浅煎りから深煎りまで6種類。店頭で試飲してから選べます。</p><button class="b v${t.btn}">試飲を予約する</button></div><div class="cards">${['浅煎り','中煎り','深煎り'].map((n,i)=>`<div><b style="font-family:var(--t-head)">${n}</b><p style="margin:6px 0 0;font-size:14px">${['果実のような酸味','甘みと香りの均衡','苦みとコク'][i]}</p><span class="acc num">${[620,580,600][i]}円</span></div>`).join('')}</div></div>`:`<div class="sheet ${showG?'showg':''}"><div class="in"><div class="band"><p style="font-size:3.4cqw;opacity:.9">冬の試飲会</p><h2>朝の一杯を、<br>ゆっくり選ぶ。</h2></div><p>浅煎りから深煎りまで6種類の豆を、少しずつ飲み比べられます。予約は不要です。</p><div class="ph">写真（仮）</div><div><div class="info" style="margin-bottom:3cqw"><div>日時<b class="num">12/20（日）</b><span class="num">10:00〜15:00</span></div><div>会場<b>山の上の珈琲店</b>2階 ホール</div></div><div class="foot"><span>お問い合わせ 000-0000-0000</span><span class="qr" aria-label="QR（仮）"></span></div></div></div><div class="guide g-trim"></div><div class="guide g-safe"></div></div><div class="legend"><span style="color:#e11d48">━ 仕上がり（この外側に塗り足し 3mm）</span><span style="color:#2563eb">┅ 安全域</span><span>校正用の表示で、入稿用ではありません</span></div>`}<p class="note">文章・店名・電話番号は見本です。</p></div><div class="slots"><b>枠</b>${SL.map(([k,n,kind])=>{const v=t[k],lab=kind==='c'?`<span style="display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;background:${v}"></span> ${String(v).toUpperCase()}`:kind==='b'?'#0'+v:kind==='r'?v+'px':kind==='s'?'#'+(SHADOW.indexOf(v)+1):v;return`<div class="slot"><span>${n}</span><button class="ic" data-sl="${k}" data-dir="-1" aria-label="${n}を前へ">‹</button><output class="num">${lab}</output><button class="ic" data-sl="${k}" data-dir="1" aria-label="${n}を次へ">›</button></div>`}).join('')}<p class="note" style="margin:0">${anyFav?'★を付けた分類は、その中から選びます。':'★がまだ無いので、全件から選んでいます。'}</p><a class="btn pri" href="#export" style="text-align:center;text-decoration:none">この組み合わせを書き出す</a></div></div>`};
+
+/* ---- 書き出し ---- */
+V.export=()=>{const t=theme();const ink=fixText(t.ink,t.bg),mainTx=fixText(t.main,t.bg),onMain=cr('#ffffff',t.main)>=4.5?'#ffffff':'#111111';
+ const chk=[['文字色 / 背景',t.ink,t.bg,4.5],['メイン色の文字 / 背景',t.main,t.bg,4.5],['白文字 / メイン色',onMain,t.main,4.5],['アクセント色 / 面（UIの輪郭）',t.ac,t.sf,3]];
+ const css=`:root {\n  /* 色 */\n  --color-bg: ${t.bg};\n  --color-surface: ${t.sf};\n  --color-text: ${ink};\n  --color-primary: ${t.main};\n  --color-primary-text: ${mainTx}; /* 文字に使うときの派生色 */\n  --color-on-primary: ${onMain};\n  --color-accent: ${t.ac};\n  /* 文字 */\n  --font-heading: "${t.head}", sans-serif;\n  --font-body: "${t.body}", sans-serif;\n  /* 形 */\n  --radius-control: ${t.r}px;\n  --shadow-raised: ${t.sh};\n  /* 動き */\n  --duration-fast: 200ms;\n  --easing-standard: cubic-bezier(.2, 0, 0, 1);\n}\n@media (prefers-reduced-motion: reduce) {\n  :root { --duration-fast: 0ms; }\n}`;
+ const ai=`次のデザイン定義に従って UI を実装してください。\n- 色は tokens.css の CSS 変数だけを使い、色コードを直接書かない。\n- 本文の文字色は --color-text。--color-primary を本文の文字色に使わない（文字にするときは --color-primary-text）。\n- 見出しは --font-heading、本文は --font-body。\n- 角丸は --radius-control、影は --shadow-raised だけを使う。\n- 動きは --duration-fast と --easing-standard を使い、prefers-reduced-motion: reduce のときは動きを止める。\n- ボタンの形：${['','塗り・角丸','塗り・完全な丸','線のみ','塗り・角なし・影'][t.btn]}。フォーカス時の輪郭線を必ず表示する。`;
+ return head('書き出し','プレビューの組み合わせから作ります。コントラスト不足は、色を変えずに「文字用の派生色」で補います。')+`<div class="two"><div><h2 style="font-size:18px">定義書（抜粋）</h2><table><tr><th>確認</th><th>比</th><th>判定</th></tr>${chk.map(([n,a,b,need])=>{const r=cr(a,b);return`<tr><td>${n}</td><td class="num">${r.toFixed(2)}</td><td>${r>=need?'OK':`<span class="tag w">不足（${need}以上）</span>`}</td></tr>`}).join('')}</table><p class="note">見出し書体：${esc(t.head)}・本文書体：${esc(t.body)}（どちらも OFL-1.1。Web・印刷・PDF埋め込み可）</p><h2 style="font-size:18px;margin-top:20px">AI 向け指示文 <button class="ic" data-copy-el="ai">写</button></h2><pre id="ai">${esc(ai)}</pre></div><div><h2 style="font-size:18px">tokens.css <button class="ic" data-copy-el="css">写</button></h2><pre id="css">${esc(css)}</pre><p class="note">本番では紙用の「印刷仕様表」と「ツール用の値一覧」、tokens.json も出します。お気に入りは URL（#以降）で受け渡し、自由記述は入れません。</p></div></div>`};
+
+/* ---- 動きの再生制御 ---- */
+let io;
+function playCard(c,on){c.classList.toggle('on',on)}
+function restart(c){c.querySelectorAll('.mv').forEach(e=>{e.style.animationDelay=e.style.animationDelay.replace(/-\d+(\.\d+)?ms/,'0ms');e.style.animationName='none';void e.offsetWidth;e.style.animationName=''});playCard(c,true)}
+function motionSetup(){io?.disconnect();document.documentElement.style.setProperty('--k',1/speed);const cards=[...document.querySelectorAll('.card.motion[data-kind=anim]')];const visible=new Set();
+ io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?visible.add(e.target):visible.delete(e.target));cards.forEach(c=>{const ok=!stopped&&!RM&&visible.has(c)&&[...visible].indexOf(c)<12;if(c.dataset.loop==='1')playCard(c,ok);else if(ok&&!c.dataset.seen){c.dataset.seen=1;restart(c)}})},{rootMargin:'160px 0px'});cards.forEach(c=>io.observe(c));
+ document.querySelectorAll('.scbox').forEach(b=>b.addEventListener('scroll',()=>{const p=b.scrollTop/(b.scrollHeight-b.clientHeight);b.querySelector('.scbar').style.transform=`scaleX(${p})`}));}
+
+/* ---- ルーティング ---- */
+function render(){let v=location.hash.slice(1)||'top';if(!V[v])v='top';tree(v);$('#main').innerHTML=V[v]();if(v==='motion')motionSetup();document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===media));$('#stop').setAttribute('aria-pressed',stopped);$('#stop').textContent=stopped?'再生を許可':'すべて停止';document.body.classList.toggle('stopped',stopped);}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-copy]');if(!t)return;const d=t.dataset;
+ if(d.m){media=d.m;store.set('media:v1',media);const cur=location.hash.slice(1);const cat=GROUPS.flatMap(g=>g[1]).find(c=>c[1]===cur);if(cat&&!vis(cat[2]))location.hash='top';render();}
+ else if(t.id==='dlgx')$('#dlg').close();
+ else if(t.id==='stop'){stopped=!stopped;store.set('paused:v1',stopped);render();}
+ else if(d.pin){pins=pinned(d.pin)?pins.filter(x=>x!==d.pin):[...pins,d.pin];setPins();t.setAttribute('aria-pressed',pinned(d.pin));}
+ else if(d.copy)copy(d.copy);
+ else if(d.copyEl)copy($('#'+d.copyEl).textContent);
+ else if(d.det){const c=COLORS.find(x=>x.id===d.det);const tx=fixText(c.hex,'#f2ece4');$('#dlgb').innerHTML=`<div style="height:120px;border-radius:8px;background:${c.hex}"></div><h2 class="num">カラー #${String(c.no).padStart(2,'0')}</h2><table class="num"><tr><td>HEX</td><td>${c.hex.toUpperCase()}</td><td><button class="ic" data-copy="${c.hex.toUpperCase()}">写</button></td></tr><tr><td>RGB</td><td>${rgb(c.hex).map(v=>Math.round(v*255)).join(', ')}</td><td><button class="ic" data-copy="rgb(${rgb(c.hex).map(v=>Math.round(v*255)).join(' ')})">写</button></td></tr><tr><td>OKLCH</td><td>${c.L.toFixed(3)} ${c.C.toFixed(3)} ${c.H.toFixed(1)}</td><td><button class="ic" data-copy="oklch(${c.L.toFixed(3)} ${c.C.toFixed(3)} ${c.H.toFixed(1)})">写</button></td></tr><tr><td>背景 #F2ECE4 上の文字</td><td>${cr(c.hex,'#f2ece4').toFixed(2)}</td><td>${cr(c.hex,'#f2ece4')<4.5?`補正案 <span style="color:${tx}">■</span> ${tx.toUpperCase()}`:'OK'}</td></tr><tr><td>CMYK</td><td colspan="2">未確認（人が Illustrator 等で確認した値だけを表示）</td></tr></table><p class="note">明暗の段階</p><div class="mini">${[.85,.7,.5,.3,0,-.2,-.4,-.6].map(s=>`<i style="background:${s>0?mix(c.hex,'#ffffff',s):mix(c.hex,'#000000',-s)}"></i>`).join('')}</div>`;$('#dlg').showModal();}
+ else if(d.fk){fkind=d.fk;render();}
+ else if(d.bw){bw=d.bw;render();}
+ else if(d.spd){speed=+d.spd;document.querySelectorAll('[data-spd]').forEach(b=>b.setAttribute('aria-pressed',b===t));document.documentElement.style.setProperty('--k',1/speed);}
+ else if(d.play){restart($('#'+d.play));const c=$('#'+d.play);if(c.dataset.loop!=='1'||RM||stopped)setTimeout(()=>{if(c.dataset.loop!=='1')return;playCard(c,false)},4000);}
+ else if(d.force){const c=$('#'+d.force).querySelector('.stage');c.classList.toggle('force');}
+ else if(d.mcopy)copy(mCss(MOTIONS.find(m=>m.id===d.mcopy)));
+ else if(d.pv){pvTab=d.pv;render();}
+ else if(d.set){set0=+d.set;slot={};store.set('slot:v1',slot);render();}
+ else if(d.sl){const kind=SL.find(s=>s[0]===d.sl)[2],pool=poolOf(kind),cur=theme()[d.sl];let i=pool.indexOf(cur);i=(i+ +d.dir+pool.length)%pool.length;slot[d.sl]=pool[i<0?0:i];store.set('slot:v1',slot);render();}
+});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='fs'){fsample=t.value;document.querySelectorAll('.fsx').forEach(x=>x.textContent=fsample||'　');}
+});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='hue'){hueMin=+t.value;if(hueRange>=360)hueRange=60;render();$('#hue').focus();}
+ if(t.id==='csort'){csort=t.value;render();}if(t.id==='hr'){hueRange=+t.value;render();}
+ if(t.id==='mtr'){mtr=t.value;render();}if(t.id==='mprop'){mprop=t.value;render();}
+ if(t.id==='g'){showG=t.checked;render();}
+});
+const jumpTo=q=>{q=q.trim();if(!q)return;const m=q.match(/#?\s*(\d+)\s*$/);const name=q.replace(/#?\s*\d+\s*$/,'').trim();const v=Object.keys(NAMES).find(k=>name&&NAMES[k].startsWith(name))||(!name?location.hash.slice(1):null);if(!v||!V[v]){toast('見つかりません');return}if(location.hash!=='#'+v){location.hash=v}else render();if(m){const pre={color:'c',font:'f',radius:'r',shadow:'s',button:'b',motion:'m',paper:'p'}[v];const n=+m[1];const id=v==='button'?'b'+n:pre+(n-1);setTimeout(()=>{const el=document.getElementById(id);if(el){el.scrollIntoView({block:'center'});el.style.outline='3px solid var(--ac)';setTimeout(()=>el.style.outline='',1600)}},60)}};
+$('#jump').addEventListener('keydown',e=>{if(e.key==='Enter'){jumpTo(e.target.value);e.target.value='';e.target.blur()}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('#jump').focus()}});
+setPins();render();
+}
+</script>
+</body>
+</html>
