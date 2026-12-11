@@ -1,0 +1,102 @@
+// カタログのデータの形（要件 §10.2）。ビルドと Vitest の両方から同じ関数で検査する
+import { z } from "astro/zod";
+
+export const MEDIA = ["web", "print"] as const;
+export const RENDER_MODES = [
+  "swatch",
+  "type-specimen",
+  "token-sample",
+  "snippet",
+  "motion",
+  "sheet",
+] as const;
+export const ITEM_STATUS = ["approved", "pending", "deprecated"] as const;
+
+const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "ID は英小文字・数字・ハイフンのみ");
+const media = z.array(z.enum(MEDIA)).min(1);
+
+export const groupSchema = z.object({
+  id,
+  no: z.number().int().positive(),
+  name: z.string().min(1),
+});
+
+/** 決められた語。形容詞は入れない（要件 §2） */
+export const vocabSchema = z.record(z.string(), z.array(z.string().min(1)).min(1));
+
+/** 客観属性の定義。auto はビルド時に取り出し、manual は vocab から選ぶ */
+export const attributeSchema = z.discriminatedUnion("type", [
+  z.object({
+    key: z.string(),
+    type: z.literal("number"),
+    unit: z.string().optional(),
+    source: z.enum(["auto", "manual"]),
+  }),
+  z.object({
+    key: z.string(),
+    type: z.literal("enum"),
+    vocab: z.string(),
+    multiple: z.boolean().default(false),
+    source: z.enum(["auto", "manual"]),
+  }),
+]);
+
+export const categorySchema = z.object({
+  id,
+  group: id,
+  name: z.string().min(1),
+  definition: z.string().min(1).max(80),
+  related: z.array(id).default([]),
+  media,
+  renderMode: z.enum(RENDER_MODES),
+  attributes: z.array(attributeSchema).default([]),
+  targetCount: z.number().int().positive(),
+  autoAdd: z.boolean().default(false),
+});
+
+/** フォントのライセンス：可・不可・条件付き・不明の4値（要件 §10.5） */
+const permission = z.enum(["yes", "no", "conditional", "unknown"]);
+export const fontLicenseSchema = z.object({
+  license: z.string().min(1),
+  source: z.url(),
+  copyright: z.string().min(1),
+  version: z.string().min(1),
+  verifiedAt: z.iso.date(),
+  desktopDownload: z.url(),
+  web: permission,
+  print: permission,
+  pdfEmbed: permission,
+  logo: permission,
+  outline: permission,
+  goods: permission,
+  redistribute: permission,
+});
+
+/** 紙の色：人が確認した CMYK と変換条件は必ず組で持つ（自動計算はしない） */
+export const printColorSchema = z.object({
+  cmyk: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+  cmykSource: z.string().min(1),
+});
+
+export const itemSchema = z
+  .object({
+    id,
+    no: z.number().int().positive(),
+    media: media.optional(),
+    params: z.record(z.string(), z.unknown()).default({}),
+    attrs: z.record(z.string(), z.unknown()).default({}),
+    states: z.array(z.string()).optional(),
+    posterAt: z.number().min(0).max(1).optional(),
+    trigger: z.string().optional(),
+    font: fontLicenseSchema.optional(),
+    print: printColorSchema.optional(),
+    createdBy: z.enum(["human", "auto"]),
+    status: z.enum(ITEM_STATUS).default("approved"),
+    addedAt: z.iso.date(),
+  })
+  .strict();
+
+export type Group = z.infer<typeof groupSchema>;
+export type Category = z.infer<typeof categorySchema>;
+export type Item = z.infer<typeof itemSchema>;
+export type Vocab = z.infer<typeof vocabSchema>;
