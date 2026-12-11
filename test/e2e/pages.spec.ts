@@ -1,0 +1,48 @@
+import { readdirSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+// ビルド結果の HTML を列挙して、全ページに同じ検査をかける（ページを足すとテストも増える）
+const walk = (d: string): string[] =>
+  readdirSync(d).flatMap((f) =>
+    statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)],
+  );
+const pages = walk("dist")
+  .filter((f) => f.endsWith(".html") && !f.endsWith("404.html"))
+  .map((f) => relative("dist", f).replace(/index\.html$/, ""));
+
+for (const path of pages) {
+  test.describe(`/${path}`, () => {
+    test("エラーなく表示され、外部へ通信しない", async ({ page, baseURL }) => {
+      const errors: string[] = [];
+      const external: string[] = [];
+      page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+      page.on("pageerror", (e) => errors.push(e.message));
+      page.on("request", (r) => {
+        if (!r.url().startsWith(new URL(baseURL ?? "").origin)) external.push(r.url());
+      });
+      await page.goto(path);
+      await expect(page.locator("h1")).toBeVisible();
+      expect(errors).toEqual([]);
+      expect(external).toEqual([]);
+    });
+
+    for (const scheme of ["light", "dark"] as const) {
+      test(`アクセシビリティ違反がない（${scheme}）`, async ({ page }) => {
+        await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+        await page.goto(path);
+        const r = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+          .analyze();
+        expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+      });
+    }
+  });
+}
+
+test("キーボードで本文へ移動できる", async ({ page }) => {
+  await page.goto("");
+  await page.keyboard.press("Tab");
+  await expect(page.locator(".skip")).toBeFocused();
+});

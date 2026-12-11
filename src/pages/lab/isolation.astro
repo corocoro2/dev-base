@@ -1,0 +1,31 @@
+---
+// M0-07 の検証用ページ：DSD の隔離・すべて停止・画面内だけ再生を3ブラウザで確かめる（M1 で本番の仕組みに置き換えて削除）
+import ItemFrame from "../../components/ItemFrame.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { samples } from "../../lib/samples";
+
+const leak = {
+  id: "leak",
+  label: "外に漏れない確認",
+  loop: false,
+  css: ":host{background:#fff;padding:4px 8px}.probe{color:rgb(180, 0, 0)}",
+  html: '<p class="probe">中の文字</p>',
+};
+---
+<BaseLayout title="検証：隔離と再生制御" noindex>
+  <h1>検証：隔離と再生制御</h1>
+  <p class="probe" id="outside">外の文字（赤くならないこと）</p>
+  <ItemFrame {...leak} />
+  <div class="grid">
+    {samples.map((s) => <ItemFrame id={s.id} css={s.css} html={s.html} loop={s.loop} label={s.label} />)}
+  </div>
+  <div style="height:150vh" aria-hidden="true"></div>
+  <ItemFrame id="far" css=":host{height:60px}.s{width:20px;height:20px;background:#333;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(1turn)}}" html='<div class="s"></div>' loop label="画面外の見本" />
+</BaseLayout>
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+</style>
