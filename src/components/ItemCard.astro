@@ -1,6 +1,7 @@
 ---
 // 見本1件のカード。描画方式（要件 §5）で中身を切り替える
 import { catalog, categoryPath, itemNumber, type LoadedItem } from "../lib/catalog";
+import { facetsOf } from "../lib/facets";
 import { url } from "../lib/url";
 import type { Category } from "../schema";
 import FavButton from "./FavButton.astro";
@@ -18,8 +19,11 @@ const { item, category } = Astro.props;
 const no = itemNumber(catalog(), item);
 const label = `${category.name} ${no}`;
 const media = item.media ?? category.media;
+const facets = Object.fromEntries(
+  Object.entries(facetsOf(item, category)).map(([k, v]) => [`data-${k}`, v]),
+);
 ---
-<li class="card" id={item.id} data-for-media={media.join(" ")}>
+<li class="card" id={item.id} data-for-media={media.join(" ")} {...facets}>
   <div class="top">
     <p class="no num"><a href={url(`${categoryPath(category)}${item.id}/`)}>{no}</a></p>
     <FavButton id={item.id} label={no} />

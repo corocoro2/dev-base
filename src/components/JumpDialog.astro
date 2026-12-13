@@ -1,0 +1,106 @@
+---
+// 番号で移動（/ キーでも開く）。正しい番号の一覧を持っておき、無い番号はその場で知らせる
+import { catalog, categoryNumber, itemNumber, pad2 } from "../lib/catalog";
+import { url } from "../lib/url";
+
+const c = catalog();
+const known = [
+  ...c.groups.map((g) => pad2(g.no)),
+  ...c.categories.map((x) => categoryNumber(c, x)),
+  ...c.items.map((i) => itemNumber(c, i)),
+].join(" ");
+---
+<dialog id="jump" class="jump" aria-labelledby="jump-title" data-base={url("n/")} data-known={known}>
+  <form class="box" data-jump-form>
+    <h2 id="jump-title">番号で移動</h2>
+    <label for="jump-input" class="sr">番号</label>
+    <input
+      id="jump-input"
+      name="no"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="07-03-05"
+      aria-describedby="jump-help jump-error"
+    />
+    <p id="jump-help" class="help">大分類・分類・見本の番号。「070305」のように区切らなくても移動できます。</p>
+    <p id="jump-error" class="error" role="alert"></p>
+    <div class="actions">
+      <button type="button" class="btn" data-jump-close>閉じる</button>
+      <button type="submit" class="btn primary">移動</button>
+    </div>
+  </form>
+</dialog>
+<style>
+  .jump {
+    width: min(420px, calc(100vw - 32px));
+    margin: 12vh auto auto;
+    padding: 0;
+    border: 1px solid var(--site-line);
+    border-radius: 12px;
+    background: var(--site-surface);
+    color: var(--site-ink);
+    box-shadow: 0 20px 40px rgb(0 0 0 / 0.2);
+  }
+  .jump::backdrop {
+    background: rgb(0 0 0 / 0.35);
+  }
+  .jump[open] {
+    animation: jump-in 150ms var(--site-ease);
+  }
+  @keyframes jump-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+  :global(html[data-paused]) .jump[open] {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jump[open] {
+      animation: none;
+    }
+  }
+  .box {
+    display: grid;
+    gap: 10px;
+    padding: 18px;
+  }
+  h2 {
+    margin: 0;
+    font-size: 16px;
+  }
+  input {
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--site-mute);
+    border-radius: 8px;
+    background: var(--site-bg);
+    color: var(--site-ink);
+    font: 20px var(--site-mono);
+    letter-spacing: 0.04em;
+  }
+  .help {
+    margin: 0;
+    font-size: 12px;
+    color: var(--site-mute);
+  }
+  .error {
+    margin: 0;
+    font-size: 13px;
+    color: light-dark(#b3261e, #f2b8b5);
+  }
+  .error:empty {
+    display: none;
+  }
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .primary {
+    background: var(--site-accent);
+    border-color: var(--site-accent);
+    color: var(--site-on-accent);
+  }
+</style>

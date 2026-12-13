@@ -1,6 +1,8 @@
 // サイト共通の小さなスクリプト：すべて停止、媒体の切替（保存のみ）、見本の再生制御
 import { setupFavorites } from "./favorites";
+import { setupJump } from "./jump";
 import { replay, setupPlayback } from "./playback";
+import { setupSorter } from "./sorter";
 
 const root = document.documentElement;
 
@@ -43,6 +45,8 @@ syncMedia(store("media:v1") ?? "all");
 
 setupPlayback();
 setupFavorites();
+setupSorter();
+setupJump();
 
 // 1回だけの見本の「もう一度」
 document.addEventListener("click", (e) => {

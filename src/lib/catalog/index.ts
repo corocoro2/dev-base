@@ -14,6 +14,7 @@ import {
   type Vocab,
   vocabSchema,
 } from "../../schema";
+import { pad2 } from "../num";
 
 export interface LoadedItem extends Item {
   category: string;
@@ -174,7 +175,7 @@ export const catalog = (): Catalog => {
 };
 
 /** 表示用の番号。大分類-分類-要素を2桁でつなぐ（例：07-01-03） */
-export const pad2 = (n: number): string => String(n).padStart(2, "0");
+export { pad2 };
 export function categoryNumber(c: Catalog, cat: Category): string {
   const g = c.groups.find((x) => x.id === cat.group);
   return `${pad2(g?.no ?? 0)}-${pad2(cat.no)}`;

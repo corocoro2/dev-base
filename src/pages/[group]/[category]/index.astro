@@ -1,8 +1,10 @@
 ---
 import type { GetStaticPaths } from "astro";
 import ItemCard from "../../../components/ItemCard.astro";
+import Sorter from "../../../components/Sorter.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { catalog, categoryNumber, categoryPath, itemsOf } from "../../../lib/catalog";
+import { filtersFor, sortsFor } from "../../../lib/facets";
 import { url } from "../../../lib/url";
 
 export const getStaticPaths = (() =>
@@ -41,6 +43,7 @@ const MEDIA = { web: "Web", print: "紙" } as const;
         この分類は{cat.media.map((x) => MEDIA[x]).join("・")}だけです。{MEDIA[m]}の見本はありません。
       </p>
     ))}
+  {items.length > 1 && <Sorter sorts={sortsFor(cat)} filters={filtersFor(items, cat)} total={items.length} />}
   {
     items.length > 0 ? (
       <ol class="grid" data-mode={cat.renderMode}>

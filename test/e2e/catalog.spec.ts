@@ -106,3 +106,50 @@ test.describe("お気に入り・最近見た", () => {
     await expect(page.locator('[data-list="recent"] li').first()).toContainText("01-01-02");
   });
 });
+
+test.describe("並べ替え・絞り込み・番号で移動", () => {
+  test("動きを長さで並べ替え、きっかけで絞り込める。状態は URL に残る", async ({ page }) => {
+    await page.goto("motion/attention/");
+    await page.getByLabel("並べ替え").selectOption("dur");
+    const durs = await page
+      .locator("ol.grid > li:not([hidden])")
+      .evaluateAll((els) => els.map((e) => Number(e.getAttribute("data-s-dur"))));
+    expect(durs).toEqual([...durs].sort((a, b) => a - b));
+    await page.getByLabel("きっかけ").selectOption("ループ");
+    for (const t of await page
+      .locator("ol.grid > li:not([hidden])")
+      .evaluateAll((els) => els.map((e) => e.getAttribute("data-f-trigger"))))
+      expect(t).toBe("ループ");
+    expect(page.url()).toContain("sort=dur");
+    await page.reload();
+    await expect(page.getByLabel("きっかけ")).toHaveValue("ループ");
+  });
+
+  test("色を明るさで並べ替える", async ({ page }) => {
+    await page.goto("color/color/?sort=l");
+    const ls = await page
+      .locator("ol.grid > li")
+      .evaluateAll((els) => els.map((e) => Number(e.getAttribute("data-s-l"))));
+    expect(ls).toEqual([...ls].sort((a, b) => a - b));
+  });
+
+  test("/ キーで番号を入れて移動できる。無い番号はその場で知らせる @desktop", async ({ page }) => {
+    await page.goto("./");
+    await page.keyboard.press("/");
+    const input = page.getByRole("textbox", { name: "番号" });
+    await expect(input).toBeFocused();
+    await input.fill("07-99-01");
+    await input.press("Enter");
+    await expect(page.getByRole("alert")).toHaveText("07-99-01 はありません。");
+    await input.fill("070305");
+    await input.press("Enter");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("07-03-05");
+  });
+
+  test("番号の固定リンクは見本・分類へ転送する", async ({ page }) => {
+    await page.goto("n/01-01-02/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("01-01-02");
+    await page.goto("n/07-01/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("ローディング");
+  });
+});

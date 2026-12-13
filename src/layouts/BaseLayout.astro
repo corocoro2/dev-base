@@ -4,6 +4,7 @@ import "@fontsource/zen-kaku-gothic-new/700.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "../styles/tokens.css";
 import "../styles/site.css";
+import JumpDialog from "../components/JumpDialog.astro";
 import TopBar from "../components/TopBar.astro";
 import Tree from "../components/Tree.astro";
 import { url } from "../lib/url";
@@ -57,6 +58,7 @@ const csp = [
         <slot />
       </main>
     </div>
+    <JumpDialog />
     <p id="announce" class="sr" role="status" aria-live="polite"></p>
     <script>
       import "../scripts/site";

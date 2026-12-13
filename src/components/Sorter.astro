@@ -1,0 +1,100 @@
+---
+// 並べ替え・絞り込みの操作。状態は URL の ?sort= と ?絞り込みの鍵= に残す（共有できる）
+import type { FilterOption, SortOption } from "../lib/facets";
+
+interface Props {
+  sorts: SortOption[];
+  filters: FilterOption[];
+  total: number;
+}
+const { sorts, filters, total } = Astro.props;
+---
+{
+  (sorts.length > 1 || filters.length > 0) && (
+    <div class="sorter" data-sorter>
+      {sorts.length > 1 && (
+        <label>
+          <span>並べ替え</span>
+          <select data-sort>
+            {sorts.map((s) => (
+              <option value={s.key}>{s.label}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      {filters.map((f) => (
+        <label>
+          <span>{f.label}</span>
+          <select data-filter={f.key}>
+            <option value="">すべて</option>
+            {f.values.map((v) => (
+              <option value={v}>{v}</option>
+            ))}
+          </select>
+        </label>
+      ))}
+      <p class="count" aria-live="polite">
+        <span class="num" data-shown>{total}</span> / <span class="num">{total}</span> 件
+      </p>
+    </div>
+  )
+}
+<style>
+  .sorter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    margin: 0 0 16px;
+  }
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+  label span {
+    color: var(--site-mute);
+  }
+  select {
+    min-height: 36px;
+    padding: 0 28px 0 10px;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: var(--site-surface);
+    color: var(--site-ink);
+    font: inherit;
+    font-size: 14px;
+  }
+  .count {
+    margin: 0 0 0 auto;
+    font-size: 13px;
+    color: var(--site-mute);
+  }
+  /* 狭い画面：見出しを上に置いて横に並べ、縦に場所を取らない */
+  @media (max-width: 560px) {
+    .sorter {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+    }
+    label {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+      min-width: 0;
+    }
+    label span {
+      font-size: 12px;
+    }
+    select {
+      width: 100%;
+      min-width: 0;
+    }
+    .count {
+      grid-column: 1 / -1;
+      margin: 0;
+      text-align: right;
+    }
+  }
+</style>

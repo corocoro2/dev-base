@@ -25,6 +25,9 @@ const here = curGroup
   : "分類から探す";
 ---
 <nav class="tree" aria-label="分類" tabindex="0">
+  <button type="button" class="jumpbtn" data-jump-open>
+    <span>番号で移動</span><kbd>/</kbd>
+  </button>
   {
     groups.map((g) => (
       <section>
@@ -58,6 +61,9 @@ const here = curGroup
     <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
   </summary>
   <nav aria-label="分類">
+    <button type="button" class="jumpbtn" data-jump-open>
+      <span>番号で移動</span><kbd>/</kbd>
+    </button>
     {
       groups.map((g) => (
         <section>
@@ -97,6 +103,34 @@ const here = curGroup
   }
   .num {
     color: var(--site-mute);
+  }
+
+  .jumpbtn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 40px;
+    margin: 0 0 4px;
+    padding: 0 10px;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: var(--site-surface);
+    color: var(--site-mute);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .jumpbtn:hover {
+    border-color: var(--site-ink);
+    color: var(--site-ink);
+  }
+  kbd {
+    padding: 0 6px;
+    border: 1px solid var(--site-line);
+    border-radius: 4px;
+    font-family: var(--site-mono);
+    font-size: 12px;
   }
 
   /* PC：左の木 */
