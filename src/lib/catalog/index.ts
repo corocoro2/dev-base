@@ -14,6 +14,7 @@ import {
   type Vocab,
   vocabSchema,
 } from "../../schema";
+import { checkSample } from "../guard";
 import { pad2 } from "../num";
 
 export interface LoadedItem extends Item {
@@ -140,6 +141,9 @@ export function crossCheck(c: Catalog): string[] {
       else if (!c.vocab[a.vocab]?.includes(v))
         errors.push(`${it.id}: 属性「${a.key}」の「${v}」は決められた語にありません`);
     }
+    // 見本の HTML / CSS の許可リスト（要件 §10.4）
+    for (const v of checkSample(it.html, it.css))
+      errors.push(`${it.id}: ${v.message}（${v.rule}）`);
     if (cat.renderMode === "type-specimen" && !it.font)
       errors.push(`${it.id}: フォントはライセンスの項目（font）が必須`);
     for (const m of it.media ?? [])

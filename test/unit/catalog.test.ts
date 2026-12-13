@@ -95,6 +95,28 @@ describe("壊れたデータは止まる", () => {
     };
     expect(() => buildCatalog({ ...base, categories })).toThrow(/分類の番号 1 が重複/);
   });
+  it("見本の HTML / CSS が許可リストに外れると止まる", () => {
+    const categories = {
+      "x/categories/color/category.json": {
+        ...base.categories["x/categories/loading/category.json"],
+        id: "color",
+        renderMode: "swatch",
+      },
+    };
+    const items = {
+      "x/categories/color/items/a/item.json": { ...item, params: { hex: "#ff0000" } },
+    };
+    const dir = "x/categories/color/items/a/";
+    expect(() =>
+      buildCatalog({
+        ...base,
+        categories,
+        items,
+        markups: { [`${dir}markup.html`]: '<img src="x" onerror="alert(1)">' },
+        styles: { [`${dir}style.css`]: "@import url(https://example.com/x.css);" },
+      }),
+    ).toThrow(/html-element[\s\S]*html-event[\s\S]*css-atrule/);
+  });
   it("描画方式の params の形が違うと止まる", () => {
     const categories = {
       "x/categories/color/category.json": {

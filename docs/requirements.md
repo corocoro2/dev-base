@@ -261,6 +261,8 @@ docs/
 ### 10.4 安全性（自動追加の要素も含む）
 1. 各要素を Declarative Shadow DOM で隔離（他の要素やサイトに影響させない）
 2. HTML／CSS を**許可リスト**で CI 検査：JS・外部URL・`@import` 禁止、色・角丸・影は CSS 変数経由のみ、`:host` 等は制限。検査器は「悪意のあるサンプル集」でテストする
+   - 実装：`src/lib/guard`（HTML は parse5、CSS は css-tree で読む）。カタログの読み込み時に全見本へかけ、外れたらビルドが止まる。悪意のあるサンプル集は `test/unit/guard.test.ts`
+   - 色は `var(--x, 予備の色)` の予備か無彩色だけを直接書ける。**角丸・影の変数化はまだ**（見本の数値を変数にする作業が要るため、次の段階で行う）
 3. サイト全体に CSP（meta タグ）
 - 一括停止は、各 Shadow DOM が読む共通 CSS に `:host([data-paused])` の規則を入れて実現する（Shadow DOM の中にはページの CSS が届かないため）
 
