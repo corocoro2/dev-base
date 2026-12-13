@@ -1,0 +1,22 @@
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.g {
+  display: grid;
+  grid-template-columns: repeat(3, 40px);
+  gap: 14px;
+  color: var(--dc-main, #1f3a5f);
+}
+svg {
+  width: 30px;
+  height: 30px;
+  margin: 5px;
+  stroke-width: 1.6;
+}
+.f {
+  fill: var(--dc-soft, #d8cfc3);
+  stroke: none;
+}

@@ -1,0 +1,36 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.f {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 18px 16px;
+  background: var(--dc-soft, #d8cfc3);
+  color: var(--dc-ink, #22252b);
+  font-size: 12px;
+}
+.lg {
+  font-weight: 700;
+  font-size: 15px;
+}
+.ad {
+  line-height: 1.7;
+}
+.sns {
+  display: flex;
+  gap: 8px;
+}
+.sns a {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  text-decoration: none;
+  font-weight: 700;
+}

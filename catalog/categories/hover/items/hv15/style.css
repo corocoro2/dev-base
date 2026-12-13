@@ -1,0 +1,46 @@
+.cd {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 200px;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.cd::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--dc-main, #1f3a5f);
+  opacity: 0;
+  transition: opacity 250ms;
+}
+.cd p {
+  position: relative;
+  margin: 0;
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 250ms,
+    transform 250ms;
+}
+.cd:hover::before,
+:host([data-demo]) .cd::before {
+  opacity: 0.85;
+}
+.cd:hover p,
+:host([data-demo]) .cd p {
+  opacity: 1;
+  transform: none;
+}

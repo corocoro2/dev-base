@@ -1,0 +1,22 @@
+.w {
+  display: flex;
+  color: var(--dc-ink, #22252b);
+  font-weight: 700;
+  font-size: 16px;
+}
+.w span {
+  animation: ld16 1200ms ease-in-out infinite;
+  animation-delay: calc(var(--i) * 90ms);
+}
+@keyframes ld16 {
+  0%,
+  50%,
+  100% {
+    transform: none;
+    color: var(--dc-ink, #22252b);
+  }
+  25% {
+    transform: translateY(-6px);
+    color: var(--dc-main, #1f3a5f);
+  }
+}

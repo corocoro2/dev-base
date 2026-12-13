@@ -1,0 +1,12 @@
+.p {
+  width: min(240px, 100%);
+  aspect-ratio: 3 / 2;
+  border-radius: 8px;
+  background-color: var(--dc-surface, #ffffff);
+  background-image: conic-gradient(
+    from 135deg at 50% 50%,
+    var(--dc-soft, #d8cfc3) 0 90deg,
+    transparent 90deg
+  );
+  background-size: 20px 20px;
+}

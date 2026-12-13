@@ -1,0 +1,50 @@
+.t {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(300px, 100%);
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+  font-size: 14px;
+}
+button {
+  margin-left: auto;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--dc-main, #1f3a5f);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.t {
+  display: grid;
+  gap: 8px;
+}
+.r {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--dc-soft, #d8cfc3);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  width: 62%;
+  height: 100%;
+  background: var(--dc-main, #1f3a5f);
+}

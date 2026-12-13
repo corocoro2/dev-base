@@ -1,0 +1,52 @@
+.c {
+  color: var(--dc-ink, #22252b);
+  font-size: 13px;
+}
+.c {
+  display: grid;
+  grid-template-columns: 1fr 92px;
+  gap: 10px;
+  width: min(300px, 100%);
+}
+.map {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  background: var(--dc-surface, #ffffff);
+}
+.map::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 45%;
+  height: 6px;
+  background: var(--dc-soft, #d8cfc3);
+}
+.map::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 38%;
+  width: 6px;
+  background: var(--dc-soft, #d8cfc3);
+}
+.pin {
+  position: absolute;
+  left: 52%;
+  top: 24%;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--dc-error, #b3261e);
+  transform: rotate(-45deg);
+}
+.t {
+  font-weight: 700;
+}
+.x {
+  font-size: 12px;
+  line-height: 1.6;
+}

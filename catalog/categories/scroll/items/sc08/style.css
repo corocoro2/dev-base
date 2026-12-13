@@ -1,0 +1,36 @@
+.sc {
+  display: flex;
+  gap: 10px;
+  width: min(240px, 100%);
+  padding: 12px;
+  box-sizing: border-box;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  border-radius: 10px;
+  background: var(--dc-surface, #ffffff);
+  outline: 1px solid var(--dc-soft, #d8cfc3);
+}
+.it {
+  flex: 0 0 78%;
+  height: 90px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--dc-soft, #d8cfc3);
+  color: var(--dc-ink, #22252b);
+  font-weight: 700;
+  scroll-snap-align: center;
+  animation: sc08 linear both;
+  animation-timeline: view(inline);
+}
+@keyframes sc08 {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: none;
+  }
+}

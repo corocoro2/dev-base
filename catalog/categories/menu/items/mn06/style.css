@@ -1,0 +1,29 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.m {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(320px, 100%);
+  padding: 6px 4px;
+  border-top: 1px solid var(--dc-line, #b9b0a4);
+  background: var(--dc-surface, #ffffff);
+}
+a {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 4px 0;
+  color: var(--dc-mute, #5b5750);
+  text-decoration: none;
+  font-size: 11px;
+}
+a svg {
+  width: 22px;
+  height: 22px;
+}
+a[aria-current] {
+  color: var(--dc-main, #1f3a5f);
+  font-weight: 700;
+}

@@ -1,0 +1,17 @@
+.p {
+  width: min(240px, 100%);
+  aspect-ratio: 3 / 2;
+  border-radius: 8px;
+  background-color: var(--dc-surface, #ffffff);
+  background-image:
+    linear-gradient(135deg, var(--dc-soft, #d8cfc3) 25%, transparent 25%),
+    linear-gradient(225deg, var(--dc-soft, #d8cfc3) 25%, transparent 25%),
+    linear-gradient(45deg, var(--dc-soft, #d8cfc3) 25%, transparent 25%),
+    linear-gradient(315deg, var(--dc-soft, #d8cfc3) 25%, var(--dc-surface, #ffffff) 25%);
+  background-size: 24px 24px;
+  background-position:
+    12px 0,
+    12px 0,
+    0 0,
+    0 0;
+}

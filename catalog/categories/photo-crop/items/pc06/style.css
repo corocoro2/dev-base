@@ -1,0 +1,22 @@
+.p {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.g {
+  display: flex;
+  gap: 6px;
+}
+.p {
+  width: 70px;
+  aspect-ratio: 1 / 1.15;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.p:nth-child(2) {
+  margin-top: 36px;
+}

@@ -1,0 +1,24 @@
+.c {
+  color: var(--dc-ink, #22252b);
+  font-size: 13px;
+}
+.c {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: min(240px, 100%);
+  padding: 14px;
+  border: 1px dashed var(--dc-ink, #22252b);
+  text-align: center;
+}
+.k {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+.v {
+  font-size: 22px;
+  font-weight: 700;
+}
+.x {
+  font-size: 11px;
+}

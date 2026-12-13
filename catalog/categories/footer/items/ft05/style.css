@@ -1,0 +1,28 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.f {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border-top: 1px solid var(--dc-line, #b9b0a4);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-mute, #5b5750);
+  font-size: 12px;
+}
+.top {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--dc-ink, #22252b);
+  text-decoration: none;
+}
+.top svg {
+  transform: rotate(-90deg);
+}

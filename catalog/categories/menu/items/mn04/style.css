@@ -1,0 +1,28 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.m {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--dc-soft, #d8cfc3);
+}
+a {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--dc-ink, #22252b);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+a[aria-current] {
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-main, #1f3a5f);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}

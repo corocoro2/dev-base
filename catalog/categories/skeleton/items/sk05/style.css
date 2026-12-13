@@ -1,0 +1,27 @@
+.k {
+  background: var(--dc-soft, #d8cfc3);
+  border-radius: 6px;
+}
+.c {
+  display: grid;
+  gap: 10px;
+  width: min(240px, 100%);
+  padding: 14px;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  border-radius: 12px;
+  background: var(--dc-surface, #ffffff);
+}
+.h {
+  height: 14px;
+  width: 50%;
+}
+.n {
+  height: 30px;
+  width: 70%;
+}
+.l {
+  height: 10px;
+}
+.s {
+  width: 40%;
+}

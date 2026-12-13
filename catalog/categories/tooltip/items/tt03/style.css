@@ -1,0 +1,42 @@
+.w {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--dc-ink, #22252b);
+}
+.tip {
+  position: relative;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.w {
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 10px;
+}
+.tip {
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+}
+.tip::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.b {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  border-radius: 8px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}

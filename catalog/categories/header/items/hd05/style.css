@@ -1,0 +1,41 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.w {
+  display: grid;
+  width: 100%;
+}
+.n {
+  padding: 6px 12px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-size: 12px;
+  text-align: center;
+}
+.h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+}
+.lg {
+  font-weight: 700;
+}
+.btn {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--dc-main, #1f3a5f);
+  border-radius: 999px;
+  background: none;
+  color: var(--dc-main, #1f3a5f);
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}

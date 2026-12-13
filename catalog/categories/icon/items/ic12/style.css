@@ -1,0 +1,21 @@
+.g {
+  display: flex;
+  gap: 10px;
+}
+.g span {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 4px;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+}
+svg {
+  width: 32px;
+  height: 32px;
+  fill: currentColor;
+}
+.t {
+  font: 700 28px / 1 sans-serif;
+}

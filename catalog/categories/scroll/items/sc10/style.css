@@ -1,0 +1,40 @@
+.sc {
+  position: relative;
+  width: min(240px, 100%);
+  height: 132px;
+  overflow-y: auto;
+  border-radius: 10px;
+  background: var(--dc-surface, #ffffff);
+  outline: 1px solid var(--dc-soft, #d8cfc3);
+}
+.it {
+  margin: 10px 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--dc-soft, #d8cfc3);
+}
+.sp {
+  height: 60px;
+}
+.tx {
+  margin: 0;
+  padding: 8px 14px;
+  color: var(--dc-ink, #22252b);
+  font-size: 14px;
+  line-height: 1.8;
+  font-weight: 700;
+}
+.tx span {
+  display: block;
+  animation: sc10 linear both;
+  animation-timeline: view();
+  animation-range: entry 20% cover 45%;
+}
+@keyframes sc10 {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}

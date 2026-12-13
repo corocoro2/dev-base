@@ -1,0 +1,43 @@
+.w {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--dc-ink, #22252b);
+}
+.tip {
+  position: relative;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.tip {
+  width: 200px;
+  padding: 12px;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.tip b {
+  display: block;
+  margin-bottom: 2px;
+}
+.tip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-right: 1px solid var(--dc-line, #b9b0a4);
+  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+  background: var(--dc-surface, #ffffff);
+  transform: rotate(45deg);
+}
+.u {
+  border-bottom: 1px dashed var(--dc-mute, #5b5750);
+  font-size: 14px;
+}

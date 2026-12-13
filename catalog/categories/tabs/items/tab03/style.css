@@ -1,0 +1,33 @@
+[role="tablist"] {
+  display: flex;
+  color: var(--dc-ink, #22252b);
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+[role="tablist"] {
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--dc-soft, #d8cfc3);
+}
+button {
+  min-height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--dc-ink, #22252b);
+  font-size: 13px;
+  font-weight: 700;
+}
+[aria-selected="true"] {
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-main, #1f3a5f);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}

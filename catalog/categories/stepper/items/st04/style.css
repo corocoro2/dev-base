@@ -1,0 +1,38 @@
+ol {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--dc-ink, #22252b);
+  font-size: 13px;
+}
+.w {
+  display: grid;
+  gap: 10px;
+  width: min(260px, 100%);
+}
+ol {
+  flex-direction: column;
+}
+.k {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--dc-mute, #5b5750);
+}
+.bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--dc-soft, #d8cfc3);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  width: 60%;
+  height: 100%;
+  background: var(--dc-main, #1f3a5f);
+}
+li {
+  font-weight: 700;
+}

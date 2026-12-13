@@ -1,4 +1,10 @@
+import { readdirSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+
+// 見本は増えていくので、数はデータから数える
+const colorCount = readdirSync("catalog/categories/color/items").filter(
+  (n) => n !== ".gitkeep",
+).length;
 
 test.describe("分類ページ", () => {
   test("トップ → 大分類 → 分類 とたどれる", async ({ page }) => {
@@ -19,7 +25,7 @@ test.describe("分類ページ", () => {
 
   test("見本の数と値が出る", async ({ page }) => {
     await page.goto("color/color/");
-    await expect(page.locator(".card")).toHaveCount(12);
+    await expect(page.locator(".card")).toHaveCount(colorCount);
     await expect(page.locator("#c01")).toContainText("#8c6f5a");
     await expect(page.locator("#c01")).toContainText("01-01-01");
   });

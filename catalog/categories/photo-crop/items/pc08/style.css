@@ -1,0 +1,28 @@
+.p {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.w {
+  position: relative;
+  width: min(220px, 100%);
+  padding: 14px 0 0 14px;
+  box-sizing: border-box;
+}
+.w::before {
+  content: "";
+  position: absolute;
+  inset: 0 14px 14px 0;
+  border: 2px solid var(--dc-sub, #8c6f5a);
+  border-radius: 4px;
+}
+.p {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+}

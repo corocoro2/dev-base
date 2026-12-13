@@ -1,0 +1,24 @@
+.c {
+  color: var(--dc-ink, #22252b);
+  font-size: 13px;
+}
+.c {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 12px;
+  align-items: center;
+  width: min(280px, 100%);
+  padding: 12px;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ic {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 12px;
+  font-weight: 700;
+}

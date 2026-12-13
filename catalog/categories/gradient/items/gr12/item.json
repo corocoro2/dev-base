@@ -1,0 +1,24 @@
+{
+  "id": "gr12",
+  "no": 12,
+  "params": {
+    "type": "linear",
+    "angle": 135,
+    "stops": [
+      {
+        "hex": "#e6efe1",
+        "at": 0
+      },
+      {
+        "hex": "#a7c4b2",
+        "at": 50
+      },
+      {
+        "hex": "#5e7f6b",
+        "at": 100
+      }
+    ]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}
