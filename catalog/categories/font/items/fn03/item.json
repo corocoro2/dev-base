@@ -1,0 +1,30 @@
+{
+  "id": "fn03",
+  "no": 3,
+  "params": {
+    "family": "BIZ UDPGothic",
+    "package": "biz-udpgothic",
+    "weights": [400, 700],
+    "familyWeights": 2
+  },
+  "attrs": {
+    "typeface": "UDゴシック"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2022 The BIZ UDGothic Project Authors (https://github.com/googlefonts/morisawa-biz-ud-gothic)",
+    "version": "v16（@fontsource/biz-udpgothic 5.3.1）",
+    "verifiedAt": "2026-12-13",
+    "desktopDownload": "https://fonts.google.com/specimen/BIZ+UDPGothic",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}

@@ -1,0 +1,32 @@
+---
+// 書体の見本の文を自分の文に差し替える入力欄（入力は端末の中だけで使い、送らない・残さない）
+---
+<div class="si">
+  <label for="specimen-input">見本の文</label>
+  <input id="specimen-input" type="text" data-specimen-input placeholder="ここに入力すると全部の見本に反映" autocomplete="off" />
+</div>
+<style>
+  .si {
+    display: grid;
+    gap: 4px;
+    max-width: 520px;
+    margin: 0 0 14px;
+  }
+  label {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  input {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: var(--site-surface);
+    color: var(--site-ink);
+    font: inherit;
+  }
+  input:focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 1px;
+  }
+</style>

@@ -1,0 +1,30 @@
+{
+  "id": "fn02",
+  "no": 2,
+  "params": {
+    "family": "Zen Kaku Gothic New",
+    "package": "zen-kaku-gothic-new",
+    "weights": [400, 700],
+    "familyWeights": 5
+  },
+  "attrs": {
+    "typeface": "ゴシック"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2022 The Zen Project Authors (https://github.com/googlefonts/zen-kakugothic)",
+    "version": "v19（@fontsource/zen-kaku-gothic-new 5.3.2）",
+    "verifiedAt": "2026-12-13",
+    "desktopDownload": "https://fonts.google.com/specimen/Zen+Kaku+Gothic+New",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}

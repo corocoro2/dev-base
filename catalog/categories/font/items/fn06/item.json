@@ -1,0 +1,30 @@
+{
+  "id": "fn06",
+  "no": 6,
+  "params": {
+    "family": "Noto Serif JP",
+    "package": "noto-serif-jp",
+    "weights": [400, 700],
+    "familyWeights": 8
+  },
+  "attrs": {
+    "typeface": "明朝"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Google Inc.",
+    "version": "v34（@fontsource/noto-serif-jp 5.3.2）",
+    "verifiedAt": "2026-12-13",
+    "desktopDownload": "https://fonts.google.com/specimen/Noto+Serif+JP",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}

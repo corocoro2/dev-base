@@ -1,0 +1,30 @@
+{
+  "id": "fn01",
+  "no": 1,
+  "params": {
+    "family": "Noto Sans JP",
+    "package": "noto-sans-jp",
+    "weights": [400, 700],
+    "familyWeights": 9
+  },
+  "attrs": {
+    "typeface": "ゴシック"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Google Inc.",
+    "version": "v57（@fontsource/noto-sans-jp 5.3.2）",
+    "verifiedAt": "2026-12-13",
+    "desktopDownload": "https://fonts.google.com/specimen/Noto+Sans+JP",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}

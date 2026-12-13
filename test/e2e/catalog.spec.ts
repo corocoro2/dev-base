@@ -153,3 +153,23 @@ test.describe("並べ替え・絞り込み・番号で移動", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("ローディング");
   });
 });
+
+test.describe("書体の見本", () => {
+  test("自由入力が全部の見本に反映され、書体は自サイトから読む", async ({ page, baseURL }) => {
+    const fonts: string[] = [];
+    page.on("request", (r) => r.url().includes("/fonts/") && fonts.push(r.url()));
+    await page.goto("type/font/");
+    await page.getByLabel("見本の文").fill("書体を比べる");
+    const texts = page.locator("[data-specimen]");
+    await expect(texts.first()).toHaveText("書体を比べる");
+    await expect(texts.nth(3)).toHaveText("書体を比べる");
+    expect(fonts.length).toBeGreaterThan(0);
+    for (const u of fonts) expect(u.startsWith(new URL(baseURL ?? "").origin)).toBe(true);
+  });
+  test("詳細で太さを切り替えられる", async ({ page }) => {
+    await page.goto("type/font/fn01/");
+    await page.getByRole("button", { name: "700" }).click();
+    await expect(page.getByRole("button", { name: "700" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("[data-specimen-root]")).toHaveCSS("font-weight", "700");
+  });
+});

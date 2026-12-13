@@ -105,6 +105,15 @@ export const itemSchema = z
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "#rrggbb の6桁で書く");
 export const paramsByRenderMode = {
   swatch: z.object({ hex }).strict(),
+  /** 書体：@fontsource のパッケージ名と、同梱する太さ。familyWeights は書体全体の太さの数 */
+  "type-specimen": z
+    .object({
+      family: z.string().min(1),
+      package: z.string().regex(/^[a-z0-9-]+$/),
+      weights: z.array(z.number().int().min(100).max(900)).min(1).max(3),
+      familyWeights: z.number().int().positive(),
+    })
+    .strict(),
 } as const;
 export const paramsByCategory = {
   /** 角丸：Web は px、紙は mm */

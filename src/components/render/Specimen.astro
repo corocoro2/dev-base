@@ -1,33 +1,141 @@
 ---
-// 書体の見本：同じ文で並べる。書体ファイルの読み込みは M2 で書体ごとに足す（出典とライセンスは item.font）
+import { fontFallback, permissionLabel } from "../../lib/fonts";
+import specimen from "../../lib/specimen.json";
+import { url } from "../../lib/url";
+// 書体の見本：同じ文で並べる。書体は自サイトに同梱（scripts/fonts.mjs が public/fonts へ写す）。
+// 一覧（full なし）は見本の文の文字だけの小さな CSS を読み、自由入力が始まったら全体の CSS に切り替える。
+// 詳細（full）は全体の CSS を読み、行ごとの見本と太さの切り替え、ライセンスを出す
+import type { Item } from "../../schema";
+
 interface Props {
   params: Record<string, unknown>;
+  attrs?: Record<string, unknown>;
+  font?: Item["font"];
+  full?: boolean;
 }
-const family = String(Astro.props.params.family ?? "");
+const { params, attrs = {}, font, full = false } = Astro.props;
+const family = String(params.family ?? "");
+const pkg = String(params.package ?? "");
+const weights = (params.weights as number[] | undefined) ?? [400];
+const typeface = typeof attrs.typeface === "string" ? attrs.typeface : "";
+const stack = `"${family}", ${fontFallback(typeface)}`;
+const fullCss = url(`fonts/${pkg}.css`);
 ---
-<div class="spec" style={family ? `font-family:"${family}",var(--site-font)` : undefined}>
-  <p class="big">永 Aa あア</p>
-  <p class="line">見本で探す、デザインの部品帳。0123456789</p>
+{pkg && <link rel="stylesheet" href={full ? fullCss : url(`fonts/${pkg}.sample.css`)} data-font-full={fullCss} />}
+<div class="spec" style={`font-family:${stack}`} data-specimen-root>
+  <p class="big" data-specimen data-default={specimen.big}>{specimen.big}</p>
+  <p class="line" data-specimen data-default={specimen.line}>{specimen.line}</p>
+  {
+    full && (
+      <dl class="rows">
+        {specimen.rows.map(([k, v]) => (
+          <div><dt>{k}</dt><dd data-specimen data-default={v}>{v}</dd></div>
+        ))}
+      </dl>
+    )
+  }
 </div>
-<p class="fam mono">{family || "—"}</p>
+{
+  full && weights.length > 1 && (
+    <div class="wts" role="group" aria-label="太さ">
+      {weights.map((w, i) => (
+        <button type="button" class="btn" data-weight={w} aria-pressed={i === 0 ? "true" : "false"}>{w}</button>
+      ))}
+    </div>
+  )
+}
+<dl class="vals">
+  <div><dt>書体名</dt><dd>{family}</dd></div>
+  <div><dt>分類</dt><dd>{typeface || "—"}</dd></div>
+  <div><dt>太さ</dt><dd class="mono">{`${weights.join(" / ")}（全${String(params.familyWeights ?? "?")}）`}</dd></div>
+  {
+    font && (
+      <>
+        <div><dt>印刷</dt><dd>{permissionLabel(font.print)}</dd></div>
+        <div><dt>ロゴ</dt><dd>{permissionLabel(font.logo)}</dd></div>
+      </>
+    )
+  }
+</dl>
+{
+  full && font && (
+    <section class="lic" aria-labelledby="lic-h">
+      <h2 id="lic-h">ライセンス</h2>
+      <dl class="vals">
+        <div><dt>ライセンス</dt><dd>{font.license}</dd></div>
+        <div><dt>Web</dt><dd>{permissionLabel(font.web)}</dd></div>
+        <div><dt>印刷</dt><dd>{permissionLabel(font.print)}</dd></div>
+        <div><dt>PDF 埋め込み</dt><dd>{permissionLabel(font.pdfEmbed)}</dd></div>
+        <div><dt>ロゴ</dt><dd>{permissionLabel(font.logo)}</dd></div>
+        <div><dt>アウトライン化</dt><dd>{permissionLabel(font.outline)}</dd></div>
+        <div><dt>グッズ</dt><dd>{permissionLabel(font.goods)}</dd></div>
+        <div><dt>再配布</dt><dd>{permissionLabel(font.redistribute)}</dd></div>
+        <div><dt>版</dt><dd class="mono">{font.version}</dd></div>
+        <div><dt>確認日</dt><dd class="mono">{font.verifiedAt}</dd></div>
+      </dl>
+      <p class="cr">{font.copyright}</p>
+      <p class="links">
+        <a href={font.source} rel="noopener">配布元</a>
+        <a href={font.desktopDownload} rel="noopener">PC 用の入手先</a>
+      </p>
+      <p class="note">
+        可否は SIL Open Font License 1.1 の条文による。フォント単体での販売はできず、再配布するときはライセンス文を添える。
+      </p>
+    </section>
+  )
+}
 <style>
   .spec {
     background: var(--site-bg);
     border-radius: 8px;
     padding: 14px 16px;
+    overflow-wrap: anywhere;
   }
   .big {
     margin: 0;
-    font-size: 40px;
+    /* 一覧の狭いカードでも1行に収める（カードの幅に合わせて縮める） */
+    font-size: clamp(24px, 14cqi, 40px);
+    white-space: nowrap;
     line-height: 1.2;
   }
   .line {
     margin: 6px 0 0;
     font-size: 14px;
   }
-  .fam {
-    margin: 10px 0 0;
-    font-size: 13px;
+  .rows {
+    display: grid;
+    gap: 10px;
+    margin: 16px 0 0;
+  }
+  .rows dt {
+    font-family: var(--site-font);
+    font-size: 11px;
     color: var(--site-mute);
+  }
+  .rows dd {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.5;
+  }
+  .wts {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .lic h2 {
+    margin: 20px 0 6px;
+    font-size: 16px;
+  }
+  .cr,
+  .note {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: var(--site-mute);
+  }
+  .links {
+    display: flex;
+    gap: 16px;
+    margin: 8px 0 0;
+    font-size: 13px;
   }
 </style>

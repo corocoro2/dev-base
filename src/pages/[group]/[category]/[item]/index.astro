@@ -8,10 +8,12 @@ import Motion from "../../../../components/render/Motion.astro";
 import Specimen from "../../../../components/render/Specimen.astro";
 import Swatch from "../../../../components/render/Swatch.astro";
 import TokenSample from "../../../../components/render/TokenSample.astro";
+import SpecimenInput from "../../../../components/SpecimenInput.astro";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import { catalog, categoryPath, itemNumber, itemsOf } from "../../../../lib/catalog";
 import { stripDemo } from "../../../../lib/code";
 import { colorSetSpecs } from "../../../../lib/colorsets";
+import { fontFamilyCss } from "../../../../lib/fonts";
 import { tokenSpecs } from "../../../../lib/tokens";
 import { url } from "../../../../lib/url";
 
@@ -43,7 +45,9 @@ const value =
     ? (colorSetSpecs[cat.id]?.css(item.params) ?? String(item.params.hex))
     : cat.renderMode === "token-sample"
       ? tokenSpecs[cat.id]?.css(item.params)
-      : undefined;
+      : cat.renderMode === "type-specimen"
+        ? fontFamilyCss(String(item.params.family), String(item.attrs.typeface ?? ""))
+        : undefined;
 ---
 <BaseLayout title={label} current={cat.id}>
   <header class="head" data-item-page={item.id}>
@@ -66,7 +70,12 @@ const value =
       {cat.renderMode === "motion" && <Motion item={item} label={label} />}
       {cat.renderMode === "snippet" && <Frame item={item} label={label} />}
       {cat.renderMode === "sheet" && <Frame item={item} label={label} sheet={cat.media.includes("web") ? "web" : "paper"} />}
-      {cat.renderMode === "type-specimen" && <Specimen params={item.params} />}
+      {cat.renderMode === "type-specimen" && (
+        <>
+          <SpecimenInput />
+          <Specimen params={item.params} attrs={item.attrs} font={item.font} full />
+        </>
+      )}
     </div>
 
     <div class="take">

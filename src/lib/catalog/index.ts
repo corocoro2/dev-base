@@ -131,6 +131,17 @@ export function crossCheck(c: Catalog): string[] {
     const pr = ps?.safeParse(it.params);
     if (pr && !pr.success)
       errors.push(`${it.id}: params が「${cat.id}」の形と違います（${pr.error.message}）`);
+    // 手入力の属性：決められた語から選ぶ
+    for (const a of cat.attributes) {
+      // trigger は item.trigger に持つ（下で検査）
+      if (a.source !== "manual" || a.type !== "enum" || a.key === "trigger") continue;
+      const v = it.attrs[a.key];
+      if (typeof v !== "string") errors.push(`${it.id}: 属性「${a.key}」が必要です`);
+      else if (!c.vocab[a.vocab]?.includes(v))
+        errors.push(`${it.id}: 属性「${a.key}」の「${v}」は決められた語にありません`);
+    }
+    if (cat.renderMode === "type-specimen" && !it.font)
+      errors.push(`${it.id}: フォントはライセンスの項目（font）が必須`);
     for (const m of it.media ?? [])
       if (!cat.media.includes(m)) errors.push(`${it.id}: 媒体「${m}」は分類の範囲外`);
     if (cat.renderMode === "motion") {

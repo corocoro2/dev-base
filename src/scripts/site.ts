@@ -3,6 +3,7 @@ import { setupFavorites } from "./favorites";
 import { setupJump } from "./jump";
 import { replay, setupPlayback } from "./playback";
 import { setupSorter } from "./sorter";
+import { setupSpecimen } from "./specimen";
 
 const root = document.documentElement;
 
@@ -47,6 +48,7 @@ setupPlayback();
 setupFavorites();
 setupSorter();
 setupJump();
+setupSpecimen();
 
 // 見本の中の仮リンク（#sample）は押しても移動しない
 document.addEventListener("click", (e) => {

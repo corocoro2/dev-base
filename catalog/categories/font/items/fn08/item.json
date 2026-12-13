@@ -1,0 +1,30 @@
+{
+  "id": "fn08",
+  "no": 8,
+  "params": {
+    "family": "Klee One",
+    "package": "klee-one",
+    "weights": [400, 600],
+    "familyWeights": 2
+  },
+  "attrs": {
+    "typeface": "手書き"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)",
+    "version": "v14（@fontsource/klee-one 5.3.2）",
+    "verifiedAt": "2026-12-13",
+    "desktopDownload": "https://fonts.google.com/specimen/Klee+One",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}

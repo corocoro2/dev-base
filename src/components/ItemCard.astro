@@ -40,7 +40,9 @@ const facets = Object.fromEntries(
   {category.renderMode === "sheet" && (
     <Frame item={item} label={label} sheet={category.media.includes("web") ? "web" : "paper"} />
   )}
-  {category.renderMode === "type-specimen" && <Specimen params={item.params} />}
+  {category.renderMode === "type-specimen" && (
+    <Specimen params={item.params} attrs={item.attrs} font={item.font} />
+  )}
 </li>
 <style>
   .card {

@@ -41,12 +41,17 @@ export function facetsOf(item: LoadedItem, cat: Category): Record<string, string
   const token = cat.renderMode === "token-sample" ? tokenSpecs[cat.id] : undefined;
   if (token) out["s-v"] = String(token.sort.value(item.params));
   if (cat.id === "border") out["f-style"] = String(item.params.style);
+  if (cat.renderMode === "type-specimen") {
+    out["s-v"] = String(Number(item.params.familyWeights));
+    out["f-typeface"] = String(item.attrs.typeface ?? "");
+  }
   return out;
 }
 
 export function sortsFor(cat: Category): SortOption[] {
   const base = [{ key: "no", label: "番号" }];
   if (cat.renderMode === "motion") return [...base, { key: "dur", label: "長さ" }];
+  if (cat.renderMode === "type-specimen") return [...base, { key: "v", label: "太さの数" }];
   const set = colorSetSpecs[cat.id];
   if (set?.sort) return [...base, { key: "v", label: set.sort.label }];
   if (cat.renderMode === "swatch")
@@ -80,6 +85,10 @@ export function filtersFor(items: LoadedItem[], cat: Category): FilterOption[] {
   if (cat.renderMode === "swatch") {
     const a = collect("f-aa");
     if (a.length > 0) out.push({ key: "aa", label: "文字色", values: a });
+  }
+  if (cat.renderMode === "type-specimen") {
+    const t = collect("f-typeface");
+    if (t.length > 1) out.push({ key: "typeface", label: "分類", values: t });
   }
   if (cat.id === "border") {
     const s = collect("f-style");
