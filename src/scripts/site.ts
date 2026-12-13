@@ -1,4 +1,5 @@
 // サイト共通の小さなスクリプト：すべて停止、媒体の切替（保存のみ）、見本の再生制御
+import { setupBook } from "./book";
 import { setupDress } from "./dress";
 import { setupFavorites } from "./favorites";
 import { setupJump } from "./jump";
@@ -51,6 +52,7 @@ setupPlayback();
 // 絞り込み（k）を先に読んで外してから、お気に入りの受け取り（f・p）を読む
 setupDress();
 setupScope();
+setupBook();
 setupFavorites();
 setupSorter();
 setupJump();

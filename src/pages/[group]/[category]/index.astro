@@ -1,6 +1,8 @@
 ---
 import type { GetStaticPaths } from "astro";
 import ItemCard from "../../../components/ItemCard.astro";
+import PresentBar from "../../../components/PresentBar.astro";
+import PresentStart from "../../../components/PresentStart.astro";
 import Sorter from "../../../components/Sorter.astro";
 import SpecimenInput from "../../../components/SpecimenInput.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
@@ -36,10 +38,7 @@ const MEDIA = { web: "Web", print: "紙" } as const;
       {cat.media.map((m) => <span class="tag">{MEDIA[m]}</span>)}
       <span class="num">{items.length} / {cat.targetCount}</span>
       {items.length > 0 && (
-        <button type="button" class="present" data-present-start>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H2zM6 14h4M8 11v3" /></svg>
-          見せる
-        </button>
+        <PresentStart />
       )}
     </p>
   </header>
@@ -63,16 +62,7 @@ const MEDIA = { web: "Web", print: "紙" } as const;
       <p class="empty">まだ見本がありません。</p>
     )
   }
-  <div class="pbar" data-present-bar hidden role="group" aria-label="見せるモード">
-    <p class="pt">
-      <span>{cat.name}</span>
-      <span class="num" data-present-no></span>
-      <span class="num pc" data-present-count></span>
-    </p>
-    <button type="button" data-present-prev aria-label="前の見本">←</button>
-    <button type="button" data-present-next aria-label="次の見本">→</button>
-    <button type="button" class="end" data-present-end><span class="wide">一覧に</span>戻る</button>
-  </div>
+  <PresentBar title={cat.name} />
   {
     related.length > 0 && (
       <nav class="related" aria-label="近い分類">
@@ -121,78 +111,6 @@ const MEDIA = { web: "Web", print: "紙" } as const;
     margin: 10px 0 0;
     font-size: 13px;
     color: var(--site-mute);
-  }
-  .present {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 32px;
-    margin-left: auto;
-    padding: 0 12px;
-    border: 1px solid var(--site-line);
-    border-radius: 999px;
-    background: var(--site-surface);
-    color: var(--site-ink);
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .present svg {
-    width: 15px;
-    height: 15px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.4;
-  }
-  .present:hover {
-    border-color: var(--site-accent);
-  }
-  .pbar {
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 21;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    height: var(--site-bar);
-    padding: 0 max(2vw, 16px);
-    box-sizing: border-box;
-    background: var(--site-surface);
-    border-bottom: 1px solid var(--site-line);
-  }
-  .pbar[hidden] {
-    display: none;
-  }
-  .pt {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    align-items: baseline;
-    margin: 0 auto 0 0;
-    font-weight: 700;
-  }
-  .pc {
-    color: var(--site-mute);
-    font-weight: 400;
-  }
-  .pbar button {
-    min-width: 44px;
-    min-height: 40px;
-    border: 1px solid var(--site-line);
-    border-radius: 8px;
-    background: var(--site-surface);
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-  }
-  .pbar .end {
-    padding: 0 12px;
-    white-space: nowrap;
-  }
-  @media (max-width: 520px) {
-    .pbar .wide {
-      display: none;
-    }
   }
   .tag {
     padding: 1px 8px;

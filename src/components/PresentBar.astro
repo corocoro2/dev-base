@@ -1,0 +1,66 @@
+---
+// 見せるモードの上の帯（scripts/present.ts が出し入れする）
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+<div class="pbar" data-present-bar hidden role="group" aria-label="見せるモード">
+  <p class="pt">
+    <span>{title}</span>
+    <span class="num" data-present-no></span>
+    <span class="num pc" data-present-count></span>
+  </p>
+  <button type="button" data-present-prev aria-label="前の見本">←</button>
+  <button type="button" data-present-next aria-label="次の見本">→</button>
+  <button type="button" class="end" data-present-end><span class="wide">一覧に</span>戻る</button>
+</div>
+<style>
+  .pbar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 21;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: var(--site-bar);
+    padding: 0 max(2vw, 16px);
+    box-sizing: border-box;
+    background: var(--site-surface);
+    border-bottom: 1px solid var(--site-line);
+  }
+  .pbar[hidden] {
+    display: none;
+  }
+  .pt {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: baseline;
+    margin: 0 auto 0 0;
+    font-weight: 700;
+  }
+  .pc {
+    color: var(--site-mute);
+    font-weight: 400;
+  }
+  button {
+    min-width: 44px;
+    min-height: 40px;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: var(--site-surface);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .end {
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+  @media (max-width: 520px) {
+    .wide {
+      display: none;
+    }
+  }
+</style>

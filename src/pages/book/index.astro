@@ -1,0 +1,150 @@
+---
+// 見本帳：選ばれた見本だけを実物で並べるページ。受け渡しの URL（#v=1&f=…）を開くと、送られた見本が出る。
+// URL が無いときは、この端末のお気に入りを並べる。どれを出すかは scripts/book.ts が決める
+import ItemCard from "../../components/ItemCard.astro";
+import PresentBar from "../../components/PresentBar.astro";
+import PresentStart from "../../components/PresentStart.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { catalog, categoriesOf, itemsOf } from "../../lib/catalog";
+import { url } from "../../lib/url";
+
+const c = catalog();
+const sections = c.groups.flatMap((g) =>
+  categoriesOf(c, g.id).map((cat) => ({ cat, items: itemsOf(c, cat.id) })),
+);
+---
+<BaseLayout title="見本帳" description="選ばれた見本を実物で並べて見せるページ">
+  <div class="book" data-book>
+    <header class="head">
+      <p class="from" data-book-from>お気に入り</p>
+      <h1 tabindex="-1">見本帳</h1>
+      <p class="lead" data-book-lead>見本を読み込んでいます。</p>
+      <div class="acts" data-book-acts hidden>
+        <PresentStart label="1件ずつ見せる" />
+        <a class="btn" data-book-import href={url("favorites/")} hidden>お気に入りに取り込む</a>
+        <a class="btn" data-book-preview href={url("preview/")} hidden>画面に組んで見る</a>
+      </div>
+    </header>
+    <p class="empty" data-book-empty hidden>
+      まだ見本がありません。見本の ☆ を押して集めると、ここに並びます。<br />
+      <a href={url()}>カタログを見る</a>
+    </p>
+    <div class="secs">
+    {
+      sections.map(({ cat, items }) => (
+        <section class="sec" data-book-sec hidden aria-labelledby={`sec-${cat.id}`}>
+          <h2 id={`sec-${cat.id}`}>{cat.name}</h2>
+          <ol class="grid" data-mode={cat.renderMode}>
+            {items.map((item) => (
+              <ItemCard item={item} category={cat} anyMedia />
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+    </div>
+  </div>
+  <PresentBar title="見本帳" />
+</BaseLayout>
+<style>
+  .head {
+    margin-bottom: 20px;
+  }
+  .from {
+    display: inline-block;
+    margin: 0 0 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--site-ink);
+    color: var(--site-bg);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(28px, 5vw, 48px);
+    letter-spacing: 0.04em;
+  }
+  .lead {
+    margin: 6px 0 0;
+    color: var(--site-mute);
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 14px;
+  }
+  .acts :global(.present) {
+    margin-left: 0;
+    min-height: 40px;
+    padding: 0 16px;
+    background: var(--site-ink);
+    color: var(--site-bg);
+    border-color: var(--site-ink);
+  }
+  .acts[hidden],
+  .acts [hidden] {
+    display: none;
+  }
+  /* 分類ごとのまとまりを、件数に応じた幅で横に詰めて並べる（--n は scripts/book.ts が入れる） */
+  .secs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 16px;
+    align-items: start;
+  }
+  .sec {
+    flex: 1 1 calc(var(--n, 1) * 212px);
+    min-width: min(100%, 212px);
+  }
+  .sec:has([data-mode="sheet"]),
+  .sec:has([data-mode="snippet"]) {
+    flex-basis: calc(var(--n, 1) * 292px);
+    min-width: min(100%, 280px);
+  }
+  .sec[hidden] {
+    display: none;
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-size: 15px;
+  }
+  /* 選ばれていない見本は出さない（scripts/book.ts が data-pick を付ける） */
+  .grid > :global(.card:not([data-pick])) {
+    display: none;
+  }
+  .grid {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .grid[data-mode="sheet"],
+  .grid[data-mode="snippet"] {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  @media (max-width: 520px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .grid[data-mode="swatch"],
+    .grid[data-mode="sheet"],
+    .grid[data-mode="snippet"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .empty {
+    padding: 32px;
+    text-align: center;
+    color: var(--site-mute);
+    border: 1px dashed var(--site-line);
+    border-radius: var(--site-radius);
+  }
+  .empty[hidden] {
+    display: none;
+  }
+</style>

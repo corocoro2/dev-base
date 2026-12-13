@@ -232,7 +232,7 @@ test.describe("受け渡し用の URL", () => {
     await page.goto("favorites/");
     await page.getByRole("button", { name: "共有用のURLをコピー" }).click();
     const shared = await page.getByLabel("共有用のURL").inputValue();
-    expect(shared).toContain("/favorites/#v=1&f=c01.bt04&p=web-top~button~bt04");
+    expect(shared).toContain("/book/#v=1&f=c01.bt04&p=web-top~button~bt04");
     // 見本の番号だけで、名前などの自由な文字は入らない
     expect(new URL(shared).hash).toMatch(/^#[a-z0-9=&.~_-]+$/);
 
@@ -240,6 +240,9 @@ test.describe("受け渡し用の URL", () => {
     const other = await browser.newContext({ baseURL: page.url() });
     const p2 = await other.newPage();
     await p2.goto(shared);
+    // 受け取った人には、まず見本帳で実物が並ぶ
+    await expect(p2.locator(".card:visible")).toHaveCount(2);
+    await p2.getByRole("link", { name: "お気に入りに取り込む" }).click();
     const box = p2.getByRole("region", { name: "共有されたお気に入り" });
     await expect(box).toContainText("見本 2件");
     await expect(box).toContainText("割り当て 1枠");

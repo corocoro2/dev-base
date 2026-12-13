@@ -21,9 +21,10 @@ const c = catalog();
     </div>
   </section>
   <div class="next">
+    <a class="btn primary" href={url("book/")}>見本帳で見る →</a>
     <a class="btn" href={url("preview/")}>集めた見本でプレビューする →</a>
     <a class="btn" href={url("export/")}>定義書などを書き出す →</a>
-    <button type="button" class="btn" data-share-copy={url("favorites/")}>
+    <button type="button" class="btn" data-share-copy={url("book/")}>
       <span class="idle">共有用のURLをコピー</span><span class="ok" aria-hidden="true">コピーしました</span>
     </button>
   </div>
@@ -33,7 +34,7 @@ const c = catalog();
   </div>
   <p class="note">
     URL に入るのは見本の番号と、プレビューで選んだ割り当てだけです。名前や会社名などは入りません。<br />
-    受け取った人がこの URL を開くと、お気に入りに読み込むかどうかを選べます。
+    受け取った人がこの URL を開くと、選んだ見本が見本帳に実物で並びます。そこからお気に入りに取り込めます。
   </p>
   <ItemList kind="fav" empty="まだありません。見本の ☆ を押して集めてください。" />
 
