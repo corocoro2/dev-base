@@ -3,6 +3,7 @@
   "group": "print",
   "no": 1,
   "name": "用紙サイズと仕上がり",
+  "reading": "ようしさいずとしあがり",
   "definition": "判型・塗り足し・安全域",
   "media": ["print"],
   "renderMode": "sheet",

@@ -3,6 +3,7 @@
   "group": "print",
   "no": 2,
   "name": "紙面レイアウト",
+  "reading": "しめんれいあうと",
   "definition": "版面と段組み",
   "media": ["print"],
   "renderMode": "sheet",

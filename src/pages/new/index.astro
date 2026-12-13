@@ -1,0 +1,67 @@
+---
+// 新着：追加日の新しい順。日付ごとにまとめ、最新の NEW_LIMIT 件まで
+import ItemCard from "../../components/ItemCard.astro";
+import ItemIndex from "../../components/ItemIndex.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { catalog } from "../../lib/catalog";
+
+const NEW_LIMIT = 36;
+const c = catalog();
+const order = new Map(c.categories.map((x, i) => [x.id, i]));
+const latest = [...c.items]
+  .sort(
+    (a, b) =>
+      b.addedAt.localeCompare(a.addedAt) ||
+      (order.get(a.category) ?? 0) - (order.get(b.category) ?? 0) ||
+      a.no - b.no,
+  )
+  .slice(0, NEW_LIMIT);
+const days = [...new Set(latest.map((i) => i.addedAt))];
+const catOf = (id: string) => c.categories.find((x) => x.id === id);
+---
+<BaseLayout title="新着" description="新しく追加した見本">
+  <h1>新着</h1>
+  <p class="lead">新しく追加した見本を、追加日の新しい順に {latest.length} 件まで並べています。</p>
+  {
+    days.map((d) => (
+      <section aria-labelledby={`d-${d}`}>
+        <h2 id={`d-${d}`} class="num">{d.replaceAll("-", ".")}</h2>
+        <ol class="grid">
+          {latest
+            .filter((i) => i.addedAt === d)
+            .map((item) => {
+              const cat = catOf(item.category);
+              return cat && <ItemCard item={item} category={cat} />;
+            })}
+        </ol>
+      </section>
+    ))
+  }
+  <ItemIndex />
+</BaseLayout>
+<style>
+  h1 {
+    margin: 0 0 6px;
+    font-size: clamp(26px, 4vw, 36px);
+  }
+  .lead {
+    margin: 0 0 16px;
+    color: var(--site-mute);
+  }
+  h2 {
+    margin: 22px 0 10px;
+    font-size: 16px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+  }
+  @media (max-width: 520px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

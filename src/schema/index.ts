@@ -47,6 +47,8 @@ export const categorySchema = z.object({
   /** 大分類の中での番号。一度付けたら変えない・使い回さない（ADR 0005） */
   no: z.number().int().positive(),
   name: z.string().min(1),
+  /** 名前の読み（ひらがな）。索引の五十音順に使う */
+  reading: z.string().regex(/^[ぁ-ゖー]+$/, "読みはひらがなで書く"),
   definition: z.string().min(1).max(80),
   related: z.array(id).default([]),
   media,

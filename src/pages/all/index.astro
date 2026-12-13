@@ -1,0 +1,105 @@
+---
+// 全分類の索引：読みの五十音順
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { catalog, categoryNumber, categoryPath } from "../../lib/catalog";
+import { byGojuon } from "../../lib/gojuon";
+import { url } from "../../lib/url";
+
+const c = catalog();
+const rows = byGojuon(c.categories);
+const count = (id: string) => c.items.filter((i) => i.category === id).length;
+---
+<BaseLayout title="索引" description="全分類を五十音順に並べた索引">
+  <h1>索引</h1>
+  <p class="lead">全 {c.categories.length} 分類を読みの五十音順に並べています。</p>
+  <nav class="rows" aria-label="行">
+    {rows.map(([r]) => <a href={`#row-${r}`}>{r}</a>)}
+  </nav>
+  {
+    rows.map(([r, list]) => (
+      <section aria-labelledby={`row-${r}`}>
+        <h2 id={`row-${r}`}>{r}</h2>
+        <ul class="list">
+          {list.map((cat) => (
+            <li>
+              <a href={url(categoryPath(cat))}>
+                <span class="num">{categoryNumber(c, cat)}</span>
+                <span class="nm">{cat.name}</span>
+                <span class="n num">{count(cat.id)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</BaseLayout>
+<style>
+  h1 {
+    margin: 0 0 6px;
+    font-size: clamp(26px, 4vw, 36px);
+  }
+  .lead {
+    margin: 0 0 16px;
+    color: var(--site-mute);
+  }
+  .rows {
+    position: sticky;
+    top: var(--site-bar);
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 0 8px;
+    padding: 8px 0;
+    background: var(--site-bg);
+  }
+  .rows a {
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    min-height: 40px;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: var(--site-surface);
+    color: var(--site-ink);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  h2 {
+    margin: 22px 0 8px;
+    font-size: 18px;
+    scroll-margin-top: calc(var(--site-bar) + 64px);
+  }
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .list a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: var(--site-surface);
+    color: var(--site-ink);
+    text-decoration: none;
+  }
+  .list a:hover {
+    border-color: var(--site-ink);
+  }
+  .nm {
+    flex: 1;
+    font-weight: 700;
+  }
+  .num {
+    color: var(--site-mute);
+    font-size: 13px;
+  }
+</style>

@@ -3,6 +3,7 @@
   "group": "page",
   "no": 6,
   "name": "管理画面",
+  "reading": "かんりがめん",
   "definition": "データを管理する画面",
   "media": ["web"],
   "renderMode": "sheet",

@@ -3,6 +3,7 @@
   "group": "status",
   "no": 6,
   "name": "エラー画面",
+  "reading": "えらーがめん",
   "definition": "失敗や見つからないことを伝える画面",
   "media": ["web"],
   "renderMode": "snippet",

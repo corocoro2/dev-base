@@ -3,6 +3,7 @@
   "group": "page",
   "no": 8,
   "name": "FAQ",
+  "reading": "えふえーきゅー",
   "definition": "よくある質問のページ",
   "media": ["web"],
   "renderMode": "sheet",

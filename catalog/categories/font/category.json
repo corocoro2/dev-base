@@ -3,6 +3,7 @@
   "group": "type",
   "no": 1,
   "name": "フォント",
+  "reading": "ふぉんと",
   "definition": "書体の見本と利用条件",
   "media": ["web", "print"],
   "renderMode": "type-specimen",

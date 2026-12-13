@@ -3,6 +3,7 @@
   "group": "motion",
   "no": 7,
   "name": "注意を引く",
+  "reading": "ちゅういをひく",
   "definition": "状態の変化を知らせる動き（点滅なし）",
   "media": ["web"],
   "renderMode": "motion",

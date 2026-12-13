@@ -3,6 +3,7 @@
   "group": "shape",
   "no": 5,
   "name": "レイアウト",
+  "reading": "れいあうと",
   "definition": "画面や紙面の区切り方と段組み",
   "media": ["web", "print"],
   "renderMode": "sheet",

@@ -3,6 +3,7 @@
   "group": "shape",
   "no": 4,
   "name": "影",
+  "reading": "かげ",
   "definition": "面の浮き上がりを示す影",
   "media": ["web"],
   "renderMode": "token-sample",

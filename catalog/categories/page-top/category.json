@@ -3,6 +3,7 @@
   "group": "page",
   "no": 1,
   "name": "トップ",
+  "reading": "とっぷ",
   "definition": "サイトの入口のページ",
   "media": ["web"],
   "renderMode": "sheet",

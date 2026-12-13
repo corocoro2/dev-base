@@ -3,6 +3,7 @@
   "group": "motion",
   "no": 8,
   "name": "文字の動き",
+  "reading": "もじのうごき",
   "definition": "文字や数字が変化する動き",
   "media": ["web"],
   "renderMode": "motion",

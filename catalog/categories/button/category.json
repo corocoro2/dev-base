@@ -3,6 +3,7 @@
   "group": "parts",
   "no": 1,
   "name": "ボタン",
+  "reading": "ぼたん",
   "definition": "押して操作を実行する部品",
   "media": ["web"],
   "renderMode": "snippet",

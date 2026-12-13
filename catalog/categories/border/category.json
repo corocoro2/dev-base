@@ -3,6 +3,7 @@
   "group": "shape",
   "no": 3,
   "name": "線",
+  "reading": "せん",
   "definition": "枠線・罫線の太さと種類",
   "media": ["web", "print"],
   "renderMode": "token-sample",

@@ -39,6 +39,7 @@ describe("壊れたデータは止まる", () => {
         group: "color",
         no: 1,
         name: "ローディング",
+        reading: "ろーでぃんぐ",
         definition: "待ち時間",
         media: ["web"],
         renderMode: "motion",

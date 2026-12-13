@@ -20,6 +20,14 @@ const groups = c.groups.map((g) => ({
     empty: itemsOf(c, cat.id).length === 0,
   })),
 }));
+/** 分類以外の探し方 */
+const more = [
+  { href: url("all/"), label: "索引" },
+  { href: url("new/"), label: "新着" },
+  { href: url("favorites/"), label: "お気に入り" },
+  { href: url("fonts/"), label: "フォントの出典" },
+];
+const path = Astro.url.pathname;
 const here = curGroup
   ? `${pad2(curGroup.no)} ${curGroup.name}${cur ? ` › ${cur.name}` : ""}`
   : "分類から探す";
@@ -28,6 +36,9 @@ const here = curGroup
   <button type="button" class="jumpbtn" data-jump-open>
     <span>番号で移動</span><kbd>/</kbd>
   </button>
+  <ul class="more">
+    {more.map((m) => <li><a href={m.href} aria-current={path === m.href ? "page" : undefined}>{m.label}</a></li>)}
+  </ul>
   {
     groups.map((g) => (
       <section>
@@ -64,6 +75,9 @@ const here = curGroup
     <button type="button" class="jumpbtn" data-jump-open>
       <span>番号で移動</span><kbd>/</kbd>
     </button>
+    <ul class="more">
+      {more.map((m) => <li><a href={m.href} aria-current={path === m.href ? "page" : undefined}>{m.label}</a></li>)}
+    </ul>
     {
       groups.map((g) => (
         <section>
@@ -92,6 +106,26 @@ const here = curGroup
   </nav>
 </details>
 <style>
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 10px 0 4px;
+  }
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--site-line);
+    border-radius: 999px;
+    font-size: 12px;
+    background: var(--site-surface);
+  }
+  .more a[aria-current="page"] {
+    border-color: var(--site-accent);
+    font-weight: 700;
+  }
   a {
     color: inherit;
     text-decoration: none;

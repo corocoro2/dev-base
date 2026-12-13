@@ -3,6 +3,7 @@
   "group": "page",
   "no": 5,
   "name": "フォーム",
+  "reading": "ふぉーむ",
   "definition": "入力して送信するページ",
   "media": ["web"],
   "renderMode": "sheet",

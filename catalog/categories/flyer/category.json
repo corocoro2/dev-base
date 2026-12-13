@@ -3,6 +3,7 @@
   "group": "print",
   "no": 4,
   "name": "チラシのひな形",
+  "reading": "ちらしのひながた",
   "definition": "チラシ全体の見本",
   "media": ["print"],
   "renderMode": "sheet",

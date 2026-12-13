@@ -173,3 +173,17 @@ test.describe("書体の見本", () => {
     await expect(page.locator("[data-specimen-root]")).toHaveCSS("font-weight", "700");
   });
 });
+
+test.describe("索引・新着・フォントの出典", () => {
+  test("索引から分類へ移動できる", async ({ page }) => {
+    await page.goto("all/");
+    await page.locator(".list").getByRole("link", { name: /角丸/ }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "角丸" })).toBeVisible();
+  });
+  test("新着に見本が並び、フォントの出典に全書体が載る", async ({ page }) => {
+    await page.goto("new/");
+    await expect(page.locator(".card").first()).toBeVisible();
+    await page.goto("fonts/");
+    await expect(page.locator("tbody tr")).toHaveCount(8);
+  });
+});

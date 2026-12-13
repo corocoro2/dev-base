@@ -1,0 +1,91 @@
+---
+// フォントの出典一覧：同梱している書体のライセンス・著作権表示・配布元
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { catalog, categoryPath, itemNumber } from "../../lib/catalog";
+import { permissionLabel } from "../../lib/fonts";
+import { url } from "../../lib/url";
+
+const c = catalog();
+const fonts = c.items.filter((i) => i.font);
+const catOf = (id: string) => c.categories.find((x) => x.id === id);
+---
+<BaseLayout title="フォントの出典" description="同梱している書体のライセンスと出典">
+  <h1>フォントの出典</h1>
+  <p class="lead">
+    このサイトに同梱している書体と、そのライセンス・著作権表示・配布元です。書体ファイルは自サイトから読み込み、外部へは通信しません。
+  </p>
+  <div class="wrap" tabindex="0" role="region" aria-label="フォントの出典の表">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">番号</th>
+          <th scope="col">書体</th>
+          <th scope="col">ライセンス</th>
+          <th scope="col">印刷</th>
+          <th scope="col">PDF 埋め込み</th>
+          <th scope="col">ロゴ</th>
+          <th scope="col">著作権表示</th>
+          <th scope="col">版・確認日</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          fonts.map((i) => {
+            const cat = catOf(i.category);
+            const f = i.font;
+            if (!cat || !f) return null;
+            return (
+              <tr>
+                <td class="num"><a href={url(`${categoryPath(cat)}${i.id}/`)}>{itemNumber(c, i)}</a></td>
+                <th scope="row">{String(i.params.family)}</th>
+                <td>{f.license}<br /><a href={f.source} rel="noopener">配布元</a></td>
+                <td>{permissionLabel(f.print)}</td>
+                <td>{permissionLabel(f.pdfEmbed)}</td>
+                <td>{permissionLabel(f.logo)}</td>
+                <td class="cr">{f.copyright}</td>
+                <td class="num">{f.version}<br />{f.verifiedAt}</td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+</BaseLayout>
+<style>
+  h1 {
+    margin: 0 0 6px;
+    font-size: clamp(26px, 4vw, 36px);
+  }
+  .lead {
+    margin: 0 0 16px;
+    color: var(--site-mute);
+    max-width: 44em;
+  }
+  .wrap {
+    overflow-x: auto;
+    border: 1px solid var(--site-line);
+    border-radius: var(--site-radius);
+    background: var(--site-surface);
+  }
+  table {
+    border-collapse: collapse;
+    min-width: 860px;
+    font-size: 13px;
+  }
+  th,
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--site-line);
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    font-size: 12px;
+    color: var(--site-mute);
+  }
+  .cr {
+    max-width: 28em;
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -3,6 +3,7 @@
   "group": "nav",
   "no": 6,
   "name": "パンくず",
+  "reading": "ぱんくず",
   "definition": "現在地までの階層の道筋",
   "media": ["web"],
   "renderMode": "snippet",

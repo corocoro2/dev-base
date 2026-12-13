@@ -3,6 +3,7 @@
   "group": "page",
   "no": 3,
   "name": "一覧",
+  "reading": "いちらん",
   "definition": "項目を並べて探すページ",
   "media": ["web"],
   "renderMode": "sheet",

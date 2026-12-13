@@ -3,6 +3,7 @@
   "group": "status",
   "no": 2,
   "name": "トースト",
+  "reading": "とーすと",
   "definition": "画面の端に一時的に出て自動で消える通知",
   "media": ["web"],
   "renderMode": "snippet",

@@ -3,6 +3,7 @@
   "group": "motion",
   "no": 5,
   "name": "画面切替",
+  "reading": "がめんきりかえ",
   "definition": "画面や表示が切り替わるときの動き",
   "media": ["web"],
   "renderMode": "motion",

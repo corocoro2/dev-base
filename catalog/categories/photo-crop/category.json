@@ -3,6 +3,7 @@
   "group": "deco",
   "no": 4,
   "name": "写真の切り抜き・加工",
+  "reading": "しゃしんのきりぬき",
   "definition": "写真の形の切り抜きや処理",
   "media": ["web", "print"],
   "renderMode": "snippet",
