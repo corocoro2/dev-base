@@ -1,0 +1,13 @@
+{
+  "id": "sh04",
+  "no": 4,
+  "params": {
+    "x": 0,
+    "y": 8,
+    "blur": 24,
+    "spread": 0,
+    "alpha": 0.16
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}

@@ -4,6 +4,7 @@ import type { Category } from "../schema";
 import type { LoadedItem } from "./catalog";
 import { contrast, normalizeHex, oklch, WCAG } from "./color";
 import { durationMs, motionProperties } from "./extract";
+import { tokenSpecs } from "./tokens";
 
 export interface SortOption {
   key: string;
@@ -34,7 +35,9 @@ export function facetsOf(item: LoadedItem, cat: Category): Record<string, string
     if (contrast(hex, "#000000") >= WCAG.text) aa.push("黒地で AA");
     out["f-aa"] = aa.join("|");
   }
-  if (cat.id === "radius") out["s-web"] = String(Number(item.params.web));
+  const token = cat.renderMode === "token-sample" ? tokenSpecs[cat.id] : undefined;
+  if (token) out["s-v"] = String(token.sort.value(item.params));
+  if (cat.id === "border") out["f-style"] = String(item.params.style);
   return out;
 }
 
@@ -48,7 +51,8 @@ export function sortsFor(cat: Category): SortOption[] {
       { key: "h", label: "色相" },
       { key: "c", label: "鮮やかさ" },
     ];
-  if (cat.id === "radius") return [...base, { key: "web", label: "大きさ" }];
+  const token = cat.renderMode === "token-sample" ? tokenSpecs[cat.id] : undefined;
+  if (token) return [...base, { key: "v", label: token.sort.label }];
   return base;
 }
 
@@ -71,6 +75,10 @@ export function filtersFor(items: LoadedItem[], cat: Category): FilterOption[] {
   if (cat.renderMode === "swatch") {
     const a = collect("f-aa");
     if (a.length > 0) out.push({ key: "aa", label: "文字色", values: a });
+  }
+  if (cat.id === "border") {
+    const s = collect("f-style");
+    if (s.length > 1) out.push({ key: "style", label: "種類", values: s });
   }
   return out;
 }

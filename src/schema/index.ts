@@ -109,6 +109,35 @@ export const paramsByRenderMode = {
 export const paramsByCategory = {
   /** 角丸：Web は px、紙は mm */
   radius: z.object({ web: z.number().min(0), print: z.number().min(0) }).strict(),
+  /** 余白：Web は px、紙は mm */
+  spacing: z.object({ web: z.number().min(0), print: z.number().min(0) }).strict(),
+  /** 線：Web は px、紙は mm。種類は CSS の border-style の語 */
+  border: z
+    .object({
+      web: z.number().positive(),
+      print: z.number().positive(),
+      style: z.enum(["solid", "dashed", "dotted", "double"]),
+    })
+    .strict(),
+  /** 影：Web だけ。色は黒の濃さ（0〜1）で持つ */
+  shadow: z
+    .object({
+      x: z.number(),
+      y: z.number(),
+      blur: z.number().min(0),
+      spread: z.number(),
+      alpha: z.number().gt(0).max(1),
+      inset: z.boolean().optional(),
+    })
+    .strict(),
+  /** 文字サイズと行間：Web は px、紙は pt。行送りは倍率 */
+  "type-scale": z
+    .object({
+      web: z.number().positive(),
+      lineHeight: z.number().min(1).max(3),
+      print: z.number().positive(),
+    })
+    .strict(),
 } as const;
 
 export type Group = z.infer<typeof groupSchema>;

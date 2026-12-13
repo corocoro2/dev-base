@@ -1,0 +1,10 @@
+{
+  "id": "sp06",
+  "no": 6,
+  "params": {
+    "web": 32,
+    "print": 8
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}
