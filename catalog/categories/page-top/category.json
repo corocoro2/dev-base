@@ -1,0 +1,10 @@
+{
+  "id": "page-top",
+  "group": "page",
+  "no": 1,
+  "name": "トップ",
+  "definition": "サイトの入口のページ",
+  "media": ["web"],
+  "renderMode": "sheet",
+  "targetCount": 3
+}

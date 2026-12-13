@@ -1,0 +1,10 @@
+{
+  "id": "input",
+  "group": "parts",
+  "no": 2,
+  "name": "入力欄",
+  "definition": "文字や数値を入力する部品",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6
+}

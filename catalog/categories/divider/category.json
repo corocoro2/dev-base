@@ -1,0 +1,10 @@
+{
+  "id": "divider",
+  "group": "deco",
+  "no": 3,
+  "name": "区切り装飾",
+  "definition": "内容の区切りを示す線や図形",
+  "media": ["web", "print"],
+  "renderMode": "snippet",
+  "targetCount": 8
+}

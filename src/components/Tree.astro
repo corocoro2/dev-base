@@ -1,69 +1,246 @@
 ---
-import data from "../../catalog/groups.json";
+// 分類の木。PC は左に常に出す。狭い画面では「今いる場所」を見出しにした開閉式（JS なし）
+import { catalog, categoriesOf, categoryPath, itemsOf, pad2 } from "../lib/catalog";
+import { url } from "../lib/url";
+
+interface Props {
+  /** いま開いている分類の ID */
+  current?: string | undefined;
+  /** いま開いている大分類の ID（分類ページでは分類から決まる） */
+  group?: string | undefined;
+}
+const c = catalog();
+const cur = c.categories.find((x) => x.id === Astro.props.current);
+const curGroup = c.groups.find((g) => g.id === (cur?.group ?? Astro.props.group));
+const groups = c.groups.map((g) => ({
+  ...g,
+  cats: categoriesOf(c, g.id).map((cat) => ({
+    ...cat,
+    href: url(categoryPath(cat)),
+    empty: itemsOf(c, cat.id).length === 0,
+  })),
+}));
+const here = curGroup
+  ? `${pad2(curGroup.no)} ${curGroup.name}${cur ? ` › ${cur.name}` : ""}`
+  : "分類から探す";
 ---
 <nav class="tree" aria-label="分類" tabindex="0">
   {
-    data.groups.map((g) => (
+    groups.map((g) => (
       <section>
         <h2>
-          <span class="num">{String(g.no).padStart(2, "0")}</span>
-          {g.name}
+          <a href={url(`${g.id}/`)} aria-current={g.id === curGroup?.id && !cur ? "page" : undefined}>
+            <span class="num">{pad2(g.no)}</span>
+            {g.name}
+          </a>
         </h2>
         <ul>
-          {g.categories.map((c) => (
-            <li>{c}</li>
+          {g.cats.map((cat) => (
+            <li>
+              <a
+                href={cat.href}
+                aria-current={cat.id === cur?.id ? "page" : undefined}
+                data-empty={cat.empty ? "" : undefined}
+              >
+                {cat.name}
+              </a>
+            </li>
           ))}
         </ul>
       </section>
     ))
   }
 </nav>
+<details class="mnav">
+  <summary>
+    <span class="label">分類</span>
+    <span class="here">{here}</span>
+    <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+  </summary>
+  <nav aria-label="分類">
+    {
+      groups.map((g) => (
+        <section>
+          <h2>
+            <a href={url(`${g.id}/`)} aria-current={g.id === curGroup?.id && !cur ? "page" : undefined}>
+              <span class="num">{pad2(g.no)}</span>
+              {g.name}
+            </a>
+          </h2>
+          <ul>
+            {g.cats.map((cat) => (
+              <li>
+                <a
+                  href={cat.href}
+                  aria-current={cat.id === cur?.id ? "page" : undefined}
+                  data-empty={cat.empty ? "" : undefined}
+                >
+                  {cat.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </nav>
+</details>
 <style>
-  .tree {
-    position: sticky;
-    top: 61px;
-    align-self: start;
-    max-height: calc(100vh - 61px);
-    overflow: auto;
-    padding: 16px 12px 48px;
-    border-right: 1px solid var(--site-line);
-  }
-  h2 {
-    display: flex;
-    gap: 8px;
-    margin: 16px 6px 4px;
-    font-size: 13px;
-  }
-  h2 .num {
-    color: var(--site-mute);
+  a {
+    color: inherit;
+    text-decoration: none;
   }
   ul {
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  li {
-    padding: 3px 6px 3px 34px;
-    font-size: 14px;
+  .num {
     color: var(--site-mute);
+  }
+
+  /* PC：左の木 */
+  .tree {
+    position: sticky;
+    top: var(--site-bar);
+    align-self: start;
+    max-height: calc(100dvh - var(--site-bar));
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 16px 12px 48px;
+    border-right: 1px solid var(--site-line);
+  }
+  .tree h2 {
+    margin: 16px 0 4px;
+    font-size: 13px;
+  }
+  .tree h2 a {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 6px;
+    border-radius: 6px;
+  }
+  .tree li a {
+    display: flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 2px 6px 2px 34px;
+    font-size: 14px;
+    border-radius: 6px;
+  }
+  .tree a:hover {
+    color: var(--site-accent);
+  }
+  [data-empty] {
+    color: var(--site-mute);
+  }
+  .tree a[aria-current="page"],
+  .mnav a[aria-current="page"] {
+    background: var(--site-accent);
+    color: var(--site-on-accent);
+  }
+  .tree a[aria-current="page"] .num,
+  .mnav a[aria-current="page"] .num {
+    color: inherit;
+  }
+
+  /* 狭い画面：開閉式 */
+  .mnav {
+    display: none;
   }
   @media (max-width: 820px) {
     .tree {
-      position: static;
-      max-height: none;
-      border-right: 0;
-      border-bottom: 1px solid var(--site-line);
-      display: flex;
-      gap: 16px;
-      overflow-x: auto;
-      padding: 8px 16px;
-    }
-    .tree ul {
       display: none;
     }
-    h2 {
-      margin: 6px 0;
+    .mnav {
+      display: block;
+      border-bottom: 1px solid var(--site-line);
+      background: var(--site-bg);
+    }
+    summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 16px;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    .label {
+      flex: none;
+      font-size: 12px;
+      padding: 2px 8px;
+      border: 1px solid var(--site-line);
+      border-radius: 999px;
+      color: var(--site-mute);
+    }
+    .here {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .chev {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      transition: rotate var(--site-motion-fast) var(--site-ease);
+    }
+    .mnav[open] .chev {
+      rotate: 180deg;
+    }
+    .mnav nav {
+      max-height: calc(100dvh - var(--site-bar) - 48px);
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: 4px 16px 20px;
+    }
+    .mnav section + section {
+      border-top: 1px solid var(--site-line);
+    }
+    .mnav h2 {
+      margin: 0;
+      font-size: 14px;
+    }
+    .mnav h2 a {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      min-height: 44px;
+    }
+    .mnav h2 a[aria-current="page"] {
+      padding: 0 8px;
+      border-radius: 6px;
+    }
+    .mnav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 0 12px;
+    }
+    .mnav li a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 14px;
+      background: var(--site-surface);
+      border: 1px solid var(--site-line);
+      border-radius: 999px;
+    }
+    .mnav li a[aria-current="page"] {
+      border-color: var(--site-accent);
     }
   }
 </style>

@@ -1,0 +1,10 @@
+{
+  "id": "pagination",
+  "group": "nav",
+  "no": 7,
+  "name": "ページ送り",
+  "definition": "複数ページの移動",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6
+}

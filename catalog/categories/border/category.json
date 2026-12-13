@@ -1,0 +1,17 @@
+{
+  "id": "border",
+  "group": "shape",
+  "no": 3,
+  "name": "線",
+  "definition": "枠線・罫線の太さと種類",
+  "media": ["web", "print"],
+  "renderMode": "token-sample",
+  "targetCount": 8,
+  "attributes": [
+    {
+      "key": "value",
+      "type": "number",
+      "source": "auto"
+    }
+  ]
+}

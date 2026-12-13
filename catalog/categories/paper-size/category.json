@@ -1,0 +1,10 @@
+{
+  "id": "paper-size",
+  "group": "print",
+  "no": 1,
+  "name": "用紙サイズと仕上がり",
+  "definition": "判型・塗り足し・安全域",
+  "media": ["print"],
+  "renderMode": "sheet",
+  "targetCount": 5
+}

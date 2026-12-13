@@ -1,0 +1,10 @@
+{
+  "id": "icon",
+  "group": "deco",
+  "no": 1,
+  "name": "アイコン",
+  "definition": "意味を表す小さな図形",
+  "media": ["web", "print"],
+  "renderMode": "snippet",
+  "targetCount": 12
+}

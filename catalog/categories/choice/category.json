@@ -1,0 +1,10 @@
+{
+  "id": "choice",
+  "group": "parts",
+  "no": 3,
+  "name": "チェック・スイッチ・プルダウン",
+  "definition": "選択肢から選ぶ部品",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6
+}

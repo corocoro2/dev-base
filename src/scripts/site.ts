@@ -16,8 +16,8 @@ function store(key: string, value?: string): string | null {
 const stop = document.getElementById("stop-all");
 function syncStop(): void {
   const paused = root.hasAttribute("data-paused");
+  // 名前は変えず、押されているかどうかだけを伝える（読み上げで状態が二重にならないように）
   stop?.setAttribute("aria-pressed", String(paused));
-  if (stop) stop.textContent = paused ? "再生を許可" : "すべて停止";
 }
 stop?.addEventListener("click", () => {
   root.toggleAttribute("data-paused");
@@ -26,7 +26,7 @@ stop?.addEventListener("click", () => {
 });
 syncStop();
 
-const mediaButtons = document.querySelectorAll<HTMLButtonElement>("[data-media]");
+const mediaButtons = document.querySelectorAll<HTMLButtonElement>("button[data-media]");
 function syncMedia(m: string): void {
   root.dataset.media = m;
   for (const b of mediaButtons) b.setAttribute("aria-pressed", String(b.dataset.media === m));

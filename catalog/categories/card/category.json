@@ -1,0 +1,10 @@
+{
+  "id": "card",
+  "group": "parts",
+  "no": 4,
+  "name": "カード",
+  "definition": "情報をまとまりで区切る面",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6
+}

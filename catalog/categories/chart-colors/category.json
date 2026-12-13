@@ -1,0 +1,10 @@
+{
+  "id": "chart-colors",
+  "group": "color",
+  "no": 4,
+  "name": "グラフ配色",
+  "definition": "系列を見分けるための色の並び",
+  "media": ["web", "print"],
+  "renderMode": "swatch",
+  "targetCount": 8
+}

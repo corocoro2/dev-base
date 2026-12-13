@@ -1,0 +1,69 @@
+---
+// 色の見本：色面と、HEX・RGB・OKLCH・白黒の文字とのコントラスト比
+import { contrast, mayDullInPrint, normalizeHex, oklch, WCAG } from "../../lib/color";
+
+interface Props {
+  params: Record<string, unknown>;
+}
+const hex = normalizeHex(String(Astro.props.params.hex));
+const rgb = [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16)).join(" ");
+const o = oklch(hex);
+const onWhite = contrast(hex, "#ffffff");
+const onBlack = contrast(hex, "#000000");
+const fmt = (n: number) => n.toFixed(2);
+const mark = (n: number) => (n >= WCAG.text ? "AA" : n >= WCAG.large ? "大" : "—");
+---
+<div class="sw">
+<div class="chip" style={`background:${hex}`}>
+  <span style={`color:${onWhite >= onBlack ? "#ffffff" : "#000000"}`}>Aa</span>
+</div>
+<dl class="vals">
+  <div><dt>HEX</dt><dd class="mono" data-copy>{hex}</dd></div>
+  <div><dt>RGB</dt><dd class="mono">{rgb}</dd></div>
+  <div>
+    <dt>OKLCH</dt>
+    <dd class="mono">{`${(o.l * 100).toFixed(1)}% ${o.c.toFixed(3)} ${Math.round(o.h)}`}</dd>
+  </div>
+  <div>
+    <dt>白地に</dt>
+    <dd class="mono">{fmt(onWhite)} <small>{mark(onWhite)}</small></dd>
+  </div>
+  <div>
+    <dt>黒地に</dt>
+    <dd class="mono">{fmt(onBlack)} <small>{mark(onBlack)}</small></dd>
+  </div>
+</dl>
+</div>
+{mayDullInPrint(hex) && <p class="note">紙に刷るとくすむことがあります（彩度が高い色）</p>}
+<style>
+  /* 1列に並ぶ狭い画面では、色面を左・値を右に置いて一覧しやすくする */
+  @container card (min-width: 250px) and (max-width: 460px) {
+    .sw {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+    .sw .chip {
+      aspect-ratio: 1;
+    }
+    .sw .vals {
+      margin: 0;
+    }
+  }
+  .chip {
+    aspect-ratio: 16 / 9;
+    display: grid;
+    place-items: end start;
+    padding: 10px 12px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .note {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: var(--site-mute);
+  }
+</style>

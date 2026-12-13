@@ -1,0 +1,10 @@
+{
+  "id": "page-list",
+  "group": "page",
+  "no": 3,
+  "name": "一覧",
+  "definition": "項目を並べて探すページ",
+  "media": ["web"],
+  "renderMode": "sheet",
+  "targetCount": 3
+}

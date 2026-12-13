@@ -1,0 +1,109 @@
+import { describe, expect, it } from "vitest";
+import { buildCatalog, catalog } from "../../src/lib/catalog";
+
+const c = catalog();
+
+describe("カタログ全体", () => {
+  it("読み込めて、全分類がそろっている", () => {
+    expect(c.groups.length).toBe(10);
+    expect(c.categories.length).toBeGreaterThanOrEqual(57);
+  });
+});
+
+// 分類を足すと、この describe.each が自動で増える（契約テスト）
+describe.each(c.categories.map((x) => [x.id, x] as const))("分類 %s", (_, cat) => {
+  it("定義文と描画方式がある", () => {
+    expect(cat.definition.length).toBeGreaterThan(0);
+    expect(cat.renderMode).toBeTruthy();
+  });
+  const items = c.items.filter((i) => i.category === cat.id);
+  it.skipIf(items.length === 0).each(items.map((i) => [i.no, i] as const))(
+    "#%i は分類の約束を守る",
+    (_, item) => {
+      if (cat.renderMode === "motion") {
+        expect(item.css).toMatch(/@keyframes/);
+        expect(item.html.length).toBeGreaterThan(0);
+      }
+    },
+  );
+});
+
+describe("壊れたデータは止まる", () => {
+  const base = {
+    groups: { groups: [{ id: "color", no: 1, name: "色" }] },
+    vocab: { trigger: ["ループ"] },
+    categories: {
+      "x/categories/loading/category.json": {
+        id: "loading",
+        group: "color",
+        no: 1,
+        name: "ローディング",
+        definition: "待ち時間",
+        media: ["web"],
+        renderMode: "motion",
+        targetCount: 1,
+      },
+    },
+    items: {},
+    styles: {},
+    markups: {},
+  };
+  const item = { id: "a", no: 1, createdBy: "human", addedAt: "2026-12-11" };
+  it("正しい最小構成は通る", () => {
+    expect(() => buildCatalog(base)).not.toThrow();
+  });
+  it.each([
+    ["フォルダ名と ID が違う", { "x/categories/loading/items/b/item.json": item }],
+    [
+      "番号の重複",
+      {
+        "x/categories/loading/items/a/item.json": { ...item, posterAt: 0, trigger: "ループ" },
+        "x/categories/loading/items/b/item.json": {
+          ...item,
+          id: "b",
+          posterAt: 0,
+          trigger: "ループ",
+        },
+      },
+    ],
+    ["動きなのに posterAt が無い", { "x/categories/loading/items/a/item.json": item }],
+    [
+      "決められた語にない trigger",
+      { "x/categories/loading/items/a/item.json": { ...item, posterAt: 0, trigger: "ふわっと" } },
+    ],
+    [
+      "分類の範囲外の媒体",
+      {
+        "x/categories/loading/items/a/item.json": {
+          ...item,
+          posterAt: 0,
+          trigger: "ループ",
+          media: ["print"],
+        },
+      },
+    ],
+  ])("%s", (_, items) => {
+    expect(() => buildCatalog({ ...base, items })).toThrow();
+  });
+  it("同じ大分類で分類の番号が重複すると止まる", () => {
+    const loading = base.categories["x/categories/loading/category.json"];
+    const categories = {
+      ...base.categories,
+      "x/categories/spinner/category.json": { ...loading, id: "spinner" },
+    };
+    expect(() => buildCatalog({ ...base, categories })).toThrow(/分類の番号 1 が重複/);
+  });
+  it("描画方式の params の形が違うと止まる", () => {
+    const categories = {
+      "x/categories/color/category.json": {
+        ...base.categories["x/categories/loading/category.json"],
+        id: "color",
+        renderMode: "swatch",
+      },
+    };
+    const items = {
+      "x/categories/color/items/a/item.json": { ...item, params: { hex: "red" } },
+    };
+    expect(() => buildCatalog({ ...base, categories, items })).toThrow(/params/);
+  });
+});

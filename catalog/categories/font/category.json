@@ -1,0 +1,18 @@
+{
+  "id": "font",
+  "group": "type",
+  "no": 1,
+  "name": "フォント",
+  "definition": "書体の見本と利用条件",
+  "media": ["web", "print"],
+  "renderMode": "type-specimen",
+  "targetCount": 8,
+  "attributes": [
+    {
+      "key": "typeface",
+      "type": "enum",
+      "vocab": "typeface",
+      "source": "manual"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "trigger": ["ループ", "出現", "ホバー", "クリック", "スクロール", "画面切替"],
+  "cssProperty": [
+    "opacity",
+    "transform",
+    "background-position",
+    "background-color",
+    "color",
+    "box-shadow",
+    "clip-path",
+    "filter",
+    "stroke-dashoffset",
+    "width",
+    "height",
+    "border-color"
+  ],
+  "typeface": ["ゴシック", "UDゴシック", "丸ゴシック", "明朝", "教科書体", "手書き"]
+}

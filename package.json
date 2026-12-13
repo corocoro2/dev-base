@@ -21,13 +21,15 @@
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/zen-kaku-gothic-new": "^5.3.2",
-    "astro": "^7.5.0"
+    "astro": "^7.5.0",
+    "culori": "^4.0.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.10",
     "@playwright/test": "1.66.0",
+    "@types/culori": "^4.0.1",
     "@types/node": "^24.19.4",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"

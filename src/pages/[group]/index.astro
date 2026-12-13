@@ -1,0 +1,106 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  catalog,
+  categoriesOf,
+  categoryNumber,
+  categoryPath,
+  itemsOf,
+  pad2,
+} from "../../lib/catalog";
+import { url } from "../../lib/url";
+
+export const getStaticPaths = (() =>
+  catalog().groups.map((g) => ({ params: { group: g.id } }))) satisfies GetStaticPaths;
+
+const c = catalog();
+const group = c.groups.find((g) => g.id === Astro.params.group);
+if (!group) throw new Error(`大分類がありません: ${Astro.params.group}`);
+const cats = categoriesOf(c, group.id);
+---
+<BaseLayout title={group.name} group={group.id}>
+  <header class="head">
+    <p class="no num">{pad2(group.no)}</p>
+    <h1>{group.name}</h1>
+    <p class="sub">{cats.length} 分類</p>
+  </header>
+  <ol class="cats">
+    {
+      cats.map((cat) => {
+        const n = itemsOf(c, cat.id).length;
+        return (
+          <li>
+            <a href={url(categoryPath(cat))}>
+              <span class="no num">{categoryNumber(c, cat)}</span>
+              <span class="name">{cat.name}</span>
+              <span class="def">{cat.definition}</span>
+              <span class="count num">
+                {n} / {cat.targetCount}
+              </span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ol>
+</BaseLayout>
+<style>
+  .head {
+    margin-bottom: 24px;
+  }
+  .head .no {
+    margin: 0;
+    color: var(--site-mute);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(28px, 4vw, 40px);
+  }
+  .sub {
+    margin: 4px 0 0;
+    color: var(--site-mute);
+  }
+  .cats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .cats a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "no name count" "def def def";
+    gap: 4px 10px;
+    padding: 14px 16px;
+    background: var(--site-surface);
+    border: 1px solid var(--site-line);
+    border-radius: var(--site-radius);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color var(--site-motion-fast) var(--site-ease);
+  }
+  .cats a:hover {
+    border-color: var(--site-accent);
+  }
+  .no {
+    grid-area: no;
+    color: var(--site-mute);
+  }
+  .name {
+    grid-area: name;
+    font-weight: 700;
+  }
+  .count {
+    grid-area: count;
+    font-size: 13px;
+    color: var(--site-mute);
+  }
+  .def {
+    grid-area: def;
+    font-size: 13px;
+    color: var(--site-mute);
+  }
+</style>

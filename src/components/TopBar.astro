@@ -2,13 +2,23 @@
 import { url } from "../lib/url";
 ---
 <header class="bar">
-  <a class="logo" href={url()}><span class="mark" aria-hidden="true"></span>dev-base <span class="sub">カタログ</span></a>
+  <a class="logo" href={url()}>
+    <span class="mark" aria-hidden="true"></span>
+    <span class="name">dev-base</span>
+    <span class="sub">カタログ</span>
+  </a>
   <div class="seg" role="group" aria-label="媒体">
     <button type="button" data-media="all" aria-pressed="true">すべて</button>
     <button type="button" data-media="web" aria-pressed="false">Web</button>
     <button type="button" data-media="print" aria-pressed="false">紙</button>
   </div>
-  <button type="button" class="btn" id="stop-all" aria-pressed="false">すべて停止</button>
+  <button type="button" class="btn stop" id="stop-all" aria-pressed="false" aria-label="すべて停止">
+    <svg class="ico" viewBox="0 0 16 16" aria-hidden="true">
+      <path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z"></path>
+      <path class="play" d="M4 2.5v11l9.5-5.5z"></path>
+    </svg>
+    <span aria-hidden="true"><span class="wide">すべて</span>停止</span>
+  </button>
 </header>
 <style>
   .bar {
@@ -16,10 +26,10 @@ import { url } from "../lib/url";
     top: 0;
     z-index: 5;
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px 12px;
+    gap: 8px;
     align-items: center;
-    padding: 10px max(2vw, 16px);
+    height: var(--site-bar);
+    padding: 0 max(2vw, 16px);
     background: color-mix(in srgb, var(--site-surface) 92%, transparent);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--site-line);
@@ -28,16 +38,19 @@ import { url } from "../lib/url";
     display: flex;
     align-items: center;
     gap: 10px;
+    min-height: 40px;
     margin-right: auto;
     font-weight: 700;
     font-size: 17px;
     text-decoration: none;
+    white-space: nowrap;
   }
   .sub {
     font-weight: 400;
     color: var(--site-mute);
   }
   .mark {
+    flex: none;
     width: 22px;
     height: 22px;
     border-radius: 5px;
@@ -45,6 +58,7 @@ import { url } from "../lib/url";
   }
   .seg {
     display: inline-flex;
+    flex: none;
     border: 1px solid var(--site-line);
     border-radius: 8px;
     overflow: hidden;
@@ -52,12 +66,55 @@ import { url } from "../lib/url";
   .seg button {
     border: 0;
     background: none;
-    min-height: 40px;
-    padding: 8px 12px;
+    min-height: 38px;
+    padding: 0 12px;
     cursor: pointer;
+    white-space: nowrap;
   }
   .seg button[aria-pressed="true"] {
     background: var(--site-accent);
     color: var(--site-on-accent);
+  }
+  .stop {
+    flex: none;
+    min-height: 40px;
+    white-space: nowrap;
+  }
+  .ico {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+  }
+  .play,
+  .stop[aria-pressed="true"] .pause {
+    display: none;
+  }
+  .stop[aria-pressed="true"] .play {
+    display: inline;
+  }
+  /* 狭い画面では1行に収める：見える文字を省く（読み上げの名前は aria-label・隠し文字で残す） */
+  @media (max-width: 560px) {
+    .sub {
+      display: none;
+    }
+    .seg button {
+      padding: 0 10px;
+    }
+    .stop {
+      padding: 8px 10px;
+    }
+    .wide {
+      display: none;
+    }
+  }
+  @media (max-width: 380px) {
+    .name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
 </style>

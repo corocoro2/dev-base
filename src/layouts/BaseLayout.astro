@@ -12,11 +12,17 @@ interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  /** 左の木で強調する分類の ID */
+  current?: string | undefined;
+  /** 大分類ページで強調する大分類の ID */
+  group?: string | undefined;
 }
 const {
   title,
   description = "Web と紙もののデザイン要素を実物で並べたカタログ",
   noindex = false,
+  current,
+  group,
 } = Astro.props;
 // 外部への通信を一切しない（要件 §9）。インラインの <style> は見本と Astro の小さな CSS のため許可
 const csp = [
@@ -46,7 +52,7 @@ const csp = [
     <a class="skip" href="#main">本文へ移動</a>
     <TopBar />
     <div class="layout">
-      <Tree />
+      <Tree current={current} group={group} />
       <main id="main">
         <slot />
       </main>

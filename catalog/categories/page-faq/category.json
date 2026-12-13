@@ -1,0 +1,10 @@
+{
+  "id": "page-faq",
+  "group": "page",
+  "no": 8,
+  "name": "FAQ",
+  "definition": "よくある質問のページ",
+  "media": ["web"],
+  "renderMode": "sheet",
+  "targetCount": 3
+}

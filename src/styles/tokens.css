@@ -11,6 +11,7 @@
   --site-font: "Zen Kaku Gothic New", system-ui, sans-serif;
   --site-mono: "IBM Plex Mono", ui-monospace, monospace;
   --site-radius: 10px;
+  --site-bar: 60px;
   --site-motion-fast: 160ms;
   --site-motion-base: 280ms;
   --site-ease: cubic-bezier(0.2, 0, 0, 1);

@@ -1,0 +1,17 @@
+{
+  "id": "shadow",
+  "group": "shape",
+  "no": 4,
+  "name": "影",
+  "definition": "面の浮き上がりを示す影",
+  "media": ["web"],
+  "renderMode": "token-sample",
+  "targetCount": 8,
+  "attributes": [
+    {
+      "key": "value",
+      "type": "number",
+      "source": "auto"
+    }
+  ]
+}

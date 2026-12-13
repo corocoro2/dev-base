@@ -1,0 +1,33 @@
+---
+// 書体の見本：同じ文で並べる。書体ファイルの読み込みは M2 で書体ごとに足す（出典とライセンスは item.font）
+interface Props {
+  params: Record<string, unknown>;
+}
+const family = String(Astro.props.params.family ?? "");
+---
+<div class="spec" style={family ? `font-family:"${family}",var(--site-font)` : undefined}>
+  <p class="big">永 Aa あア</p>
+  <p class="line">見本で探す、デザインの部品帳。0123456789</p>
+</div>
+<p class="fam mono">{family || "—"}</p>
+<style>
+  .spec {
+    background: var(--site-bg);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .big {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.2;
+  }
+  .line {
+    margin: 6px 0 0;
+    font-size: 14px;
+  }
+  .fam {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: var(--site-mute);
+  }
+</style>
