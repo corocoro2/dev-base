@@ -5,6 +5,7 @@
 // 形：#v=1&f=c01.bt04&p=web-top~bg~c01.web-top~ink~_
 //   f … お気に入り（. 区切り）
 //   p … 割り当て（ひな形~枠~見本ID、. 区切り。_ は「既定の色」）
+//   k … 見せる分類（分類ID、. 区切り）。依頼主に「この分類だけ見てほしい」と送るとき
 
 export const SHARE_VERSION = 1;
 /** プレビューの色の枠で「お気に入りを使わず既定の色にする」ことを表す値 */
@@ -18,6 +19,8 @@ const DEFAULT_TOKEN = "_";
 
 export interface Shared {
   favorites: string[];
+  /** 見せる分類（空なら絞らない） */
+  scope?: string[];
   /** キーは「ひな形ID:枠」、値は見本ID または既定（defaultPick） */
   picks: Record<string, string>;
 }
@@ -34,8 +37,11 @@ export function encodeShare(s: Shared, defaultPick: string): string {
     })
     .filter((x): x is string => x !== null)
     .slice(0, SHARE_MAX);
-  const parts = [`v=${SHARE_VERSION}`, `f=${favorites.join(".")}`];
+  const scope = [...new Set((s.scope ?? []).filter((id) => ID.test(id)))].slice(0, SHARE_MAX);
+  const parts = [`v=${SHARE_VERSION}`];
+  if (favorites.length || !scope.length) parts.push(`f=${favorites.join(".")}`);
   if (picks.length) parts.push(`p=${picks.join(".")}`);
+  if (scope.length) parts.push(`k=${scope.join(".")}`);
   return `#${parts.join("&")}`;
 }
 
@@ -59,11 +65,25 @@ export function decodeShare(hash: string, defaultPick: string): Shared | null {
     if (val === DEFAULT_TOKEN) picks[`${tpl}:${slot}`] = defaultPick;
     else if (ID.test(val)) picks[`${tpl}:${slot}`] = val;
   }
-  if (favorites.length === 0 && Object.keys(picks).length === 0) return null;
-  return { favorites, picks };
+  const scope = [...new Set((fields.get("k") ?? "").split(".").filter((id) => ID.test(id)))].slice(
+    0,
+    SHARE_MAX,
+  );
+  if (favorites.length === 0 && Object.keys(picks).length === 0 && scope.length === 0) return null;
+  return { favorites, picks, ...(scope.length ? { scope } : {}) };
 }
 
 /** 今のお気に入りに足す（順番は今のものが先、重複は除く） */
 export function mergeFavorites(current: string[], incoming: string[]): string[] {
   return [...new Set([...current, ...incoming])];
+}
+
+/** ハッシュから k（見せる分類）だけを外す。ほかの中身（お気に入りなど）は残す */
+export function withoutScope(hash: string): string {
+  const h = hash.startsWith("#") ? hash.slice(1) : hash;
+  const rest = h.split("&").filter((x) => !x.startsWith("k="));
+  return rest.some((x) => x.startsWith("f=") && x.length > 2) ||
+    rest.some((x) => x.startsWith("p="))
+    ? `#${rest.join("&")}`
+    : "";
 }

@@ -43,7 +43,7 @@ const here = curGroup
   </ul>
   {
     groups.map((g) => (
-      <section>
+      <section data-cats={g.cats.map((x) => x.id).join(" ")}>
         <h2>
           <a href={url(`${g.id}/`)} aria-current={g.id === curGroup?.id && !cur ? "page" : undefined}>
             <span class="num">{pad2(g.no)}</span>
@@ -52,7 +52,7 @@ const here = curGroup
         </h2>
         <ul>
           {g.cats.map((cat) => (
-            <li>
+            <li data-cat={cat.id}>
               <a
                 href={cat.href}
                 aria-current={cat.id === cur?.id ? "page" : undefined}
@@ -82,7 +82,7 @@ const here = curGroup
     </ul>
     {
       groups.map((g) => (
-        <section>
+        <section data-cats={g.cats.map((x) => x.id).join(" ")}>
           <h2>
             <a href={url(`${g.id}/`)} aria-current={g.id === curGroup?.id && !cur ? "page" : undefined}>
               <span class="num">{pad2(g.no)}</span>
@@ -91,7 +91,7 @@ const here = curGroup
           </h2>
           <ul>
             {g.cats.map((cat) => (
-              <li>
+              <li data-cat={cat.id}>
                 <a
                   href={cat.href}
                   aria-current={cat.id === cur?.id ? "page" : undefined}

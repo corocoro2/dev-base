@@ -2,6 +2,8 @@
 export const FAV_KEY = "fav:v1";
 export const RECENT_KEY = "recent:v1";
 export const PREVIEW_KEY = "preview:v1";
+/** 見せる分類（依頼主に送った URL で絞ったとき） */
+export const SCOPE_KEY = "scope:v1";
 export const RECENT_MAX = 24;
 
 export function readList(key: string): string[] {

@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_PICK } from "../../src/lib/preview";
-import { decodeShare, encodeShare, mergeFavorites, SHARE_MAX } from "../../src/lib/share";
+import {
+  decodeShare,
+  encodeShare,
+  mergeFavorites,
+  SHARE_MAX,
+  withoutScope,
+} from "../../src/lib/share";
 
 const D = DEFAULT_PICK;
 
@@ -47,5 +53,18 @@ describe("受け渡し用の URL", () => {
   });
   it("足すときは今のお気に入りが先", () => {
     expect(mergeFavorites(["a", "b"], ["b", "c"])).toEqual(["a", "b", "c"]);
+  });
+});
+
+describe("見せる分類を絞る URL", () => {
+  it("分類だけの URL を書いて読める", () => {
+    const hash = encodeShare({ favorites: [], picks: {}, scope: ["color", "button", "a b"] }, D);
+    expect(hash).toBe("#v=1&k=color.button");
+    expect(decodeShare(hash, D)).toEqual({ favorites: [], picks: {}, scope: ["color", "button"] });
+  });
+  it("k だけを外し、お気に入りは残す", () => {
+    expect(withoutScope("#v=1&k=color")).toBe("");
+    expect(withoutScope("#v=1&f=c01&k=color")).toBe("#v=1&f=c01");
+    expect(withoutScope("#v=1&f=&p=web-top~bg~c01&k=color")).toBe("#v=1&f=&p=web-top~bg~c01");
   });
 });

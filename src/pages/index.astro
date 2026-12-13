@@ -62,7 +62,7 @@ const chips = [
     <ol class="groups">
       {
         c.groups.map((g) => (
-          <li>
+          <li data-cats={categoriesOf(c, g.id).map((x) => x.id).join(" ")}>
             <a class="group" href={url(`${g.id}/`)}>
               <span class="no num">{pad2(g.no)}</span>
               <h3>{g.name}</h3>

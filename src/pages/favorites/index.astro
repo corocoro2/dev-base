@@ -2,7 +2,10 @@
 import ItemIndex from "../../components/ItemIndex.astro";
 import ItemList from "../../components/ItemList.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { catalog, categoriesOf } from "../../lib/catalog";
 import { url } from "../../lib/url";
+
+const c = catalog();
 ---
 <BaseLayout title="お気に入り">
   <h1 tabindex="-1">お気に入り</h1>
@@ -33,6 +36,39 @@ import { url } from "../../lib/url";
     受け取った人がこの URL を開くと、お気に入りに読み込むかどうかを選べます。
   </p>
   <ItemList kind="fav" empty="まだありません。見本の ☆ を押して集めてください。" />
+
+  <details class="scopemk">
+    <summary>依頼主に送る URL を作る（見せる分類を絞る）</summary>
+    <p class="note">
+      選んだ分類だけが見える URL を作ります。受け取った人は見本に ☆ を付け、このページの「共有用のURLをコピー」で送り返します。URL に入るのは分類の名前（英字の ID）だけです。
+    </p>
+    <div class="cats">
+      {
+        c.groups.map((g) => (
+          <fieldset>
+            <legend>{g.name}</legend>
+            {categoriesOf(c, g.id).map((cat) => (
+              <label>
+                <input type="checkbox" value={cat.id} data-scope-pick />
+                {cat.name}
+              </label>
+            ))}
+          </fieldset>
+        ))
+      }
+    </div>
+    <div class="acts">
+      <button type="button" class="btn" data-scope-from-fav>お気に入りの分類を選ぶ</button>
+      <button type="button" class="btn" data-scope-none>選択を外す</button>
+      <button type="button" class="btn primary" data-scope-make={url("")}>
+        <span class="idle">この分類の URL をコピー</span><span class="ok" aria-hidden="true">コピーしました</span>
+      </button>
+    </div>
+    <div class="out" data-scope-out hidden>
+      <label for="scope-url">依頼主に送る URL</label>
+      <input id="scope-url" type="text" readonly data-scope-url />
+    </div>
+  </details>
   <ItemIndex />
 </BaseLayout>
 <style>
@@ -98,6 +134,51 @@ import { url } from "../../lib/url";
     border: 1px solid var(--site-line);
     border-radius: 6px;
   }
+  .scopemk {
+    margin: 28px 0 0;
+    padding: 12px 16px;
+    border: 1px solid var(--site-line);
+    border-radius: 12px;
+    background: var(--site-surface);
+  }
+  .scopemk summary {
+    cursor: pointer;
+    font-weight: 700;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+  }
+  .scopemk .note {
+    margin: 8px 0 12px;
+  }
+  .cats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin: 0 0 12px;
+  }
+  .cats fieldset {
+    margin: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+  }
+  .cats legend {
+    padding: 0 4px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .cats label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    font-size: 13px;
+  }
+  .scopemk .acts {
+    margin-bottom: 8px;
+  }
+  .scopemk .primary,
   .import .primary {
     border-color: var(--site-accent);
     background: var(--site-accent);

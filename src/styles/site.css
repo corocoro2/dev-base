@@ -163,11 +163,50 @@ html[data-media="print"] .media-note[data-when="print"] {
 /* 共有用のURLのコピー：押したあと少しだけ「コピーしました」 */
 [data-share-copy] .ok,
 [data-ex-copy] .ok,
+[data-scope-make] .ok,
+[data-scope-make][data-done] .idle,
 [data-share-copy][data-done] .idle,
 [data-ex-copy][data-done] .idle {
   display: none;
 }
 [data-share-copy][data-done] .ok,
+[data-scope-make][data-done] .ok,
 [data-ex-copy][data-done] .ok {
   display: inline;
+}
+
+/* 見せる分類を絞っているとき（依頼主に送った URL から開いたとき）の案内 */
+.scope {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border: 1px solid var(--site-accent);
+  border-radius: var(--site-radius);
+  background: var(--site-surface);
+  font-size: 14px;
+}
+.scope p {
+  margin: 0;
+}
+.scope ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.scope li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--site-line);
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+}
+.scope .btn {
+  justify-self: start;
 }

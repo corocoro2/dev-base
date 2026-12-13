@@ -30,7 +30,7 @@ const cats = categoriesOf(c, group.id);
       cats.map((cat) => {
         const n = itemsOf(c, cat.id).length;
         return (
-          <li>
+          <li data-cat={cat.id}>
             <a href={url(categoryPath(cat))}>
               <span class="no num">{categoryNumber(c, cat)}</span>
               <span class="name">{cat.name}</span>

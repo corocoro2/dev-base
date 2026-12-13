@@ -55,6 +55,11 @@ const csp = [
     <div class="layout">
       <Tree current={current} group={group} />
       <main id="main">
+        <aside class="scope" data-scope hidden aria-labelledby="scope-h">
+          <p id="scope-h"><b>依頼で見る分類だけを表示しています</b>（<span data-scope-count></span>分類）</p>
+          <ul data-scope-list></ul>
+          <button type="button" class="btn" data-scope-clear>すべての分類を表示する</button>
+        </aside>
         <slot />
       </main>
     </div>

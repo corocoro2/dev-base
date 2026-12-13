@@ -327,3 +327,32 @@ test("書き出した tokens.css を空の HTML に読み込むと、見本の�
     for (const [i, c] of (inPreview[v] ?? []).entries())
       expect(Math.abs(c - (inBlank[v]?.[i] ?? -99)), `--dc-${v}`).toBeLessThanOrEqual(2);
 });
+
+test.describe("見せる分類を絞る URL", () => {
+  test("選んだ分類だけが木と一覧に出て、案内から元に戻せる", async ({ page, browser }) => {
+    await page.goto("favorites/");
+    await page.getByText("依頼主に送る URL を作る").click();
+    await page.getByRole("group", { name: "部品" }).getByLabel("ボタン").check();
+    await page.getByRole("group", { name: "色" }).getByLabel("カラー").check();
+    await page.getByRole("button", { name: "この分類の URL をコピー" }).click();
+    const sent = await page.getByLabel("依頼主に送る URL").inputValue();
+    expect(new URL(sent).hash).toBe("#v=1&k=color.button");
+
+    const other = await browser.newContext({ baseURL: page.url() });
+    const p2 = await other.newPage();
+    await p2.goto(sent);
+    const box = p2.getByRole("complementary", { name: /依頼で見る分類だけ/ });
+    await expect(box).toContainText("（2分類）");
+    await expect(box.getByRole("link")).toHaveText(["カラー", "ボタン"]);
+    // URL からは k を外し、お気に入りの受け取りは出さない
+    expect(new URL(p2.url()).hash).toBe("");
+    await expect(p2.locator(".groups > li:not([hidden])")).toHaveCount(2);
+    // 別のページに移っても絞り込みは続く
+    await box.getByRole("link", { name: "ボタン" }).click();
+    await expect(p2.locator(".tree [data-cat]:not([hidden])")).toHaveCount(2);
+    await p2.getByRole("button", { name: "すべての分類を表示する" }).click();
+    await expect(box).toBeHidden();
+    await expect(p2.locator(".tree [data-cat][hidden]")).toHaveCount(0);
+    await other.close();
+  });
+});

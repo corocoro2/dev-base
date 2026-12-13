@@ -148,6 +148,7 @@ function setupShare(): void {
   const box = document.querySelector<HTMLElement>("[data-share-import]");
   const shared = decodeShare(location.hash, DEFAULT_PICK);
   if (!box || !shared) return;
+  if (shared.favorites.length === 0 && Object.keys(shared.picks).length === 0) return;
   const index = loadIndex();
   const known = shared.favorites.filter((id) => index.has(id));
   const incoming: Shared = { favorites: known, picks: shared.picks };
