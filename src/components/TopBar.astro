@@ -1,5 +1,6 @@
 ---
 import { url } from "../lib/url";
+import Dress from "./Dress.astro";
 ---
 <header class="bar">
   <a class="logo" href={url()}>
@@ -14,6 +15,7 @@ import { url } from "../lib/url";
     <span class="sr">お気に入り</span>
     <span class="num" data-fav-count>0</span>
   </a>
+  <Dress />
   <div class="seg" role="group" aria-label="媒体">
     <button type="button" data-media="all" aria-pressed="true">すべて</button>
     <button type="button" data-media="web" aria-pressed="false">Web</button>
@@ -147,7 +149,7 @@ import { url } from "../lib/url";
       padding: 0 4px;
     }
   }
-  @media (max-width: 380px) {
+  @media (max-width: 440px) {
     .name {
       position: absolute;
       width: 1px;
@@ -155,6 +157,21 @@ import { url } from "../lib/url";
       overflow: hidden;
       clip-path: inset(50%);
       white-space: nowrap;
+    }
+  }
+  @media (max-width: 360px) {
+    .bar {
+      gap: 5px;
+      padding: 0 10px;
+    }
+    .seg button {
+      padding: 0 7px;
+    }
+    .stop {
+      padding: 8px 9px;
+    }
+    .favs {
+      padding: 0 2px;
     }
   }
 </style>

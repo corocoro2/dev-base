@@ -1,7 +1,9 @@
 // サイト共通の小さなスクリプト：すべて停止、媒体の切替（保存のみ）、見本の再生制御
+import { setupDress } from "./dress";
 import { setupFavorites } from "./favorites";
 import { setupJump } from "./jump";
 import { replay, setupPlayback } from "./playback";
+import { setupPresent } from "./present";
 import { setupScope } from "./scope";
 import { setupSorter } from "./sorter";
 import { setupSpecimen } from "./specimen";
@@ -47,11 +49,13 @@ syncMedia(store("media:v1") ?? "all");
 
 setupPlayback();
 // 絞り込み（k）を先に読んで外してから、お気に入りの受け取り（f・p）を読む
+setupDress();
 setupScope();
 setupFavorites();
 setupSorter();
 setupJump();
 setupSpecimen();
+setupPresent();
 
 // 見本の中の仮リンク（#sample）は押しても移動しない
 document.addEventListener("click", (e) => {

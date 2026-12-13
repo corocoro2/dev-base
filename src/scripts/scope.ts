@@ -1,7 +1,9 @@
 // 見せる分類を絞る（要件 §8.1）：依頼主に送った URL（#…&k=分類ID）で開くと、
 // その分類だけを木と一覧に出す。絞り込みはこの端末のブラウザに残り、案内からいつでも外せる
+
 import { DEFAULT_PICK, decodeShare, encodeShare, withoutScope } from "../lib/share";
 import { FAV_KEY, readList, SCOPE_KEY, writeList } from "../lib/store";
+import { currentDress } from "./dress";
 
 const say = (text: string) => document.getElementById("announce")?.replaceChildren(text);
 
@@ -87,7 +89,7 @@ export function setupScope(): void {
       return;
     }
     const u = new URL(make.dataset.scopeMake ?? "", location.href);
-    u.hash = encodeShare({ favorites: [], picks: {}, scope }, DEFAULT_PICK);
+    u.hash = encodeShare({ favorites: [], picks: {}, scope, dress: currentDress() }, DEFAULT_PICK);
     const out = document.querySelector<HTMLInputElement>("[data-scope-url]");
     if (out) {
       out.value = u.href;

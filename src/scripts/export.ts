@@ -1,5 +1,6 @@
 // 書き出し（要件 §8）：お気に入りとプレビューの割り当てから、定義書などを組み立てて見せる・保存する
 // すべてこのブラウザの中で作る。外へは送らない
+
 import {
   buildModel,
   type ExportData,
@@ -17,6 +18,7 @@ import {
 } from "../lib/export/outputs";
 import { DEFAULT_PICK, encodeShare } from "../lib/share";
 import { FAV_KEY, PREVIEW_KEY, readList, readPicks } from "../lib/store";
+import { currentDress } from "./dress";
 
 type Key = "doc" | "css" | "json" | "ai" | "csv";
 const FILES: Record<Key, { name: string; type: string }> = {
@@ -148,7 +150,7 @@ export function setupExport(): void {
     const favorites = readList(FAV_KEY);
     const picks = readPicks();
     const share = new URL("../favorites/", location.href);
-    share.hash = encodeShare({ favorites, picks }, DEFAULT_PICK);
+    share.hash = encodeShare({ favorites, picks, dress: currentDress() }, DEFAULT_PICK);
     const shareUrl =
       favorites.length || Object.keys(picks).length ? share.href : "（お気に入りがまだありません）";
     const date = new Date().toLocaleDateString("sv-SE");

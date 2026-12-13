@@ -1,4 +1,5 @@
 // お気に入り・最近見た：星の状態、上部の件数、一覧の組み立て、詳細ページの記録
+
 import { DEFAULT_PICK, decodeShare, encodeShare, mergeFavorites, type Shared } from "../lib/share";
 import {
   FAV_KEY,
@@ -10,6 +11,7 @@ import {
   writeList,
   writePicks,
 } from "../lib/store";
+import { currentDress } from "./dress";
 
 interface Entry {
   id: string;
@@ -125,7 +127,10 @@ function setupShare(): void {
   document.addEventListener("click", async (e) => {
     const copy = (e.target as Element | null)?.closest<HTMLElement>("[data-share-copy]");
     if (!copy) return;
-    const hash = encodeShare({ favorites: readList(FAV_KEY), picks: readPicks() }, DEFAULT_PICK);
+    const hash = encodeShare(
+      { favorites: readList(FAV_KEY), picks: readPicks(), dress: currentDress() },
+      DEFAULT_PICK,
+    );
     const url = new URL(copy.dataset.shareCopy ?? "", location.href);
     url.hash = hash;
     const out = document.querySelector<HTMLInputElement>("[data-share-url]");

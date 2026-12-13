@@ -4,6 +4,8 @@ export const RECENT_KEY = "recent:v1";
 export const PREVIEW_KEY = "preview:v1";
 /** 見せる分類（依頼主に送った URL で絞ったとき） */
 export const SCOPE_KEY = "scope:v1";
+/** 見本の着せ替え：{ id, vars }（描画前に boot.js が読む） */
+export const DRESS_KEY = "dress:v1";
 export const RECENT_MAX = 24;
 
 export function readList(key: string): string[] {
