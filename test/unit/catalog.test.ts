@@ -10,6 +10,29 @@ describe("カタログ全体", () => {
   });
 });
 
+describe("見本の重複", () => {
+  // 空白と名前（クラス名・keyframes 名）の違いだけの見本は、同じものとみなす
+  const norm = (s: string) =>
+    s
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\s+/g, "")
+      .replace(/\.[a-z][\w-]*/gi, ".x")
+      .replace(/class="[^"]*"/g, 'class=""')
+      .replace(/@keyframes[\w-]+/g, "@keyframes")
+      .replace(/animation(-name)?:[\w-]+/g, "animation:");
+  it("同じ見た目・同じ値の見本が2つない", () => {
+    const seen = new Map<string, string>();
+    const dups: string[] = [];
+    for (const it of c.items) {
+      const key = `${it.category}|${norm(it.html)}|${norm(it.css)}|${JSON.stringify(it.params)}`;
+      const prev = seen.get(key);
+      if (prev) dups.push(`${prev} と ${it.id}`);
+      else seen.set(key, it.id);
+    }
+    expect(dups).toEqual([]);
+  });
+});
+
 // 分類を足すと、この describe.each が自動で増える（契約テスト）
 describe.each(c.categories.map((x) => [x.id, x] as const))("分類 %s", (_, cat) => {
   it("定義文と描画方式がある", () => {
