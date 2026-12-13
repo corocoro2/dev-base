@@ -1,0 +1,30 @@
+.bx {
+  position: relative;
+  padding: 12px 22px;
+  font-weight: 700;
+}
+.bx::before,
+.bx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.bx::before {
+  border-top: 2px solid var(--dc-main, #1f3a5f);
+  border-bottom: 2px solid var(--dc-main, #1f3a5f);
+  transform: scaleX(0);
+  transition: transform 300ms;
+}
+.bx::after {
+  border-left: 2px solid var(--dc-main, #1f3a5f);
+  border-right: 2px solid var(--dc-main, #1f3a5f);
+  transform: scaleY(0);
+  transition: transform 300ms 100ms;
+}
+.bx:hover::before,
+.bx:hover::after,
+:host([data-demo]) .bx::before,
+:host([data-demo]) .bx::after {
+  transform: none;
+}

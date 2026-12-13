@@ -1,0 +1,29 @@
+.btn {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn {
+  outline: 1px solid var(--dc-main, #1f3a5f);
+  outline-offset: 6px;
+  animation: o 600ms ease-out both;
+}
+@keyframes o {
+  from {
+    outline-width: 1px;
+    outline-offset: 2px;
+  }
+  40% {
+    outline-width: 3px;
+    outline-offset: 4px;
+  }
+}
+.btn:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 3px;
+}

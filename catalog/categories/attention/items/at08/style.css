@@ -1,0 +1,22 @@
+.h {
+  color: var(--dc-error, #b3261e);
+  font-size: 34px;
+  line-height: 1;
+  animation: b 1600ms ease-in-out infinite;
+}
+@keyframes b {
+  0%,
+  40%,
+  100% {
+    transform: none;
+  }
+  10% {
+    transform: scale(1.15);
+  }
+  20% {
+    transform: none;
+  }
+  30% {
+    transform: scale(1.1);
+  }
+}

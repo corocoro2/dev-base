@@ -1,0 +1,18 @@
+.g {
+  display: grid;
+  grid-template-columns: repeat(3, 26px);
+  gap: 6px;
+}
+.g i {
+  height: 26px;
+  border-radius: 5px;
+  background: var(--dc-main, #1f3a5f);
+  animation: a 300ms cubic-bezier(0.2, 0, 0, 1) both;
+  animation-delay: calc((var(--r) + var(--c)) * 50ms);
+}
+@keyframes a {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}

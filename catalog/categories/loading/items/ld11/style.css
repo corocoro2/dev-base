@@ -1,0 +1,25 @@
+.p {
+  position: relative;
+  width: 44px;
+  height: 44px;
+}
+.p i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--dc-main, #1f3a5f);
+  animation: q 1600ms ease-out infinite;
+}
+.p i + i {
+  animation-delay: -800ms;
+}
+@keyframes q {
+  from {
+    transform: scale(0);
+    opacity: 0.9;
+  }
+  to {
+    transform: none;
+    opacity: 0;
+  }
+}

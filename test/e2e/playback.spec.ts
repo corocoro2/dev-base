@@ -51,3 +51,42 @@ test.describe("見本の隔離と再生制御 @xbrowser", () => {
     expect(await state(page, "spin")).toBe("paused");
   });
 });
+
+test.describe("動きの見本の再生方法 @xbrowser", () => {
+  const opacity = (page: Page, id: string) =>
+    page.evaluate((id) => {
+      const el = document
+        .querySelector(`dc-item[data-id="${id}"]`)
+        ?.shadowRoot?.querySelector(".c");
+      return el ? Number(getComputedStyle(el).opacity) : -1;
+    }, id);
+
+  test("1回だけの見本は、もう一度ボタンで最初から再生される", async ({ page }) => {
+    await page.goto("motion/appear/");
+    const item = page.locator('dc-item[data-id="ap01"]');
+    await expect(item).toHaveAttribute("data-playing", "");
+    await page.waitForTimeout(700);
+    expect(await opacity(page, "ap01")).toBe(1);
+    await page.locator('[data-replay="ap01"]').click();
+    // 再生し直した直後は透明に近いところから始まる
+    await expect.poll(() => opacity(page, "ap01")).toBeLessThan(1);
+    await expect.poll(() => opacity(page, "ap01")).toBe(1);
+  });
+
+  test("ホバーの見本は画面内で自動の実演が付く", async ({ page }) => {
+    await page.goto("motion/hover/");
+    await expect(page.locator('dc-item[data-id="hv01"]')).toHaveAttribute("data-demo", "", {
+      timeout: 4000,
+    });
+  });
+
+  test("視差効果を減らす設定では、1回だけの見本は完成形で止まって見える", async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    await page.goto(new URL("motion/appear/", test.info().project.use.baseURL).href);
+    await page.waitForTimeout(300);
+    expect(await opacity(page, "ap01")).toBe(1);
+    await expect(page.locator('dc-item[data-id="ap01"]')).not.toHaveAttribute("data-playing", "");
+    await ctx.close();
+  });
+});

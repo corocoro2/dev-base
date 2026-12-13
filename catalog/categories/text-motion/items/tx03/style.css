@@ -1,0 +1,18 @@
+.t {
+  font-size: 26px;
+  font-weight: 700;
+}
+.t span {
+  display: inline-block;
+}
+
+.t span {
+  animation: a 400ms ease-out both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+@keyframes a {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}

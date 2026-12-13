@@ -1,0 +1,29 @@
+.dot {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--dc-main, #1f3a5f);
+}
+.dot::before,
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--dc-main, #1f3a5f);
+  animation: p 1600ms ease-out infinite;
+}
+.dot::after {
+  animation-delay: -800ms;
+}
+@keyframes p {
+  from {
+    transform: none;
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,44 @@
+.p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  column-gap: 0.3em;
+  font-size: 16px;
+}
+.w {
+  display: inline-block;
+  height: 1.5em;
+  overflow: hidden;
+}
+.w span {
+  display: grid;
+  animation: r 8000ms cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+.w i {
+  height: 1.5em;
+  color: var(--dc-main, #1f3a5f);
+  font-style: normal;
+  font-weight: 700;
+}
+@keyframes r {
+  0%,
+  20% {
+    transform: none;
+  }
+  25%,
+  45% {
+    transform: translateY(-1.5em);
+  }
+  50%,
+  70% {
+    transform: translateY(-3em);
+  }
+  75%,
+  95% {
+    transform: translateY(-4.5em);
+  }
+  100% {
+    transform: translateY(-6em);
+  }
+}

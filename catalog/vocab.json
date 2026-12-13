@@ -12,7 +12,14 @@
     "stroke-dashoffset",
     "width",
     "height",
-    "border-color"
+    "border-color",
+    "border-radius",
+    "outline-offset",
+    "outline-color",
+    "outline-width",
+    "letter-spacing",
+    "mask-position",
+    "background-size"
   ],
   "typeface": ["ゴシック", "UDゴシック", "丸ゴシック", "明朝", "教科書体", "手書き"]
 }

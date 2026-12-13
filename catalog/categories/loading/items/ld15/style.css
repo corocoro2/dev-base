@@ -1,0 +1,22 @@
+.o {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--dc-soft, #d8cfc3);
+  border-radius: 50%;
+  animation: r 1200ms linear infinite;
+}
+.o i {
+  position: absolute;
+  top: -6px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dc-main, #1f3a5f);
+}
+@keyframes r {
+  to {
+    transform: rotate(1turn);
+  }
+}

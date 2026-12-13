@@ -1,0 +1,19 @@
+.t {
+  font-size: 22px;
+  font-weight: 700;
+}
+.t span {
+  display: inline-block;
+}
+
+.t span {
+  margin-right: 0.2em;
+  animation: a 400ms cubic-bezier(0.2, 0, 0, 1) both;
+  animation-delay: calc(var(--i) * 120ms);
+}
+@keyframes a {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}

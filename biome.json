@@ -58,6 +58,16 @@
           }
         }
       }
+    },
+    {
+      "includes": ["catalog/**/*.css"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDescendingSpecificity": "off"
+          }
+        }
+      }
     }
   ]
 }

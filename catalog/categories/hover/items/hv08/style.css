@@ -1,0 +1,12 @@
+.go {
+  color: var(--dc-main, #1f3a5f);
+  font-weight: 700;
+}
+.ar {
+  display: inline-block;
+  transition: transform 200ms;
+}
+.go:hover .ar,
+:host([data-demo]) .ar {
+  transform: translateX(4px);
+}

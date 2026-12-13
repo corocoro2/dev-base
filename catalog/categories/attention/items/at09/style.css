@@ -1,0 +1,23 @@
+.go {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.ar {
+  display: inline-block;
+  animation: n 2000ms ease-in-out infinite;
+}
+@keyframes n {
+  0%,
+  20%,
+  40%,
+  100% {
+    transform: none;
+  }
+  10%,
+  30% {
+    transform: translateX(6px);
+  }
+}

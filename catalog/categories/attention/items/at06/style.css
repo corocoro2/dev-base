@@ -1,0 +1,30 @@
+.bd {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border-radius: 13px;
+  background: var(--dc-error, #b3261e);
+  color: var(--dc-on-error, #ffffff);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.bd {
+  animation: h 2600ms ease-out infinite;
+}
+@keyframes h {
+  0%,
+  22%,
+  100% {
+    transform: none;
+  }
+  8% {
+    transform: translateY(-10px);
+  }
+  16% {
+    transform: scale(1.15, 0.85);
+  }
+}

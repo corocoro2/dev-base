@@ -1,0 +1,47 @@
+.ck {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.ck input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.box {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--dc-ink, #22252b);
+  border-radius: 5px;
+  transition:
+    background-color 150ms,
+    border-color 150ms;
+}
+.box::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0;
+  width: 6px;
+  height: 12px;
+  border: solid var(--dc-on-main, #ffffff);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 250ms ease-out;
+}
+.ck:has(:checked) .box {
+  background: var(--dc-main, #1f3a5f);
+  border-color: var(--dc-main, #1f3a5f);
+}
+.ck:has(:checked) .box::after {
+  clip-path: inset(0);
+}
+.ck:has(:focus-visible) .box {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}

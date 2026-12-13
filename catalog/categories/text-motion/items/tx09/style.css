@@ -1,0 +1,15 @@
+.t {
+  font-size: 22px;
+  font-weight: 700;
+}
+.t span {
+  padding: 0 2px;
+  background:
+    linear-gradient(var(--dc-hl, #f5d77a), var(--dc-hl, #f5d77a)) 0 100% / 100% 40% no-repeat;
+  animation: a 600ms ease-out 150ms both;
+}
+@keyframes a {
+  from {
+    background-size: 0 40%;
+  }
+}

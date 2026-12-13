@@ -1,0 +1,20 @@
+.fr {
+  width: min(150px, 100%);
+  box-sizing: border-box;
+  height: 96px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.im {
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--dc-main, #1f3a5f) 0 10px,
+    var(--dc-sub, #8c6f5a) 10px 20px
+  );
+  transition: transform 400ms;
+}
+.fr:hover .im,
+:host([data-demo]) .im {
+  transform: scale(1.08);
+}

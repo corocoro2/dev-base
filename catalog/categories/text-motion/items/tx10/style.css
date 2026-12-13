@@ -1,0 +1,17 @@
+.g {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dc-main, #1f3a5f);
+  background:
+    linear-gradient(90deg, var(--dc-main, #1f3a5f), var(--dc-sub, #8c6f5a), var(--dc-main, #1f3a5f))
+    0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: f 3000ms linear infinite;
+}
+@keyframes f {
+  to {
+    background-position: -200% 0;
+  }
+}

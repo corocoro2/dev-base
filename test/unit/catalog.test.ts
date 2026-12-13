@@ -21,7 +21,8 @@ describe.each(c.categories.map((x) => [x.id, x] as const))("分類 %s", (_, cat)
     "#%i は分類の約束を守る",
     (_, item) => {
       if (cat.renderMode === "motion") {
-        expect(item.css).toMatch(/@keyframes/);
+        // 動きは keyframes か transition で書く
+        expect(item.css).toMatch(/@keyframes|transition/);
         expect(item.html.length).toBeGreaterThan(0);
       }
     },

@@ -1,5 +1,5 @@
 // サイト共通の小さなスクリプト：すべて停止、媒体の切替（保存のみ）、見本の再生制御
-import { setupPlayback } from "./playback";
+import { replay, setupPlayback } from "./playback";
 
 const root = document.documentElement;
 
@@ -41,3 +41,11 @@ for (const b of mediaButtons) {
 syncMedia(store("media:v1") ?? "all");
 
 setupPlayback();
+
+// 1回だけの見本の「もう一度」
+document.addEventListener("click", (e) => {
+  const btn = (e.target as Element | null)?.closest<HTMLElement>("[data-replay]");
+  if (!btn) return;
+  const el = document.querySelector<HTMLElement>(`dc-item[data-id="${btn.dataset.replay}"]`);
+  if (el) replay(el);
+});

@@ -1,0 +1,16 @@
+.m {
+  display: inline-block;
+  overflow: hidden;
+  font-size: 24px;
+  font-weight: 700;
+  vertical-align: bottom;
+}
+.m span {
+  display: inline-block;
+  animation: up 500ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+@keyframes up {
+  from {
+    transform: translateY(105%);
+  }
+}

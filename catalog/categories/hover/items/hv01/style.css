@@ -1,0 +1,25 @@
+.cd {
+  width: min(150px, 100%);
+  box-sizing: border-box;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--dc-surface, #ffffff);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+.cd b {
+  display: block;
+}
+.cd p {
+  font-size: 13px;
+}
+
+.cd {
+  transition:
+    transform 200ms,
+    box-shadow 200ms;
+}
+.cd:hover,
+:host([data-demo]) .cd {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgb(0 0 0 / 0.16);
+}

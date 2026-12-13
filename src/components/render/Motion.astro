@@ -1,7 +1,7 @@
 ---
 // 動きの見本：隔離枠で動かし、取り出した客観属性（長さ・動かす性質・きっかけ）を添える
 import type { LoadedItem } from "../../lib/catalog";
-import { durationMs, isInfinite, keyframeProperties } from "../../lib/extract";
+import { durationMs, isInfinite, motionProperties } from "../../lib/extract";
 import ItemFrame from "../ItemFrame.astro";
 
 interface Props {
@@ -10,10 +10,27 @@ interface Props {
 }
 const { item, label } = Astro.props;
 const ms = durationMs(item.css);
-const props = keyframeProperties(item.css);
+const props = motionProperties(item.css);
+const loop = isInfinite(item.css);
 ---
 <div class="stage">
-  <ItemFrame id={item.id} css={item.css} html={item.html} loop={isInfinite(item.css)} label={label} />
+  <ItemFrame
+    id={item.id}
+    css={item.css}
+    html={item.html}
+    loop={loop}
+    trigger={item.trigger}
+    label={label}
+  />
+  {
+    !loop && item.trigger === "出現" && (
+      <button type="button" class="replay" data-replay={item.id} aria-label={`${label} をもう一度再生`}>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.5h-2.5" />
+        </svg>
+      </button>
+    )
+  }
 </div>
 <dl class="vals">
   <div><dt>きっかけ</dt><dd>{item.trigger}</dd></div>
@@ -22,7 +39,40 @@ const props = keyframeProperties(item.css);
 </dl>
 <style>
   .stage {
+    position: relative;
     background: var(--site-bg);
     border-radius: 8px;
+  }
+  /* 狭いカード（スマホの2列）では見本全体を縮小して、組み方を崩さずに見せる */
+  @container card (max-width: 180px) {
+    .stage :global(dc-item) {
+      zoom: 0.72;
+    }
+  }
+  .replay {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--site-line);
+    border-radius: 50%;
+    background: var(--site-surface);
+    color: var(--site-ink);
+    cursor: pointer;
+  }
+  .replay:hover {
+    border-color: var(--site-ink);
+  }
+  .replay svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 </style>
