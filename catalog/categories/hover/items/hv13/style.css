@@ -1,0 +1,27 @@
+.btn {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.r {
+  display: grid;
+  height: 1.5em;
+  overflow: hidden;
+}
+.r span {
+  transition: transform 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+.btn:hover .r span,
+.btn:focus-visible .r span,
+:host([data-demo]) .r span {
+  transform: translateY(-100%);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 3px;
+}

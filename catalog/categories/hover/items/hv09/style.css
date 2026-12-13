@@ -1,0 +1,32 @@
+.go {
+  color: var(--dc-main, #1f3a5f);
+  font-weight: 700;
+}
+.ar {
+  display: inline-block;
+  width: 1.1em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.ar i {
+  display: inline-block;
+  font-style: normal;
+}
+.go:hover .ar i,
+:host([data-demo]) .ar i {
+  animation: x 400ms ease-in-out;
+}
+@keyframes x {
+  45% {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+  46% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}

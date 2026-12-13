@@ -3,6 +3,7 @@
   "group": "motion",
   "no": 3,
   "name": "ホバー",
+  "reading": "ほばー",
   "definition": "ポインターを重ねたときの反応",
   "media": ["web"],
   "renderMode": "motion",

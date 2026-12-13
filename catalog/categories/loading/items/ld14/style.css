@@ -1,0 +1,32 @@
+.g {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+.g i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: var(--dc-main, #1f3a5f);
+  animation: c 1800ms ease-in-out infinite;
+}
+.g i + i {
+  background: var(--dc-sub, #8c6f5a);
+  animation-delay: -900ms;
+}
+@keyframes c {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateX(24px);
+  }
+  50% {
+    transform: translate(24px, 24px);
+  }
+  75% {
+    transform: translateY(24px);
+  }
+}

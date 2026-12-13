@@ -1,0 +1,41 @@
+.btn {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 220%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--dc-on-main, #ffffff);
+  opacity: 0;
+  transition:
+    transform 450ms ease-out,
+    opacity 450ms ease-out;
+}
+.btn:active::after,
+:host([data-demo]) .btn::after {
+  transform: scale(0);
+  opacity: 0.35;
+  transition-duration: 0s;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 3px;
+}

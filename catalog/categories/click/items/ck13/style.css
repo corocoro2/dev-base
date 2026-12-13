@@ -1,0 +1,26 @@
+.btn {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn {
+  outline: 2px solid transparent;
+  outline-offset: 9px;
+  transition:
+    outline-offset 150ms,
+    outline-color 150ms;
+}
+.btn:focus-visible,
+:host([data-demo]) .btn {
+  outline-color: var(--dc-main, #1f3a5f);
+  outline-offset: 3px;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 3px;
+}

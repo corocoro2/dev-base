@@ -3,6 +3,7 @@
   "group": "nav",
   "no": 7,
   "name": "ページ送り",
+  "reading": "ぺーじおくり",
   "definition": "複数ページの移動",
   "media": ["web"],
   "renderMode": "snippet",

@@ -1,0 +1,24 @@
+---
+// 全見本の小さな索引を JSON で埋め込む（お気に入り・最近見たを端末側で組み立てるため）。
+// <script type="application/json"> は実行されないので CSP の script-src に触れない
+import { catalog, categoryPath, itemNumber } from "../lib/catalog";
+import { colorSetSpecs } from "../lib/colorsets";
+import { url } from "../lib/url";
+
+/** 色札に塗る background（色の見本だけ） */
+const chipOf = (catId: string, params: Record<string, unknown>) =>
+  colorSetSpecs[catId]?.chip(params) ?? (typeof params.hex === "string" ? params.hex : undefined);
+
+const c = catalog();
+const index = c.items.map((item) => {
+  const cat = c.categories.find((x) => x.id === item.category);
+  return {
+    id: item.id,
+    no: itemNumber(c, item),
+    cat: cat?.name ?? "",
+    href: cat ? url(`${categoryPath(cat)}${item.id}/`) : "",
+    bg: chipOf(cat?.id ?? "", item.params),
+  };
+});
+---
+<script type="application/json" id="item-index" set:html={JSON.stringify(index)} />

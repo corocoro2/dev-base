@@ -47,6 +47,8 @@ export const categorySchema = z.object({
   /** 大分類の中での番号。一度付けたら変えない・使い回さない（ADR 0005） */
   no: z.number().int().positive(),
   name: z.string().min(1),
+  /** 名前の読み（ひらがな）。索引の五十音順に使う */
+  reading: z.string().regex(/^[ぁ-ゖー]+$/, "読みはひらがなで書く"),
   definition: z.string().min(1).max(80),
   related: z.array(id).default([]),
   media,
@@ -105,10 +107,70 @@ export const itemSchema = z
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "#rrggbb の6桁で書く");
 export const paramsByRenderMode = {
   swatch: z.object({ hex }).strict(),
+  /** 書体：@fontsource のパッケージ名と、同梱する太さ。familyWeights は書体全体の太さの数 */
+  "type-specimen": z
+    .object({
+      family: z.string().min(1),
+      package: z.string().regex(/^[a-z0-9-]+$/),
+      weights: z.array(z.number().int().min(100).max(900)).min(1).max(3),
+      familyWeights: z.number().int().positive(),
+    })
+    .strict(),
 } as const;
 export const paramsByCategory = {
   /** 角丸：Web は px、紙は mm */
   radius: z.object({ web: z.number().min(0), print: z.number().min(0) }).strict(),
+  /** グラデーション：直線は角度、円形は中心の位置。色の位置は 0〜100% */
+  gradient: z
+    .object({
+      type: z.enum(["linear", "radial"]),
+      angle: z.number().min(0).max(360).optional(),
+      at: z
+        .string()
+        .regex(/^\d{1,3}% \d{1,3}%$/)
+        .optional(),
+      stops: z.array(z.object({ hex, at: z.number().min(0).max(100) }).strict()).min(2),
+    })
+    .strict()
+    .refine((g) => (g.type === "linear" ? g.angle !== undefined : true), "直線は angle が必須"),
+  /** ダークモード：明るい側と暗い側の背景・文字・主色の組 */
+  "dark-mode": z
+    .object({
+      light: z.object({ bg: hex, ink: hex, main: hex }).strict(),
+      dark: z.object({ bg: hex, ink: hex, main: hex }).strict(),
+    })
+    .strict(),
+  /** グラフ配色：系列の順に並べた色 */
+  "chart-colors": z.object({ colors: z.array(hex).min(2).max(12) }).strict(),
+  /** 余白：Web は px、紙は mm */
+  spacing: z.object({ web: z.number().min(0), print: z.number().min(0) }).strict(),
+  /** 線：Web は px、紙は mm。種類は CSS の border-style の語 */
+  border: z
+    .object({
+      web: z.number().positive(),
+      print: z.number().positive(),
+      style: z.enum(["solid", "dashed", "dotted", "double"]),
+    })
+    .strict(),
+  /** 影：Web だけ。色は黒の濃さ（0〜1）で持つ */
+  shadow: z
+    .object({
+      x: z.number(),
+      y: z.number(),
+      blur: z.number().min(0),
+      spread: z.number(),
+      alpha: z.number().gt(0).max(1),
+      inset: z.boolean().optional(),
+    })
+    .strict(),
+  /** 文字サイズと行間：Web は px、紙は pt。行送りは倍率 */
+  "type-scale": z
+    .object({
+      web: z.number().positive(),
+      lineHeight: z.number().min(1).max(3),
+      print: z.number().positive(),
+    })
+    .strict(),
 } as const;
 
 export type Group = z.infer<typeof groupSchema>;

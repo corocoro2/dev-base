@@ -1,0 +1,30 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.s {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--dc-ink, #22252b);
+}
+.s::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.ok::before {
+  background: var(--dc-ok, #1e6b3a);
+}
+.wa::before {
+  background: var(--dc-warn, #8a5300);
+}
+.er::before {
+  background: var(--dc-error, #b3261e);
+}

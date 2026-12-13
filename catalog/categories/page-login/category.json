@@ -3,6 +3,7 @@
   "group": "page",
   "no": 2,
   "name": "ログイン",
+  "reading": "ろぐいん",
   "definition": "本人確認の入力ページ",
   "media": ["web"],
   "renderMode": "sheet",

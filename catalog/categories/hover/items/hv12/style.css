@@ -1,0 +1,22 @@
+.btn {
+  padding: 10px 22px;
+  border: 2px solid var(--dc-ink, #22252b);
+  border-radius: 8px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 6px 6px 0 var(--dc-sub, #8c6f5a);
+  transition:
+    transform 150ms,
+    box-shadow 150ms;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 3px;
+}
+.btn:hover,
+:host([data-demo]) .btn {
+  transform: translate(6px, 6px);
+  box-shadow: 0 0 0 var(--dc-sub, #8c6f5a);
+}

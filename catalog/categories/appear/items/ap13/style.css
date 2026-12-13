@@ -1,0 +1,23 @@
+.l {
+  display: grid;
+  gap: 8px;
+  width: min(150px, 100%);
+  box-sizing: border-box;
+}
+.l i {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--dc-main, #1f3a5f);
+  animation: a 400ms ease-out both;
+  animation-delay: calc(var(--i) * 60ms);
+}
+.l i:nth-child(even) {
+  width: 70%;
+  background: var(--dc-sub, #8c6f5a);
+}
+@keyframes a {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

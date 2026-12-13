@@ -6,6 +6,7 @@ const category = {
   group: "color",
   no: 1,
   name: "カラー",
+  reading: "からー",
   definition: "単色の見本。HEX・RGB・OKLCH とコントラスト比",
   media: ["web", "print"],
   renderMode: "swatch",
@@ -22,6 +23,7 @@ describe("分類のスキーマ", () => {
     ["媒体が空", { media: [] }],
     ["ID に大文字", { id: "Color" }],
     ["定義文が長すぎる", { definition: "あ".repeat(81) }],
+    ["読みがカタカナ", { reading: "カラー" }],
   ])("%s は拒否", (_, patch) => {
     expect(categorySchema.safeParse({ ...category, ...patch }).success).toBe(false);
   });

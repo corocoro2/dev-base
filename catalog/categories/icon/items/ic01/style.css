@@ -1,0 +1,16 @@
+.g {
+  display: grid;
+  grid-template-columns: repeat(3, 40px);
+  gap: 14px;
+  color: var(--dc-ink, #22252b);
+}
+svg {
+  width: 28px;
+  height: 28px;
+  margin: 6px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

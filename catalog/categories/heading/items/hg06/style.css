@@ -1,0 +1,20 @@
+.h {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+  color: var(--dc-ink, #22252b);
+}
+.bg {
+  position: absolute;
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--dc-soft, #d8cfc3);
+  line-height: 1;
+}
+.ja {
+  position: relative;
+  font-size: 20px;
+  font-weight: 700;
+}

@@ -1,0 +1,27 @@
+.p {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.f {
+  width: 150px;
+  padding: 10px 10px 0;
+  background: var(--dc-surface, #ffffff);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+  transform: rotate(-3deg);
+}
+.p {
+  aspect-ratio: 1;
+}
+.f p {
+  margin: 0;
+  padding: 8px 0 10px;
+  color: var(--dc-ink, #22252b);
+  font-size: 12px;
+  text-align: center;
+}

@@ -1,0 +1,8 @@
+.p {
+  width: min(240px, 100%);
+  aspect-ratio: 3 / 2;
+  border-radius: 8px;
+  background-color: var(--dc-surface, #ffffff);
+  background-image: radial-gradient(var(--dc-main, #1f3a5f) 2px, transparent 2.5px);
+  background-size: 16px 16px;
+}

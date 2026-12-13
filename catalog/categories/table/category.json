@@ -3,6 +3,7 @@
   "group": "parts",
   "no": 5,
   "name": "表",
+  "reading": "ひょう",
   "definition": "行と列で値を並べる部品",
   "media": ["web", "print"],
   "renderMode": "snippet",

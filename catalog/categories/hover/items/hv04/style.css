@@ -1,0 +1,26 @@
+.lk {
+  position: relative;
+  padding-bottom: 3px;
+  color: var(--dc-main, #1f3a5f);
+  font-weight: 700;
+}
+.lk::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: currentColor;
+}
+
+.lk::after {
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 300ms;
+}
+.lk:hover::after,
+:host([data-demo]) .lk::after {
+  transform: none;
+  transform-origin: left;
+}

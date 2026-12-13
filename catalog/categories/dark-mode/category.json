@@ -3,6 +3,7 @@
   "group": "color",
   "no": 3,
   "name": "ダークモード",
+  "reading": "だーくもーど",
   "definition": "暗い背景用に意味の色を差し替えた組",
   "media": ["web"],
   "renderMode": "swatch",

@@ -3,8 +3,9 @@
   "group": "deco",
   "no": 2,
   "name": "背景模様",
+  "reading": "はいけいもよう",
   "definition": "繰り返しの模様",
   "media": ["web", "print"],
-  "renderMode": "swatch",
+  "renderMode": "snippet",
   "targetCount": 12
 }

@@ -1,0 +1,58 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+test.describe("言葉で探す", () => {
+  test("分類の名前・見本の中の文字・ひらがなで探せて、言葉は URL に残る", async ({ page }) => {
+    await page.goto("search/");
+    const input = page.getByRole("searchbox", { name: "探す言葉" });
+    await expect(page.locator(".card:visible")).toHaveCount(0);
+
+    await input.fill("ぼたん");
+    await expect(page.locator("[data-search-count]")).toHaveText(/^\d+件$/);
+    await expect(page.locator("#bt01")).toBeVisible();
+    await expect(page).toHaveURL(/\?q=%E3%81%BC%E3%81%9F%E3%82%93$/);
+
+    // 空白で区切ると、すべてを含むものだけ
+    await input.fill("パスワード 表示");
+    await expect(page.locator(".card:visible")).toHaveCount(1);
+    await expect(page.locator("#in07")).toBeVisible();
+
+    await input.fill("該当しない言葉ぬぬぬ");
+    await expect(page.locator("[data-search-count]")).toContainText("見つかりませんでした");
+    await expect(page.locator(".card:visible")).toHaveCount(0);
+  });
+
+  test("URL の言葉で開ける。例の言葉を押しても探せる", async ({ page }) => {
+    await page.goto("search/?q=ループ");
+    await expect(page.getByRole("searchbox", { name: "探す言葉" })).toHaveValue("ループ");
+    await expect(page.locator("#ld02")).toBeVisible();
+
+    await page.goto("search/");
+    await page.locator("[data-search-hint]", { hasText: "ダーク" }).click();
+    await expect(page.locator("[data-mode=swatch] .card:visible").first()).toBeVisible();
+  });
+
+  test("番号で移動の欄に言葉を入れると、探すページへ行く @desktop", async ({ page }) => {
+    await page.goto("./");
+    await page.keyboard.press("/");
+    const input = page.getByRole("textbox", { name: "番号" });
+    await input.fill("トースト");
+    await input.press("Enter");
+    await expect(page).toHaveURL(/search\/\?q=/);
+    await expect(page.locator("#to01")).toBeVisible();
+  });
+
+  test("探した見本を1件ずつ見せられる", async ({ page }) => {
+    await page.goto("search/?q=トースト");
+    await page.getByRole("button", { name: "1件ずつ見せる" }).click();
+    await expect(page.getByRole("group", { name: "見せるモード" })).toContainText("1 / ");
+    await page.keyboard.press("Escape");
+  });
+
+  test("アクセシビリティ", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("search/?q=カード");
+    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
+  });
+});

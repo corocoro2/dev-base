@@ -1,16 +1,18 @@
 ---
-// 組んだ見本（snippet）と紙面（sheet）：隔離枠にそのまま出す。紙面は A 判の縦横比の枠に入れる
+// 組んだ見本（snippet）と紙面（sheet）：隔離枠にそのまま出す。
+// 紙面は、紙なら A・B 判の縦横比（1:√2）、Web なら窓の枠に入れる。中身は枠いっぱいに広がる
 import type { LoadedItem } from "../../lib/catalog";
 import ItemFrame from "../ItemFrame.astro";
 
 interface Props {
   item: LoadedItem;
   label: string;
-  sheet?: boolean;
+  sheet?: "web" | "paper" | undefined;
 }
-const { item, label, sheet = false } = Astro.props;
+const { item, label, sheet } = Astro.props;
 ---
-<div class:list={["stage", { sheet }]}>
+<div class:list={["stage", sheet && `sheet ${sheet}`]}>
+  {sheet === "web" && <span class="chrome" aria-hidden="true"><i /><i /><i /></span>}
   <ItemFrame id={item.id} css={item.css} html={item.html} label={label} />
 </div>
 <style>
@@ -20,11 +22,40 @@ const { item, label, sheet = false } = Astro.props;
     overflow: hidden;
   }
   .sheet {
-    aspect-ratio: 210 / 297;
-    max-width: 70%;
+    display: flex;
+    flex-direction: column;
     margin-inline: auto;
     background: #ffffff;
     box-shadow: 0 1px 4px rgb(0 0 0 / 0.15);
+  }
+  /* 紙は白い。サイトが暗い表示でも見本の色は明るい側で出す */
+  .paper {
+    color-scheme: light;
+    aspect-ratio: 210 / 297;
+    max-width: 70%;
     border-radius: 0;
+  }
+  .web {
+    aspect-ratio: 4 / 5;
+    border-radius: 8px;
+  }
+  .sheet :global(dc-item) {
+    display: block;
+    flex: 1;
+    min-height: 0;
+    padding: 0;
+  }
+  .chrome {
+    display: flex;
+    gap: 4px;
+    flex: none;
+    padding: 5px 8px;
+    background: var(--site-line);
+  }
+  .chrome i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--site-surface);
   }
 </style>

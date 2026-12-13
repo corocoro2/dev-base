@@ -3,8 +3,9 @@
   "group": "parts",
   "no": 6,
   "name": "タグ・バッジ",
+  "reading": "たぐ",
   "definition": "短いラベルや件数を示す小さな部品",
   "media": ["web", "print"],
   "renderMode": "snippet",
-  "targetCount": 6
+  "targetCount": 10
 }

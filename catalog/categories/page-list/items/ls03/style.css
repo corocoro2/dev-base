@@ -1,0 +1,127 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.im {
+  background: linear-gradient(135deg, var(--dc-soft, #d8cfc3), var(--dc-line, #b9b0a4));
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2.6cqw 4cqw;
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  margin-right: auto;
+  font-weight: 700;
+}
+.lg::before {
+  content: "";
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 1cqw;
+  background: var(--dc-main, #1f3a5f);
+}
+.nv {
+  display: flex;
+  gap: 3cqw;
+  font-size: 2.8cqw;
+}
+.ft {
+  margin-top: auto;
+  padding: 3cqw 4cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 2.6cqw;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+h1 {
+  margin: 0;
+  font-size: 5cqw;
+  line-height: 1.25;
+}
+.bd {
+  display: grid;
+  gap: 3cqw;
+  padding: 4cqw;
+}
+.tb {
+  font-size: 2.4cqw;
+}
+.tb p {
+  display: grid;
+  grid-template-columns: 12cqw 13cqw 1fr;
+  gap: 2cqw;
+  align-items: center;
+  margin: 0;
+  padding: 2cqw 0;
+  border-top: 1px solid var(--dc-soft, #d8cfc3);
+}
+.tb p:last-child {
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+}
+.tb time {
+  color: var(--dc-mute, #5b5750);
+  font-family: ui-monospace, monospace;
+}
+.tb .c {
+  justify-self: start;
+  padding: 0.4cqw 1.6cqw;
+  border: 1px solid var(--dc-main, #1f3a5f);
+  border-radius: 999px;
+  color: var(--dc-main, #1f3a5f);
+  font-size: 2cqw;
+}
+.pn {
+  display: flex;
+  justify-content: center;
+  gap: 1.4cqw;
+  font-size: 2.4cqw;
+}
+.pn span {
+  display: grid;
+  place-items: center;
+  width: 5cqw;
+  height: 5cqw;
+  border: 1px solid var(--dc-soft, #d8cfc3);
+  border-radius: 1cqw;
+}
+.pn .on {
+  border-color: var(--dc-main, #1f3a5f);
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+}

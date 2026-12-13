@@ -1,0 +1,39 @@
+.w {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.q {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-size: 12px;
+  font-weight: 700;
+}
+.tip {
+  position: relative;
+  max-width: 170px;
+  padding: 8px 10px;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  border-radius: 8px;
+  background: var(--dc-surface, #ffffff);
+  font-size: 12px;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.1);
+}
+.tip::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border: solid var(--dc-line, #b9b0a4);
+  border-width: 0 0 1px 1px;
+  background: var(--dc-surface, #ffffff);
+  transform: rotate(45deg);
+}

@@ -1,0 +1,29 @@
+.b {
+  position: relative;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 220px;
+}
+.b {
+  border: 2px solid var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  border-radius: 50%;
+  padding: 22px 26px;
+  text-align: center;
+  font-weight: 700;
+}
+.b::after {
+  content: "";
+  position: absolute;
+  left: 30%;
+  bottom: -14px;
+  width: 18px;
+  height: 18px;
+  border-right: 2px solid var(--dc-ink, #22252b);
+  border-bottom: 2px solid var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+  transform: skewX(30deg) rotate(30deg);
+}

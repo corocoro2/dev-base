@@ -3,6 +3,7 @@
   "group": "status",
   "no": 7,
   "name": "読み込み中の仮表示",
+  "reading": "よみこみちゅうのかりひょうじ",
   "definition": "読み込みの間に置く形だけの表示",
   "media": ["web"],
   "renderMode": "snippet",

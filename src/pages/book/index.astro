@@ -1,0 +1,112 @@
+---
+// 見本帳：選ばれた見本だけを実物で並べるページ。受け渡しの URL（#v=1&f=…）を開くと、送られた見本が出る。
+// URL が無いときは、この端末のお気に入りを並べる。どれを出すかは scripts/book.ts が決める
+import AllItems from "../../components/AllItems.astro";
+import PresentBar from "../../components/PresentBar.astro";
+import PresentStart from "../../components/PresentStart.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { url } from "../../lib/url";
+---
+<BaseLayout title="見本帳" description="選ばれた見本を実物で並べて見せるページ">
+  <div class="book" data-book>
+    <header class="head">
+      <p class="from" data-book-from>お気に入り</p>
+      <h1 tabindex="-1">見本帳</h1>
+      <p class="lead" data-book-lead>見本を読み込んでいます。</p>
+      <div class="acts" data-book-acts hidden>
+        <PresentStart label="1件ずつ見せる" />
+        <a class="btn" data-book-import href={url("favorites/")} hidden>お気に入りに取り込む</a>
+        <a class="btn" data-book-preview href={url("preview/")} hidden>画面に組んで見る</a>
+        <button type="button" class="btn" data-book-print>印刷・PDF にする</button>
+      </div>
+    </header>
+    <p class="empty" data-book-empty hidden>
+      まだ見本がありません。見本の ☆ を押して集めると、ここに並びます。<br />
+      <a href={url()}>カタログを見る</a>
+    </p>
+    <AllItems />
+  </div>
+  <PresentBar title="見本帳" />
+</BaseLayout>
+<style>
+  .head {
+    margin-bottom: 20px;
+  }
+  .from {
+    display: inline-block;
+    margin: 0 0 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--site-ink);
+    color: var(--site-bg);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(28px, 5vw, 48px);
+    letter-spacing: 0.04em;
+  }
+  .lead {
+    margin: 6px 0 0;
+    color: var(--site-mute);
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 14px;
+  }
+  .acts :global(.present) {
+    margin-left: 0;
+    min-height: 40px;
+    padding: 0 16px;
+    background: var(--site-ink);
+    color: var(--site-bg);
+    border-color: var(--site-ink);
+  }
+  .acts[hidden],
+  .acts [hidden] {
+    display: none;
+  }
+  .empty {
+    padding: 32px;
+    text-align: center;
+    color: var(--site-mute);
+    border: 1px dashed var(--site-line);
+    border-radius: var(--site-radius);
+  }
+  .empty[hidden] {
+    display: none;
+  }
+  /* 印刷：打ち合わせで渡せるよう、見本と番号だけを紙に並べる。色は画面と同じに出す */
+  @media print {
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+    /* 部品側のスタイルより強く効かせる（印刷では操作用の部品を出さない） */
+    :global(.bar),
+    :global(.tree),
+    :global(.mnav),
+    :global(.skip),
+    :global(.fav),
+    .acts {
+      display: none !important;
+    }
+    :global(body) {
+      background: #fff;
+    }
+    :global(.layout) {
+      display: block;
+    }
+    :global(main) {
+      padding: 0;
+    }
+    :global(html) {
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+  }
+</style>

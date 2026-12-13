@@ -1,6 +1,6 @@
 ---
 // 見本1件を Declarative Shadow DOM で隔離して出す枠。
-// css・html は「許可リスト検査を通した文字列」だけを渡す（M1 で検査器を入れるまでは手書きの見本のみ）
+// 操作できる部品（ボタン・入力など）を含む見本は「図」ではなく「グループ」として読み上げに出す
 import { url } from "../lib/url";
 
 interface Props {
@@ -8,11 +8,20 @@ interface Props {
   css: string;
   html: string;
   loop?: boolean;
+  /** ホバー・クリックなど、操作で動く見本のきっかけ（自動の実演に使う） */
+  trigger?: string | undefined;
   label: string;
 }
-const { id, css, html, loop = false, label } = Astro.props;
+const { id, css, html, loop = false, trigger, label } = Astro.props;
+const interactive = /<(button|input|select|textarea|details|a\s)|\stabindex="0"/i.test(html);
 ---
-<dc-item data-id={id} data-loop={loop ? "" : undefined} role="img" aria-label={label}>
+<dc-item
+  data-id={id}
+  data-loop={loop ? "" : undefined}
+  data-trigger={trigger}
+  role={interactive ? "group" : "img"}
+  aria-label={label}
+>
   <template shadowrootmode="open">
     <link rel="stylesheet" href={url("item-base.css")} />
     <style set:html={css} />

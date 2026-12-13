@@ -1,0 +1,43 @@
+---
+// 番号の固定リンク：/n/07-03-05/ → 見本の詳細、/n/07-03/ → 分類、/n/07/ → 大分類。
+// 番号は永久に変えない（ADR 0005）ので、ヒアリングの資料に番号のリンクを貼っても切れない
+import type { GetStaticPaths } from "astro";
+import { catalog, categoryNumber, categoryPath, itemNumber, pad2 } from "../../../lib/catalog";
+import { url } from "../../../lib/url";
+
+export const getStaticPaths = (() => {
+  const c = catalog();
+  const paths: { params: { no: string }; props: { to: string; label: string } }[] = [];
+  for (const g of c.groups)
+    paths.push({ params: { no: pad2(g.no) }, props: { to: url(`${g.id}/`), label: g.name } });
+  for (const cat of c.categories)
+    paths.push({
+      params: { no: categoryNumber(c, cat) },
+      props: { to: url(categoryPath(cat)), label: cat.name },
+    });
+  for (const item of c.items) {
+    const cat = c.categories.find((x) => x.id === item.category);
+    if (cat)
+      paths.push({
+        params: { no: itemNumber(c, item) },
+        props: { to: url(`${categoryPath(cat)}${item.id}/`), label: itemNumber(c, item) },
+      });
+  }
+  return paths;
+}) satisfies GetStaticPaths;
+
+const { to, label } = Astro.props;
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <link rel="canonical" href={to} />
+    <title>{label}｜dev-base カタログ</title>
+  </head>
+  <body>
+    <p><a href={to}>{label} へ移動</a></p>
+  </body>
+</html>

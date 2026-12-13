@@ -3,8 +3,9 @@
   "group": "nav",
   "no": 1,
   "name": "ヘッダー",
+  "reading": "へっだー",
   "definition": "画面上部の共通の帯",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 6
+  "targetCount": 10
 }

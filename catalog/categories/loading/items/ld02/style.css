@@ -1,34 +1,25 @@
-:host {
-  height: 112px;
-  display: grid;
-  place-items: center;
+.w {
+  position: relative;
+  width: 44px;
+  height: 44px;
 }
-.d {
-  display: flex;
-  gap: 6px;
-}
-.d i {
-  width: 10px;
-  height: 10px;
+.w i {
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
-  background: var(--dc-main, #8c6f5a);
-  animation: p 1200ms ease-in-out infinite;
+  border: 3px solid transparent;
+  border-top-color: var(--dc-main, #1f3a5f);
+  border-bottom-color: var(--dc-main, #1f3a5f);
+  animation: r 1200ms linear infinite;
 }
-.d i:nth-child(2) {
-  animation-delay: 160ms;
+.w i + i {
+  inset: 9px;
+  border-top-color: var(--dc-sub, #8c6f5a);
+  border-bottom-color: var(--dc-sub, #8c6f5a);
+  animation-direction: reverse;
 }
-.d i:nth-child(3) {
-  animation-delay: 320ms;
-}
-@keyframes p {
-  0%,
-  80%,
-  100% {
-    transform: scale(0.4);
-    opacity: 0.4;
-  }
-  40% {
-    transform: scale(1);
-    opacity: 1;
+@keyframes r {
+  to {
+    transform: rotate(1turn);
   }
 }

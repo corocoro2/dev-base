@@ -56,3 +56,11 @@ describe("変換", () => {
     expect(mayDullInPrint("#b8b0a6")).toBe(false);
   });
 });
+
+describe("ブラウザ用のコントラスト（色ライブラリなし）", () => {
+  it("ライブラリ版と同じ値で、#rgb も読める", async () => {
+    const w = await import("../../src/lib/color/wcag");
+    expect(w.contrast("#777", "#ffffff")).toBeCloseTo(contrast("#777777", "#ffffff"), 10);
+    expect(() => w.luminance("red")).toThrow();
+  });
+});

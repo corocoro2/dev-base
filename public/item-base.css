@@ -1,9 +1,18 @@
 /* すべての見本（Declarative Shadow DOM の中）が読む共通 CSS
    - 画面内にある間だけ data-playing が付き、再生される
-   - ページの html[data-paused] は CSS 変数 --dc-play の継承で影の中まで届く */
+   - ページの html[data-paused] は CSS 変数 --dc-play の継承で影の中まで届く
+   - 1回だけの動きは、再生前（未表示・視差効果を減らす設定）には動きを外して完成形を見せる
+   - ホバー・クリックの見本は、サイトが data-demo を付け外しして自動で実演する */
 :host {
-  display: block;
+  display: grid;
+  place-items: center;
+  min-height: 132px;
+  padding: 16px;
+  box-sizing: border-box;
   contain: content;
+  color: var(--dc-ink, #22252b);
+  font-size: 14px;
+  line-height: 1.5;
   --dc-state: paused;
 }
 :host([data-playing]) {
@@ -13,4 +22,15 @@
 *::before,
 *::after {
   animation-play-state: var(--dc-state) !important;
+}
+:host(:not([data-loop]):not([data-playing])) *,
+:host(:not([data-loop]):not([data-playing])) *::before,
+:host(:not([data-loop]):not([data-playing])) *::after {
+  animation: none !important;
+}
+p {
+  margin: 0;
+}
+button {
+  font: inherit;
 }

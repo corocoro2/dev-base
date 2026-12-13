@@ -3,6 +3,7 @@
   "group": "motion",
   "no": 2,
   "name": "クリック",
+  "reading": "くりっく",
   "definition": "押したときの反応",
   "media": ["web"],
   "renderMode": "motion",

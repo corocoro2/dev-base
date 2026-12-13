@@ -3,6 +3,7 @@
   "group": "color",
   "no": 1,
   "name": "カラー",
+  "reading": "からー",
   "definition": "単色の見本。HEX・RGB・OKLCH とコントラスト比",
   "media": ["web", "print"],
   "renderMode": "swatch",

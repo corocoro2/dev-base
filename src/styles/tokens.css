@@ -15,6 +15,22 @@
   --site-motion-fast: 160ms;
   --site-motion-base: 280ms;
   --site-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* 見本（影の中）が読む色。見本のコードは var(--dc-*, 既定値) で書き、単体でも動くようにする */
+  --dc-main: light-dark(#1f3a5f, #a9c3e6);
+  --dc-on-main: light-dark(#ffffff, #10203a);
+  --dc-deep: light-dark(#0f2138, #5d7ba3);
+  --dc-sub: light-dark(#8c6f5a, #c9a88f);
+  --dc-soft: light-dark(#d8cfc3, #4a4b52);
+  --dc-surface: light-dark(#ffffff, #2a2b30);
+  --dc-ink: light-dark(#22252b, #ece7e0);
+  --dc-error: light-dark(#b3261e, #f2b8b5);
+  --dc-on-error: light-dark(#ffffff, #601410);
+  --dc-hl: light-dark(#f5d77a, #7a6420);
+  --dc-mute: light-dark(#5b5750, #b5aea4);
+  --dc-line: light-dark(#b9b0a4, #5f5d63);
+  --dc-ok: light-dark(#1e6b3a, #8fd3a5);
+  --dc-warn: light-dark(#8a5300, #f0c27a);
 }
 :root[data-theme="light"] {
   color-scheme: light;

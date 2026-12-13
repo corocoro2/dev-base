@@ -1,0 +1,36 @@
+nav {
+  color: var(--dc-ink, #22252b);
+  font-size: 14px;
+}
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+a,
+button {
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+nav {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(260px, 100%);
+}
+.btn {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--dc-main, #1f3a5f);
+  border-radius: 10px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-main, #1f3a5f);
+  font-weight: 700;
+  cursor: pointer;
+}
+.c {
+  font-size: 12px;
+  color: var(--dc-mute, #5b5750);
+}

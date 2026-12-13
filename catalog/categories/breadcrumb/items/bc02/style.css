@@ -1,0 +1,32 @@
+ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+a {
+  color: var(--dc-main, #1f3a5f);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+[aria-current] {
+  color: var(--dc-ink, #22252b);
+}
+li + li::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border: solid var(--dc-mute, #5b5750);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+a {
+  text-decoration: none;
+  font-weight: 700;
+}

@@ -3,6 +3,7 @@
   "group": "type",
   "no": 2,
   "name": "文字サイズと行間",
+  "reading": "もじさいずとぎょうかん",
   "definition": "文字の大きさと行送りの段階",
   "media": ["web", "print"],
   "renderMode": "token-sample",

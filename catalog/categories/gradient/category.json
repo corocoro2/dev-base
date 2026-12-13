@@ -3,6 +3,7 @@
   "group": "color",
   "no": 2,
   "name": "グラデーション",
+  "reading": "ぐらでーしょん",
   "definition": "2色以上が連続して変化する塗り",
   "media": ["web", "print"],
   "renderMode": "swatch",

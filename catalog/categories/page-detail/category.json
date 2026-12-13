@@ -3,6 +3,7 @@
   "group": "page",
   "no": 4,
   "name": "詳細",
+  "reading": "しょうさい",
   "definition": "1件の情報を見るページ",
   "media": ["web"],
   "renderMode": "sheet",

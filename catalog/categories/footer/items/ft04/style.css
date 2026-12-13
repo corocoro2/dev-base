@@ -1,0 +1,29 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.f {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px 16px;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  text-align: center;
+}
+.t {
+  font-weight: 700;
+}
+.btn {
+  min-height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}

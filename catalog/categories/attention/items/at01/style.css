@@ -1,0 +1,22 @@
+.in {
+  width: min(170px, 100%);
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 2px solid var(--dc-error, #b3261e);
+  border-radius: 8px;
+  background: var(--dc-surface, #ffffff);
+}
+
+.in {
+  animation: s 400ms ease-in-out both;
+}
+@keyframes s {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}

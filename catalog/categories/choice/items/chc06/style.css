@@ -1,0 +1,30 @@
+.f {
+  display: grid;
+  gap: 8px;
+  width: min(240px, 100%);
+  color: var(--dc-ink, #22252b);
+}
+label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 13px;
+}
+output {
+  color: var(--dc-main, #1f3a5f);
+}
+input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--dc-main, #1f3a5f);
+}
+input:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 4px;
+}
+.s {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--dc-mute, #5b5750);
+}

@@ -1,31 +1,62 @@
 ---
 // 数値の見本：分類ごとに見せ方を持つ。見せ方が無い分類は値の一覧だけ出す
+import { shadowValue, tokenSpecs } from "../../lib/tokens";
+
 interface Props {
   categoryId: string;
   params: Record<string, unknown>;
 }
 const { categoryId, params } = Astro.props;
 const num = (k: string) => Number(params[k]);
+const spec = tokenSpecs[categoryId];
+const values: [string, string][] = spec
+  ? spec.values(params)
+  : Object.entries(params).map(([k, v]) => [k, String(v)]);
 ---
 {
-  categoryId === "radius" ? (
-    <>
-      <div class="stage">
-        <div class="box" style={`border-radius:${num("web")}px`} />
-      </div>
-      <dl class="vals">
-        <div><dt>Web</dt><dd class="mono" data-copy>{`${num("web")}px`}</dd></div>
-        <div><dt>紙</dt><dd class="mono">{`${num("print")}mm`}</dd></div>
-      </dl>
-    </>
-  ) : (
-    <dl class="vals">
-      {Object.entries(params).map(([k, v]) => (
-        <div><dt>{k}</dt><dd class="mono">{String(v)}</dd></div>
-      ))}
-    </dl>
+  categoryId === "radius" && (
+    <div class="stage" aria-hidden="true">
+      <div class="box" style={`border-radius:${num("web")}px`} />
+    </div>
   )
 }
+{
+  categoryId === "spacing" && (
+    <div class="stage" aria-hidden="true">
+      <div class="gap" style={`gap:${num("web")}px`}>
+        <span /><span /><span />
+      </div>
+    </div>
+  )
+}
+{
+  categoryId === "border" && (
+    <div class="stage" aria-hidden="true">
+      <div class="box line" style={`border:${num("web")}px ${String(params.style)} currentColor`} />
+    </div>
+  )
+}
+{
+  categoryId === "shadow" && (
+    <div class="stage" aria-hidden="true">
+      <div class="box lift" style={`box-shadow:${shadowValue(params)}`} />
+    </div>
+  )
+}
+{
+  categoryId === "type-scale" && (
+    <div class="stage type" aria-hidden="true">
+      <p style={`font-size:${num("web")}px;line-height:${num("lineHeight")}`}>
+        永 Aa あ<br />行送り
+      </p>
+    </div>
+  )
+}
+<dl class="vals">
+  {values.map(([k, v]) => (
+    <div><dt>{k}</dt><dd class="mono">{v}</dd></div>
+  ))}
+</dl>
 <style>
   .stage {
     aspect-ratio: 16 / 9;
@@ -33,11 +64,42 @@ const num = (k: string) => Number(params[k]);
     place-items: center;
     background: var(--site-bg);
     border-radius: 8px;
+    overflow: hidden;
   }
   .box {
     width: 45%;
     aspect-ratio: 3 / 2;
     background: var(--site-surface);
     border: 2px solid var(--site-accent);
+  }
+  .box.line {
+    color: var(--site-ink);
+  }
+  .box.lift {
+    border: 0;
+    border-radius: 8px;
+  }
+  .gap {
+    display: flex;
+  }
+  .gap span {
+    width: 28px;
+    height: 44px;
+    border-radius: 4px;
+    background: var(--site-accent);
+  }
+  .type {
+    place-items: center start;
+    padding: 0 12px;
+  }
+  .type p {
+    margin: 0;
+    color: var(--site-ink);
+    white-space: nowrap;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(1lh - 1px),
+      color-mix(in srgb, var(--site-accent) 30%, transparent) calc(1lh - 1px) 1lh
+    );
   }
 </style>

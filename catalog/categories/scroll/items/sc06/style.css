@@ -1,0 +1,35 @@
+.sc {
+  position: relative;
+  width: min(240px, 100%);
+  height: 132px;
+  overflow-y: auto;
+  border-radius: 10px;
+  background: var(--dc-surface, #ffffff);
+  outline: 1px solid var(--dc-soft, #d8cfc3);
+}
+.it {
+  margin: 10px 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--dc-soft, #d8cfc3);
+}
+.sp {
+  height: 60px;
+}
+.ph {
+  height: 96px;
+  margin: 0 12px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--dc-main, #1f3a5f), var(--dc-sub, #8c6f5a));
+  animation: sc06 linear both;
+  animation-timeline: view();
+  animation-range: entry 10% cover 50%;
+}
+@keyframes sc06 {
+  from {
+    clip-path: inset(40% 30% round 8px);
+  }
+  to {
+    clip-path: inset(0 0 round 8px);
+  }
+}

@@ -1,0 +1,27 @@
+svg {
+  width: 44px;
+  height: 44px;
+  rotate: -90deg;
+}
+circle {
+  fill: none;
+  stroke-width: 4;
+}
+.bg {
+  stroke: var(--dc-soft, #d8cfc3);
+}
+.fg {
+  stroke: var(--dc-main, #1f3a5f);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  animation: p 2000ms ease-in-out infinite;
+}
+@keyframes p {
+  from {
+    stroke-dashoffset: 100;
+  }
+  75%,
+  to {
+    stroke-dashoffset: 0;
+  }
+}

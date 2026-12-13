@@ -1,0 +1,279 @@
+---
+// 書き出し（要件 §8）：お気に入りとプレビューの割り当てから、定義書・tokens.css などを作る。
+// 組み立ては src/scripts/export.ts（すべてこの端末のブラウザの中で作る。外へは送らない）
+import ItemIndex from "../../components/ItemIndex.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { catalog, itemNumber, itemsOf } from "../../lib/catalog";
+import { TOKEN_CATEGORIES } from "../../lib/export/tokenvars";
+import { TEMPLATES } from "../../lib/preview";
+import { url } from "../../lib/url";
+
+const c = catalog();
+const partCats = TEMPLATES.flatMap((t) =>
+  t.slots.filter((s) => s.kind === "item").flatMap((s) => s.categories),
+);
+const cats = new Set(["color", "font", ...TOKEN_CATEGORIES, ...partCats]);
+const items: Record<string, unknown> = {};
+const firstOf: Record<string, string> = {};
+const catNames: Record<string, string> = {};
+for (const cat of c.categories) {
+  catNames[cat.id] = cat.name;
+  if (!cats.has(cat.id)) continue;
+  const list = itemsOf(c, cat.id);
+  if (list[0]) firstOf[cat.id] = list[0].id;
+  const isPart = partCats.includes(cat.id);
+  const isToken = (TOKEN_CATEGORIES as readonly string[]).includes(cat.id);
+  for (const it of list) {
+    const p = it.params;
+    items[it.id] = {
+      no: itemNumber(c, it),
+      category: cat.id,
+      ...(typeof p.hex === "string" ? { hex: p.hex } : {}),
+      ...(typeof p.family === "string" ? { family: p.family } : {}),
+      ...(typeof it.attrs.typeface === "string" ? { typeface: it.attrs.typeface } : {}),
+      ...(Array.isArray(p.weights) ? { weights: p.weights } : {}),
+      ...(it.font ? { font: it.font } : {}),
+      ...(isToken ? { params: p } : {}),
+      ...(isPart ? { css: it.css, html: it.html } : {}),
+    };
+  }
+}
+const data = { items, firstOf, catNames, templates: TEMPLATES };
+// script 要素の中に置くので、< を逃がして閉じタグにならないようにする
+const json = JSON.stringify(data).replace(/</g, "\\u003c");
+---
+<BaseLayout title="書き出し" description="お気に入りとプレビューの割り当てから、定義書と tokens.css などを書き出す">
+  <h1>書き出し</h1>
+  <p class="lead">
+    お気に入りと、<a href={url("preview/")}>プレビュー</a>で選んだ割り当てから作ります。すべてこのブラウザの中で作り、どこにも送りません。
+  </p>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="媒体">
+      <button type="button" class="btn" data-ex-media="web" aria-pressed="true">Web</button>
+      <button type="button" class="btn" data-ex-media="print" aria-pressed="false">紙</button>
+    </div>
+    <p class="sum" data-ex-summary></p>
+  </div>
+
+  <section class="out-doc" aria-labelledby="ex-doc-h">
+    <div class="head">
+      <h2 id="ex-doc-h">定義書</h2>
+      <div class="acts">
+        <button type="button" class="btn" data-ex-print>印刷・PDF</button>
+        <button type="button" class="btn" data-ex-download="doc">Markdown を保存</button>
+        <button type="button" class="btn" data-ex-copy="doc">
+          <span class="idle">Markdown をコピー</span><span class="ok" aria-hidden="true">コピーしました</span>
+        </button>
+      </div>
+    </div>
+    <article class="doc" data-ex-doc></article>
+  </section>
+
+  <div class="files">
+    {
+      [
+        { key: "css", title: "tokens.css", note: "色・書体・数値の CSS 変数。カタログの見本が読む --dc-* との対応も入っています。" },
+        { key: "json", title: "tokens.json", note: "W3C Design Tokens（2025.10）の形。紙の値は print の中に mm / pt で入ります。" },
+        { key: "ai", title: "AI 向けの指示文", note: "AI に貼り付けて使う文面です（このサイトは AI に送りません）。避ける色の組み合わせも入ります。" },
+        { key: "csv", title: "ツール用の値一覧（CSV）", note: "Illustrator・InDesign・Canva で手入力する値の表です。", print: true },
+      ].map((f) => (
+        <section class="file" data-ex-file={f.key} data-print-only={f.print ? "" : undefined} aria-labelledby={`ex-${f.key}-h`}>
+          <div class="head">
+            <h2 id={`ex-${f.key}-h`}>{f.title}</h2>
+            <div class="acts">
+              <button type="button" class="btn" data-ex-download={f.key}>保存</button>
+              <button type="button" class="btn" data-ex-copy={f.key}>
+                <span class="idle">コピー</span><span class="ok" aria-hidden="true">コピーしました</span>
+              </button>
+            </div>
+          </div>
+          <p class="note">{f.note}</p>
+          <pre tabindex="0" role="region" aria-label={`${f.title}の中身`}><code data-ex-code={f.key}></code></pre>
+        </section>
+      ))
+    }
+  </div>
+
+  <script type="application/json" id="export-data" set:html={json} />
+  <ItemIndex />
+</BaseLayout>
+
+<script>
+  import { setupExport } from "../../scripts/export";
+  setupExport();
+</script>
+
+<style>
+  h1 {
+    margin: 0 0 6px;
+    font-size: clamp(26px, 4vw, 36px);
+  }
+  .lead {
+    margin: 0 0 16px;
+    color: var(--site-mute);
+    max-width: 48em;
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .seg {
+    display: inline-flex;
+    gap: 4px;
+  }
+  .sum {
+    margin: 0;
+    color: var(--site-mute);
+    font-size: 14px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .head h2 {
+    margin: 0;
+    font-size: 18px;
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .out-doc {
+    margin-bottom: 28px;
+  }
+  .files {
+    display: grid;
+    gap: 24px;
+  }
+  .note {
+    margin: 0 0 8px;
+    color: var(--site-mute);
+    font-size: 13px;
+  }
+  pre {
+    max-height: 360px;
+    margin: 0;
+    padding: 12px 14px;
+    overflow: auto;
+    border: 1px solid var(--site-line);
+    border-radius: 10px;
+    background: var(--site-surface);
+    font: 12px/1.6 var(--site-mono);
+    white-space: pre;
+  }
+  :global(html:not([data-ex-shown="print"])) [data-print-only] {
+    display: none;
+  }
+</style>
+
+<style is:global>
+  /* 定義書（スクリプトが組み立てる） */
+  .doc {
+    padding: clamp(16px, 4vw, 40px);
+    border: 1px solid var(--site-line);
+    border-radius: 12px;
+    background: var(--site-surface);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .doc h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+  }
+  .doc .meta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 12px;
+    margin: 0 0 20px;
+    font-size: 13px;
+  }
+  .doc .meta dt {
+    color: var(--site-mute);
+  }
+  .doc .meta dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .doc h2 {
+    margin: 24px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--site-line);
+    font-size: 17px;
+  }
+  .doc p,
+  .doc ul {
+    margin: 0 0 10px;
+  }
+  .doc .tw {
+    overflow-x: auto;
+    margin: 0 0 12px;
+  }
+  .doc table {
+    border-collapse: collapse;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .doc th,
+  .doc td {
+    padding: 5px 10px;
+    border: 1px solid var(--site-line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .doc th {
+    background: color-mix(in oklab, var(--site-line) 30%, transparent);
+    font-weight: 700;
+  }
+  .doc td a {
+    overflow-wrap: anywhere;
+  }
+  .doc .sw {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 6px;
+    border: 1px solid var(--site-line);
+    border-radius: 3px;
+    vertical-align: -2px;
+  }
+  .doc .v-no {
+    color: light-dark(#b3261e, #f2b8b5);
+    font-weight: 700;
+  }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 14mm;
+    }
+    body * {
+      visibility: hidden;
+    }
+    .doc,
+    .doc * {
+      visibility: visible;
+    }
+    .doc {
+      position: absolute;
+      inset: 0 0 auto;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: #000;
+    }
+    .doc table {
+      white-space: normal;
+    }
+    .doc .tw {
+      overflow: visible;
+    }
+  }
+</style>

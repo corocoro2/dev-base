@@ -3,6 +3,7 @@
   "group": "status",
   "no": 5,
   "name": "空の画面",
+  "reading": "からのがめん",
   "definition": "表示する内容が無いときの画面",
   "media": ["web"],
   "renderMode": "snippet",

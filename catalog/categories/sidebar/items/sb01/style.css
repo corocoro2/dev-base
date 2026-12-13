@@ -1,0 +1,32 @@
+.s {
+  width: min(200px, 100%);
+  padding: 12px 8px;
+  border-radius: 10px;
+  background: var(--dc-surface, #ffffff);
+}
+p {
+  margin: 10px 8px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--dc-mute, #5b5750);
+  letter-spacing: 0.06em;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 6px;
+  color: var(--dc-ink, #22252b);
+  text-decoration: none;
+  font-size: 14px;
+}
+a[aria-current] {
+  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 12%, var(--dc-surface, #ffffff));
+  color: var(--dc-main, #1f3a5f);
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--dc-main, #1f3a5f);
+}

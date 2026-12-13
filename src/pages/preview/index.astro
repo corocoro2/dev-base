@@ -1,0 +1,432 @@
+---
+// プレビュー（要件 §7）：お気に入りをひな形の枠に当てはめて見る。組み立ては src/scripts/preview.ts
+import ItemIndex from "../../components/ItemIndex.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { catalog, categoryPath, itemNumber, itemsOf } from "../../lib/catalog";
+import { TEMPLATES } from "../../lib/preview";
+import { url } from "../../lib/url";
+
+const c = catalog();
+const cats = [...new Set(TEMPLATES.flatMap((t) => t.slots.flatMap((s) => s.categories)))];
+const items: Record<string, unknown> = {};
+const firstOf: Record<string, string> = {};
+const catHref: Record<string, string> = {};
+for (const id of cats) {
+  const cat = c.categories.find((x) => x.id === id);
+  if (!cat) continue;
+  catHref[id] = url(categoryPath(cat));
+  const list = itemsOf(c, id);
+  if (list[0]) firstOf[id] = list[0].id;
+  for (const it of list)
+    items[it.id] = {
+      no: itemNumber(c, it),
+      category: id,
+      css: it.css,
+      html: it.html,
+      hex: typeof it.params.hex === "string" ? it.params.hex : undefined,
+      family: typeof it.params.family === "string" ? it.params.family : undefined,
+      pkg: typeof it.params.package === "string" ? it.params.package : undefined,
+      typeface: typeof it.attrs.typeface === "string" ? it.attrs.typeface : undefined,
+    };
+}
+const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
+---
+<BaseLayout title="プレビュー" description="お気に入りの見本を組み合わせて見る">
+  <h1>プレビュー</h1>
+  <p class="lead">
+    お気に入りの見本をひな形に当てはめます。枠ごとに ‹ › でお気に入りの中から差し替えられます。お気に入りが無い枠は、その分類の最初の見本（既定）で表示します。
+  </p>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="媒体">
+      <button type="button" class="btn" data-pv-media="web" aria-pressed="true">Web</button>
+      <button type="button" class="btn" data-pv-media="print" aria-pressed="false">紙</button>
+    </div>
+    <p class="tpl" data-pv-template-name></p>
+  </div>
+
+  <div class="pv-layout">
+    <figure class="stage" aria-labelledby="pv-cap">
+      <figcaption id="pv-cap" class="sr">選んだ見本を組み合わせたプレビュー</figcaption>
+      <div class="frame" data-pv-stage inert></div>
+    </figure>
+
+    <aside class="panel" aria-label="枠の差し替え">
+      <div class="paper-only" data-pv-paper-tools hidden>
+        <fieldset>
+          <legend>紙の表示</legend>
+          <label><input type="checkbox" data-pv-overlay="trim" checked /> 仕上がり線</label>
+          <label><input type="checkbox" data-pv-overlay="bleed" /> 塗り足し 3mm</label>
+          <label><input type="checkbox" data-pv-overlay="safe" checked /> 安全域 5mm</label>
+        </fieldset>
+        <button type="button" class="btn" data-pv-print>実寸で印刷</button>
+        <p class="note">校正用です。入稿用ではありません（ブラウザの PDF は RGB）。Chrome・Edge で「余白なし」「背景のグラフィック」を選んでください。</p>
+      </div>
+      <ol class="slots" data-pv-slots></ol>
+      <p class="next"><a class="btn" href={url("export/")}>この内容で書き出す →</a></p>
+      <div class="share">
+        <button type="button" class="btn" data-share-copy={url("favorites/")}>
+          <span class="idle">共有用のURLをコピー</span><span class="ok" aria-hidden="true">コピーしました</span>
+        </button>
+        <p class="note">お気に入りと、この割り当てを URL にします（見本の番号だけ）。</p>
+        <div class="out" data-share-out hidden>
+          <label for="share-url">共有用のURL</label>
+          <input id="share-url" type="text" readonly data-share-url />
+        </div>
+      </div>
+      <section aria-labelledby="pv-check-h">
+        <h2 id="pv-check-h">色の組み合わせ</h2>
+        <ul class="checks" data-pv-checks></ul>
+      </section>
+    </aside>
+  </div>
+
+  <script type="application/json" id="preview-data" set:html={JSON.stringify(data)} />
+  <ItemIndex />
+</BaseLayout>
+
+<script>
+  import { setupPreview } from "../../scripts/preview";
+  setupPreview();
+</script>
+
+<style>
+  h1 {
+    margin: 0 0 6px;
+    font-size: clamp(26px, 4vw, 36px);
+  }
+  .lead {
+    margin: 0 0 16px;
+    color: var(--site-mute);
+    max-width: 48em;
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .seg {
+    display: inline-flex;
+    gap: 4px;
+  }
+  .tpl {
+    margin: 0;
+    font-weight: 700;
+  }
+  .pv-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .pv-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .stage {
+    margin: 0;
+    position: sticky;
+    top: calc(var(--site-bar) + 12px);
+  }
+  @media (max-width: 960px) {
+    .stage {
+      position: static;
+    }
+  }
+  .panel {
+    display: grid;
+    gap: 14px;
+  }
+  .slots {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .panel h2 {
+    margin: 0 0 6px;
+    font-size: 14px;
+  }
+  .checks {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+  }
+  fieldset {
+    display: grid;
+    gap: 6px;
+    margin: 0 0 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+  }
+  legend {
+    padding: 0 4px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  fieldset label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+  }
+  .next {
+    margin: 0;
+  }
+  .share {
+    display: grid;
+    gap: 4px;
+  }
+  .share .note {
+    margin: 0;
+  }
+  .out {
+    display: grid;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .out[hidden] {
+    display: none;
+  }
+  .out input {
+    min-height: 36px;
+    padding: 0 8px;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: var(--site-surface);
+    color: inherit;
+    font: 12px/1.4 var(--site-mono);
+  }
+  .note {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: var(--site-mute);
+  }
+</style>
+
+<style is:global>
+  /* 組み立てたプレビュー（スクリプトが作る要素なので全体に効かせる） */
+  [data-pv-stage] {
+    container-type: inline-size;
+  }
+  [data-pv-stage] .pv-slot {
+    display: block;
+    min-height: 0;
+    padding: 8px 0;
+  }
+  [data-pv-stage] .pv-slot.wide {
+    padding: 8px 0 0;
+  }
+  [data-pv-stage] .pv-slot.start {
+    place-items: start;
+  }
+  .pv-web {
+    display: grid;
+    gap: 18px;
+    padding: 0 0 18px;
+    border: 1px solid var(--site-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--dc-surface);
+    color: var(--dc-ink);
+    font-family: var(--pv-body);
+  }
+  .pv-web > :not(.wide) {
+    margin-inline: 5cqi;
+  }
+  .pv-hero {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    padding: 6cqi 5cqi;
+    margin-inline: 0 !important;
+    background: color-mix(in oklab, var(--dc-main) 8%, var(--dc-surface));
+  }
+  .pv-h1 {
+    margin: 0;
+    font-family: var(--pv-head);
+    font-size: clamp(24px, 5cqi, 44px);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--dc-ink);
+  }
+  .pv-hero p {
+    margin: 0;
+  }
+  .pv-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .pv-body {
+    margin: 0;
+    line-height: 1.8;
+  }
+  .pv-chip {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 6px;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+    vertical-align: -2px;
+  }
+  /* 紙：枠の幅 = 210mm。1mm = 100/210 cqi */
+  .pv-paper {
+    position: relative;
+    max-width: 560px;
+    margin-inline: auto;
+    padding: calc(3 * 100cqi / 216);
+    container-type: inline-size;
+  }
+  .pv-paper[data-bleed="true"] {
+    background: repeating-linear-gradient(45deg, rgb(179 38 30 / 0.18) 0 4px, transparent 4px 8px);
+  }
+  .pv-sheet {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 2.6cqi;
+    aspect-ratio: 210 / 297;
+    overflow: hidden;
+    padding: 0 0 4cqi;
+    background: var(--dc-surface);
+    color: var(--dc-ink);
+    font-family: var(--pv-body);
+    font-size: 2.2cqi;
+    box-shadow: 0 1px 6px rgb(0 0 0 / 0.18);
+    color-scheme: light;
+  }
+  .pv-paper[data-trim="true"] .pv-sheet {
+    outline: 1px solid #000;
+  }
+  .pv-sheet > :not(.wide):not(.pv-band):not(.pv-safe) {
+    margin-inline: 7cqi;
+  }
+  .pv-band {
+    display: grid;
+    gap: 1cqi;
+    padding: 7cqi 7cqi 5cqi;
+    background: var(--dc-main);
+    color: var(--dc-on-main);
+  }
+  .pv-band p {
+    margin: 0;
+  }
+  .pv-band .pv-h1 {
+    color: inherit;
+    font-size: 7cqi;
+  }
+  .pv-ey {
+    font: 700 1.8cqi/1 ui-monospace, monospace;
+    letter-spacing: 0.2em;
+  }
+  .pv-safe {
+    position: absolute;
+    inset: calc(5 * 100cqi / 210 * 1.0);
+    z-index: 2;
+    border: 1px dashed var(--dc-main);
+    pointer-events: none;
+    display: none;
+  }
+  .pv-paper[data-safe="true"] .pv-safe {
+    display: block;
+  }
+  .pv-row {
+    display: grid;
+    gap: 4px;
+    padding: 8px 10px;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: var(--site-surface);
+  }
+  .pv-lb {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--site-mute);
+  }
+  .pv-pick {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: 6px;
+  }
+  .pv-now {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    font-size: 13px;
+  }
+  .pv-now small {
+    grid-column: 1 / -1;
+    color: var(--site-mute);
+    font-size: 11px;
+  }
+  .pv-arrow {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: var(--site-surface);
+    color: var(--site-ink);
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .pv-arrow:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .pv-add {
+    font-size: 12px;
+  }
+  [data-pv-checks] li {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--site-line);
+  }
+  [data-pv-checks] .ng b {
+    color: light-dark(#b3261e, #f2b8b5);
+  }
+  /* 実寸で印刷：紙面だけを A4 で刷る */
+  @media print {
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    body * {
+      visibility: hidden;
+    }
+    .pv-sheet,
+    .pv-sheet * {
+      visibility: visible;
+    }
+    .pv-paper {
+      position: fixed;
+      inset: 0;
+      max-width: none;
+      width: 210mm;
+      padding: 0;
+      background: none !important;
+    }
+    .pv-sheet {
+      width: 210mm;
+      height: 297mm;
+      box-shadow: none;
+      outline: 0 !important;
+      print-color-adjust: exact;
+    }
+    .pv-safe {
+      display: none !important;
+    }
+  }
+</style>

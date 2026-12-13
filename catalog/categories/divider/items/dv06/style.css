@@ -1,0 +1,5 @@
+.d {
+  width: min(260px, 100%);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--dc-main, #1f3a5f), transparent);
+}

@@ -1,0 +1,49 @@
+details {
+  width: min(190px, 100%);
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--dc-surface, #ffffff);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform 250ms;
+}
+details[open] summary::before {
+  transform: rotate(45deg);
+}
+summary:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.b {
+  padding: 0 12px 12px;
+  font-size: 13px;
+}
+details[open] .b {
+  animation: o 250ms ease-out;
+}
+@keyframes o {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}

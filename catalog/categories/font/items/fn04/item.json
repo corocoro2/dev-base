@@ -1,0 +1,30 @@
+{
+  "id": "fn04",
+  "no": 4,
+  "params": {
+    "family": "Zen Maru Gothic",
+    "package": "zen-maru-gothic",
+    "weights": [400, 700],
+    "familyWeights": 5
+  },
+  "attrs": {
+    "typeface": "丸ゴシック"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2021 The Zen Maru Gothic Authors (https://github.com/googlefonts/zen-marugothic)",
+    "version": "v20（@fontsource/zen-maru-gothic 5.3.2）",
+    "verifiedAt": "2026-12-13",
+    "desktopDownload": "https://fonts.google.com/specimen/Zen+Maru+Gothic",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}

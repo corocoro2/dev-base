@@ -1,0 +1,39 @@
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 10px 22px;
+  border: 2px solid var(--dc-main, #1f3a5f);
+  border-radius: 8px;
+  background: none;
+  color: var(--dc-main, #1f3a5f);
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 300ms;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 3px;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: var(--dc-main, #1f3a5f);
+}
+.btn:hover,
+.btn:focus-visible,
+:host([data-demo]) .btn {
+  color: var(--dc-on-main, #ffffff);
+}
+
+.btn::before {
+  inset: 0 -30%;
+  transform: translateX(-110%) skewX(-20deg);
+  transition: transform 350ms ease-out;
+}
+.btn:hover::before,
+.btn:focus-visible::before,
+:host([data-demo]) .btn::before {
+  transform: skewX(-20deg);
+}

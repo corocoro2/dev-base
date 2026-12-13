@@ -3,6 +3,7 @@
   "group": "nav",
   "no": 8,
   "name": "進行ステップ",
+  "reading": "しんこうすてっぷ",
   "definition": "手順の現在位置",
   "media": ["web"],
   "renderMode": "snippet",

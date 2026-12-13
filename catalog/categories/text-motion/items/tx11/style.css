@@ -1,0 +1,32 @@
+.n {
+  display: inline-flex;
+  height: 1em;
+  overflow: hidden;
+  font:
+    700 34px / 1 ui-monospace,
+    monospace;
+  color: var(--dc-main, #1f3a5f);
+}
+.n > span {
+  display: grid;
+  transform: translateY(calc(var(--d) * -1em));
+  animation: r 800ms cubic-bezier(0.2, 0, 0, 1) both;
+  animation-delay: calc(var(--k) * 80ms);
+}
+.n i {
+  height: 1em;
+  font-style: normal;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes r {
+  from {
+    transform: none;
+  }
+}

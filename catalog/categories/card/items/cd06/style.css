@@ -1,0 +1,24 @@
+.c {
+  position: relative;
+  display: grid;
+  align-content: end;
+  width: min(240px, 100%);
+  aspect-ratio: 4 / 5;
+  padding: 16px;
+  border-radius: 14px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    linear-gradient(to top, rgb(0 0 0 / 0.65), rgb(0 0 0 / 0) 60%),
+    linear-gradient(150deg, var(--dc-main, #1f3a5f), var(--dc-sub, #8c6f5a));
+}
+.k {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  opacity: 0.9;
+}
+.t {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}

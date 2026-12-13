@@ -1,0 +1,22 @@
+.tw {
+  width: 8ch;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid var(--dc-main, #1f3a5f);
+  font:
+    700 24px / 1.3 ui-monospace,
+    monospace;
+  animation:
+    t 800ms steps(8) both,
+    c 1000ms step-end 3 800ms;
+}
+@keyframes t {
+  from {
+    width: 0;
+  }
+}
+@keyframes c {
+  50% {
+    border-color: transparent;
+  }
+}

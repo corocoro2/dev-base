@@ -10,6 +10,29 @@ describe("カタログ全体", () => {
   });
 });
 
+describe("見本の重複", () => {
+  // 空白と名前（クラス名・keyframes 名）の違いだけの見本は、同じものとみなす
+  const norm = (s: string) =>
+    s
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\s+/g, "")
+      .replace(/\.[a-z][\w-]*/gi, ".x")
+      .replace(/class="[^"]*"/g, 'class=""')
+      .replace(/@keyframes[\w-]+/g, "@keyframes")
+      .replace(/animation(-name)?:[\w-]+/g, "animation:");
+  it("同じ見た目・同じ値の見本が2つない", () => {
+    const seen = new Map<string, string>();
+    const dups: string[] = [];
+    for (const it of c.items) {
+      const key = `${it.category}|${norm(it.html)}|${norm(it.css)}|${JSON.stringify(it.params)}`;
+      const prev = seen.get(key);
+      if (prev) dups.push(`${prev} と ${it.id}`);
+      else seen.set(key, it.id);
+    }
+    expect(dups).toEqual([]);
+  });
+});
+
 // 分類を足すと、この describe.each が自動で増える（契約テスト）
 describe.each(c.categories.map((x) => [x.id, x] as const))("分類 %s", (_, cat) => {
   it("定義文と描画方式がある", () => {
@@ -21,7 +44,8 @@ describe.each(c.categories.map((x) => [x.id, x] as const))("分類 %s", (_, cat)
     "#%i は分類の約束を守る",
     (_, item) => {
       if (cat.renderMode === "motion") {
-        expect(item.css).toMatch(/@keyframes/);
+        // 動きは keyframes か transition で書く
+        expect(item.css).toMatch(/@keyframes|transition/);
         expect(item.html.length).toBeGreaterThan(0);
       }
     },
@@ -38,6 +62,7 @@ describe("壊れたデータは止まる", () => {
         group: "color",
         no: 1,
         name: "ローディング",
+        reading: "ろーでぃんぐ",
         definition: "待ち時間",
         media: ["web"],
         renderMode: "motion",
@@ -93,6 +118,28 @@ describe("壊れたデータは止まる", () => {
     };
     expect(() => buildCatalog({ ...base, categories })).toThrow(/分類の番号 1 が重複/);
   });
+  it("見本の HTML / CSS が許可リストに外れると止まる", () => {
+    const categories = {
+      "x/categories/color/category.json": {
+        ...base.categories["x/categories/loading/category.json"],
+        id: "color",
+        renderMode: "swatch",
+      },
+    };
+    const items = {
+      "x/categories/color/items/a/item.json": { ...item, params: { hex: "#ff0000" } },
+    };
+    const dir = "x/categories/color/items/a/";
+    expect(() =>
+      buildCatalog({
+        ...base,
+        categories,
+        items,
+        markups: { [`${dir}markup.html`]: '<img src="x" onerror="alert(1)">' },
+        styles: { [`${dir}style.css`]: "@import url(https://example.com/x.css);" },
+      }),
+    ).toThrow(/html-element[\s\S]*html-event[\s\S]*css-atrule/);
+  });
   it("描画方式の params の形が違うと止まる", () => {
     const categories = {
       "x/categories/color/category.json": {
@@ -105,5 +152,40 @@ describe("壊れたデータは止まる", () => {
       "x/categories/color/items/a/item.json": { ...item, params: { hex: "red" } },
     };
     expect(() => buildCatalog({ ...base, categories, items })).toThrow(/params/);
+  });
+  it("書体はライセンスの項目と書体分類（決められた語）がないと止まる", () => {
+    const categories = {
+      "x/categories/font/category.json": {
+        ...base.categories["x/categories/loading/category.json"],
+        id: "font",
+        renderMode: "type-specimen",
+        attributes: [{ key: "typeface", type: "enum", vocab: "typeface", source: "manual" }],
+      },
+    };
+    const vocab = { ...base.vocab, typeface: ["明朝"] };
+    const params = { family: "X", package: "x", weights: [400], familyWeights: 1 };
+    const font = {
+      license: "SIL Open Font License 1.1",
+      source: "https://example.com/",
+      copyright: "c",
+      version: "1",
+      verifiedAt: "2026-12-13",
+      desktopDownload: "https://example.com/",
+      web: "yes",
+      print: "yes",
+      pdfEmbed: "yes",
+      logo: "yes",
+      outline: "yes",
+      goods: "yes",
+      redistribute: "conditional",
+    };
+    const at = (x: object) => ({
+      "x/categories/font/items/a/item.json": { ...item, params, ...x },
+    });
+    const build = (x: object) => buildCatalog({ ...base, vocab, categories, items: at(x) });
+    expect(() => build({ font, attrs: { typeface: "明朝" } })).not.toThrow();
+    expect(() => build({ attrs: { typeface: "明朝" } })).toThrow(/ライセンス/);
+    expect(() => build({ font })).toThrow(/typeface/);
+    expect(() => build({ font, attrs: { typeface: "おしゃれ" } })).toThrow(/決められた語/);
   });
 });

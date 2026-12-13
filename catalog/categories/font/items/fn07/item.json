@@ -1,0 +1,30 @@
+{
+  "id": "fn07",
+  "no": 7,
+  "params": {
+    "family": "Shippori Mincho",
+    "package": "shippori-mincho",
+    "weights": [400, 700],
+    "familyWeights": 5
+  },
+  "attrs": {
+    "typeface": "明朝"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2021 The Shippori Mincho Project Authors (https://github.com/fontdasu/ShipporiMincho)",
+    "version": "v17（@fontsource/shippori-mincho 5.3.1）",
+    "verifiedAt": "2026-12-13",
+    "desktopDownload": "https://fonts.google.com/specimen/Shippori+Mincho",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}

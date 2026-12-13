@@ -1,0 +1,38 @@
+---
+// 見せるモードを始めるボタン
+interface Props {
+  label?: string;
+}
+const { label = "見せる" } = Astro.props;
+---
+<button type="button" class="present" data-present-start>
+  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H2zM6 14h4M8 11v3" /></svg>
+  {label}
+</button>
+<style>
+  .present {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    margin-left: auto;
+    padding: 0 12px;
+    border: 1px solid var(--site-line);
+    border-radius: 999px;
+    background: var(--site-surface);
+    color: var(--site-ink);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .present svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+  }
+  .present:hover {
+    border-color: var(--site-accent);
+  }
+</style>

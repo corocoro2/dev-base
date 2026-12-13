@@ -12,6 +12,11 @@ const declRe =
   /(?:^|[;{\s])(animation|animation-duration|transition|transition-duration)\s*:\s*([^;}]+)/g;
 
 /** animation / transition の長さ（遅延は含めない）の最大値。無ければ undefined */
+/** スクロールに結びつけた動き（animation-timeline: scroll() / view()）か。長さは時間でなくスクロール量で決まる */
+export function isScrollLinked(css: string): boolean {
+  return /animation-timeline\s*:\s*(scroll|view)\(/.test(css);
+}
+
 export function durationMs(css: string): number | undefined {
   let max: number | undefined;
   for (const [, , value = ""] of css.matchAll(declRe)) {
@@ -52,3 +57,42 @@ export function keyframeProperties(css: string): string[] {
 
 /** 無限に繰り返すか */
 export const isInfinite = (css: string): boolean => /\binfinite\b/.test(css);
+
+const timeOrEase =
+  /^(-?\d*\.?\d+m?s|ease|ease-in|ease-out|ease-in-out|linear|step-start|step-end|steps\(.*|cubic-bezier\(.*|allow-discrete|normal)$/;
+
+/** transition で動かすプロパティ名（省略形・個別指定の両方）。all は "all" として返す */
+export function transitionProperties(css: string): string[] {
+  const out: string[] = [];
+  const add = (p: string) => {
+    if (p && !out.includes(p)) out.push(p);
+  };
+  for (const [, prop, value = ""] of css.matchAll(
+    /(?:^|[;{\s])(transition|transition-property)\s*:\s*([^;}]+)/g,
+  )) {
+    // 関数の中のカンマで切らない
+    const parts = value.split(/,(?![^(]*\))/);
+    for (const part of parts) {
+      const first = part.trim().split(/\s+/)[0] ?? "";
+      if (prop === "transition-property") add(first);
+      else if (first && !timeOrEase.test(first)) add(first);
+      else if (
+        first &&
+        prop === "transition" &&
+        part
+          .trim()
+          .split(/\s+/)
+          .every((t) => timeOrEase.test(t))
+      )
+        add("all");
+    }
+  }
+  return out;
+}
+
+/** 動かすプロパティ（keyframes と transition の和）。独自プロパティとベンダー接頭辞つきは除く */
+export function motionProperties(css: string): string[] {
+  return [...new Set([...keyframeProperties(css), ...transitionProperties(css)])].filter(
+    (p) => !p.startsWith("-"),
+  );
+}

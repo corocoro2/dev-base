@@ -1,0 +1,24 @@
+.t {
+  width: min(150px, 100%);
+  box-sizing: border-box;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--dc-soft, #d8cfc3);
+  overflow: hidden;
+}
+.t i {
+  display: block;
+  height: 100%;
+  background: var(--dc-main, #1f3a5f);
+  transform-origin: left;
+  animation: g 2400ms ease-in-out infinite;
+}
+@keyframes g {
+  0% {
+    transform: scaleX(0);
+  }
+  75%,
+  100% {
+    transform: none;
+  }
+}

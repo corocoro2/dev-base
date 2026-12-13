@@ -1,0 +1,123 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.im {
+  background: linear-gradient(135deg, var(--dc-soft, #d8cfc3), var(--dc-line, #b9b0a4));
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+h1 {
+  margin: 0;
+  font-size: 5cqw;
+  line-height: 1.25;
+}
+.pg {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+}
+.tp {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2.6cqw 4cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-weight: 700;
+}
+.bd {
+  display: grid;
+  grid-template-columns: 24cqw 1fr;
+  gap: 4cqw;
+  padding: 4cqw;
+}
+.tb {
+  display: grid;
+  align-content: start;
+  gap: 1cqw;
+  font-size: 2.6cqw;
+}
+.tb span {
+  padding: 1.6cqw 2.4cqw;
+  border-radius: 1.2cqw;
+}
+.tb .on {
+  background: var(--dc-soft, #d8cfc3);
+  font-weight: 700;
+}
+.rw {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqw;
+  padding: 2.4cqw 0;
+  border-top: 1px solid var(--dc-soft, #d8cfc3);
+  font-size: 2.6cqw;
+}
+.rw small {
+  display: block;
+  color: var(--dc-mute, #5b5750);
+  font-size: 2.2cqw;
+}
+.tg {
+  flex: none;
+  width: 8cqw;
+  height: 4.4cqw;
+  border-radius: 999px;
+  background: var(--dc-line, #b9b0a4);
+  position: relative;
+}
+.tg::after {
+  content: "";
+  position: absolute;
+  top: 0.6cqw;
+  left: 0.6cqw;
+  width: 3.2cqw;
+  height: 3.2cqw;
+  border-radius: 50%;
+  background: var(--dc-surface, #ffffff);
+}
+.tg.on {
+  background: var(--dc-main, #1f3a5f);
+}
+.tg.on::after {
+  left: auto;
+  right: 0.6cqw;
+}
+.sv {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2cqw;
+  padding: 2.4cqw 4cqw;
+  border-top: 1px solid var(--dc-soft, #d8cfc3);
+}
+.bt.o {
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  outline: 1px solid var(--dc-line, #b9b0a4);
+}

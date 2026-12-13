@@ -1,0 +1,18 @@
+.h {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: min(280px, 100%);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--dc-ink, #22252b);
+}
+.n {
+  font:
+    700 28px / 1 ui-monospace,
+    monospace;
+  color: var(--dc-sub, #8c6f5a);
+}
+.ja {
+  font-size: 20px;
+  font-weight: 700;
+}

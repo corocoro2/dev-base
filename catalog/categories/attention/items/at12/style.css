@@ -1,0 +1,13 @@
+.f {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--dc-main, #1f3a5f);
+  box-shadow: 0 8px 16px rgb(0 0 0 / 0.15);
+  animation: f 3000ms ease-in-out infinite;
+}
+@keyframes f {
+  50% {
+    transform: translateY(-4px);
+  }
+}

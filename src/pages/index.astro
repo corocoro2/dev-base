@@ -1,24 +1,31 @@
 ---
 import ItemFrame from "../components/ItemFrame.astro";
+import ItemIndex from "../components/ItemIndex.astro";
+import ItemList from "../components/ItemList.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { catalog, categoriesOf, pad2 } from "../lib/catalog";
-import { samples } from "../lib/samples";
+import { catalog, categoriesOf, itemNumber, pad2 } from "../lib/catalog";
+import { dressPresets } from "../lib/dress";
 import { url } from "../lib/url";
 
 const c = catalog();
 const total = c.categories.length;
 const countIn = (groupId: string) =>
   c.items.filter((i) => c.categories.find((x) => x.id === i.category)?.group === groupId).length;
-const chips = [
-  "#8c6f5a",
-  "#d7bca1",
-  "#a7c4b2",
-  "#4a3b2f",
-  "#1f3a5f",
-  "#b8b0a6",
-  "#3d5afe",
-  "#e8b04b",
-];
+// 表紙の見本：実際の見本をつないだ小さな画面。「色を着せてみる」で全部が一斉に変わる
+const pick = (id: string) => {
+  const it = c.items.find((i) => i.id === id);
+  if (!it) throw new Error(`表紙の見本が見つかりません: ${id}`);
+  return { id, css: it.css, html: it.html, label: `見本 ${itemNumber(c, it)}` };
+};
+const show = {
+  head: pick("hd01"),
+  main: pick("cd01"),
+  side: ["bt01", "tg01", "to01"].map(pick),
+};
+const pairs = dressPresets(c).pairs.map((p) => {
+  const it = c.items.find((i) => i.id === p.id);
+  return { ...p, no: it ? itemNumber(c, it) : p.id };
+});
 ---
 <BaseLayout title="dev-base カタログ">
   <section class="cover" aria-labelledby="cover-title">
@@ -27,27 +34,36 @@ const chips = [
       <p class="lead">
         Web と紙もののデザイン要素を、実物で並べています。番号と数値で見分け、コードや値をそのまま持ち帰れます。
       </p>
+      <div class="try" role="group" aria-label="色を着せてみる">
+        <span class="try-lb">色を着せてみる</span>
+        {pairs.map((p) => (
+          <button type="button" class="sw" data-dress={p.id} data-v={p.packed} aria-pressed="false" title={p.no} aria-label={`色の組 ${p.no}`}>
+            <i style={`background:${p.chips[2]}`}></i>
+          </button>
+        ))}
+        <button type="button" class="sw off" data-dress="" aria-pressed="true" aria-label="既定の色">
+          <i></i>
+        </button>
+      </div>
       <p class="count num">
         <b>{pad2(c.groups.length)}</b> 大分類 · <b>{total}</b> 分類
       </p>
     </div>
-    <div class="board" aria-label="見本の例">
-      <div class="cell chips" style="--i:0">
-        {chips.map((hex) => <i style={`background:${hex}`} />)}
+    <div class="show" aria-label="見本をつないだ画面の例">
+      <div class="win" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="cell head" style="--i:0"><ItemFrame {...show.head} /></div>
+      <div class="body">
+        <div class="cell" style="--i:1"><ItemFrame {...show.main} /></div>
+        <div class="stack">
+          {show.side.map((s, i) => <div class="cell" style={`--i:${i + 2}`}><ItemFrame {...s} /></div>)}
+        </div>
       </div>
-      {
-        samples.map((s, i) => (
-          <div class="cell" style={`--i:${i + 1}`}>
-            <ItemFrame id={s.id} css={s.css} html={s.html} loop={s.loop} label={s.label} />
-          </div>
-        ))
-      }
-      <div class="cell type" style="--i:5"><span>永</span><span class="num">Aa</span></div>
-      <div class="cell radius" style="--i:6">
-        {[0, 6, 14, 99].map((r) => <i style={`border-radius:${r}px`} />)}
-      </div>
-      <div class="cell paper" style="--i:7"><i></i><i></i><i></i></div>
     </div>
+  </section>
+
+  <section class="recent" aria-labelledby="recent-title">
+    <h2 id="recent-title" class="sec">最近見た見本</h2>
+    <ItemList kind="recent" empty="" />
   </section>
 
   <section aria-labelledby="groups-title">
@@ -55,7 +71,7 @@ const chips = [
     <ol class="groups">
       {
         c.groups.map((g) => (
-          <li>
+          <li data-cats={categoriesOf(c, g.id).map((x) => x.id).join(" ")}>
             <a class="group" href={url(`${g.id}/`)}>
               <span class="no num">{pad2(g.no)}</span>
               <h3>{g.name}</h3>
@@ -71,6 +87,7 @@ const chips = [
       }
     </ol>
   </section>
+  <ItemIndex />
 </BaseLayout>
 <style>
   .cover {
@@ -101,16 +118,40 @@ const chips = [
     font-size: 22px;
     color: var(--site-accent);
   }
-  .board {
+  .show {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid var(--site-line);
+    border-radius: calc(var(--site-radius) + 6px);
+    background: color-mix(in srgb, var(--site-surface) 55%, var(--site-bg));
+    box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.35);
+  }
+  .win {
+    display: flex;
+    gap: 6px;
+    padding: 2px 4px;
+  }
+  .win i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--site-line);
+  }
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+  }
+  .stack {
+    display: grid;
     gap: 10px;
   }
   .cell {
-    background: var(--site-surface);
-    border: 1px solid var(--site-line);
+    display: grid;
+    background: var(--site-bg);
     border-radius: var(--site-radius);
-    min-height: 96px;
     overflow: hidden;
     animation: cell-in calc(var(--site-motion-base) * 2) var(--site-ease) both;
     animation-delay: calc(var(--i) * 90ms);
@@ -129,62 +170,55 @@ const chips = [
       animation: none;
     }
   }
-  .chips {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .chips i,
-  .radius i,
-  .paper i {
-    display: block;
-  }
-  .type {
+  .try {
     display: flex;
-    gap: 10px;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    font-size: 34px;
+    gap: 6px;
+    margin: 0 0 18px;
+  }
+  .try-lb {
+    margin-right: 4px;
+    font-size: 13px;
     font-weight: 700;
   }
-  .radius {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    justify-content: center;
-    padding: 0 10px;
+  .sw {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 4px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
   }
-  .radius i {
-    flex: 1;
-    height: 30px;
-    border: 1.5px solid var(--site-accent);
-    background: color-mix(in srgb, var(--site-accent) 14%, transparent);
+  .sw i {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
   }
-  .paper {
-    display: flex;
-    gap: 6px;
-    align-items: flex-end;
-    justify-content: center;
-    padding-bottom: 18px;
+  .sw.off i {
+    background: conic-gradient(#1f3a5f 0 50%, #d8cfc3 0 75%, #ffffff 0);
   }
-  .paper i {
-    border: 1.5px solid var(--site-ink);
-    background: var(--site-bg);
+  .sw[aria-pressed="true"] {
+    border-color: var(--site-accent);
+    box-shadow: 0 0 0 1px var(--site-accent);
   }
-  .paper i:nth-child(1) {
-    width: 30px;
-    height: 42px;
-  }
-  .paper i:nth-child(2) {
-    width: 21px;
-    height: 30px;
-  }
-  .paper i:nth-child(3) {
-    width: 30px;
-    height: 18px;
+  .sw:hover i {
+    transform: scale(1.08);
   }
   .sec {
     font-size: 20px;
     margin: 32px 0 14px;
+  }
+  /* 最近見た見本が無いときは見出しごと出さない */
+  .recent:has(ol:empty) {
+    display: none;
+  }
+  .recent {
+    margin-bottom: 32px;
   }
   .groups {
     list-style: none;
@@ -239,8 +273,8 @@ const chips = [
     }
   }
   @media (max-width: 480px) {
-    .board {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .body {
+      grid-template-columns: minmax(0, 1fr);
     }
     /* 番号と名前を1行に詰め、縦に長くなりすぎないようにする */
     .group {

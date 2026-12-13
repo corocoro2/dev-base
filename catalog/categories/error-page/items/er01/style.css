@@ -1,0 +1,26 @@
+.e {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.n {
+  font:
+    800 56px / 1 ui-monospace,
+    monospace;
+  color: var(--dc-main, #1f3a5f);
+  letter-spacing: 0.04em;
+}
+.t {
+  font-weight: 700;
+}
+.x {
+  font-size: 13px;
+  color: var(--dc-mute, #5b5750);
+}
+a {
+  margin-top: 6px;
+  color: var(--dc-main, #1f3a5f);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}

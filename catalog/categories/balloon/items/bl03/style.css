@@ -1,0 +1,25 @@
+.b {
+  position: relative;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 220px;
+}
+.c {
+  display: grid;
+  gap: 8px;
+  width: min(260px, 100%);
+}
+.me {
+  justify-self: end;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  border-bottom-right-radius: 4px;
+}
+.you {
+  justify-self: start;
+  background: var(--dc-soft, #d8cfc3);
+  color: var(--dc-ink, #22252b);
+  border-bottom-left-radius: 4px;
+}

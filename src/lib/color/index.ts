@@ -1,6 +1,7 @@
 // 色の計算。コントラストは WCAG 2.2 の式を自前で実装（判定ロジックを自分たちで保証するため）
 import { clampChroma, converter, formatHex, parse } from "culori/fn";
 import "culori/css";
+import * as wcag from "./wcag";
 
 const toOklch = converter("oklch");
 const toRgb = converter("rgb");
@@ -20,31 +21,17 @@ export function normalizeHex(input: string): string {
   return hex;
 }
 
-function channels(hex: string): [number, number, number] {
-  const n = normalizeHex(hex);
-  return [1, 3, 5].map((i) => Number.parseInt(n.slice(i, i + 2), 16) / 255) as [
-    number,
-    number,
-    number,
-  ];
-}
-
-const linear = (v: number): number => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-
-/** 相対輝度（WCAG 2.2） */
-export function luminance(hex: string): number {
-  const [r, g, b] = channels(hex).map(linear) as [number, number, number];
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+/** 相対輝度（WCAG 2.2）。CSS の色の書き方なら何でも受け付ける */
+export function luminance(color: string): number {
+  return wcag.luminance(normalizeHex(color));
 }
 
 /** コントラスト比（1〜21）。小数第2位で丸めずに返す */
 export function contrast(a: string, b: string): number {
-  const x = luminance(a);
-  const y = luminance(b);
-  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  return wcag.contrast(normalizeHex(a), normalizeHex(b));
 }
 
-export const WCAG = { text: 4.5, large: 3, ui: 3 } as const;
+export const WCAG = wcag.WCAG;
 
 export function oklch(hex: string): Oklch {
   const c = toOklch(parse(normalizeHex(hex)));

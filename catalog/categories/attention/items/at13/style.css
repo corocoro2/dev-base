@@ -1,0 +1,12 @@
+mark {
+  padding: 0 2px;
+  color: inherit;
+  background:
+    linear-gradient(var(--dc-hl, #f5d77a), var(--dc-hl, #f5d77a)) 0 88% / 100% 40% no-repeat;
+  animation: h 600ms ease-out 200ms both;
+}
+@keyframes h {
+  from {
+    background-size: 0 40%;
+  }
+}

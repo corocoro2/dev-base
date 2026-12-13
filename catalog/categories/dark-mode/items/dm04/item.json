@@ -1,0 +1,18 @@
+{
+  "id": "dm04",
+  "no": 4,
+  "params": {
+    "light": {
+      "bg": "#ffffff",
+      "ink": "#222222",
+      "main": "#b3261e"
+    },
+    "dark": {
+      "bg": "#121212",
+      "ink": "#e6e6e6",
+      "main": "#f2a29d"
+    }
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}

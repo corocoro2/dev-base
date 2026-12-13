@@ -3,6 +3,7 @@
   "group": "nav",
   "no": 2,
   "name": "メニュー",
+  "reading": "めにゅー",
   "definition": "移動先の一覧",
   "media": ["web"],
   "renderMode": "snippet",

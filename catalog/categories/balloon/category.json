@@ -3,6 +3,7 @@
   "group": "status",
   "no": 4,
   "name": "吹き出し",
+  "reading": "ふきだし",
   "definition": "話し手や指し示す先を持つ枠",
   "media": ["web", "print"],
   "renderMode": "snippet",

@@ -1,0 +1,18 @@
+.q {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  background: var(--dc-main, #1f3a5f);
+  animation: m 1600ms ease-in-out infinite;
+}
+@keyframes m {
+  0%,
+  100% {
+    transform: none;
+    border-radius: 4px;
+  }
+  50% {
+    transform: rotate(180deg);
+    border-radius: 50%;
+  }
+}

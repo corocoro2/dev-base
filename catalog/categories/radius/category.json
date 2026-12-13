@@ -3,6 +3,7 @@
   "group": "shape",
   "no": 2,
   "name": "角丸",
+  "reading": "かどまる",
   "definition": "角の丸みの大きさ",
   "media": ["web", "print"],
   "renderMode": "token-sample",

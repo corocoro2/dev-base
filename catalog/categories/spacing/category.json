@@ -3,6 +3,7 @@
   "group": "shape",
   "no": 1,
   "name": "余白",
+  "reading": "よはく",
   "definition": "要素の内側と間の空き",
   "media": ["web", "print"],
   "renderMode": "token-sample",

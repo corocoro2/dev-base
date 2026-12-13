@@ -1,0 +1,26 @@
+.k {
+  background: var(--dc-soft, #d8cfc3);
+  border-radius: 6px;
+}
+.c {
+  display: grid;
+  gap: 8px;
+  width: min(260px, 100%);
+}
+.l {
+  height: 12px;
+}
+.a {
+  width: 95%;
+}
+.b {
+  width: 88%;
+}
+.d {
+  width: 60%;
+}
+.t {
+  height: 20px;
+  width: 65%;
+  margin-bottom: 4px;
+}

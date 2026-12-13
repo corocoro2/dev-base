@@ -1,0 +1,21 @@
+nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  border-radius: 999px;
+  color: var(--dc-ink, #22252b);
+  text-decoration: none;
+  font-size: 13px;
+}
+p {
+  font-size: 13px;
+  color: var(--dc-mute, #5b5750);
+  font-variant-numeric: tabular-nums;
+}

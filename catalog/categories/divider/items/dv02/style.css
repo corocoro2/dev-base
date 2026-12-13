@@ -1,0 +1,9 @@
+.w {
+  width: min(280px, 100%);
+  color: var(--dc-main, #1f3a5f);
+}
+svg {
+  display: block;
+  width: 100%;
+  height: 24px;
+}

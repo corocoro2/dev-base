@@ -1,0 +1,25 @@
+.b {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 36px;
+}
+.b i {
+  width: 5px;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--dc-main, #1f3a5f);
+  transform: scaleY(0.35);
+  animation: w 1000ms ease-in-out infinite;
+  animation-delay: calc(var(--i) * 100ms - 1000ms);
+}
+@keyframes w {
+  0%,
+  40%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  20% {
+    transform: none;
+  }
+}

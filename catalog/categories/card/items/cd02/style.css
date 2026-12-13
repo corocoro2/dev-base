@@ -1,0 +1,47 @@
+.c {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: min(260px, 100%);
+  padding: 12px 14px;
+  border: 1px solid var(--dc-soft, #d8cfc3);
+  border-radius: 12px;
+  background: var(--dc-surface, #ffffff);
+}
+.av {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.b {
+  flex: 1;
+  min-width: 0;
+}
+.t {
+  font-weight: 700;
+}
+.x {
+  font-size: 12px;
+  color: var(--dc-mute, #5b5750);
+}
+.btn {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--dc-main, #1f3a5f);
+  border-radius: 999px;
+  background: none;
+  color: var(--dc-main, #1f3a5f);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}

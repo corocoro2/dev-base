@@ -1,0 +1,14 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.t {
+  padding: 3px 12px;
+  border: 1px solid var(--dc-main, #1f3a5f);
+  border-radius: 999px;
+  color: var(--dc-main, #1f3a5f);
+  font-size: 13px;
+}

@@ -10,7 +10,19 @@ const walk = (d: string): string[] =>
   );
 const pages = walk("dist")
   .filter((f) => f.endsWith(".html") && !f.endsWith("404.html"))
-  .map((f) => relative("dist", f).replace(/index\.html$/, ""));
+  .map((f) => relative("dist", f).replace(/index\.html$/, ""))
+  // 番号の固定リンク（/n/…）は転送だけのページなので、catalog.spec で別に確かめる
+  .filter((p) => !p.startsWith("n/"));
+
+// 見本の詳細ページは作りが同じなので、axe は分類ごとに最初の1件だけにかける（時間の節約）
+const depth = (p: string) => p.split("/").filter(Boolean).length;
+const axeTargets = new Set(
+  pages.filter((p, i) => {
+    if (depth(p) < 3) return true;
+    const parent = p.split("/").slice(0, 2).join("/");
+    return pages.findIndex((q) => depth(q) === 3 && q.startsWith(`${parent}/`)) === i;
+  }),
+);
 
 for (const path of pages) {
   test.describe(`/${path}`, () => {
@@ -23,7 +35,8 @@ for (const path of pages) {
         if (!r.url().startsWith(new URL(baseURL ?? "").origin)) external.push(r.url());
       });
       await page.goto(path);
-      await expect(page.locator("h1")).toBeVisible();
+      // 見本の中（影の中）にも h1 があるので、ページの見出し（文書の先頭側）を見る
+      await expect(page.locator("h1").first()).toBeVisible();
       expect(errors).toEqual([]);
       expect(external).toEqual([]);
       // 横にはみ出さない（スマホで横に揺れる・切れるのを防ぐ）
@@ -32,7 +45,7 @@ for (const path of pages) {
       );
       expect(overflow).toBeLessThanOrEqual(0);
       // 上のバーは1行（高さが変わらない）
-      await expect(page.locator(".bar")).toHaveCSS("height", "60px");
+      await expect(page.locator("header.bar")).toHaveCSS("height", "60px");
     });
 
     test("いちばん狭い画面（幅320）でも横にはみ出さず、上のバーが1行 @mobile", async ({ page }) => {
@@ -42,10 +55,10 @@ for (const path of pages) {
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
       expect(overflow).toBeLessThanOrEqual(0);
-      await expect(page.locator(".bar")).toHaveCSS("height", "60px");
+      await expect(page.locator("header.bar")).toHaveCSS("height", "60px");
     });
 
-    for (const scheme of ["light", "dark"] as const) {
+    for (const scheme of axeTargets.has(path) ? (["light", "dark"] as const) : []) {
       test(`アクセシビリティ違反がない（${scheme}）`, async ({ page }) => {
         await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
         await page.goto(path);

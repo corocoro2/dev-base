@@ -1,0 +1,22 @@
+.d {
+  display: flex;
+  gap: 7px;
+}
+.d i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dc-main, #1f3a5f);
+  animation: b 1000ms ease-in-out infinite;
+  animation-delay: calc(var(--i) * 160ms);
+}
+@keyframes b {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-10px);
+  }
+}

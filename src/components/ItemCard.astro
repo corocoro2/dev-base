@@ -1,7 +1,12 @@
 ---
 // 見本1件のカード。描画方式（要件 §5）で中身を切り替える
-import { catalog, itemNumber, type LoadedItem } from "../lib/catalog";
+import { catalog, categoryPath, itemNumber, type LoadedItem } from "../lib/catalog";
+import { colorSetSpecs } from "../lib/colorsets";
+import { facetsOf } from "../lib/facets";
+import { url } from "../lib/url";
 import type { Category } from "../schema";
+import FavButton from "./FavButton.astro";
+import ColorSet from "./render/ColorSet.astro";
 import Frame from "./render/Frame.astro";
 import Motion from "./render/Motion.astro";
 import Specimen from "./render/Specimen.astro";
@@ -11,22 +16,37 @@ import TokenSample from "./render/TokenSample.astro";
 interface Props {
   item: LoadedItem;
   category: Category;
+  /** 媒体の切替で隠さない（見本帳など、選ばれたものをそのまま見せるページ） */
+  anyMedia?: boolean;
+  /** 言葉で探すときに照らし合わせる文字列（pages/search） */
+  q?: string | undefined;
 }
-const { item, category } = Astro.props;
+const { item, category, anyMedia = false, q } = Astro.props;
 const no = itemNumber(catalog(), item);
 const label = `${category.name} ${no}`;
 const media = item.media ?? category.media;
+const facets = Object.fromEntries(
+  Object.entries(facetsOf(item, category)).map(([k, v]) => [`data-${k}`, v]),
+);
 ---
-<li class="card" id={item.id} data-for-media={media.join(" ")}>
-  <p class="no num">{no}</p>
-  {category.renderMode === "swatch" && <Swatch params={item.params} />}
+<li class="card" id={item.id} data-for-media={anyMedia ? undefined : media.join(" ")} data-q={q} {...facets}>
+  <div class="top">
+    <p class="no num"><a href={url(`${categoryPath(category)}${item.id}/`)}>{no}</a></p>
+    <FavButton id={item.id} label={no} />
+  </div>
+  {category.renderMode === "swatch" &&
+    (colorSetSpecs[category.id] ? <ColorSet categoryId={category.id} params={item.params} /> : <Swatch params={item.params} />)}
   {category.renderMode === "token-sample" && (
     <TokenSample categoryId={category.id} params={item.params} />
   )}
   {category.renderMode === "motion" && <Motion item={item} label={label} />}
   {category.renderMode === "snippet" && <Frame item={item} label={label} />}
-  {category.renderMode === "sheet" && <Frame item={item} label={label} sheet />}
-  {category.renderMode === "type-specimen" && <Specimen params={item.params} />}
+  {category.renderMode === "sheet" && (
+    <Frame item={item} label={label} sheet={category.media.includes("web") ? "web" : "paper"} />
+  )}
+  {category.renderMode === "type-specimen" && (
+    <Specimen params={item.params} attrs={item.attrs} font={item.font} />
+  )}
 </li>
 <style>
   .card {
@@ -43,9 +63,24 @@ const media = item.media ?? category.media;
       padding: 10px;
     }
   }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: -4px -6px 4px 0;
+  }
   .no {
-    margin: 0 0 8px;
+    margin: 0;
     font-size: 13px;
+  }
+  .no a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
     color: var(--site-mute);
+    text-underline-offset: 3px;
+  }
+  .no a:hover {
+    color: var(--site-accent);
   }
 </style>

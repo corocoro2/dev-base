@@ -1,0 +1,30 @@
+{
+  "id": "fn05",
+  "no": 5,
+  "params": {
+    "family": "M PLUS Rounded 1c",
+    "package": "m-plus-rounded-1c",
+    "weights": [400, 700],
+    "familyWeights": 7
+  },
+  "attrs": {
+    "typeface": "丸ゴシック"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2016 The Rounded M+ Project Authors.",
+    "version": "v22（@fontsource/m-plus-rounded-1c 5.3.1）",
+    "verifiedAt": "2026-12-13",
+    "desktopDownload": "https://fonts.google.com/specimen/M+PLUS+Rounded+1c",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}

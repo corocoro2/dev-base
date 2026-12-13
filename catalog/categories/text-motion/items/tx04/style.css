@@ -1,0 +1,25 @@
+.t {
+  font-size: 26px;
+  font-weight: 700;
+}
+.t span {
+  display: inline-block;
+}
+
+.t span {
+  animation: a 350ms ease-out both;
+  animation-delay: calc(var(--i) * 60ms);
+}
+@keyframes a {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    transform: none;
+  }
+}

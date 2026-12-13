@@ -1,0 +1,33 @@
+.k {
+  display: grid;
+  gap: 8px;
+  width: min(150px, 100%);
+  box-sizing: border-box;
+}
+.k i {
+  height: 10px;
+  border-radius: 5px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--dc-soft, #d8cfc3) 30%,
+      var(--dc-surface, #ffffff) 50%,
+      var(--dc-soft, #d8cfc3) 70%
+    )
+    0 0 / 300% 100%;
+  animation: s 1400ms linear infinite;
+}
+.k i:nth-child(1) {
+  width: 60%;
+}
+.k i:nth-child(3) {
+  width: 80%;
+}
+@keyframes s {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}

@@ -1,0 +1,19 @@
+.h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(300px, 100%);
+  color: var(--dc-ink, #22252b);
+}
+.h::before,
+.h::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--dc-line, #b9b0a4);
+}
+.ja {
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}

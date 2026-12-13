@@ -3,6 +3,7 @@
   "group": "parts",
   "no": 3,
   "name": "チェック・スイッチ・プルダウン",
+  "reading": "ちぇっく",
   "definition": "選択肢から選ぶ部品",
   "media": ["web"],
   "renderMode": "snippet",

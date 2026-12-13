@@ -3,6 +3,7 @@
   "group": "status",
   "no": 1,
   "name": "モーダル",
+  "reading": "もーだる",
   "definition": "画面に重ねて操作を求める窓",
   "media": ["web"],
   "renderMode": "snippet",

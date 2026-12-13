@@ -1,0 +1,46 @@
+.w {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--dc-ink, #22252b);
+}
+.tip {
+  position: relative;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 70px;
+}
+.bar i {
+  width: 18px;
+  border-radius: 3px 3px 0 0;
+  background: var(--dc-soft, #d8cfc3);
+}
+.bar .on {
+  background: var(--dc-main, #1f3a5f);
+}
+.tip {
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  text-align: center;
+}
+.tip b {
+  display: block;
+  font-size: 14px;
+}
+.tip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: inherit;
+  transform: rotate(45deg);
+}

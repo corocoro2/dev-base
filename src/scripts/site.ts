@@ -1,5 +1,15 @@
 // サイト共通の小さなスクリプト：すべて停止、媒体の切替（保存のみ）、見本の再生制御
-import { setupPlayback } from "./playback";
+import { setupBook } from "./book";
+import { setupDress } from "./dress";
+import { setupFavorites } from "./favorites";
+import { setupJump } from "./jump";
+import { replay, setupPlayback } from "./playback";
+import { setupPresent } from "./present";
+import { setupScope } from "./scope";
+import { setupSearch } from "./search-page";
+import { setupSorter } from "./sorter";
+import { setupSpecimen } from "./specimen";
+import { setupWidths } from "./widths";
 
 const root = document.documentElement;
 
@@ -41,3 +51,60 @@ for (const b of mediaButtons) {
 syncMedia(store("media:v1") ?? "all");
 
 setupPlayback();
+// 絞り込み（k）を先に読んで外してから、お気に入りの受け取り（f・p）を読む
+setupDress();
+setupScope();
+setupBook();
+setupSearch();
+setupFavorites();
+setupSorter();
+setupJump();
+setupSpecimen();
+setupPresent();
+setupWidths();
+
+// 見本の中の仮リンク（#sample）は押しても移動しない
+document.addEventListener("click", (e) => {
+  for (const n of e.composedPath()) {
+    if (n instanceof HTMLAnchorElement && n.getAttribute("href") === "#sample") {
+      e.preventDefault();
+      return;
+    }
+  }
+});
+
+// 1回だけの見本の「もう一度」
+document.addEventListener("click", (e) => {
+  const btn = (e.target as Element | null)?.closest<HTMLElement>("[data-replay]");
+  if (!btn) return;
+  const el = document.querySelector<HTMLElement>(`dc-item[data-id="${btn.dataset.replay}"]`);
+  if (el) replay(el);
+});
+
+// コピー：data-copy-from（要素の ID）か data-copy-text の文字をクリップボードへ
+const announce = document.getElementById("announce");
+document.addEventListener("click", async (e) => {
+  const btn = (e.target as Element | null)?.closest<HTMLElement>(
+    "[data-copy-from],[data-copy-text]",
+  );
+  if (!btn) return;
+  const from = btn.dataset.copyFrom;
+  const text = from
+    ? (document.getElementById(from)?.textContent ?? "")
+    : (btn.dataset.copyText ?? "");
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    // クリップボードが使えない環境：選択状態にして手でコピーしてもらう
+    const target = from ? document.getElementById(from) : null;
+    if (target) getSelection()?.selectAllChildren(target);
+    if (announce) announce.textContent = "選択しました。手でコピーしてください";
+    return;
+  }
+  btn.setAttribute("data-done", "");
+  if (announce) announce.textContent = "コピーしました";
+  setTimeout(() => {
+    btn.removeAttribute("data-done");
+    if (announce) announce.textContent = "";
+  }, 1500);
+});

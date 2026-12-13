@@ -1,0 +1,24 @@
+{
+  "id": "gr11",
+  "no": 11,
+  "params": {
+    "type": "radial",
+    "at": "50% 0%",
+    "stops": [
+      {
+        "hex": "#d8ecf5",
+        "at": 0
+      },
+      {
+        "hex": "#7fb8c9",
+        "at": 60
+      },
+      {
+        "hex": "#2b5d8c",
+        "at": 100
+      }
+    ]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}
