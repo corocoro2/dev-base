@@ -58,3 +58,25 @@ test.describe("分類ページ", () => {
     await expect(page.getByRole("button", { name: "すべて停止" })).toBeVisible();
   });
 });
+
+test.describe("見本の詳細", () => {
+  test("一覧の番号から詳細へ行き、コードを持ち帰れる", async ({ page, context, browserName }) => {
+    test.skip(browserName !== "chromium", "クリップボードの許可は chromium で確認");
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("motion/hover/");
+    await page.getByRole("link", { name: "07-03-05" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("07-03-05");
+    await page.getByRole("button", { name: "コピー" }).last().click();
+    await expect(page.locator("#announce")).toHaveText("コピーしました");
+    const text = await page.evaluate(() => navigator.clipboard.readText());
+    expect(text).toContain(".btn");
+    // 実演用の指定は持ち帰らない
+    expect(text).not.toContain("data-demo");
+  });
+
+  test("前後の見本へ移れる", async ({ page }) => {
+    await page.goto("color/color/c01/");
+    await page.getByRole("link", { name: /01-01-02/ }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("01-01-02");
+  });
+});

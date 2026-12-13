@@ -1,6 +1,7 @@
 ---
 // 見本1件のカード。描画方式（要件 §5）で中身を切り替える
-import { catalog, itemNumber, type LoadedItem } from "../lib/catalog";
+import { catalog, categoryPath, itemNumber, type LoadedItem } from "../lib/catalog";
+import { url } from "../lib/url";
 import type { Category } from "../schema";
 import Frame from "./render/Frame.astro";
 import Motion from "./render/Motion.astro";
@@ -18,7 +19,7 @@ const label = `${category.name} ${no}`;
 const media = item.media ?? category.media;
 ---
 <li class="card" id={item.id} data-for-media={media.join(" ")}>
-  <p class="no num">{no}</p>
+  <p class="no num"><a href={url(`${categoryPath(category)}${item.id}/`)}>{no}</a></p>
   {category.renderMode === "swatch" && <Swatch params={item.params} />}
   {category.renderMode === "token-sample" && (
     <TokenSample categoryId={category.id} params={item.params} />
@@ -44,8 +45,17 @@ const media = item.media ?? category.media;
     }
   }
   .no {
-    margin: 0 0 8px;
+    margin: 0 0 6px;
     font-size: 13px;
+  }
+  .no a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
     color: var(--site-mute);
+    text-underline-offset: 3px;
+  }
+  .no a:hover {
+    color: var(--site-accent);
   }
 </style>

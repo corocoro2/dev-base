@@ -12,6 +12,16 @@ const pages = walk("dist")
   .filter((f) => f.endsWith(".html") && !f.endsWith("404.html"))
   .map((f) => relative("dist", f).replace(/index\.html$/, ""));
 
+// 見本の詳細ページは作りが同じなので、axe は分類ごとに最初の1件だけにかける（時間の節約）
+const depth = (p: string) => p.split("/").filter(Boolean).length;
+const axeTargets = new Set(
+  pages.filter((p, i) => {
+    if (depth(p) < 3) return true;
+    const parent = p.split("/").slice(0, 2).join("/");
+    return pages.findIndex((q) => depth(q) === 3 && q.startsWith(`${parent}/`)) === i;
+  }),
+);
+
 for (const path of pages) {
   test.describe(`/${path}`, () => {
     test("エラーなく表示され、外部へ通信しない", async ({ page, baseURL }) => {
@@ -32,7 +42,7 @@ for (const path of pages) {
       );
       expect(overflow).toBeLessThanOrEqual(0);
       // 上のバーは1行（高さが変わらない）
-      await expect(page.locator(".bar")).toHaveCSS("height", "60px");
+      await expect(page.locator("header.bar")).toHaveCSS("height", "60px");
     });
 
     test("いちばん狭い画面（幅320）でも横にはみ出さず、上のバーが1行 @mobile", async ({ page }) => {
@@ -42,10 +52,10 @@ for (const path of pages) {
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
       expect(overflow).toBeLessThanOrEqual(0);
-      await expect(page.locator(".bar")).toHaveCSS("height", "60px");
+      await expect(page.locator("header.bar")).toHaveCSS("height", "60px");
     });
 
-    for (const scheme of ["light", "dark"] as const) {
+    for (const scheme of axeTargets.has(path) ? (["light", "dark"] as const) : []) {
       test(`アクセシビリティ違反がない（${scheme}）`, async ({ page }) => {
         await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
         await page.goto(path);

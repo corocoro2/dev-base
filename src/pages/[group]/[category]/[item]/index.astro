@@ -1,0 +1,211 @@
+---
+import type { GetStaticPaths } from "astro";
+import CopyButton from "../../../../components/CopyButton.astro";
+import Frame from "../../../../components/render/Frame.astro";
+import Motion from "../../../../components/render/Motion.astro";
+import Specimen from "../../../../components/render/Specimen.astro";
+import Swatch from "../../../../components/render/Swatch.astro";
+import TokenSample from "../../../../components/render/TokenSample.astro";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import { catalog, categoryPath, itemNumber, itemsOf } from "../../../../lib/catalog";
+import { stripDemo } from "../../../../lib/code";
+import { url } from "../../../../lib/url";
+
+export const getStaticPaths = (() => {
+  const c = catalog();
+  return c.items.map((item) => {
+    const cat = c.categories.find((x) => x.id === item.category);
+    return { params: { group: cat?.group ?? "", category: item.category, item: item.id } };
+  });
+}) satisfies GetStaticPaths;
+
+const c = catalog();
+const item = c.items.find((x) => x.id === Astro.params.item);
+const cat = c.categories.find((x) => x.id === item?.category);
+const group = c.groups.find((g) => g.id === cat?.group);
+if (!item || !cat || !group) throw new Error(`見本がありません: ${Astro.params.item}`);
+const no = itemNumber(c, item);
+const label = `${cat.name} ${no}`;
+const siblings = itemsOf(c, cat.id);
+const at = siblings.findIndex((x) => x.id === item.id);
+const prev = siblings[at - 1];
+const next = siblings[at + 1];
+const href = (id: string) => url(`${categoryPath(cat)}${id}/`);
+const css = item.css ? stripDemo(item.css) : "";
+const html = item.html.trim();
+// 値だけを持ち帰る見本（色・数値）
+const value =
+  cat.renderMode === "swatch"
+    ? String(item.params.hex)
+    : cat.id === "radius"
+      ? `border-radius: ${Number(item.params.web)}px;`
+      : undefined;
+---
+<BaseLayout title={label} current={cat.id}>
+  <header class="head">
+    <p class="crumb">
+      <a href={url(`${group.id}/`)}>{group.name}</a>
+      <span aria-hidden="true">/</span>
+      <a href={url(categoryPath(cat))}>{cat.name}</a>
+    </p>
+    <h1><span class="num">{no}</span></h1>
+  </header>
+
+  <div class="detail">
+    <div class="show" data-mode={cat.renderMode}>
+      {cat.renderMode === "swatch" && <Swatch params={item.params} />}
+      {cat.renderMode === "token-sample" && <TokenSample categoryId={cat.id} params={item.params} />}
+      {cat.renderMode === "motion" && <Motion item={item} label={label} />}
+      {cat.renderMode === "snippet" && <Frame item={item} label={label} />}
+      {cat.renderMode === "sheet" && <Frame item={item} label={label} sheet />}
+      {cat.renderMode === "type-specimen" && <Specimen params={item.params} />}
+    </div>
+
+    <div class="take">
+      {
+        value && (
+          <section>
+            <div class="code-head">
+              <h2>値</h2>
+              <CopyButton text={value} />
+            </div>
+            <pre class="code" tabindex="0"><code>{value}</code></pre>
+          </section>
+        )
+      }
+      {
+        html && (
+          <section>
+            <div class="code-head">
+              <h2>HTML</h2>
+              <CopyButton from={`html-${item.id}`} />
+            </div>
+            <pre class="code" tabindex="0"><code id={`html-${item.id}`}>{html}</code></pre>
+          </section>
+        )
+      }
+      {
+        css && (
+          <section>
+            <div class="code-head">
+              <h2>CSS</h2>
+              <CopyButton from={`css-${item.id}`} />
+            </div>
+            <pre class="code" tabindex="0"><code id={`css-${item.id}`}>{css}</code></pre>
+          </section>
+        )
+      }
+      {
+        css && (
+          <p class="note">
+            色は <code>var(--dc-main, 既定の色)</code> の形です。変数を決めなければ既定の色で動きます。
+          </p>
+        )
+      }
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="同じ分類の見本">
+    {prev ? <a href={href(prev.id)} rel="prev">← <span class="num">{itemNumber(c, prev)}</span></a> : <span />}
+    <a href={url(categoryPath(cat))}>{cat.name}の一覧</a>
+    {next ? <a href={href(next.id)} rel="next"><span class="num">{itemNumber(c, next)}</span> →</a> : <span />}
+  </nav>
+</BaseLayout>
+<style>
+  .head {
+    margin-bottom: 20px;
+  }
+  .crumb {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: var(--site-mute);
+  }
+  .crumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    color: inherit;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(26px, 4vw, 36px);
+  }
+  .detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .show {
+    container: card / inline-size;
+    padding: 16px;
+    background: var(--site-surface);
+    border: 1px solid var(--site-line);
+    border-radius: var(--site-radius);
+  }
+  .show[data-mode="motion"] :global(dc-item) {
+    min-height: 280px;
+  }
+  .take {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+  .code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  h2 {
+    margin: 0;
+    font-size: 14px;
+  }
+  .code {
+    margin: 0;
+    max-height: 360px;
+    overflow: auto;
+    padding: 12px 14px;
+    background: var(--site-surface);
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    font-family: var(--site-mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    tab-size: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .note {
+    margin: 0;
+    font-size: 12px;
+    color: var(--site-mute);
+  }
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 12px;
+    align-items: center;
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--site-line);
+  }
+  .pager a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    color: inherit;
+  }
+  .pager a[rel="next"] {
+    justify-self: end;
+  }
+  @media (max-width: 900px) {
+    .detail {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

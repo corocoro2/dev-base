@@ -1,0 +1,44 @@
+---
+// コピーのボタン。from に要素の ID を渡すとその文字を、text に渡すとその文字をコピーする
+interface Props {
+  from?: string;
+  text?: string;
+  label?: string;
+}
+const { from, text, label = "コピー" } = Astro.props;
+---
+<button type="button" class="copy" data-copy-from={from} data-copy-text={text}>
+  <span class="a">{label}</span><span class="b" aria-hidden="true">コピー済み</span>
+</button>
+<style>
+  .copy {
+    display: inline-grid;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--site-line);
+    border-radius: 6px;
+    background: var(--site-surface);
+    color: var(--site-ink);
+    font-size: 13px;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .copy:hover {
+    border-color: var(--site-ink);
+  }
+  .a,
+  .b {
+    grid-area: 1 / 1;
+    align-self: center;
+    transition: transform var(--site-motion-fast) var(--site-ease);
+  }
+  .b {
+    transform: translateY(120%);
+  }
+  .copy[data-done] .a {
+    transform: translateY(-120%);
+  }
+  .copy[data-done] .b {
+    transform: none;
+  }
+</style>

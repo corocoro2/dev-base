@@ -49,3 +49,31 @@ document.addEventListener("click", (e) => {
   const el = document.querySelector<HTMLElement>(`dc-item[data-id="${btn.dataset.replay}"]`);
   if (el) replay(el);
 });
+
+// コピー：data-copy-from（要素の ID）か data-copy-text の文字をクリップボードへ
+const announce = document.getElementById("announce");
+document.addEventListener("click", async (e) => {
+  const btn = (e.target as Element | null)?.closest<HTMLElement>(
+    "[data-copy-from],[data-copy-text]",
+  );
+  if (!btn) return;
+  const from = btn.dataset.copyFrom;
+  const text = from
+    ? (document.getElementById(from)?.textContent ?? "")
+    : (btn.dataset.copyText ?? "");
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    // クリップボードが使えない環境：選択状態にして手でコピーしてもらう
+    const target = from ? document.getElementById(from) : null;
+    if (target) getSelection()?.selectAllChildren(target);
+    if (announce) announce.textContent = "選択しました。手でコピーしてください";
+    return;
+  }
+  btn.setAttribute("data-done", "");
+  if (announce) announce.textContent = "コピーしました";
+  setTimeout(() => {
+    btn.removeAttribute("data-done");
+    if (announce) announce.textContent = "";
+  }, 1500);
+});
