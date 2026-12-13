@@ -1,17 +1,20 @@
 // プレビュー：お気に入りをひな形の枠に当てはめて組み立てる（要件 §7）
 // 選んだ状態はこの端末のブラウザにだけ保存する（preview:v1）
-import { luminance } from "../lib/color/wcag";
 import { fontFallback } from "../lib/fonts";
 import {
   COPY,
   type ColorRole,
-  candidatesFor,
   colorChecks,
   DEFAULT_COLORS,
   DEFAULT_PICK,
-  initialColorIndexes,
+  DERIVED_MIX,
+  pickKey as keyOf,
   onColor,
+  type PickContext,
+  resolveColors,
+  resolvePick,
   type Slot,
+  slotCandidates,
   type Template,
 } from "../lib/preview";
 import { FAV_KEY, PREVIEW_KEY, readList } from "../lib/store";
@@ -80,32 +83,16 @@ export function setupPreview(): void {
 
   const template = () => data.templates.find((t) => t.media === state.media) as Template;
 
-  /** 枠の候補。色は明るい順（暗い→明るい）に並べる */
-  const candidates = (slot: Slot) => {
-    const c = candidatesFor(slot, favs, categoryOf, firstOf);
-    if (slot.kind === "color" && c.fromFavorites)
-      c.ids.sort(
-        (a, b) => luminance(data.items[a]?.hex ?? "") - luminance(data.items[b]?.hex ?? ""),
-      );
-    if (slot.kind === "color") c.ids = c.fromFavorites ? [...c.ids, DEFAULT_PICK] : [];
-    return c;
-  };
-  const pickKey = (slot: Slot) => `${template().id}:${slot.key}`;
-  const picked = (slot: Slot): string | undefined => {
-    const { ids } = candidates(slot);
-    const p = state.picks[pickKey(slot)];
-    if (p && ids.includes(p)) return p;
-    if (slot.kind === "color") {
-      const favIds = ids.filter((i) => i !== DEFAULT_PICK);
-      const at = initialColorIndexes(favIds.map((i) => data.items[i]?.hex ?? ""))[
-        slot.key as ColorRole
-      ];
-      return at >= 0 ? favIds[at] : ids.length ? DEFAULT_PICK : undefined;
-    }
-    // 見出しと本文の書体は、お気に入りが2つ以上あれば別のものを初期値にする
-    if (slot.key === "bodyFont" && ids.length > 1) return ids[1];
-    return ids[0];
-  };
+  const ctx = (): PickContext => ({
+    favorites: favs,
+    picks: state.picks,
+    categoryOf,
+    firstOf,
+    hexOf: (id) => data.items[id]?.hex,
+  });
+  const candidates = (slot: Slot) => slotCandidates(slot, ctx());
+  const pickKey = (slot: Slot) => keyOf(template(), slot);
+  const picked = (slot: Slot) => resolvePick(template(), slot, ctx());
 
   const render = () => {
     const t = template();
@@ -117,13 +104,15 @@ export function setupPreview(): void {
     if (tools) tools.hidden = t.media !== "print";
 
     // 色と書体
-    const colors = { ...DEFAULT_COLORS } as Record<ColorRole, string>;
+    const resolved = resolveColors(t, ctx());
+    const colors = Object.fromEntries(
+      Object.entries(resolved).map(([k, v]) => [k, v.hex]),
+    ) as Record<ColorRole, string>;
     const fonts: Record<string, ItemData | undefined> = {};
     for (const s of t.slots) {
+      if (s.kind !== "font") continue;
       const id = picked(s);
-      if (s.kind === "color" && id)
-        colors[s.key as ColorRole] = data.items[id]?.hex ?? colors[s.key as ColorRole];
-      if (s.kind === "font") fonts[s.key] = id ? data.items[id] : undefined;
+      fonts[s.key] = id ? data.items[id] : undefined;
     }
     const stack = (f?: ItemData) =>
       f?.family ? `"${f.family}", ${fontFallback(f.typeface ?? "")}` : "var(--site-font)";
@@ -134,9 +123,9 @@ export function setupPreview(): void {
       `--dc-main:${colors.main}`,
       `--dc-on-main:${onColor(colors.main)}`,
       `--dc-sub:${colors.accent}`,
-      `--dc-soft:color-mix(in oklab, ${colors.accent} 22%, ${colors.bg})`,
-      `--dc-line:color-mix(in oklab, ${colors.ink} 25%, ${colors.bg})`,
-      `--dc-mute:color-mix(in oklab, ${colors.ink} 75%, ${colors.bg})`,
+      ...Object.entries(DERIVED_MIX).map(
+        ([k, d]) => `--dc-${k}:color-mix(in oklab, ${colors[d.from]} ${d.p * 100}%, ${colors.bg})`,
+      ),
       `--pv-head:${stack(fonts.headFont)}`,
       `--pv-body:${stack(fonts.bodyFont)}`,
     ].join(";");

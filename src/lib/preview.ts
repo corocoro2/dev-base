@@ -1,7 +1,8 @@
 // プレビュー（要件 §7）：お気に入りをひな形の枠に当てはめる決まりごと。
 // ブラウザ側（src/scripts/preview.ts）とテストから読む。カタログ本体は取り込まない
 
-import { contrast } from "./color/wcag";
+import { contrast, luminance } from "./color/wcag";
+import { DEFAULT_PICK } from "./share";
 
 export type SlotKind = "color" | "font" | "item";
 export interface Slot {
@@ -142,6 +143,69 @@ export function colorChecks(c: Record<ColorRole, string>): ColorCheck[] {
     { label: "メインに白黒の文字", ratio: contrast(onColor(c.main), c.main), need: 4.5 },
     { label: "背景にアクセント（大きな文字・線）", ratio: contrast(c.accent, c.bg), need: 3 },
   ];
+}
+
+/** 自動で補う色：どの色を背景に何割混ぜるか（oklab）。プレビューと書き出しで同じにする */
+export type DerivedRole = "soft" | "line" | "mute";
+export const DERIVED_MIX: Record<DerivedRole, { from: ColorRole; p: number }> = {
+  soft: { from: "accent", p: 0.22 },
+  line: { from: "ink", p: 0.25 },
+  mute: { from: "ink", p: 0.75 },
+};
+
+/** 枠の割り当てを決めるのに要るもの（プレビューと書き出しで同じ答えにする） */
+export interface PickContext {
+  favorites: string[];
+  /** 端末に保存した割り当て（キーは「ひな形ID:枠」） */
+  picks: Record<string, string>;
+  categoryOf: (id: string) => string | undefined;
+  firstOf: (category: string) => string | undefined;
+  hexOf: (id: string) => string | undefined;
+}
+
+export const pickKey = (t: Template, s: Slot) => `${t.id}:${s.key}`;
+
+/** 枠の候補。色は暗い→明るいの順で、最後に「既定」を足す（お気に入りに色が無いときは候補なし） */
+export function slotCandidates(slot: Slot, ctx: PickContext): Candidates {
+  const c = candidatesFor(slot, ctx.favorites, ctx.categoryOf, ctx.firstOf);
+  if (slot.kind !== "color") return c;
+  if (!c.fromFavorites) return { ids: [], fromFavorites: false };
+  const ids = [...c.ids].sort(
+    (a, b) => luminance(ctx.hexOf(a) ?? "") - luminance(ctx.hexOf(b) ?? ""),
+  );
+  return { ids: [...ids, DEFAULT_PICK], fromFavorites: true };
+}
+
+/** 枠に当てる見本ID。色で既定のときは DEFAULT_PICK、候補が無いときは undefined */
+export function resolvePick(t: Template, slot: Slot, ctx: PickContext): string | undefined {
+  const { ids } = slotCandidates(slot, ctx);
+  const p = ctx.picks[pickKey(t, slot)];
+  if (p && ids.includes(p)) return p;
+  if (slot.kind === "color") {
+    const favIds = ids.filter((i) => i !== DEFAULT_PICK);
+    const at = initialColorIndexes(favIds.map((i) => ctx.hexOf(i) ?? ""))[slot.key as ColorRole];
+    return at >= 0 ? favIds[at] : ids.length ? DEFAULT_PICK : undefined;
+  }
+  // 見出しと本文の書体は、お気に入りが2つ以上あれば別のものを初期値にする
+  if (slot.key === "bodyFont" && ids.length > 1) return ids[1];
+  return ids[0];
+}
+
+export interface ResolvedColor {
+  hex: string;
+  /** お気に入りの見本ID（既定の色のときは無い） */
+  id?: string;
+}
+/** ひな形の4色を決める */
+export function resolveColors(t: Template, ctx: PickContext): Record<ColorRole, ResolvedColor> {
+  const out = {} as Record<ColorRole, ResolvedColor>;
+  for (const role of Object.keys(DEFAULT_COLORS) as ColorRole[]) {
+    const slot = t.slots.find((s) => s.key === role);
+    const id = slot ? resolvePick(t, slot, ctx) : undefined;
+    const hex = id && id !== DEFAULT_PICK ? ctx.hexOf(id) : undefined;
+    out[role] = hex && id ? { hex, id } : { hex: DEFAULT_COLORS[role] };
+  }
+  return out;
 }
 
 /** 仮の文章（固定）。見比べたときの違いが要素の違いだけになるようにする */

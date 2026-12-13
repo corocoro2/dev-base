@@ -63,6 +63,7 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
         <p class="note">校正用です。入稿用ではありません（ブラウザの PDF は RGB）。Chrome・Edge で「余白なし」「背景のグラフィック」を選んでください。</p>
       </div>
       <ol class="slots" data-pv-slots></ol>
+      <p class="next"><a class="btn" href={url("export/")}>この内容で書き出す →</a></p>
       <div class="share">
         <button type="button" class="btn" data-share-copy={url("favorites/")}>
           <span class="idle">共有用のURLをコピー</span><span class="ok" aria-hidden="true">コピーしました</span>
@@ -176,6 +177,9 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
     align-items: center;
     gap: 8px;
     min-height: 28px;
+  }
+  .next {
+    margin: 0;
   }
   .share {
     display: grid;

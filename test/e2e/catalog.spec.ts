@@ -258,3 +258,72 @@ test.describe("受け渡し用の URL", () => {
     await expect(page.locator("[data-share-import]")).toBeHidden();
   });
 });
+
+test.describe("書き出し", () => {
+  test("お気に入りから定義書と tokens.css を作り、保存できる。紙では CSV と紙の仕様が出る", async ({
+    page,
+  }) => {
+    await page.addInitScript(() =>
+      localStorage.setItem("fav:v1", JSON.stringify(["c01", "c05", "fn01", "r03", "bt04"])),
+    );
+    await page.goto("export/");
+    const doc = page.locator("[data-ex-doc]");
+    await expect(doc.getByRole("heading", { name: "デザイン定義書" })).toBeVisible();
+    await expect(doc).toContainText("SIL Open Font License 1.1");
+    await expect(page.locator("[data-ex-code=css]")).toContainText(
+      "--dc-surface: var(--color-bg);",
+    );
+    await expect(page.locator("[data-ex-code=css]")).toContainText("--radius-1:");
+    await expect(page.locator("[data-ex-file=csv]")).toBeHidden();
+
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.locator("[data-ex-file=css]").getByRole("button", { name: "保存" }).click(),
+    ]);
+    expect(download.suggestedFilename()).toBe("tokens.css");
+
+    await page.locator("[data-ex-media=print]").click();
+    await expect(doc).toContainText("紙の仕様");
+    await expect(doc).toContainText("入稿用ではありません");
+    await expect(page.locator("[data-ex-file=csv]")).toBeVisible();
+    await expect(page.locator("[data-ex-code=csv]")).toContainText("紙,仕上がり,210×297mm");
+    const json = JSON.parse((await page.locator("[data-ex-code=json]").textContent()) ?? "{}");
+    expect(json.print.paper.bleed.$value).toBe(3);
+  });
+});
+
+test("書き出した tokens.css を空の HTML に読み込むと、見本の色がプレビューと同じになる", async ({
+  page,
+  browser,
+}) => {
+  await page.addInitScript(() =>
+    localStorage.setItem("fav:v1", JSON.stringify(["c01", "c03", "c05", "c08"])),
+  );
+  const VARS = ["surface", "ink", "main", "on-main", "sub", "soft", "line", "mute"];
+  // 変数をそのまま背景にした小さな箱の色を、canvas に塗って sRGB の値で比べる（書き方の違いを消す）
+  const probe = (vars: string[]) => {
+    const ctx = document.createElement("canvas").getContext("2d") as CanvasRenderingContext2D;
+    const out: Record<string, number[]> = {};
+    for (const v of vars) {
+      const d = document.createElement("div");
+      d.style.background = `var(--dc-${v})`;
+      (document.querySelector("[data-pv-stage]") ?? document.body).append(d);
+      ctx.fillStyle = getComputedStyle(d).backgroundColor;
+      ctx.fillRect(0, 0, 1, 1);
+      out[v] = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3);
+      d.remove();
+    }
+    return out;
+  };
+  await page.goto("preview/");
+  const inPreview = await page.evaluate(probe, VARS);
+  await page.goto("export/");
+  const css = (await page.locator("[data-ex-code=css]").textContent()) ?? "";
+  const blank = await browser.newPage();
+  await blank.setContent(`<!doctype html><style>${css}</style><body></body>`);
+  const inBlank = await blank.evaluate(probe, VARS);
+  await blank.close();
+  for (const v of VARS)
+    for (const [i, c] of (inPreview[v] ?? []).entries())
+      expect(Math.abs(c - (inBlank[v]?.[i] ?? -99)), `--dc-${v}`).toBeLessThanOrEqual(2);
+});
