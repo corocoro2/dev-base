@@ -1,0 +1,10 @@
+{
+  "id": "page-pricing",
+  "group": "page",
+  "no": 7,
+  "name": "料金表",
+  "definition": "料金の比較ページ",
+  "media": ["web"],
+  "renderMode": "sheet",
+  "targetCount": 3
+}

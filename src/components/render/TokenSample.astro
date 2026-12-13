@@ -1,0 +1,61 @@
+---
+// 数値の見本：分類ごとに見せ方を持つ。見せ方が無い分類は値の一覧だけ出す
+interface Props {
+  categoryId: string;
+  params: Record<string, unknown>;
+}
+const { categoryId, params } = Astro.props;
+const num = (k: string) => Number(params[k]);
+---
+{
+  categoryId === "radius" ? (
+    <>
+      <div class="stage">
+        <div class="box" style={`border-radius:${num("web")}px`} />
+      </div>
+      <dl class="vals">
+        <div><dt>Web</dt><dd class="mono" data-copy>{`${num("web")}px`}</dd></div>
+        <div><dt>紙</dt><dd class="mono">{`${num("print")}mm`}</dd></div>
+      </dl>
+    </>
+  ) : (
+    <dl class="vals">
+      {Object.entries(params).map(([k, v]) => (
+        <div><dt>{k}</dt><dd class="mono">{String(v)}</dd></div>
+      ))}
+    </dl>
+  )
+}
+<style>
+  .stage {
+    aspect-ratio: 16 / 9;
+    display: grid;
+    place-items: center;
+    background: var(--site-bg);
+    border-radius: 8px;
+  }
+  .box {
+    width: 45%;
+    aspect-ratio: 3 / 2;
+    background: var(--site-surface);
+    border: 2px solid var(--site-accent);
+  }
+  .vals {
+    margin: 10px 0 0;
+    display: grid;
+    gap: 2px;
+    font-size: 13px;
+  }
+  .vals div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 8px;
+  }
+  dt {
+    color: var(--site-mute);
+  }
+  dd {
+    margin: 0;
+  }
+</style>

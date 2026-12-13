@@ -1,0 +1,10 @@
+{
+  "id": "table",
+  "group": "parts",
+  "no": 5,
+  "name": "表",
+  "definition": "行と列で値を並べる部品",
+  "media": ["web", "print"],
+  "renderMode": "snippet",
+  "targetCount": 6
+}

@@ -1,0 +1,10 @@
+{
+  "id": "page-login",
+  "group": "page",
+  "no": 2,
+  "name": "ログイン",
+  "definition": "本人確認の入力ページ",
+  "media": ["web"],
+  "renderMode": "sheet",
+  "targetCount": 3
+}

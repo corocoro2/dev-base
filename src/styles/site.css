@@ -94,3 +94,16 @@ main {
     grid-template-columns: 1fr;
   }
 }
+
+/* 媒体の切替（要件 §4.2）：選んだ媒体に無い見本を隠す。JS は html[data-media] を替えるだけ */
+html[data-media="web"] [data-for-media]:not([data-for-media~="web"]),
+html[data-media="print"] [data-for-media]:not([data-for-media~="print"]) {
+  display: none;
+}
+.media-note {
+  display: none;
+}
+html[data-media="web"] .media-note[data-when="web"],
+html[data-media="print"] .media-note[data-when="print"] {
+  display: block;
+}

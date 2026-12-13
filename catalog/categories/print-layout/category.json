@@ -1,0 +1,10 @@
+{
+  "id": "print-layout",
+  "group": "print",
+  "no": 2,
+  "name": "紙面レイアウト",
+  "definition": "版面と段組み",
+  "media": ["print"],
+  "renderMode": "sheet",
+  "targetCount": 6
+}

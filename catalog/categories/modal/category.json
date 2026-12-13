@@ -1,0 +1,10 @@
+{
+  "id": "modal",
+  "group": "status",
+  "no": 1,
+  "name": "モーダル",
+  "definition": "画面に重ねて操作を求める窓",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6
+}

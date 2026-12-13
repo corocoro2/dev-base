@@ -1,0 +1,10 @@
+{
+  "id": "flyer",
+  "group": "print",
+  "no": 4,
+  "name": "チラシのひな形",
+  "definition": "チラシ全体の見本",
+  "media": ["print"],
+  "renderMode": "sheet",
+  "targetCount": 3
+}

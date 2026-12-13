@@ -1,0 +1,150 @@
+---
+import type { GetStaticPaths } from "astro";
+import ItemCard from "../../../components/ItemCard.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { catalog, categoryNumber, categoryPath, itemsOf } from "../../../lib/catalog";
+import { url } from "../../../lib/url";
+
+export const getStaticPaths = (() =>
+  catalog().categories.map((cat) => ({
+    params: { group: cat.group, category: cat.id },
+  }))) satisfies GetStaticPaths;
+
+const c = catalog();
+const cat = c.categories.find((x) => x.id === Astro.params.category);
+const group = c.groups.find((g) => g.id === cat?.group);
+if (!cat || !group) throw new Error(`分類がありません: ${Astro.params.category}`);
+const items = itemsOf(c, cat.id);
+const related = cat.related
+  .map((id) => c.categories.find((x) => x.id === id))
+  .filter((x) => x !== undefined);
+const MEDIA = { web: "Web", print: "紙" } as const;
+---
+<BaseLayout title={cat.name} description={cat.definition} current={cat.id}>
+  <header class="head">
+    <p class="crumb">
+      <a href={url(`${group.id}/`)}>{group.name}</a>
+    </p>
+    <p class="no num">{categoryNumber(c, cat)}</p>
+    <h1>{cat.name}</h1>
+    <p class="def">{cat.definition}</p>
+    <p class="meta">
+      {cat.media.map((m) => <span class="tag">{MEDIA[m]}</span>)}
+      <span class="num">{items.length} / {cat.targetCount}</span>
+    </p>
+  </header>
+  {(["web", "print"] as const)
+    .filter((m) => !cat.media.includes(m))
+    .map((m) => (
+      <p class="empty media-note" data-when={m}>
+        この分類は{cat.media.map((x) => MEDIA[x]).join("・")}だけです。{MEDIA[m]}の見本はありません。
+      </p>
+    ))}
+  {
+    items.length > 0 ? (
+      <ol class="grid" data-mode={cat.renderMode}>
+        {items.map((item) => (
+          <ItemCard item={item} category={cat} />
+        ))}
+      </ol>
+    ) : (
+      <p class="empty">まだ見本がありません。</p>
+    )
+  }
+  {
+    related.length > 0 && (
+      <nav class="related" aria-label="近い分類">
+        <h2>近い分類</h2>
+        <ul>
+          {related.map((r) => (
+            <li>
+              <a href={url(categoryPath(r))}>{r.name}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+</BaseLayout>
+<style>
+  .head {
+    margin-bottom: 24px;
+  }
+  .crumb {
+    margin: 0 0 6px;
+    font-size: 13px;
+  }
+  .crumb a {
+    color: var(--site-mute);
+  }
+  .no {
+    margin: 0;
+    color: var(--site-mute);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(28px, 4vw, 40px);
+  }
+  .def {
+    margin: 6px 0 0;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: var(--site-mute);
+  }
+  .tag {
+    padding: 1px 8px;
+    border: 1px solid var(--site-line);
+    border-radius: 999px;
+  }
+  .grid {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 520px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+  }
+  .grid[data-mode="sheet"],
+  .grid[data-mode="snippet"] {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  .empty {
+    padding: 32px;
+    text-align: center;
+    color: var(--site-mute);
+    border: 1px dashed var(--site-line);
+    border-radius: var(--site-radius);
+  }
+  .related {
+    margin-top: 40px;
+  }
+  .related h2 {
+    font-size: 15px;
+  }
+  .related ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .related a {
+    display: inline-block;
+    padding: 4px 12px;
+    border: 1px solid var(--site-line);
+    border-radius: 999px;
+    color: inherit;
+    text-decoration: none;
+  }
+</style>

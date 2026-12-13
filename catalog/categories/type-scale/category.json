@@ -1,0 +1,17 @@
+{
+  "id": "type-scale",
+  "group": "type",
+  "no": 2,
+  "name": "文字サイズと行間",
+  "definition": "文字の大きさと行送りの段階",
+  "media": ["web", "print"],
+  "renderMode": "token-sample",
+  "targetCount": 8,
+  "attributes": [
+    {
+      "key": "value",
+      "type": "number",
+      "source": "auto"
+    }
+  ]
+}

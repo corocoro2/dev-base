@@ -4,6 +4,7 @@ import { categorySchema, itemSchema } from "../../src/schema";
 const category = {
   id: "color",
   group: "color",
+  no: 1,
   name: "カラー",
   definition: "単色の見本。HEX・RGB・OKLCH とコントラスト比",
   media: ["web", "print"],

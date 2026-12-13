@@ -1,0 +1,10 @@
+{
+  "id": "page-form",
+  "group": "page",
+  "no": 5,
+  "name": "フォーム",
+  "definition": "入力して送信するページ",
+  "media": ["web"],
+  "renderMode": "sheet",
+  "targetCount": 3
+}

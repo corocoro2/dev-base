@@ -1,0 +1,30 @@
+---
+// 組んだ見本（snippet）と紙面（sheet）：隔離枠にそのまま出す。紙面は A 判の縦横比の枠に入れる
+import type { LoadedItem } from "../../lib/catalog";
+import ItemFrame from "../ItemFrame.astro";
+
+interface Props {
+  item: LoadedItem;
+  label: string;
+  sheet?: boolean;
+}
+const { item, label, sheet = false } = Astro.props;
+---
+<div class:list={["stage", { sheet }]}>
+  <ItemFrame id={item.id} css={item.css} html={item.html} label={label} />
+</div>
+<style>
+  .stage {
+    background: var(--site-bg);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .sheet {
+    aspect-ratio: 210 / 297;
+    max-width: 70%;
+    margin-inline: auto;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.15);
+    border-radius: 0;
+  }
+</style>

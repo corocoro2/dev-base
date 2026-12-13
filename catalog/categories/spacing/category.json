@@ -1,0 +1,17 @@
+{
+  "id": "spacing",
+  "group": "shape",
+  "no": 1,
+  "name": "余白",
+  "definition": "要素の内側と間の空き",
+  "media": ["web", "print"],
+  "renderMode": "token-sample",
+  "targetCount": 8,
+  "attributes": [
+    {
+      "key": "value",
+      "type": "number",
+      "source": "auto"
+    }
+  ]
+}

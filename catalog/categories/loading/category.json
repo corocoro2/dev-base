@@ -1,0 +1,31 @@
+{
+  "id": "loading",
+  "group": "motion",
+  "no": 1,
+  "name": "ローディング",
+  "definition": "待ち時間を示す繰り返しの動き",
+  "media": ["web"],
+  "renderMode": "motion",
+  "targetCount": 16,
+  "attributes": [
+    {
+      "key": "durationMs",
+      "type": "number",
+      "unit": "ms",
+      "source": "auto"
+    },
+    {
+      "key": "properties",
+      "type": "enum",
+      "vocab": "cssProperty",
+      "multiple": true,
+      "source": "auto"
+    },
+    {
+      "key": "trigger",
+      "type": "enum",
+      "vocab": "trigger",
+      "source": "manual"
+    }
+  ]
+}

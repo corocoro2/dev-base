@@ -1,0 +1,10 @@
+{
+  "id": "breadcrumb",
+  "group": "nav",
+  "no": 6,
+  "name": "パンくず",
+  "definition": "現在地までの階層の道筋",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6
+}

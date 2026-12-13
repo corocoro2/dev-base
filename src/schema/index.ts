@@ -44,6 +44,8 @@ export const attributeSchema = z.discriminatedUnion("type", [
 export const categorySchema = z.object({
   id,
   group: id,
+  /** 大分類の中での番号。一度付けたら変えない・使い回さない（ADR 0005） */
+  no: z.number().int().positive(),
   name: z.string().min(1),
   definition: z.string().min(1).max(80),
   related: z.array(id).default([]),
@@ -95,6 +97,19 @@ export const itemSchema = z
     addedAt: z.iso.date(),
   })
   .strict();
+
+/**
+ * 描画方式ごとの params の形。ここに無い描画方式は自由形式（作り込むときに足す）。
+ * token-sample は分類ごとに形が違うので、分類 ID で引く
+ */
+const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "#rrggbb の6桁で書く");
+export const paramsByRenderMode = {
+  swatch: z.object({ hex }).strict(),
+} as const;
+export const paramsByCategory = {
+  /** 角丸：Web は px、紙は mm */
+  radius: z.object({ web: z.number().min(0), print: z.number().min(0) }).strict(),
+} as const;
 
 export type Group = z.infer<typeof groupSchema>;
 export type Category = z.infer<typeof categorySchema>;

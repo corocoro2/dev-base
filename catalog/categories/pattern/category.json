@@ -1,0 +1,10 @@
+{
+  "id": "pattern",
+  "group": "deco",
+  "no": 2,
+  "name": "背景模様",
+  "definition": "繰り返しの模様",
+  "media": ["web", "print"],
+  "renderMode": "swatch",
+  "targetCount": 12
+}

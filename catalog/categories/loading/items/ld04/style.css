@@ -1,0 +1,27 @@
+:host {
+  height: 112px;
+  display: grid;
+  place-items: center;
+}
+.t {
+  width: 70%;
+  height: 6px;
+  border-radius: 3px;
+  background: #d8cfc3;
+  overflow: hidden;
+}
+.t i {
+  display: block;
+  height: 100%;
+  background: var(--dc-main, #1f3a5f);
+  transform-origin: left;
+  animation: g 1600ms ease-in-out infinite;
+}
+@keyframes g {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "menu",
+  "group": "nav",
+  "no": 2,
+  "name": "メニュー",
+  "definition": "移動先の一覧",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6
+}

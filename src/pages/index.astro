@@ -1,10 +1,14 @@
 ---
-import data from "../../catalog/groups.json";
 import ItemFrame from "../components/ItemFrame.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { catalog, categoriesOf, pad2 } from "../lib/catalog";
 import { samples } from "../lib/samples";
+import { url } from "../lib/url";
 
-const total = data.groups.reduce((n, g) => n + g.categories.length, 0);
+const c = catalog();
+const total = c.categories.length;
+const countIn = (groupId: string) =>
+  c.items.filter((i) => c.categories.find((x) => x.id === i.category)?.group === groupId).length;
 const chips = [
   "#8c6f5a",
   "#d7bca1",
@@ -24,12 +28,12 @@ const chips = [
         Web と紙もののデザイン要素を、実物で並べています。番号と数値で見分け、コードや値をそのまま持ち帰れます。
       </p>
       <p class="count num">
-        <b>{String(data.groups.length).padStart(2, "0")}</b> 大分類 · <b>{total}</b> 分類
+        <b>{pad2(c.groups.length)}</b> 大分類 · <b>{total}</b> 分類
       </p>
     </div>
     <div class="board" aria-label="見本の例">
       <div class="cell chips" style="--i:0">
-        {chips.map((c) => <i style={`background:${c}`} />)}
+        {chips.map((hex) => <i style={`background:${hex}`} />)}
       </div>
       {
         samples.map((s, i) => (
@@ -50,12 +54,18 @@ const chips = [
     <h2 id="groups-title" class="sec">分類</h2>
     <ol class="groups">
       {
-        data.groups.map((g) => (
-          <li class="group">
-            <span class="no num">{String(g.no).padStart(2, "0")}</span>
-            <h3>{g.name}</h3>
-            <p>{g.categories.join("・")}</p>
-            <span class="soon">準備中</span>
+        c.groups.map((g) => (
+          <li>
+            <a class="group" href={url(`${g.id}/`)}>
+              <span class="no num">{pad2(g.no)}</span>
+              <h3>{g.name}</h3>
+              <p>
+                {categoriesOf(c, g.id)
+                  .map((x) => x.name)
+                  .join("・")}
+              </p>
+              <span class="soon num">見本 {countIn(g.id)}</span>
+            </a>
           </li>
         ))
       }
@@ -185,6 +195,11 @@ const chips = [
     gap: 12px;
   }
   .group {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color var(--site-motion-fast) var(--site-ease);
     position: relative;
     background: var(--site-surface);
     border: 1px solid var(--site-line);
@@ -195,6 +210,9 @@ const chips = [
     font-size: 26px;
     color: var(--site-accent);
     line-height: 1;
+  }
+  .group:hover {
+    border-color: var(--site-accent);
   }
   .group h3 {
     margin: 6px 0 4px;

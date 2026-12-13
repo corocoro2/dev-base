@@ -1,0 +1,31 @@
+{
+  "id": "scroll",
+  "group": "motion",
+  "no": 6,
+  "name": "スクロール連動",
+  "definition": "スクロール量に合わせた動き",
+  "media": ["web"],
+  "renderMode": "motion",
+  "targetCount": 12,
+  "attributes": [
+    {
+      "key": "durationMs",
+      "type": "number",
+      "unit": "ms",
+      "source": "auto"
+    },
+    {
+      "key": "properties",
+      "type": "enum",
+      "vocab": "cssProperty",
+      "multiple": true,
+      "source": "auto"
+    },
+    {
+      "key": "trigger",
+      "type": "enum",
+      "vocab": "trigger",
+      "source": "manual"
+    }
+  ]
+}

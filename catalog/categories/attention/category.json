@@ -1,0 +1,31 @@
+{
+  "id": "attention",
+  "group": "motion",
+  "no": 7,
+  "name": "注意を引く",
+  "definition": "状態の変化を知らせる動き（点滅なし）",
+  "media": ["web"],
+  "renderMode": "motion",
+  "targetCount": 12,
+  "attributes": [
+    {
+      "key": "durationMs",
+      "type": "number",
+      "unit": "ms",
+      "source": "auto"
+    },
+    {
+      "key": "properties",
+      "type": "enum",
+      "vocab": "cssProperty",
+      "multiple": true,
+      "source": "auto"
+    },
+    {
+      "key": "trigger",
+      "type": "enum",
+      "vocab": "trigger",
+      "source": "manual"
+    }
+  ]
+}

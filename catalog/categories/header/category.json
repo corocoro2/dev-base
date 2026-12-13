@@ -1,0 +1,10 @@
+{
+  "id": "header",
+  "group": "nav",
+  "no": 1,
+  "name": "ヘッダー",
+  "definition": "画面上部の共通の帯",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6
+}

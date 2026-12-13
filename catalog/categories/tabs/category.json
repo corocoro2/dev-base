@@ -1,0 +1,10 @@
+{
+  "id": "tabs",
+  "group": "nav",
+  "no": 5,
+  "name": "タブ",
+  "definition": "同じ場所で表示を切り替える見出し",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6
+}

@@ -26,7 +26,7 @@ stop?.addEventListener("click", () => {
 });
 syncStop();
 
-const mediaButtons = document.querySelectorAll<HTMLButtonElement>("[data-media]");
+const mediaButtons = document.querySelectorAll<HTMLButtonElement>("button[data-media]");
 function syncMedia(m: string): void {
   root.dataset.media = m;
   for (const b of mediaButtons) b.setAttribute("aria-pressed", String(b.dataset.media === m));
