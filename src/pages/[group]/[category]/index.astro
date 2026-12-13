@@ -24,8 +24,9 @@ const MEDIA = { web: "Web", print: "紙" } as const;
   <header class="head">
     <p class="crumb">
       <a href={url(`${group.id}/`)}>{group.name}</a>
+      <span aria-hidden="true">/</span>
+      <span class="num">{categoryNumber(c, cat)}</span>
     </p>
-    <p class="no num">{categoryNumber(c, cat)}</p>
     <h1>{cat.name}</h1>
     <p class="def">{cat.definition}</p>
     <p class="meta">
@@ -71,15 +72,18 @@ const MEDIA = { web: "Web", print: "紙" } as const;
     margin-bottom: 24px;
   }
   .crumb {
-    margin: 0 0 6px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 0 0 4px;
     font-size: 13px;
+    color: var(--site-mute);
   }
   .crumb a {
-    color: var(--site-mute);
-  }
-  .no {
-    margin: 0;
-    color: var(--site-mute);
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    color: inherit;
   }
   h1 {
     margin: 0;
@@ -113,6 +117,11 @@ const MEDIA = { web: "Web", print: "紙" } as const;
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
+    }
+    .grid[data-mode="swatch"],
+    .grid[data-mode="sheet"],
+    .grid[data-mode="snippet"] {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   .grid[data-mode="sheet"],

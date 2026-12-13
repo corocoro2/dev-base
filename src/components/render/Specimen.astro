@@ -9,7 +9,7 @@ const family = String(Astro.props.params.family ?? "");
   <p class="big">永 Aa あア</p>
   <p class="line">見本で探す、デザインの部品帳。0123456789</p>
 </div>
-<p class="vals mono">{family || "—"}</p>
+<p class="fam mono">{family || "—"}</p>
 <style>
   .spec {
     background: var(--site-bg);
@@ -25,7 +25,7 @@ const family = String(Astro.props.params.family ?? "");
     margin: 6px 0 0;
     font-size: 14px;
   }
-  .vals {
+  .fam {
     margin: 10px 0 0;
     font-size: 13px;
     color: var(--site-mute);

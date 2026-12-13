@@ -242,5 +242,34 @@ const chips = [
     .board {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    /* 番号と名前を1行に詰め、縦に長くなりすぎないようにする */
+    .group {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: "no name count" "list list list";
+      align-items: center;
+      gap: 6px 10px;
+      padding: 12px 14px;
+    }
+    .no {
+      grid-area: no;
+      font-size: 20px;
+    }
+    .group h3 {
+      grid-area: name;
+      margin: 0;
+      font-size: 16px;
+    }
+    .soon {
+      grid-area: count;
+      position: static;
+    }
+    .group p {
+      grid-area: list;
+      font-size: 12px;
+    }
+    .groups {
+      gap: 8px;
+    }
   }
 </style>

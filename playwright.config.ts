@@ -23,6 +23,7 @@ export default defineConfig({
         ...devices["Desktop Chrome"],
         launchOptions: executablePath ? { executablePath } : {},
       },
+      grepInvert: /@mobile/,
     },
     {
       name: "mobile",

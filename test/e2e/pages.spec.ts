@@ -26,6 +26,23 @@ for (const path of pages) {
       await expect(page.locator("h1")).toBeVisible();
       expect(errors).toEqual([]);
       expect(external).toEqual([]);
+      // 横にはみ出さない（スマホで横に揺れる・切れるのを防ぐ）
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+      // 上のバーは1行（高さが変わらない）
+      await expect(page.locator(".bar")).toHaveCSS("height", "60px");
+    });
+
+    test("いちばん狭い画面（幅320）でも横にはみ出さず、上のバーが1行 @mobile", async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await page.goto(path);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+      await expect(page.locator(".bar")).toHaveCSS("height", "60px");
     });
 
     for (const scheme of ["light", "dark"] as const) {

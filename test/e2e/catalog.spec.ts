@@ -36,4 +36,25 @@ test.describe("分類ページ", () => {
     await page.goto("motion/loading/");
     await expect(page.locator(".card").first()).toBeHidden();
   });
+
+  test("スマホでは分類を開閉式の一覧から選べ、今いる場所が見出しに出る @mobile", async ({
+    page,
+  }) => {
+    await page.goto("motion/loading/");
+    const menu = page.locator(".mnav");
+    await expect(menu.locator("summary")).toContainText("07 動き › ローディング");
+    await expect(menu.getByRole("link", { name: "角丸" })).toBeHidden();
+    await menu.locator("summary").click();
+    await menu.getByRole("link", { name: "角丸" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "角丸" })).toBeVisible();
+    await expect(page.locator(".mnav summary")).toContainText("03 形 › 角丸");
+  });
+
+  test("すべて停止は名前を変えずに押下状態だけ切り替わる", async ({ page }) => {
+    await page.goto("motion/loading/");
+    const stop = page.getByRole("button", { name: "すべて停止" });
+    await stop.click();
+    await expect(stop).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("button", { name: "すべて停止" })).toBeVisible();
+  });
 });

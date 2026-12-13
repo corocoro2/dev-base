@@ -84,7 +84,7 @@ select {
 .layout {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
-  min-height: calc(100vh - 61px);
+  min-height: calc(100dvh - var(--site-bar));
 }
 main {
   padding: 28px max(3vw, 16px) 72px;
@@ -106,4 +106,38 @@ html[data-media="print"] [data-for-media]:not([data-for-media~="print"]) {
 html[data-media="web"] .media-note[data-when="web"],
 html[data-media="print"] .media-note[data-when="print"] {
   display: block;
+}
+
+/* 見本カードの値の一覧（色・数値・動きで共通）。1行に収まらない値だけ次の行へ送り、右揃えを保つ */
+.vals {
+  margin: 10px 0 0;
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.vals > div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 10px;
+}
+.vals dt {
+  color: var(--site-mute);
+  white-space: nowrap;
+}
+.vals dd {
+  margin: 0 0 0 auto;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.vals small {
+  color: var(--site-mute);
+}
+@container card (max-width: 200px) {
+  .vals {
+    font-size: 12px;
+  }
+  .vals > div {
+    column-gap: 6px;
+  }
 }

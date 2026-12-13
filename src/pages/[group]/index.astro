@@ -19,7 +19,7 @@ const group = c.groups.find((g) => g.id === Astro.params.group);
 if (!group) throw new Error(`大分類がありません: ${Astro.params.group}`);
 const cats = categoriesOf(c, group.id);
 ---
-<BaseLayout title={group.name}>
+<BaseLayout title={group.name} group={group.id}>
   <header class="head">
     <p class="no num">{pad2(group.no)}</p>
     <h1>{group.name}</h1>
