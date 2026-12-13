@@ -19,7 +19,7 @@ interface Props {
   /** 媒体の切替で隠さない（見本帳など、選ばれたものをそのまま見せるページ） */
   anyMedia?: boolean;
   /** 言葉で探すときに照らし合わせる文字列（pages/search） */
-  q?: string;
+  q?: string | undefined;
 }
 const { item, category, anyMedia = false, q } = Astro.props;
 const no = itemNumber(catalog(), item);
