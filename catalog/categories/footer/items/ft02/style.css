@@ -3,6 +3,7 @@
   justify-items: center;
   gap: 8px;
   width: 100%;
+  box-sizing: border-box;
   max-width: 360px;
   padding: 14px;
   border-top: 1px solid var(--dc-line, #b9b0a4);

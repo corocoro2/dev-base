@@ -187,3 +187,26 @@ test.describe("索引・新着・フォントの出典", () => {
     await expect(page.locator("tbody tr")).toHaveCount(8);
   });
 });
+
+test.describe("プレビュー", () => {
+  test("お気に入りが枠に入り、‹ › で差し替えられ、紙のタブで紙面の道具が出る", async ({ page }) => {
+    await page.addInitScript(() =>
+      localStorage.setItem("fav:v1", JSON.stringify(["c01", "c05", "bt01", "bt04", "fn01"])),
+    );
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("preview/");
+    const button = page.locator(".pv-row", { hasText: "ボタン" });
+    await expect(button).toContainText("1 / 2");
+    await button.getByRole("button", { name: "ボタンを次の候補に" }).click();
+    await expect(button).toContainText("2 / 2");
+    // お気に入りが無い枠は既定の見本で、選びに行けるリンクが出る
+    await expect(page.locator(".pv-row", { hasText: "カード" })).toContainText("既定");
+    // 見本は影の中に組み込まれる
+    await expect(page.locator("[data-pv-stage] dc-item").first()).toBeAttached();
+    await page.locator("[data-pv-media=print]").click();
+    await expect(page.getByRole("button", { name: "実寸で印刷" })).toBeVisible();
+    await expect(page.locator(".pv-sheet")).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+});

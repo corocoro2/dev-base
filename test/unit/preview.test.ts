@@ -1,0 +1,71 @@
+import { describe, expect, it } from "vitest";
+import { catalog } from "../../src/lib/catalog";
+import { contrast } from "../../src/lib/color/wcag";
+import {
+  candidatesFor,
+  colorChecks,
+  DEFAULT_COLORS,
+  initialColorIndexes,
+  onColor,
+  TEMPLATES,
+} from "../../src/lib/preview";
+
+describe("プレビューのひな形", () => {
+  it("枠の分類はすべてカタログにある", () => {
+    const ids = new Set(catalog().categories.map((c) => c.id));
+    for (const t of TEMPLATES)
+      for (const s of t.slots)
+        for (const c of s.categories) expect(ids, `${t.id}:${s.key}`).toContain(c);
+  });
+  it("既定の色どうしは、色の組み合わせの検査をすべて満たす", () => {
+    for (const c of colorChecks(DEFAULT_COLORS))
+      expect(c.ratio, c.label).toBeGreaterThanOrEqual(c.need);
+  });
+  it("メインの上の文字色は白か黒の対比が高いほう", () => {
+    expect(onColor("#ffffff")).toBe("#000000");
+    expect(onColor("#1f3a5f")).toBe("#ffffff");
+  });
+});
+
+describe("色の枠の初期値", () => {
+  it("お気に入りが無ければすべて既定", () => {
+    expect(initialColorIndexes([])).toEqual({ bg: -1, ink: -1, main: -1, accent: -1 });
+  });
+  it("十分な対比があれば、暗い色を文字・明るい色を背景に当てる", () => {
+    const r = initialColorIndexes(["#111111", "#1f3a5f", "#b5523b", "#faf7f2"]);
+    expect(r.bg).toBe(3);
+    expect(r.ink).toBe(0);
+    expect(r.main).toBe(1);
+    expect(r.accent).toBe(2);
+  });
+  it("背景との対比が足りない役割は既定の色にする", () => {
+    // 中間の2色だけ：文字には使えない
+    const hexes = ["#8c6f5a", "#a7c4b2"];
+    const r = initialColorIndexes(hexes);
+    expect(r.bg).toBe(1);
+    expect(r.ink).toBe(-1);
+    for (const role of ["main", "accent"] as const)
+      if (r[role] >= 0)
+        expect(contrast(hexes[r[role]] as string, hexes[1] as string)).toBeGreaterThanOrEqual(3);
+  });
+  it("暗い色しか無ければ背景は既定のまま", () => {
+    expect(initialColorIndexes(["#202020"]).bg).toBe(-1);
+  });
+  it("同じ色を2つの役割に当てない", () => {
+    const r = initialColorIndexes(["#000000", "#ffffff"]);
+    const used = Object.values(r).filter((i) => i >= 0);
+    expect(new Set(used).size).toBe(used.length);
+  });
+});
+
+describe("枠の候補", () => {
+  it("お気に入りが無い分類は最初の見本を既定にする", () => {
+    const c = candidatesFor(
+      { key: "x", label: "x", kind: "item", categories: ["a"] },
+      [],
+      () => "a",
+      () => "a01",
+    );
+    expect(c).toEqual({ ids: ["a01"], fromFavorites: false });
+  });
+});

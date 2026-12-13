@@ -1,5 +1,6 @@
 .f {
   width: 100%;
+  box-sizing: border-box;
   max-width: 420px;
   padding: 16px;
   border-radius: 10px;

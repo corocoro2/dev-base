@@ -25,6 +25,7 @@ const more = [
   { href: url("all/"), label: "索引" },
   { href: url("new/"), label: "新着" },
   { href: url("favorites/"), label: "お気に入り" },
+  { href: url("preview/"), label: "プレビュー" },
   { href: url("fonts/"), label: "フォントの出典" },
 ];
 const path = Astro.url.pathname;
@@ -112,7 +113,7 @@ const here = curGroup
     gap: 4px;
     margin: 10px 0 4px;
   }
-  .more a {
+  ul.more li a {
     display: inline-flex;
     align-items: center;
     min-height: 32px;
@@ -122,8 +123,10 @@ const here = curGroup
     font-size: 12px;
     background: var(--site-surface);
   }
-  .more a[aria-current="page"] {
+  ul.more li a[aria-current="page"] {
     border-color: var(--site-accent);
+    background: var(--site-accent);
+    color: var(--site-on-accent);
     font-weight: 700;
   }
   a {
@@ -309,6 +312,8 @@ const here = curGroup
     }
     .mnav li a[aria-current="page"] {
       border-color: var(--site-accent);
+      background: var(--site-accent);
+      color: var(--site-on-accent);
     }
   }
 </style>

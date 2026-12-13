@@ -2,10 +2,12 @@
 import ItemIndex from "../../components/ItemIndex.astro";
 import ItemList from "../../components/ItemList.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { url } from "../../lib/url";
 ---
 <BaseLayout title="お気に入り">
   <h1>お気に入り</h1>
   <p class="lead">見本の ☆ を押すと、ここに集まります。この端末のブラウザにだけ保存されます。</p>
+  <p class="next"><a class="btn" href={url("preview/")}>集めた見本でプレビューする →</a></p>
   <ItemList kind="fav" empty="まだありません。見本の ☆ を押して集めてください。" />
   <ItemIndex />
 </BaseLayout>
@@ -14,8 +16,11 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     margin: 0 0 6px;
     font-size: clamp(26px, 4vw, 36px);
   }
+  .next {
+    margin: 0 0 16px;
+  }
   .lead {
-    margin: 0 0 20px;
+    margin: 0 0 12px;
     color: var(--site-mute);
   }
 </style>
