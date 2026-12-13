@@ -19,7 +19,8 @@
     "outline-width",
     "letter-spacing",
     "mask-position",
-    "background-size"
+    "background-size",
+    "padding-block"
   ],
   "typeface": ["ゴシック", "UDゴシック", "丸ゴシック", "明朝", "教科書体", "手書き"]
 }

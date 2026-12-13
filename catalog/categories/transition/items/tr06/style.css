@@ -1,0 +1,48 @@
+.sw {
+  position: relative;
+  width: min(220px, 100%);
+  height: 124px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--dc-soft, #d8cfc3);
+}
+.a,
+.b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+.a {
+  background: var(--dc-surface, #ffffff);
+}
+.b {
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+}
+.a i,
+.b i {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0.25;
+}
+.a i:last-child,
+.b i:last-child {
+  width: 60%;
+}
+p {
+  font-weight: 700;
+}
+.b {
+  clip-path: circle(0% at 85% 85%);
+  transition: clip-path 500ms ease;
+}
+.sw.is-next .b,
+:host([data-demo]) .sw .b {
+  clip-path: circle(150% at 85% 85%);
+}

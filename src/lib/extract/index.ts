@@ -12,6 +12,11 @@ const declRe =
   /(?:^|[;{\s])(animation|animation-duration|transition|transition-duration)\s*:\s*([^;}]+)/g;
 
 /** animation / transition の長さ（遅延は含めない）の最大値。無ければ undefined */
+/** スクロールに結びつけた動き（animation-timeline: scroll() / view()）か。長さは時間でなくスクロール量で決まる */
+export function isScrollLinked(css: string): boolean {
+  return /animation-timeline\s*:\s*(scroll|view)\(/.test(css);
+}
+
 export function durationMs(css: string): number | undefined {
   let max: number | undefined;
   for (const [, , value = ""] of css.matchAll(declRe)) {

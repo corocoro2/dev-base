@@ -13,7 +13,7 @@ interface Props {
   label: string;
 }
 const { id, css, html, loop = false, trigger, label } = Astro.props;
-const interactive = /<(button|input|select|textarea|details|a\s)/i.test(html);
+const interactive = /<(button|input|select|textarea|details|a\s)|\stabindex="0"/i.test(html);
 ---
 <dc-item
   data-id={id}

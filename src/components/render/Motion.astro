@@ -1,7 +1,7 @@
 ---
 // 動きの見本：隔離枠で動かし、取り出した客観属性（長さ・動かす性質・きっかけ）を添える
 import type { LoadedItem } from "../../lib/catalog";
-import { durationMs, isInfinite, motionProperties } from "../../lib/extract";
+import { durationMs, isInfinite, isScrollLinked, motionProperties } from "../../lib/extract";
 import ItemFrame from "../ItemFrame.astro";
 
 interface Props {
@@ -34,7 +34,10 @@ const loop = isInfinite(item.css);
 </div>
 <dl class="vals">
   <div><dt>きっかけ</dt><dd>{item.trigger}</dd></div>
-  <div><dt>長さ</dt><dd class="mono">{ms === undefined ? "—" : `${ms}ms`}</dd></div>
+  <div>
+    <dt>長さ</dt>
+    <dd class="mono">{isScrollLinked(item.css) ? "スクロール量" : ms === undefined ? "—" : `${ms}ms`}</dd>
+  </div>
   <div><dt>動かす性質</dt><dd class="mono">{props.join(" ")}</dd></div>
 </dl>
 <style>

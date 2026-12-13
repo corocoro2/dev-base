@@ -3,6 +3,7 @@ import { catalog } from "../../src/lib/catalog";
 import {
   durationMs,
   isInfinite,
+  isScrollLinked,
   keyframeProperties,
   motionProperties,
   toMs,
@@ -49,7 +50,8 @@ describe("動きの見本はすべて属性が取れる", () => {
     (i) => c.categories.find((x) => x.id === i.category)?.renderMode === "motion",
   );
   it.each(motion.map((i) => [i.id, i] as const))("%s", (_, item) => {
-    expect(durationMs(item.css)).toBeGreaterThan(0);
+    // スクロール連動は時間でなくスクロール量で進む
+    if (!isScrollLinked(item.css)) expect(durationMs(item.css)).toBeGreaterThan(0);
     const props = motionProperties(item.css);
     expect(props.length).toBeGreaterThan(0);
     // 決められた語（cssProperty）以外のプロパティを使っていない。all は禁止
@@ -86,5 +88,13 @@ describe("transition のプロパティ", () => {
   });
   it("独自プロパティは動かすプロパティに数えない", () => {
     expect(motionProperties("@keyframes a{to{--x:1;opacity:1}}")).toEqual(["opacity"]);
+  });
+});
+
+describe("スクロール連動", () => {
+  it("animation-timeline が scroll() か view() なら連動", () => {
+    expect(isScrollLinked(".a{animation:x linear both;animation-timeline:view()}")).toBe(true);
+    expect(isScrollLinked(".a{animation-timeline: scroll(nearest block)}")).toBe(true);
+    expect(isScrollLinked(".a{animation:x 1s}")).toBe(false);
   });
 });

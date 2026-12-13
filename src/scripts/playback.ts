@@ -2,10 +2,13 @@
 // - 画面内にある間だけ data-playing を付ける（同時に最大 MAX_PLAYING 件）
 // - 1回だけの動き（data-loop が無い）は、最初に画面に入ったときに1回。もう一度は replay()
 // - ホバー・クリックの見本は、画面内にある間 data-demo を付け外しして実演する（人が触っている間は止める）
+// - 画面切替の見本も同じく data-demo で切り替える
+// - スクロール連動の見本は、画面内にある間、中の枠（data-scroller）をゆっくり往復させる
 // - 「すべて停止」中・視差効果を減らす設定のときは自動で動かさない
 export const MAX_PLAYING = 12;
 export const DEMO_MS = 1600;
-const DEMO_TRIGGERS = new Set(["ホバー", "クリック"]);
+export const SCROLL_PERIOD_MS = 6000;
+const DEMO_TRIGGERS = new Set(["ホバー", "クリック", "画面切替"]);
 
 const paused = (doc: Document) => doc.documentElement.hasAttribute("data-paused");
 
@@ -54,8 +57,8 @@ export function setupPlayback(doc: Document = document): void {
   new MutationObserver(update).observe(doc.documentElement, { attributeFilter: ["data-paused"] });
 
   const demos = items.filter((el) => DEMO_TRIGGERS.has(el.dataset.trigger ?? ""));
-  if (demos.length === 0) return;
-  for (const el of demos) {
+  const scrolls = items.filter((el) => el.dataset.trigger === "スクロール");
+  for (const el of [...demos, ...scrolls]) {
     const hold = () => {
       touching.add(el);
       el.removeAttribute("data-demo");
@@ -66,6 +69,20 @@ export function setupPlayback(doc: Document = document): void {
     el.addEventListener("focusin", hold);
     el.addEventListener("focusout", release);
   }
+  if (scrolls.length > 0) {
+    const tick = (now: number) => {
+      // 0 → 1 → 0 をなめらかに往復する
+      const pos = (1 - Math.cos((2 * Math.PI * (now % SCROLL_PERIOD_MS)) / SCROLL_PERIOD_MS)) / 2;
+      for (const el of scrolls) {
+        if (!visible.has(el) || touching.has(el) || paused(doc)) continue;
+        const sc = el.shadowRoot?.querySelector<HTMLElement>("[data-scroller]");
+        if (sc) sc.scrollTop = pos * (sc.scrollHeight - sc.clientHeight);
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  if (demos.length === 0) return;
   let phase = false;
   setInterval(() => {
     phase = !phase;
