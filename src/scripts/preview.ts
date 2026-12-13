@@ -14,7 +14,7 @@ import {
   type Slot,
   type Template,
 } from "../lib/preview";
-import { FAV_KEY, readList } from "../lib/store";
+import { FAV_KEY, PREVIEW_KEY, readList } from "../lib/store";
 
 interface ItemData {
   no: string;
@@ -38,11 +38,10 @@ interface State {
   picks: Record<string, string>;
   overlays: Record<string, boolean>;
 }
-const STATE_KEY = "preview:v1";
 
 function load(): State {
   try {
-    const s = JSON.parse(localStorage.getItem(STATE_KEY) ?? "null");
+    const s = JSON.parse(localStorage.getItem(PREVIEW_KEY) ?? "null");
     if (s && (s.media === "web" || s.media === "print")) return s;
   } catch {
     // 読めないときは初期状態
@@ -51,7 +50,7 @@ function load(): State {
 }
 function save(s: State): void {
   try {
-    localStorage.setItem(STATE_KEY, JSON.stringify(s));
+    localStorage.setItem(PREVIEW_KEY, JSON.stringify(s));
   } catch {
     // 保存できない環境でも表示は続ける
   }

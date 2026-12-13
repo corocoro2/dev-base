@@ -86,8 +86,8 @@ export const DEFAULT_COLORS = {
 export type ColorRole = keyof typeof DEFAULT_COLORS;
 
 /** 色の枠の初期の割り当て：お気に入りの色を明るい順に並べ、背景＝いちばん明るい、文字＝いちばん暗い… */
-/** 色の枠で「お気に入りを使わず既定の色にする」ことを表す候補 */
-export const DEFAULT_PICK = "@default";
+/** 色の枠で「お気に入りを使わず既定の色にする」ことを表す候補（share.ts で定義） */
+export { DEFAULT_PICK } from "./share";
 
 /**
  * 色の枠の初期値。hexes は暗い→明るいの順。お気に入りを役割に当て、

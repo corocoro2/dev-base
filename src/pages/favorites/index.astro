@@ -5,9 +5,32 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { url } from "../../lib/url";
 ---
 <BaseLayout title="お気に入り">
-  <h1>お気に入り</h1>
+  <h1 tabindex="-1">お気に入り</h1>
   <p class="lead">見本の ☆ を押すと、ここに集まります。この端末のブラウザにだけ保存されます。</p>
-  <p class="next"><a class="btn" href={url("preview/")}>集めた見本でプレビューする →</a></p>
+  <section class="import" data-share-import hidden aria-labelledby="share-h">
+    <h2 id="share-h">共有されたお気に入り</h2>
+    <p data-share-summary></p>
+    <ol class="ids"></ol>
+    <div class="acts">
+      <button type="button" class="btn primary" data-share-act="replace">この内容に置き換える</button>
+      <button type="button" class="btn" data-share-act="merge">今のお気に入りに足す</button>
+      <button type="button" class="btn" data-share-act="close">読み込まない</button>
+    </div>
+  </section>
+  <div class="next">
+    <a class="btn" href={url("preview/")}>集めた見本でプレビューする →</a>
+    <button type="button" class="btn" data-share-copy={url("favorites/")}>
+      <span class="idle">共有用のURLをコピー</span><span class="ok" aria-hidden="true">コピーしました</span>
+    </button>
+  </div>
+  <div class="out" data-share-out hidden>
+    <label for="share-url">共有用のURL</label>
+    <input id="share-url" type="text" readonly data-share-url />
+  </div>
+  <p class="note">
+    URL に入るのは見本の番号と、プレビューで選んだ割り当てだけです。名前や会社名などは入りません。<br />
+    受け取った人がこの URL を開くと、お気に入りに読み込むかどうかを選べます。
+  </p>
   <ItemList kind="fav" empty="まだありません。見本の ☆ を押して集めてください。" />
   <ItemIndex />
 </BaseLayout>
@@ -17,7 +40,72 @@ import { url } from "../../lib/url";
     font-size: clamp(26px, 4vw, 36px);
   }
   .next {
-    margin: 0 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 8px;
+  }
+  .out {
+    display: grid;
+    gap: 4px;
+    max-width: 640px;
+    margin: 0 0 8px;
+    font-size: 13px;
+  }
+  .out[hidden] {
+    display: none;
+  }
+  .out input {
+    min-height: 40px;
+    padding: 0 10px;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: var(--site-surface);
+    color: inherit;
+    font: 13px/1.4 var(--site-mono, monospace);
+  }
+  .note {
+    margin: 0 0 18px;
+    color: var(--site-mute);
+    font-size: 13px;
+  }
+  .import {
+    margin: 0 0 18px;
+    padding: 16px;
+    border: 2px solid var(--site-accent);
+    border-radius: 12px;
+    background: var(--site-surface);
+  }
+  .import h2 {
+    margin: 0 0 4px;
+    font-size: 17px;
+  }
+  .import p {
+    margin: 0 0 8px;
+  }
+  .ids {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+    font: 12px/1 var(--site-mono, monospace);
+  }
+  .ids li {
+    padding: 4px 6px;
+    border: 1px solid var(--site-line);
+    border-radius: 6px;
+  }
+  .import .primary {
+    border-color: var(--site-accent);
+    background: var(--site-accent);
+    color: var(--site-on-accent);
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
   .lead {
     margin: 0 0 12px;

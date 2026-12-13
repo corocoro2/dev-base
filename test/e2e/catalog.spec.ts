@@ -210,3 +210,51 @@ test.describe("プレビュー", () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe("受け渡し用の URL", () => {
+  test("コピーした URL を別の端末で開くと、お気に入りと割り当てを読み込める", async ({
+    page,
+    browser,
+  }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("fav:v1", JSON.stringify(["c01", "bt04"]));
+      localStorage.setItem(
+        "preview:v1",
+        JSON.stringify({ media: "web", picks: { "web-top:button": "bt04" }, overlays: {} }),
+      );
+    });
+    await page.goto("favorites/");
+    await page.getByRole("button", { name: "共有用のURLをコピー" }).click();
+    const shared = await page.getByLabel("共有用のURL").inputValue();
+    expect(shared).toContain("/favorites/#v=1&f=c01.bt04&p=web-top~button~bt04");
+    // 見本の番号だけで、名前などの自由な文字は入らない
+    expect(new URL(shared).hash).toMatch(/^#[a-z0-9=&.~_-]+$/);
+
+    // 別の端末（空のブラウザ）で開く
+    const other = await browser.newContext({ baseURL: page.url() });
+    const p2 = await other.newPage();
+    await p2.goto(shared);
+    const box = p2.getByRole("region", { name: "共有されたお気に入り" });
+    await expect(box).toContainText("見本 2件");
+    await expect(box).toContainText("割り当て 1枠");
+    await box.getByRole("button", { name: "この内容に置き換える" }).click();
+    await expect(box).toBeHidden();
+    await expect(p2.locator("[data-list=fav] li")).toHaveCount(2);
+    expect(new URL(p2.url()).hash).toBe("");
+    const picks = await p2.evaluate(
+      () => JSON.parse(localStorage.getItem("preview:v1") ?? "{}").picks,
+    );
+    expect(picks).toEqual({ "web-top:button": "bt04" });
+    await other.close();
+  });
+
+  test("知らない見本や版の違う URL は読み込まない", async ({ page }) => {
+    await page.goto("favorites/#v=1&f=zz999.c01");
+    await expect(page.getByRole("region", { name: "共有されたお気に入り" })).toContainText(
+      "このカタログに無い 1件",
+    );
+    await page.goto("favorites/#v=9&f=c01");
+    await page.reload();
+    await expect(page.locator("[data-share-import]")).toBeHidden();
+  });
+});

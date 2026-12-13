@@ -63,6 +63,16 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
         <p class="note">校正用です。入稿用ではありません（ブラウザの PDF は RGB）。Chrome・Edge で「余白なし」「背景のグラフィック」を選んでください。</p>
       </div>
       <ol class="slots" data-pv-slots></ol>
+      <div class="share">
+        <button type="button" class="btn" data-share-copy={url("favorites/")}>
+          <span class="idle">共有用のURLをコピー</span><span class="ok" aria-hidden="true">コピーしました</span>
+        </button>
+        <p class="note">お気に入りと、この割り当てを URL にします（見本の番号だけ）。</p>
+        <div class="out" data-share-out hidden>
+          <label for="share-url">共有用のURL</label>
+          <input id="share-url" type="text" readonly data-share-url />
+        </div>
+      </div>
       <section aria-labelledby="pv-check-h">
         <h2 id="pv-check-h">色の組み合わせ</h2>
         <ul class="checks" data-pv-checks></ul>
@@ -166,6 +176,30 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
     align-items: center;
     gap: 8px;
     min-height: 28px;
+  }
+  .share {
+    display: grid;
+    gap: 4px;
+  }
+  .share .note {
+    margin: 0;
+  }
+  .out {
+    display: grid;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .out[hidden] {
+    display: none;
+  }
+  .out input {
+    min-height: 36px;
+    padding: 0 8px;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: var(--site-surface);
+    color: inherit;
+    font: 12px/1.4 var(--site-mono);
   }
   .note {
     margin: 8px 0 0;

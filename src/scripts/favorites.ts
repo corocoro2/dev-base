@@ -1,5 +1,15 @@
 // お気に入り・最近見た：星の状態、上部の件数、一覧の組み立て、詳細ページの記録
-import { FAV_KEY, pushRecent, RECENT_KEY, readList, toggleIn, writeList } from "../lib/store";
+import { DEFAULT_PICK, decodeShare, encodeShare, mergeFavorites, type Shared } from "../lib/share";
+import {
+  FAV_KEY,
+  pushRecent,
+  RECENT_KEY,
+  readList,
+  readPicks,
+  toggleIn,
+  writeList,
+  writePicks,
+} from "../lib/store";
 
 interface Entry {
   id: string;
@@ -99,11 +109,81 @@ export function setupFavorites(): void {
     announce(on ? "お気に入りに入れました" : "お気に入りから外しました");
   });
 
+  setupShare();
+
   // 別のタブで変えたときも揃える
   addEventListener("storage", (e) => {
     if (e.key === FAV_KEY) {
       syncStars(readList(FAV_KEY));
       renderLists();
     }
+  });
+}
+
+/** 受け渡し用の URL：コピーと、開いたときの読み込み（要件 §8.1） */
+function setupShare(): void {
+  document.addEventListener("click", async (e) => {
+    const copy = (e.target as Element | null)?.closest<HTMLElement>("[data-share-copy]");
+    if (!copy) return;
+    const hash = encodeShare({ favorites: readList(FAV_KEY), picks: readPicks() }, DEFAULT_PICK);
+    const url = new URL(copy.dataset.shareCopy ?? "", location.href);
+    url.hash = hash;
+    const out = document.querySelector<HTMLInputElement>("[data-share-url]");
+    if (out) {
+      out.value = url.href;
+      out.closest<HTMLElement>("[data-share-out]")?.removeAttribute("hidden");
+    }
+    try {
+      await navigator.clipboard.writeText(url.href);
+      announce("共有用のURLをコピーしました");
+      copy.dataset.done = "";
+      setTimeout(() => delete copy.dataset.done, 1600);
+    } catch {
+      // コピーできない環境では、表示した URL を選んでおく
+      out?.select();
+      announce("共有用のURLを表示しました。選んでコピーしてください");
+    }
+  });
+
+  const box = document.querySelector<HTMLElement>("[data-share-import]");
+  const shared = decodeShare(location.hash, DEFAULT_PICK);
+  if (!box || !shared) return;
+  const index = loadIndex();
+  const known = shared.favorites.filter((id) => index.has(id));
+  const incoming: Shared = { favorites: known, picks: shared.picks };
+  const summary = box.querySelector("[data-share-summary]");
+  if (summary) {
+    const skipped = shared.favorites.length - known.length;
+    const picks = Object.keys(shared.picks).length;
+    summary.textContent = `見本 ${known.length}件${skipped ? `（このカタログに無い ${skipped}件は読み込みません）` : ""}${picks ? `、プレビューの割り当て ${picks}枠` : ""}`;
+  }
+  const list = box.querySelector("ol");
+  list?.replaceChildren(
+    ...known.map((id) => {
+      const li = document.createElement("li");
+      li.textContent = index.get(id)?.no ?? id;
+      return li;
+    }),
+  );
+  box.hidden = false;
+  box.addEventListener("click", (e) => {
+    const act = (e.target as Element | null)?.closest<HTMLElement>("[data-share-act]")?.dataset
+      .shareAct;
+    if (!act) return;
+    if (act !== "close") {
+      const favs =
+        act === "replace"
+          ? incoming.favorites
+          : mergeFavorites(readList(FAV_KEY), incoming.favorites);
+      writeList(FAV_KEY, favs);
+      writePicks(act === "replace" ? incoming.picks : { ...readPicks(), ...incoming.picks });
+      syncStars(favs);
+      renderLists();
+      announce(act === "replace" ? "共有された内容に置き換えました" : "今のお気に入りに足しました");
+    }
+    box.hidden = true;
+    // 読み込んだあとは URL からハッシュを外す（再読み込みで二重に出ないように）
+    history.replaceState(null, "", location.pathname + location.search);
+    document.querySelector<HTMLElement>("h1")?.focus();
   });
 }

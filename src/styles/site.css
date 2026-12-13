@@ -17,6 +17,11 @@
   box-sizing: border-box;
   min-width: 0;
 }
+/* hidden 属性は、部品の display の指定より常に優先する */
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: hidden は部品の display より必ず強くする */
+  display: none !important;
+}
 html {
   scroll-padding-top: 72px;
 }
@@ -153,4 +158,13 @@ html[data-media="print"] .media-note[data-when="print"] {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* 共有用のURLのコピー：押したあと少しだけ「コピーしました」 */
+[data-share-copy] .ok,
+[data-share-copy][data-done] .idle {
+  display: none;
+}
+[data-share-copy][data-done] .ok {
+  display: inline;
 }
