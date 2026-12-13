@@ -1,0 +1,32 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("見本の幅を変えて見る", () => {
+  test("幅を選ぶと見本が置かれた幅に合わせて組み替わる @desktop", async ({ page }) => {
+    await page.goto("nav/header/hd07/");
+    const widths = page.getByRole("group", { name: "見本の幅" });
+    const menu = page.locator(".show").getByRole("button", { name: "メニュー" });
+    const nav = page.locator(".show").getByRole("navigation", { name: "サイト" });
+
+    await widths.getByRole("button", { name: "スマホ 360" }).click();
+    await expect(widths.getByRole("button", { name: "スマホ 360" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(page.locator("[data-width-now]")).toHaveText("360px");
+    await expect(menu).toBeVisible();
+    await expect(nav).toBeHidden();
+
+    await widths.getByRole("button", { name: "タブレット 768" }).click();
+    await expect(page.locator("[data-width-now]")).toHaveText("768px");
+    await expect(menu).toBeHidden();
+    await expect(nav).toBeVisible();
+
+    await widths.getByRole("button", { name: "いっぱい" }).click();
+    await expect(page.locator("[data-detail]")).not.toHaveAttribute("data-wide", "");
+  });
+
+  test("色や動きの見本には出さない", async ({ page }) => {
+    await page.goto("motion/loading/ld01/");
+    await expect(page.getByRole("group", { name: "見本の幅" })).toHaveCount(0);
+  });
+});

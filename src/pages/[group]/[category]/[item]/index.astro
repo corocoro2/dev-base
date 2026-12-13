@@ -48,6 +48,12 @@ const value =
       : cat.renderMode === "type-specimen"
         ? fontFamilyCss(String(item.params.family), String(item.attrs.typeface ?? ""))
         : undefined;
+// 幅を変えて見る（snippet だけ）。0 は枠いっぱい
+const WIDTHS: [number, string][] = [
+  [0, "いっぱい"],
+  [360, "スマホ 360"],
+  [768, "タブレット 768"],
+];
 ---
 <BaseLayout title={label} current={cat.id}>
   <header class="head" data-item-page={item.id}>
@@ -62,7 +68,18 @@ const value =
     </div>
   </header>
 
-  <div class="detail">
+  <div class="detail" data-detail>
+    {cat.renderMode === "snippet" && (
+      <div class="widths" role="group" aria-label="見本の幅">
+        <span class="wl">幅</span>
+        {WIDTHS.map(([w, name]) => (
+          <button type="button" data-width={w} aria-pressed={w === 0 ? "true" : "false"}>
+            {name}
+          </button>
+        ))}
+        <output class="num" data-width-now aria-live="off"></output>
+      </div>
+    )}
     <div class="show" data-mode={cat.renderMode}>
       {cat.renderMode === "swatch" &&
     (colorSetSpecs[cat.id] ? <ColorSet categoryId={cat.id} params={item.params} /> : <Swatch params={item.params} />)}
@@ -167,6 +184,48 @@ const value =
     background: var(--site-surface);
     border: 1px solid var(--site-line);
     border-radius: var(--site-radius);
+  }
+  /* 幅を変えて見る：ボタンで決めた幅（--w）か、右下のつまみで変える。見本は @container でこの幅を読む */
+  .widths {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: 13px;
+  }
+  .wl {
+    color: var(--site-mute);
+  }
+  .widths button {
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--site-line);
+    border-radius: 999px;
+    background: var(--site-surface);
+    color: var(--site-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  .widths button[aria-pressed="true"] {
+    background: var(--site-ink);
+    color: var(--site-bg);
+    border-color: var(--site-ink);
+  }
+  .widths output {
+    margin-left: 4px;
+    color: var(--site-mute);
+  }
+  .show[data-mode="snippet"] {
+    box-sizing: border-box;
+    width: var(--w, auto);
+    max-width: 100%;
+    min-width: 240px;
+    resize: horizontal;
+    overflow: hidden;
+  }
+  .detail[data-wide] {
+    grid-template-columns: minmax(0, 1fr);
   }
   .show[data-mode="motion"] :global(dc-item) {
     min-height: 280px;

@@ -53,3 +53,33 @@ nav a {
 .mn nav {
   margin-left: auto;
 }
+.mb {
+  display: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.mb svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+/* 置かれた枠が狭いとき：上の段とナビを畳んで、メニューのボタンだけにする */
+@container (max-width: 400px) {
+  .ut,
+  .mn nav {
+    display: none;
+  }
+  .mb {
+    display: grid;
+  }
+}

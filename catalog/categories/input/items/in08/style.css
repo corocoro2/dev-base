@@ -5,7 +5,7 @@
 .f {
   display: grid;
   gap: 6px;
-  width: min(100%, 260px);
+  width: min(100%, 440px);
   margin: auto;
 }
 label,
@@ -38,4 +38,10 @@ input {
 .two div {
   display: grid;
   gap: 6px;
+}
+/* 置かれた枠が狭いとき：日付と時間を縦に並べる */
+@container (max-width: 340px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
 }

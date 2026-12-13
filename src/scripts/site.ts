@@ -9,6 +9,7 @@ import { setupScope } from "./scope";
 import { setupSearch } from "./search-page";
 import { setupSorter } from "./sorter";
 import { setupSpecimen } from "./specimen";
+import { setupWidths } from "./widths";
 
 const root = document.documentElement;
 
@@ -60,6 +61,7 @@ setupSorter();
 setupJump();
 setupSpecimen();
 setupPresent();
+setupWidths();
 
 // 見本の中の仮リンク（#sample）は押しても移動しない
 document.addEventListener("click", (e) => {
