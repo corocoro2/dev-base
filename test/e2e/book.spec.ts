@@ -9,7 +9,7 @@ test.describe("見本帳", () => {
     await expect(page.locator("#bt04")).toBeVisible();
     await expect(page.locator("#fl03")).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "ボタン" })).toBeVisible();
-    await expect(page.locator("section[data-book-sec]:visible")).toHaveCount(3);
+    await expect(page.locator("section[data-all-sec]:visible")).toHaveCount(3);
     const main = await page.evaluate(() =>
       document.documentElement.style.getPropertyValue("--dc-main"),
     );

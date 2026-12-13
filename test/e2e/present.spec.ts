@@ -4,11 +4,14 @@ import { expect, test } from "@playwright/test";
 test.describe("見せるモード", () => {
   test("1件ずつ大きく出し、← → で送り、Esc で一覧に戻る", async ({ page }) => {
     await page.goto("parts/card/");
+    // 件数は見本の追加で増えるので、一覧から数える
+    const total = await page.locator(".grid > .card").count();
+    const last = await page.locator(".grid > .card").last().getAttribute("id");
     const start = page.getByRole("button", { name: "見せる" });
     await start.click();
     const bar = page.getByRole("group", { name: "見せるモード" });
     await expect(bar).toBeVisible();
-    await expect(bar).toContainText("1 / 6");
+    await expect(bar).toContainText(`1 / ${total}`);
     await expect(page.locator(".grid > .card:visible")).toHaveCount(1);
     await expect(page.locator(".card[data-on]")).toHaveAttribute("id", "cd01");
 
@@ -16,12 +19,12 @@ test.describe("見せるモード", () => {
     await expect(page.locator(".card[data-on]")).toHaveAttribute("id", "cd02");
     await page.keyboard.press("ArrowLeft");
     await page.keyboard.press("ArrowLeft");
-    await expect(page.locator(".card[data-on]")).toHaveAttribute("id", "cd06");
-    await expect(bar).toContainText("6 / 6");
+    await expect(page.locator(".card[data-on]")).toHaveAttribute("id", last ?? "");
+    await expect(bar).toContainText(`${total} / ${total}`);
 
     await page.keyboard.press("Escape");
     await expect(bar).toBeHidden();
-    await expect(page.locator(".grid > .card:visible")).toHaveCount(6);
+    await expect(page.locator(".grid > .card:visible")).toHaveCount(total);
     await expect(start).toBeFocused();
   });
 
