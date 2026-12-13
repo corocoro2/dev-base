@@ -1,5 +1,6 @@
 // 番号で移動のダイアログ。/ キー（入力中でないとき）か [data-jump-open] で開く
 import { normalizeNumber } from "../lib/jump";
+import { isWords } from "../lib/search";
 
 export function setupJump(): void {
   const dlg = document.getElementById("jump") as HTMLDialogElement | null;
@@ -28,6 +29,10 @@ export function setupJump(): void {
   dlg.querySelector("[data-jump-close]")?.addEventListener("click", () => dlg.close());
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (isWords(input.value)) {
+      location.href = `${dlg.dataset.search}?q=${encodeURIComponent(input.value.trim())}`;
+      return;
+    }
     const no = normalizeNumber(input.value);
     if (!no) {
       error.textContent = "番号の形が読めません。例：07-03-05";

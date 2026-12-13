@@ -6,6 +6,7 @@ import { setupJump } from "./jump";
 import { replay, setupPlayback } from "./playback";
 import { setupPresent } from "./present";
 import { setupScope } from "./scope";
+import { setupSearch } from "./search-page";
 import { setupSorter } from "./sorter";
 import { setupSpecimen } from "./specimen";
 
@@ -53,6 +54,7 @@ setupPlayback();
 setupDress();
 setupScope();
 setupBook();
+setupSearch();
 setupFavorites();
 setupSorter();
 setupJump();

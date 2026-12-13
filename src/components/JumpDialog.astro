@@ -10,23 +10,23 @@ const known = [
   ...c.items.map((i) => itemNumber(c, i)),
 ].join(" ");
 ---
-<dialog id="jump" class="jump" aria-labelledby="jump-title" data-base={url("n/")} data-known={known}>
+<dialog id="jump" class="jump" aria-labelledby="jump-title" data-base={url("n/")} data-search={url("search/")} data-known={known}>
   <form class="box" data-jump-form>
-    <h2 id="jump-title">番号で移動</h2>
-    <label for="jump-input" class="sr">番号</label>
+    <h2 id="jump-title">番号で移動・言葉で探す</h2>
+    <label for="jump-input" class="sr">番号か言葉</label>
     <input
       id="jump-input"
       name="no"
       autocomplete="off"
       spellcheck="false"
-      placeholder="07-03-05"
+      placeholder="07-03-05 / ボタン"
       aria-describedby="jump-help jump-error"
     />
-    <p id="jump-help" class="help">大分類・分類・見本の番号。「070305」のように区切らなくても移動できます。</p>
+    <p id="jump-help" class="help">大分類・分類・見本の番号で移動します（「070305」のように区切らなくても可）。言葉を入れると、全部の見本から探します。</p>
     <p id="jump-error" class="error" role="alert"></p>
     <div class="actions">
       <button type="button" class="btn" data-jump-close>閉じる</button>
-      <button type="submit" class="btn primary">移動</button>
+      <button type="submit" class="btn primary">移動・検索</button>
     </div>
   </form>
 </dialog>

@@ -22,6 +22,7 @@ const groups = c.groups.map((g) => ({
 }));
 /** 分類以外の探し方 */
 const more = [
+  { href: url("search/"), label: "言葉で探す" },
   { href: url("all/"), label: "索引" },
   { href: url("new/"), label: "新着" },
   { href: url("favorites/"), label: "お気に入り" },
@@ -37,7 +38,7 @@ const here = curGroup
 ---
 <nav class="tree" aria-label="分類" tabindex="0">
   <button type="button" class="jumpbtn" data-jump-open>
-    <span>番号で移動</span><kbd>/</kbd>
+    <span>番号・言葉で探す</span><kbd>/</kbd>
   </button>
   <ul class="more">
     {more.map((m) => <li><a href={m.href} aria-current={path === m.href ? "page" : undefined}>{m.label}</a></li>)}
@@ -76,7 +77,7 @@ const here = curGroup
   </summary>
   <nav aria-label="分類">
     <button type="button" class="jumpbtn" data-jump-open>
-      <span>番号で移動</span><kbd>/</kbd>
+      <span>番号・言葉で探す</span><kbd>/</kbd>
     </button>
     <ul class="more">
       {more.map((m) => <li><a href={m.href} aria-current={path === m.href ? "page" : undefined}>{m.label}</a></li>)}

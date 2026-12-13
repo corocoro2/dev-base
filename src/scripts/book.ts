@@ -1,6 +1,7 @@
 // 見本帳（pages/book）：受け渡しの URL にある見本、無ければこの端末のお気に入りだけを出す
 import { DEFAULT_PICK, decodeShare } from "../lib/share";
 import { FAV_KEY, readList } from "../lib/store";
+import { pickItems } from "./all-items";
 
 export function setupBook(): void {
   const book = document.querySelector<HTMLElement>("[data-book]");
@@ -9,18 +10,7 @@ export function setupBook(): void {
   const fromUrl = (shared?.favorites.length ?? 0) > 0;
   const ids = new Set(fromUrl ? shared?.favorites : readList(FAV_KEY));
 
-  let count = 0;
-  for (const sec of book.querySelectorAll<HTMLElement>("[data-book-sec]")) {
-    let n = 0;
-    for (const card of sec.querySelectorAll<HTMLElement>(".card")) {
-      const on = ids.has(card.id);
-      card.toggleAttribute("data-pick", on);
-      if (on) n++;
-    }
-    sec.hidden = n === 0;
-    sec.style.setProperty("--n", String(n));
-    count += n;
-  }
+  const count = pickItems(book, (card) => ids.has(card.id));
 
   const set = (sel: string, text: string) => {
     const el = book.querySelector(sel);

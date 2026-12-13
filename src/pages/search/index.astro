@@ -1,0 +1,122 @@
+---
+// 言葉で探す：分類の名前・読み・定義、番号、客観属性、見本の中の文字から探し、実物で並べる。
+// 照らし合わせは scripts/search-page.ts。URL の ?q= に言葉が残るので、そのまま送れる
+import AllItems from "../../components/AllItems.astro";
+import PresentBar from "../../components/PresentBar.astro";
+import PresentStart from "../../components/PresentStart.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const HINTS = [
+  "ボタン",
+  "ダーク",
+  "ループ",
+  "ホバー",
+  "紙",
+  "角丸",
+  "読み込み",
+  "料金",
+  "タブ",
+  "エラー",
+];
+---
+<BaseLayout title="言葉で探す" description="分類の名前や見本の中の言葉で、全部の見本から探す">
+  <div data-search>
+    <h1>言葉で探す</h1>
+    <form class="box" role="search" data-search-form>
+      <label for="q">探す言葉</label>
+      <div class="row">
+        <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="例：ボタン 丸" aria-describedby="q-help" />
+      </div>
+      <p id="q-help" class="help">
+        分類の名前・読み・説明、番号、きっかけなどの属性、見本の中の文字から探します。空白で区切ると、すべてを含むものだけに絞ります。
+      </p>
+      <p class="hints" data-search-hints>
+        <span>たとえば</span>
+        {HINTS.map((h) => <button type="button" class="hint" data-search-hint={h}>{h}</button>)}
+      </p>
+    </form>
+    <div class="res">
+      <p class="count" data-search-count aria-live="polite"></p>
+      <span data-search-present hidden><PresentStart label="1件ずつ見せる" /></span>
+    </div>
+    <AllItems searchable />
+  </div>
+  <PresentBar title="探した見本" />
+</BaseLayout>
+<style>
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 4vw, 36px);
+  }
+  .box {
+    display: grid;
+    gap: 6px;
+    max-width: 640px;
+    margin-bottom: 20px;
+  }
+  label {
+    font-weight: 700;
+    font-size: 14px;
+  }
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--site-line);
+    border-radius: 10px;
+    background: var(--site-surface);
+    color: var(--site-ink);
+    font: inherit;
+    font-size: 17px;
+  }
+  input:focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 1px;
+  }
+  .help {
+    margin: 0;
+    font-size: 13px;
+    color: var(--site-mute);
+  }
+  .hints {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--site-mute);
+  }
+  .hints[hidden] {
+    display: none;
+  }
+  .hint {
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--site-line);
+    border-radius: 999px;
+    background: var(--site-surface);
+    color: var(--site-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  .hint:hover {
+    border-color: var(--site-accent);
+  }
+  .res {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    min-height: 40px;
+    margin-bottom: 12px;
+  }
+  .count {
+    margin: 0;
+    font-weight: 700;
+  }
+  [data-search-present][hidden] {
+    display: none;
+  }
+</style>

@@ -1,17 +1,11 @@
 ---
 // 見本帳：選ばれた見本だけを実物で並べるページ。受け渡しの URL（#v=1&f=…）を開くと、送られた見本が出る。
 // URL が無いときは、この端末のお気に入りを並べる。どれを出すかは scripts/book.ts が決める
-import ItemCard from "../../components/ItemCard.astro";
+import AllItems from "../../components/AllItems.astro";
 import PresentBar from "../../components/PresentBar.astro";
 import PresentStart from "../../components/PresentStart.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { catalog, categoriesOf, itemsOf } from "../../lib/catalog";
 import { url } from "../../lib/url";
-
-const c = catalog();
-const sections = c.groups.flatMap((g) =>
-  categoriesOf(c, g.id).map((cat) => ({ cat, items: itemsOf(c, cat.id) })),
-);
 ---
 <BaseLayout title="見本帳" description="選ばれた見本を実物で並べて見せるページ">
   <div class="book" data-book>
@@ -30,20 +24,7 @@ const sections = c.groups.flatMap((g) =>
       まだ見本がありません。見本の ☆ を押して集めると、ここに並びます。<br />
       <a href={url()}>カタログを見る</a>
     </p>
-    <div class="secs">
-    {
-      sections.map(({ cat, items }) => (
-        <section class="sec" data-book-sec hidden aria-labelledby={`sec-${cat.id}`}>
-          <h2 id={`sec-${cat.id}`}>{cat.name}</h2>
-          <ol class="grid" data-mode={cat.renderMode}>
-            {items.map((item) => (
-              <ItemCard item={item} category={cat} anyMedia />
-            ))}
-          </ol>
-        </section>
-      ))
-    }
-    </div>
+    <AllItems />
   </div>
   <PresentBar title="見本帳" />
 </BaseLayout>
@@ -89,55 +70,6 @@ const sections = c.groups.flatMap((g) =>
   .acts [hidden] {
     display: none;
   }
-  /* 分類ごとのまとまりを、件数に応じた幅で横に詰めて並べる（--n は scripts/book.ts が入れる） */
-  .secs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px 16px;
-    align-items: start;
-  }
-  .sec {
-    flex: 1 1 calc(var(--n, 1) * 212px);
-    min-width: min(100%, 212px);
-  }
-  .sec:has([data-mode="sheet"]),
-  .sec:has([data-mode="snippet"]) {
-    flex-basis: calc(var(--n, 1) * 292px);
-    min-width: min(100%, 280px);
-  }
-  .sec[hidden] {
-    display: none;
-  }
-  h2 {
-    margin: 0 0 10px;
-    font-size: 15px;
-  }
-  /* 選ばれていない見本は出さない（scripts/book.ts が data-pick を付ける） */
-  .grid > :global(.card:not([data-pick])) {
-    display: none;
-  }
-  .grid {
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 12px;
-  }
-  .grid[data-mode="sheet"],
-  .grid[data-mode="snippet"] {
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  }
-  @media (max-width: 520px) {
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .grid[data-mode="swatch"],
-    .grid[data-mode="sheet"],
-    .grid[data-mode="snippet"] {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
   .empty {
     padding: 32px;
     text-align: center;
@@ -175,12 +107,6 @@ const sections = c.groups.flatMap((g) =>
     :global(html) {
       print-color-adjust: exact;
       -webkit-print-color-adjust: exact;
-    }
-    .grid > :global(.card) {
-      break-inside: avoid;
-    }
-    h2 {
-      break-after: avoid;
     }
   }
 </style>
