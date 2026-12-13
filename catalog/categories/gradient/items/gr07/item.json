@@ -1,0 +1,20 @@
+{
+  "id": "gr07",
+  "no": 7,
+  "params": {
+    "type": "radial",
+    "at": "50% 100%",
+    "stops": [
+      {
+        "hex": "#7fd3a6",
+        "at": 0
+      },
+      {
+        "hex": "#1d6b45",
+        "at": 70
+      }
+    ]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}

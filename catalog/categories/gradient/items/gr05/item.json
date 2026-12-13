@@ -1,0 +1,24 @@
+{
+  "id": "gr05",
+  "no": 5,
+  "params": {
+    "type": "linear",
+    "angle": 0,
+    "stops": [
+      {
+        "hex": "#0f2138",
+        "at": 0
+      },
+      {
+        "hex": "#0f2138",
+        "at": 40
+      },
+      {
+        "hex": "#5d7ba3",
+        "at": 100
+      }
+    ]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}

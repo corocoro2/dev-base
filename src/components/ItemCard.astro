@@ -1,10 +1,12 @@
 ---
 // 見本1件のカード。描画方式（要件 §5）で中身を切り替える
 import { catalog, categoryPath, itemNumber, type LoadedItem } from "../lib/catalog";
+import { colorSetSpecs } from "../lib/colorsets";
 import { facetsOf } from "../lib/facets";
 import { url } from "../lib/url";
 import type { Category } from "../schema";
 import FavButton from "./FavButton.astro";
+import ColorSet from "./render/ColorSet.astro";
 import Frame from "./render/Frame.astro";
 import Motion from "./render/Motion.astro";
 import Specimen from "./render/Specimen.astro";
@@ -28,7 +30,8 @@ const facets = Object.fromEntries(
     <p class="no num"><a href={url(`${categoryPath(category)}${item.id}/`)}>{no}</a></p>
     <FavButton id={item.id} label={no} />
   </div>
-  {category.renderMode === "swatch" && <Swatch params={item.params} />}
+  {category.renderMode === "swatch" &&
+    (colorSetSpecs[category.id] ? <ColorSet categoryId={category.id} params={item.params} /> : <Swatch params={item.params} />)}
   {category.renderMode === "token-sample" && (
     <TokenSample categoryId={category.id} params={item.params} />
   )}

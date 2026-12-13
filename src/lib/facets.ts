@@ -3,6 +3,7 @@
 import type { Category } from "../schema";
 import type { LoadedItem } from "./catalog";
 import { contrast, normalizeHex, oklch, WCAG } from "./color";
+import { colorSetSpecs } from "./colorsets";
 import { durationMs, motionProperties } from "./extract";
 import { tokenSpecs } from "./tokens";
 
@@ -24,7 +25,9 @@ export function facetsOf(item: LoadedItem, cat: Category): Record<string, string
     out["f-trigger"] = item.trigger ?? "";
     out["f-prop"] = motionProperties(item.css).join("|");
   }
-  if (cat.renderMode === "swatch") {
+  const set = colorSetSpecs[cat.id];
+  if (set?.sort) out["s-v"] = String(set.sort.value(item.params));
+  if (cat.renderMode === "swatch" && typeof item.params.hex === "string") {
     const hex = normalizeHex(String(item.params.hex));
     const o = oklch(hex);
     out["s-l"] = o.l.toFixed(4);
@@ -44,6 +47,8 @@ export function facetsOf(item: LoadedItem, cat: Category): Record<string, string
 export function sortsFor(cat: Category): SortOption[] {
   const base = [{ key: "no", label: "番号" }];
   if (cat.renderMode === "motion") return [...base, { key: "dur", label: "長さ" }];
+  const set = colorSetSpecs[cat.id];
+  if (set?.sort) return [...base, { key: "v", label: set.sort.label }];
   if (cat.renderMode === "swatch")
     return [
       ...base,

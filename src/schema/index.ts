@@ -109,6 +109,28 @@ export const paramsByRenderMode = {
 export const paramsByCategory = {
   /** 角丸：Web は px、紙は mm */
   radius: z.object({ web: z.number().min(0), print: z.number().min(0) }).strict(),
+  /** グラデーション：直線は角度、円形は中心の位置。色の位置は 0〜100% */
+  gradient: z
+    .object({
+      type: z.enum(["linear", "radial"]),
+      angle: z.number().min(0).max(360).optional(),
+      at: z
+        .string()
+        .regex(/^\d{1,3}% \d{1,3}%$/)
+        .optional(),
+      stops: z.array(z.object({ hex, at: z.number().min(0).max(100) }).strict()).min(2),
+    })
+    .strict()
+    .refine((g) => (g.type === "linear" ? g.angle !== undefined : true), "直線は angle が必須"),
+  /** ダークモード：明るい側と暗い側の背景・文字・主色の組 */
+  "dark-mode": z
+    .object({
+      light: z.object({ bg: hex, ink: hex, main: hex }).strict(),
+      dark: z.object({ bg: hex, ink: hex, main: hex }).strict(),
+    })
+    .strict(),
+  /** グラフ配色：系列の順に並べた色 */
+  "chart-colors": z.object({ colors: z.array(hex).min(2).max(12) }).strict(),
   /** 余白：Web は px、紙は mm */
   spacing: z.object({ web: z.number().min(0), print: z.number().min(0) }).strict(),
   /** 線：Web は px、紙は mm。種類は CSS の border-style の語 */

@@ -1,0 +1,24 @@
+{
+  "id": "gr08",
+  "no": 8,
+  "params": {
+    "type": "linear",
+    "angle": 120,
+    "stops": [
+      {
+        "hex": "#e8eef5",
+        "at": 0
+      },
+      {
+        "hex": "#c9d7e8",
+        "at": 50
+      },
+      {
+        "hex": "#a9c3e6",
+        "at": 100
+      }
+    ]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}

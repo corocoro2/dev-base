@@ -1,0 +1,20 @@
+{
+  "id": "gr03",
+  "no": 3,
+  "params": {
+    "type": "linear",
+    "angle": 180,
+    "stops": [
+      {
+        "hex": "#ffffff",
+        "at": 0
+      },
+      {
+        "hex": "#d8cfc3",
+        "at": 100
+      }
+    ]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}

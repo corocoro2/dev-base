@@ -5,6 +5,6 @@
   "name": "背景模様",
   "definition": "繰り返しの模様",
   "media": ["web", "print"],
-  "renderMode": "swatch",
+  "renderMode": "snippet",
   "targetCount": 12
 }

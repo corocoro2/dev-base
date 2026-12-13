@@ -1,0 +1,18 @@
+{
+  "id": "dm03",
+  "no": 3,
+  "params": {
+    "light": {
+      "bg": "#f3f7f4",
+      "ink": "#18261d",
+      "main": "#1d6b45"
+    },
+    "dark": {
+      "bg": "#0f1a14",
+      "ink": "#dcebe2",
+      "main": "#7fd3a6"
+    }
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-13"
+}

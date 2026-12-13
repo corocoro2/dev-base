@@ -6,7 +6,7 @@ interface Entry {
   no: string;
   cat: string;
   href: string;
-  hex?: string;
+  bg?: string;
 }
 
 const announce = (text: string) => {
@@ -45,7 +45,7 @@ function renderLists(): void {
         a.href = e.href;
         const chip = document.createElement("span");
         chip.className = "chip";
-        if (e.hex) chip.style.background = e.hex;
+        if (e.bg) chip.style.background = e.bg;
         const no = document.createElement("span");
         no.className = "num";
         no.textContent = e.no;
