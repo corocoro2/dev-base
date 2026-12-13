@@ -1,0 +1,15 @@
+.d {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(260px, 100%);
+  font-size: 13px;
+  color: var(--dc-mute, #5b5750);
+}
+.d::before,
+.d::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--dc-line, #b9b0a4);
+}

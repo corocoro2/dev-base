@@ -1,0 +1,31 @@
+table {
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--dc-surface, #ffffff);
+}
+caption {
+  margin-bottom: 6px;
+  font-weight: 700;
+  text-align: left;
+}
+th,
+td {
+  padding: 8px 12px;
+  text-align: left;
+}
+td.n,
+th.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+table {
+  border: 1px solid var(--dc-line, #b9b0a4);
+}
+th,
+td {
+  border: 1px solid var(--dc-line, #b9b0a4);
+}
+thead th {
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+}

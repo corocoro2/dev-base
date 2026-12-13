@@ -1,0 +1,25 @@
+.c {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  width: min(280px, 100%);
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+}
+.qr {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 4px;
+  background: #fff repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 0 / 16px 16px;
+}
+.t {
+  font-size: 12px;
+}
+.tel {
+  font:
+    700 20px / 1.2 ui-monospace,
+    monospace;
+}

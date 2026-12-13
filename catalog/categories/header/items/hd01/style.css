@@ -1,0 +1,47 @@
+.h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  width: 100%;
+  max-width: 420px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--dc-surface, #ffffff);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  font-weight: 700;
+}
+.lg i {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--dc-main, #1f3a5f);
+}
+nav {
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+a {
+  color: var(--dc-ink, #22252b);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn {
+  display: inline-grid;
+  place-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+  font-size: 13px;
+}

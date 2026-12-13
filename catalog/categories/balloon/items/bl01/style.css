@@ -1,0 +1,18 @@
+.b {
+  position: relative;
+  max-width: 220px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--dc-surface, #ffffff);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+.b::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  bottom: -8px;
+  width: 16px;
+  height: 16px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}

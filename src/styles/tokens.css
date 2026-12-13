@@ -27,6 +27,10 @@
   --dc-error: light-dark(#b3261e, #f2b8b5);
   --dc-on-error: light-dark(#ffffff, #601410);
   --dc-hl: light-dark(#f5d77a, #7a6420);
+  --dc-mute: light-dark(#5b5750, #b5aea4);
+  --dc-line: light-dark(#b9b0a4, #5f5d63);
+  --dc-ok: light-dark(#1e6b3a, #8fd3a5);
+  --dc-warn: light-dark(#8a5300, #f0c27a);
 }
 :root[data-theme="light"] {
   color-scheme: light;

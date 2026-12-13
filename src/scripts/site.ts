@@ -48,6 +48,16 @@ setupFavorites();
 setupSorter();
 setupJump();
 
+// 見本の中の仮リンク（#sample）は押しても移動しない
+document.addEventListener("click", (e) => {
+  for (const n of e.composedPath()) {
+    if (n instanceof HTMLAnchorElement && n.getAttribute("href") === "#sample") {
+      e.preventDefault();
+      return;
+    }
+  }
+});
+
 // 1回だけの見本の「もう一度」
 document.addEventListener("click", (e) => {
   const btn = (e.target as Element | null)?.closest<HTMLElement>("[data-replay]");

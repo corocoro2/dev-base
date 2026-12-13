@@ -1,0 +1,29 @@
+ol {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 6px;
+  border-radius: 8px;
+  color: var(--dc-ink, #22252b);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+a[aria-current] {
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.gap {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  color: var(--dc-mute, #5b5750);
+}
