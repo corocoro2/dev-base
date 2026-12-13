@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
 import CopyButton from "../../../../components/CopyButton.astro";
+import FavButton from "../../../../components/FavButton.astro";
 import Frame from "../../../../components/render/Frame.astro";
 import Motion from "../../../../components/render/Motion.astro";
 import Specimen from "../../../../components/render/Specimen.astro";
@@ -42,13 +43,16 @@ const value =
       : undefined;
 ---
 <BaseLayout title={label} current={cat.id}>
-  <header class="head">
+  <header class="head" data-item-page={item.id}>
     <p class="crumb">
       <a href={url(`${group.id}/`)}>{group.name}</a>
       <span aria-hidden="true">/</span>
       <a href={url(categoryPath(cat))}>{cat.name}</a>
     </p>
-    <h1><span class="num">{no}</span></h1>
+    <div class="title">
+      <h1><span class="num">{no}</span></h1>
+      <FavButton id={item.id} label={no} />
+    </div>
   </header>
 
   <div class="detail">
@@ -128,6 +132,11 @@ const value =
     align-items: center;
     min-height: 24px;
     color: inherit;
+  }
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
   h1 {
     margin: 0;

@@ -3,6 +3,7 @@
 import { catalog, categoryPath, itemNumber, type LoadedItem } from "../lib/catalog";
 import { url } from "../lib/url";
 import type { Category } from "../schema";
+import FavButton from "./FavButton.astro";
 import Frame from "./render/Frame.astro";
 import Motion from "./render/Motion.astro";
 import Specimen from "./render/Specimen.astro";
@@ -19,7 +20,10 @@ const label = `${category.name} ${no}`;
 const media = item.media ?? category.media;
 ---
 <li class="card" id={item.id} data-for-media={media.join(" ")}>
-  <p class="no num"><a href={url(`${categoryPath(category)}${item.id}/`)}>{no}</a></p>
+  <div class="top">
+    <p class="no num"><a href={url(`${categoryPath(category)}${item.id}/`)}>{no}</a></p>
+    <FavButton id={item.id} label={no} />
+  </div>
   {category.renderMode === "swatch" && <Swatch params={item.params} />}
   {category.renderMode === "token-sample" && (
     <TokenSample categoryId={category.id} params={item.params} />
@@ -44,8 +48,14 @@ const media = item.media ?? category.media;
       padding: 10px;
     }
   }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: -4px -6px 4px 0;
+  }
   .no {
-    margin: 0 0 6px;
+    margin: 0;
     font-size: 13px;
   }
   .no a {

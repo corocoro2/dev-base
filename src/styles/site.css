@@ -92,6 +92,8 @@ main {
 @media (max-width: 820px) {
   .layout {
     grid-template-columns: 1fr;
+    /* 本文が短くても、分類の開閉の行が引き伸ばされないように */
+    grid-template-rows: auto 1fr;
   }
 }
 

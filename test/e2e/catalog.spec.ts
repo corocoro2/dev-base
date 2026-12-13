@@ -80,3 +80,29 @@ test.describe("見本の詳細", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("01-01-02");
   });
 });
+
+test.describe("お気に入り・最近見た", () => {
+  test("星を押すと数が増え、お気に入りの一覧に出て、外せる", async ({ page }) => {
+    await page.goto("color/color/");
+    const star = page.getByRole("button", { name: "お気に入り 01-01-03" });
+    await star.click();
+    await expect(star).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("[data-fav-count]").first()).toHaveText("1");
+    await page.goto("favorites/");
+    await expect(page.locator('[data-list="fav"] li')).toHaveCount(1);
+    await expect(page.locator('[data-list="fav"] li')).toContainText("01-01-03");
+    await page.getByRole("button", { name: "01-01-03 をお気に入りから外す" }).click();
+    await expect(page.locator('[data-list="fav"] li')).toHaveCount(0);
+    await expect(page.getByText("まだありません。")).toBeVisible();
+  });
+
+  test("詳細を開くとトップの「最近見た見本」に並ぶ", async ({ page }) => {
+    await page.goto("./");
+    await expect(page.locator(".recent")).toBeHidden();
+    await page.goto("motion/loading/ld03/");
+    await page.goto("color/color/c02/");
+    await page.goto("./");
+    await expect(page.locator('[data-list="recent"] li')).toHaveCount(2);
+    await expect(page.locator('[data-list="recent"] li').first()).toContainText("01-01-02");
+  });
+});

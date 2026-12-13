@@ -1,0 +1,21 @@
+---
+import ItemIndex from "../../components/ItemIndex.astro";
+import ItemList from "../../components/ItemList.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="お気に入り">
+  <h1>お気に入り</h1>
+  <p class="lead">見本の ☆ を押すと、ここに集まります。この端末のブラウザにだけ保存されます。</p>
+  <ItemList kind="fav" empty="まだありません。見本の ☆ を押して集めてください。" />
+  <ItemIndex />
+</BaseLayout>
+<style>
+  h1 {
+    margin: 0 0 6px;
+    font-size: clamp(26px, 4vw, 36px);
+  }
+  .lead {
+    margin: 0 0 20px;
+    color: var(--site-mute);
+  }
+</style>

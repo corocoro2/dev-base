@@ -1,5 +1,7 @@
 ---
 import ItemFrame from "../components/ItemFrame.astro";
+import ItemIndex from "../components/ItemIndex.astro";
+import ItemList from "../components/ItemList.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { catalog, categoriesOf, pad2 } from "../lib/catalog";
 import { samples } from "../lib/samples";
@@ -50,6 +52,11 @@ const chips = [
     </div>
   </section>
 
+  <section class="recent" aria-labelledby="recent-title">
+    <h2 id="recent-title" class="sec">最近見た見本</h2>
+    <ItemList kind="recent" empty="" />
+  </section>
+
   <section aria-labelledby="groups-title">
     <h2 id="groups-title" class="sec">分類</h2>
     <ol class="groups">
@@ -71,6 +78,7 @@ const chips = [
       }
     </ol>
   </section>
+  <ItemIndex />
 </BaseLayout>
 <style>
   .cover {
@@ -185,6 +193,13 @@ const chips = [
   .sec {
     font-size: 20px;
     margin: 32px 0 14px;
+  }
+  /* 最近見た見本が無いときは見出しごと出さない */
+  .recent:has(ol:empty) {
+    display: none;
+  }
+  .recent {
+    margin-bottom: 32px;
   }
   .groups {
     list-style: none;
