@@ -46,4 +46,5 @@ export function setupBook(): void {
   }
   const pre = book.querySelector<HTMLElement>("[data-book-preview]");
   if (pre) pre.hidden = fromUrl || count === 0;
+  book.querySelector("[data-book-print]")?.addEventListener("click", () => print());
 }

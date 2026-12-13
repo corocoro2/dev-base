@@ -23,6 +23,7 @@ const sections = c.groups.flatMap((g) =>
         <PresentStart label="1件ずつ見せる" />
         <a class="btn" data-book-import href={url("favorites/")} hidden>お気に入りに取り込む</a>
         <a class="btn" data-book-preview href={url("preview/")} hidden>画面に組んで見る</a>
+        <button type="button" class="btn" data-book-print>印刷・PDF にする</button>
       </div>
     </header>
     <p class="empty" data-book-empty hidden>
@@ -146,5 +147,40 @@ const sections = c.groups.flatMap((g) =>
   }
   .empty[hidden] {
     display: none;
+  }
+  /* 印刷：打ち合わせで渡せるよう、見本と番号だけを紙に並べる。色は画面と同じに出す */
+  @media print {
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+    /* 部品側のスタイルより強く効かせる（印刷では操作用の部品を出さない） */
+    :global(.bar),
+    :global(.tree),
+    :global(.mnav),
+    :global(.skip),
+    :global(.fav),
+    .acts {
+      display: none !important;
+    }
+    :global(body) {
+      background: #fff;
+    }
+    :global(.layout) {
+      display: block;
+    }
+    :global(main) {
+      padding: 0;
+    }
+    :global(html) {
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .grid > :global(.card) {
+      break-inside: avoid;
+    }
+    h2 {
+      break-after: avoid;
+    }
   }
 </style>

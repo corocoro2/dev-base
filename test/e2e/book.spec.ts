@@ -58,6 +58,16 @@ test.describe("見本帳", () => {
     await expect(bar).toBeHidden();
   });
 
+  test("印刷では操作の部品を出さず、見本だけを並べる", async ({ page }) => {
+    await page.goto("book/#v=1&f=bt04.cd02");
+    await expect(page.getByRole("button", { name: "印刷・PDF にする" })).toBeVisible();
+    await page.emulateMedia({ media: "print" });
+    await expect(page.locator("body > header.bar")).toBeHidden();
+    await expect(page.locator(".fav").first()).toBeHidden();
+    await expect(page.getByRole("button", { name: "印刷・PDF にする" })).toBeHidden();
+    await expect(page.locator(".card:visible")).toHaveCount(2);
+  });
+
   for (const scheme of ["light", "dark"] as const)
     test(`アクセシビリティ（${scheme}）`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
