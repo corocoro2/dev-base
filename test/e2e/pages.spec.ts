@@ -35,7 +35,8 @@ for (const path of pages) {
         if (!r.url().startsWith(new URL(baseURL ?? "").origin)) external.push(r.url());
       });
       await page.goto(path);
-      await expect(page.locator("h1")).toBeVisible();
+      // 見本の中（影の中）にも h1 があるので、ページの見出し（文書の先頭側）を見る
+      await expect(page.locator("h1").first()).toBeVisible();
       expect(errors).toEqual([]);
       expect(external).toEqual([]);
       // 横にはみ出さない（スマホで横に揺れる・切れるのを防ぐ）

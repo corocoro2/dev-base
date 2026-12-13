@@ -1,0 +1,113 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.im {
+  background: linear-gradient(135deg, var(--dc-soft, #d8cfc3), var(--dc-line, #b9b0a4));
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2.6cqw 4cqw;
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  margin-right: auto;
+  font-weight: 700;
+}
+.lg::before {
+  content: "";
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 1cqw;
+  background: var(--dc-main, #1f3a5f);
+}
+.nv {
+  display: flex;
+  gap: 3cqw;
+  font-size: 2.8cqw;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.bd {
+  display: grid;
+  grid-template-columns: 24cqw 1fr;
+  gap: 5cqw;
+  padding: 5cqw 4cqw;
+}
+.nv2 {
+  display: grid;
+  gap: 1cqw;
+  align-content: start;
+  font-size: 2.8cqw;
+}
+.nv2 span {
+  padding: 1.4cqw 2cqw;
+  border-radius: 1cqw;
+}
+.nv2 span.on {
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+h2 {
+  margin: 0 0 2cqw;
+  font-size: 4.4cqw;
+}
+.qa {
+  display: grid;
+  grid-template-columns: 5cqw 1fr;
+  gap: 1cqw 2cqw;
+  padding: 2.4cqw 0;
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+}
+.qa b {
+  display: grid;
+  place-items: center;
+  width: 5cqw;
+  height: 5cqw;
+  border-radius: 50%;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-size: 2.6cqw;
+}
+.qa b.a {
+  background: var(--dc-soft, #d8cfc3);
+  color: var(--dc-ink, #22252b);
+}
+.qa .ln {
+  margin-top: 1.6cqw;
+}

@@ -1,0 +1,117 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.im {
+  background: linear-gradient(135deg, var(--dc-soft, #d8cfc3), var(--dc-line, #b9b0a4));
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2.6cqw 4cqw;
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  margin-right: auto;
+  font-weight: 700;
+}
+.lg::before {
+  content: "";
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 1cqw;
+  background: var(--dc-main, #1f3a5f);
+}
+.nv {
+  display: flex;
+  gap: 3cqw;
+  font-size: 2.8cqw;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.fm {
+  padding: 5cqw 6cqw;
+}
+h1 {
+  margin: 0 0 3cqw;
+  font-size: 5cqw;
+}
+.rw {
+  display: grid;
+  grid-template-columns: 24cqw 1fr;
+  gap: 3cqw;
+  align-items: center;
+  padding: 2.4cqw 0;
+  border-top: 1px solid var(--dc-soft, #d8cfc3);
+  font-size: 2.8cqw;
+  font-weight: 700;
+}
+.in {
+  height: 6.4cqw;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  border-radius: 1.2cqw;
+}
+.in.h {
+  width: 50%;
+}
+.rd {
+  display: flex;
+  gap: 4cqw;
+  font-weight: 400;
+}
+.rd span {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+}
+.rd span::before {
+  content: "";
+  width: 2.8cqw;
+  height: 2.8cqw;
+  border: 1px solid var(--dc-mute, #5b5750);
+  border-radius: 50%;
+}
+.ac {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2cqw;
+  margin-top: 4cqw;
+}
+.ac .o {
+  background: none;
+  border: 1px solid var(--dc-main, #1f3a5f);
+  color: var(--dc-main, #1f3a5f);
+}

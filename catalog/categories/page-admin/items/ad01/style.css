@@ -1,0 +1,114 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.im {
+  background: linear-gradient(135deg, var(--dc-soft, #d8cfc3), var(--dc-line, #b9b0a4));
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: grid;
+  grid-template-columns: 22cqw 1fr;
+  height: 100%;
+}
+.sd {
+  padding: 4cqw 3cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 2.6cqw;
+}
+.sd b {
+  display: block;
+  margin-bottom: 3cqw;
+  font-size: 3.2cqw;
+}
+.sd span {
+  display: block;
+  padding: 1.2cqw 2cqw;
+  border-radius: 1cqw;
+}
+.sd span.on {
+  background: color-mix(in srgb, var(--dc-surface, #ffffff) 18%, transparent);
+}
+.mn {
+  padding: 4cqw;
+  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 30%, var(--dc-surface, #ffffff));
+}
+h1 {
+  margin: 0;
+  font-size: 4.4cqw;
+}
+.kp {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2cqw;
+  margin-top: 3cqw;
+}
+.kp div {
+  padding: 2.4cqw;
+  border-radius: 1.6cqw;
+  background: var(--dc-surface, #ffffff);
+  font-size: 2.4cqw;
+  color: var(--dc-mute, #5b5750);
+}
+.kp b {
+  display: block;
+  font-size: 4.4cqw;
+  color: var(--dc-ink, #22252b);
+}
+.ch {
+  display: flex;
+  align-items: flex-end;
+  gap: 2cqw;
+  height: 26cqw;
+  margin-top: 3cqw;
+  padding: 3cqw;
+  border-radius: 1.6cqw;
+  background: var(--dc-surface, #ffffff);
+}
+.ch i {
+  flex: 1;
+  border-radius: 0.6cqw 0.6cqw 0 0;
+  background: var(--dc-main, #1f3a5f);
+}
+.tb {
+  margin-top: 3cqw;
+  border-radius: 1.6cqw;
+  background: var(--dc-surface, #ffffff);
+  font-size: 2.4cqw;
+}
+.tb div {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  padding: 1.8cqw 2.4cqw;
+  border-top: 1px solid var(--dc-soft, #d8cfc3);
+}
+.tb div:first-child {
+  border: 0;
+  font-weight: 700;
+}
