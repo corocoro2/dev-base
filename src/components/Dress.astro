@@ -2,6 +2,7 @@
 // 見本の着せ替え：全部の見本を選んだ色の組で見せる（サイト自体の色はそのまま）
 import { catalog, itemNumber } from "../lib/catalog";
 import { dressPresets } from "../lib/dress";
+import { url } from "../lib/url";
 
 const c = catalog();
 const { pairs, singles } = dressPresets(c);
@@ -42,6 +43,7 @@ const no = (id: string) => {
       ))}
     </ul>
     <button type="button" class="reset" data-dress="" aria-pressed="true">既定の色に戻す</button>
+    <a class="to-pal" href={url("palette/")}>1色から配色案をつくる →</a>
   </div>
 </details>
 <style>
@@ -180,6 +182,13 @@ const no = (id: string) => {
     border: 1px solid var(--site-line);
     border-radius: 8px;
     background: none;
+  }
+  .to-pal {
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--site-ink);
   }
   @media (max-width: 560px) {
     .panel {

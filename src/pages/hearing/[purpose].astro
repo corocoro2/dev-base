@@ -1,0 +1,581 @@
+---
+// 用途別ヒアリングの本体：1画面1問。どの質問も「あとで決める」「不要」で飛ばせる。
+// 質問はすべてここで組んでおき、scripts/hearing.ts が1問ずつ出す（条件・状態・URL もそちら）
+import type { GetStaticPaths } from "astro";
+import ItemCard from "../../components/ItemCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { catalog, itemsOf } from "../../lib/catalog";
+import { PURPOSES, type Purpose } from "../../lib/hearing";
+import { url } from "../../lib/url";
+
+export const getStaticPaths = (() =>
+  PURPOSES.map((p) => ({ params: { purpose: p.id }, props: { p } }))) satisfies GetStaticPaths;
+
+const { p } = Astro.props as { p: Purpose };
+const c = catalog();
+const cat = (id: string) => c.categories.find((x) => x.id === id);
+---
+<BaseLayout title={`ヒアリング：${p.name}`} description={p.lead}>
+  <div class="hear" data-hearing={p.id} data-when={JSON.stringify(Object.fromEntries(p.questions.filter((q) => q.when).map((q) => [q.id, q.when])))}>
+    <header class="hh">
+      <p class="crumb"><a href={url("hearing/")}>ヒアリング</a></p>
+      <h1>{p.name}</h1>
+      <div class="mode" role="group" aria-label="使い方">
+        <button type="button" data-hear-mode="answer" aria-pressed="true">相手が答える</button>
+        <button type="button" data-hear-mode="guide" aria-pressed="false">見せながら入力する</button>
+      </div>
+    </header>
+
+    <ol class="stages" aria-label="段">
+      {p.stages.map((s) => (
+        <li data-stage={s}><span class="sn">{s}</span><span class="bar" aria-hidden="true"><i></i></span></li>
+      ))}
+    </ol>
+
+    <div class="flow">
+      <div class="main">
+        {p.questions.map((q, i) => (
+          <section class="q" data-hq={q.id} data-kind={q.kind} data-stage={q.stage} hidden={i > 0} aria-labelledby={`q-${q.id}`}>
+            <p class="pos num" data-hear-pos></p>
+            <h2 id={`q-${q.id}`} tabindex="-1">{q.q}</h2>
+            {q.help && <p class="help">{q.help}</p>}
+            {q.memo && <p class="memo"><b>進行メモ</b>{q.memo}</p>}
+
+            {(q.kind === "one" || q.kind === "many") && (
+              <ul class={`opts ${q.kind}`}>
+                {q.options?.map((x) => (
+                  <li>
+                    <button type="button" data-opt={x.id} aria-pressed="false">
+                      <span class="mk" aria-hidden="true"></span>{x.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {q.kind === "each" && (
+              <ul class="each">
+                {q.options?.map((x) => (
+                  <li>
+                    <span class="el" id={`e-${q.id}-${x.id}`}>{x.label}</span>
+                    <span class="seg" role="group" aria-labelledby={`e-${q.id}-${x.id}`}>
+                      <button type="button" data-each={x.id} data-to="y" aria-pressed="false">必要</button>
+                      <button type="button" data-each={x.id} data-to="n" aria-pressed="false">不要</button>
+                      <button type="button" data-each={x.id} data-to="l" aria-pressed="true">あとで</button>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {q.kind === "items" &&
+              q.categories?.map((id) => {
+                const k = cat(id);
+                return k ? (
+                  <div class="items">
+                    <h3>{k.name}</h3>
+                    <ol class="grid" data-mode={k.renderMode}>
+                      {itemsOf(c, id).map((item) => <ItemCard item={item} category={k} anyMedia pick />)}
+                    </ol>
+                  </div>
+                ) : null;
+              })}
+
+            {q.kind === "text" && (
+              <textarea data-text rows="5" aria-labelledby={`q-${q.id}`}></textarea>
+            )}
+
+            <div class="nav">
+              <button type="button" class="back" data-go="-1">← 前へ</button>
+              <span class="later">
+                <button type="button" data-set="l">あとで決める</button>
+                <button type="button" data-set="n">この案件では不要</button>
+              </span>
+              <button type="button" class="next" data-go="1">次へ →</button>
+            </div>
+          </section>
+        ))}
+
+        <section class="q sum" data-hq="summary" hidden aria-labelledby="q-summary">
+          <h2 id="q-summary" tabindex="-1">まとめ</h2>
+          <p class="tally num" data-hear-tally></p>
+          <div class="cols" data-hear-sum></div>
+          <p class="acts">
+            <button type="button" data-hear-copy>URL をコピー</button>
+            <button type="button" data-hear-print>印刷・PDF にする</button>
+            <a href={url("favorites/")}>選んだ見本をお気に入りで見る</a>
+            <button type="button" data-hear-reset>答えを消して最初から</button>
+          </p>
+          <p class="help">URL に入るのは選択肢と見本の番号だけです。書き込んだ文章はこの端末の印刷・PDF にだけ載ります。</p>
+        </section>
+      </div>
+
+      <aside class="side" aria-label="質問の一覧">
+        <p class="sh">質問の一覧</p>
+        <ol class="toc">
+          {p.questions.map((q) => (
+            <li data-toc={q.id}><a href={`#q-${q.id}`} data-jump={q.id}><span class="st" aria-hidden="true"></span><span class="tq">{q.q}</span></a></li>
+          ))}
+          <li data-toc="summary"><a href="#q-summary" data-jump="summary"><span class="st" aria-hidden="true"></span><span class="tq">まとめ</span></a></li>
+        </ol>
+        <p class="legend"><span class="st d"></span>決めた <span class="st l"></span>あとで <span class="st n"></span>不要 <span class="st todo"></span>まだ</p>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+<style>
+  .hh {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    align-items: end;
+    margin-bottom: 14px;
+  }
+  .crumb {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 13px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(24px, 4vw, 34px);
+  }
+  .mode {
+    display: flex;
+    gap: 16px;
+    margin-left: auto;
+  }
+  .mode button,
+  .seg button {
+    min-height: 36px;
+    padding: 0 2px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--site-mute);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .mode button[aria-pressed="true"],
+  .seg button[aria-pressed="true"] {
+    border-bottom-color: var(--site-accent);
+    color: var(--site-ink);
+    font-weight: 700;
+  }
+  .stages {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+    font-size: 12px;
+  }
+  .stages li {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    color: var(--site-mute);
+  }
+  .sn {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .stages li[data-now] {
+    color: var(--site-ink);
+    font-weight: 700;
+  }
+  .bar {
+    height: 4px;
+    background: var(--site-line);
+  }
+  .bar i {
+    display: block;
+    width: var(--done, 0%);
+    height: 100%;
+    background: var(--site-accent);
+    transition: width var(--site-motion-base);
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 32px;
+    align-items: start;
+  }
+  .q[hidden] {
+    display: none;
+  }
+  .q {
+    display: grid;
+    gap: 12px;
+    animation: q-in 0.32s var(--site-ease, ease-out);
+  }
+  @keyframes q-in {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .q {
+      animation: none;
+    }
+  }
+  .pos {
+    margin: 0;
+    font-size: 13px;
+    color: var(--site-mute);
+  }
+  .q h2 {
+    margin: 0;
+    font-size: clamp(22px, 3.4vw, 30px);
+    line-height: 1.35;
+  }
+  .q h2:focus {
+    outline: none;
+  }
+  .help {
+    margin: 0;
+    color: var(--site-mute);
+  }
+  .memo {
+    display: none;
+    margin: 0;
+    padding: 10px 14px;
+    border-left: 3px solid var(--site-accent);
+    background: color-mix(in oklab, var(--site-accent) 8%, var(--site-surface));
+    font-size: 14px;
+  }
+  .memo b {
+    margin-right: 10px;
+  }
+  [data-guide] .memo {
+    display: block;
+  }
+  [data-guide] .q h2 {
+    font-size: clamp(26px, 4.4vw, 40px);
+  }
+  .opts,
+  .each {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--site-line);
+  }
+  .opts button {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 4px;
+    border: 0;
+    border-bottom: 1px solid var(--site-line);
+    background: none;
+    color: var(--site-ink);
+    font: inherit;
+    font-size: 17px;
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--site-motion-base);
+  }
+  .opts button:hover {
+    background: color-mix(in oklab, var(--site-accent) 6%, transparent);
+  }
+  .mk {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--site-mute);
+    border-radius: 50%;
+  }
+  .many .mk {
+    border-radius: 4px;
+  }
+  button[aria-pressed="true"] > .mk {
+    border-color: var(--site-accent);
+  }
+  .one button[aria-pressed="true"] > .mk::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--site-accent);
+  }
+  .many button[aria-pressed="true"] > .mk {
+    background: var(--site-accent);
+  }
+  .many button[aria-pressed="true"] > .mk::after {
+    content: "";
+    width: 9px;
+    height: 5px;
+    border: solid var(--site-surface);
+    border-width: 0 0 2px 2px;
+    transform: translate(0, -1px) rotate(-45deg);
+  }
+  .opts button[aria-pressed="true"] {
+    font-weight: 700;
+  }
+  .each li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 4px;
+    border-bottom: 1px solid var(--site-line);
+  }
+  .el {
+    font-size: 17px;
+  }
+  .seg {
+    display: flex;
+    gap: 14px;
+  }
+  .items {
+    display: grid;
+    gap: 8px;
+  }
+  .items h3 {
+    margin: 6px 0 0;
+    font-size: 15px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+  }
+  .grid[data-mode="sheet"],
+  .grid[data-mode="snippet"] {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--site-line);
+    border-radius: 6px;
+    background: var(--site-surface);
+    color: var(--site-ink);
+    font: inherit;
+    font-size: 16px;
+    resize: vertical;
+  }
+  textarea:focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 1px;
+  }
+  .nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    align-items: center;
+    margin-top: 8px;
+    padding: 12px 0;
+    border-top: 1px solid var(--site-line);
+    background: var(--site-bg);
+  }
+  .nav button,
+  .acts button,
+  .acts a {
+    min-height: 44px;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    color: var(--site-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  .later {
+    display: flex;
+    gap: 18px;
+  }
+  .later button {
+    color: var(--site-mute);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .next {
+    margin-left: auto;
+    padding: 0 22px !important;
+    background: var(--site-ink) !important;
+    color: var(--site-bg) !important;
+    font-weight: 700 !important;
+  }
+  .back:disabled {
+    visibility: hidden;
+  }
+  .side {
+    position: sticky;
+    top: calc(var(--site-bar) + 12px);
+    max-height: calc(100dvh - var(--site-bar) - 24px);
+    overflow: auto;
+    font-size: 13px;
+  }
+  .sh {
+    margin: 0 0 6px;
+    font-weight: 700;
+    color: var(--site-mute);
+  }
+  .toc {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .toc li[hidden] {
+    display: none;
+  }
+  .toc a {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    padding: 4px 0 4px 8px;
+    border-left: 2px solid transparent;
+    color: var(--site-ink);
+    text-decoration: none;
+  }
+  .toc a[aria-current] {
+    border-left-color: var(--site-accent);
+    font-weight: 700;
+  }
+  .tq {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .st {
+    flex: none;
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid var(--site-mute);
+    border-radius: 50%;
+  }
+  [data-s="d"] .st,
+  .st.d {
+    border-color: var(--site-accent);
+    background: var(--site-accent);
+  }
+  [data-s="l"] .st,
+  .st.l {
+    border-style: dashed;
+    border-color: var(--site-ink);
+  }
+  [data-s="n"] .st,
+  .st.n {
+    border-radius: 1px;
+    border-color: var(--site-mute);
+    background: linear-gradient(45deg, transparent 45%, var(--site-mute) 45% 55%, transparent 55%);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    align-items: center;
+    margin: 12px 0 0;
+    color: var(--site-mute);
+  }
+  .legend .st {
+    margin-left: 6px;
+  }
+  .tally {
+    margin: 0;
+    font-size: 15px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+  }
+  .cols :global(h3) {
+    margin: 0 0 6px;
+    font-size: 15px;
+  }
+  .cols :global(dl) {
+    margin: 0;
+  }
+  .cols :global(dt) {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--site-mute);
+  }
+  .cols :global(dd) {
+    margin: 0;
+    white-space: pre-wrap;
+  }
+  .cols :global(dd a) {
+    color: var(--site-ink);
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin: 0;
+  }
+  .acts button,
+  .acts a {
+    display: inline-flex;
+    align-items: center;
+    border-bottom: 2px solid var(--site-accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  @media (max-width: 900px) {
+    .flow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .side {
+      position: static;
+      max-height: none;
+    }
+  }
+  @media (max-width: 520px) {
+    .mode {
+      margin-left: 0;
+    }
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .grid[data-mode="sheet"],
+    .grid[data-mode="snippet"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .stages .sn {
+      font-size: 11px;
+    }
+    .nav {
+      gap: 4px 14px;
+    }
+    .later {
+      order: 3;
+      flex-basis: 100%;
+      font-size: 14px;
+    }
+  }
+  @media print {
+    .hh .mode,
+    .stages,
+    .side,
+    .q:not(.sum),
+    .acts,
+    .nav {
+      display: none !important;
+    }
+    .sum {
+      display: grid !important;
+    }
+  }
+</style>

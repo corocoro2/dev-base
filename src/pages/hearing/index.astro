@@ -1,0 +1,89 @@
+---
+// ヒアリング：用途を選ぶ。設計は docs/hearing.md
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { PURPOSES } from "../../lib/hearing";
+import { url } from "../../lib/url";
+---
+<BaseLayout title="ヒアリング" description="作るものに合わせて、決めておくことを順に聞く">
+  <h1>ヒアリング</h1>
+  <p class="lead">
+    作るものを選ぶと、決めておくと進めやすいことを順に聞きます。どの質問も「あとで決める」「不要」で飛ばせます。
+    最後に、決めたこと・未定のこと・まだ聞いていないことを一覧にします。
+  </p>
+  <ul class="ps">
+    {PURPOSES.map((p) => (
+      <li>
+        <a href={url(`hearing/${p.id}/`)}>
+          <span class="nm">{p.name}</span>
+          <span class="ld">{p.lead}</span>
+          <span class="ct num">{p.questions.length} 問・{p.stages.join(" → ")}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="note">
+    答えはこの端末に残ります。送る URL に入るのは選んだ選択肢と見本の番号だけで、書き込んだ文章は入りません。
+  </p>
+</BaseLayout>
+<style>
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(26px, 4vw, 36px);
+  }
+  .lead {
+    max-width: 44em;
+    margin: 0 0 24px;
+    color: var(--site-mute);
+  }
+  .ps {
+    display: grid;
+    max-width: 760px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--site-line);
+  }
+  .ps a {
+    display: grid;
+    gap: 4px;
+    padding: 20px 40px 20px 0;
+    border-bottom: 1px solid var(--site-line);
+    color: var(--site-ink);
+    text-decoration: none;
+    background: linear-gradient(var(--site-accent), var(--site-accent)) no-repeat left bottom / 0 2px;
+    transition: background-size var(--site-motion-base);
+    position: relative;
+  }
+  .ps a::after {
+    content: "→";
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    translate: 0 -50%;
+    font-size: 22px;
+    transition: translate var(--site-motion-base);
+  }
+  .ps a:hover {
+    background-size: 100% 2px;
+  }
+  .ps a:hover::after {
+    translate: 6px -50%;
+  }
+  .nm {
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .ld {
+    color: var(--site-mute);
+  }
+  .ct {
+    font-size: 13px;
+    color: var(--site-mute);
+  }
+  .note {
+    max-width: 44em;
+    margin: 24px 0 0;
+    font-size: 13px;
+    color: var(--site-mute);
+  }
+</style>

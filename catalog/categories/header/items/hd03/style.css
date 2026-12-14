@@ -33,3 +33,24 @@ nav a {
 nav a[aria-current] {
   border-bottom: 2px solid var(--dc-main, #1f3a5f);
 }
+/* スマホ：ナビを折り返さず、横に送れる1行にする */
+@container (max-width: 559px) {
+  nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav a {
+    flex: none;
+  }
+}
+@container (min-width: 560px) {
+  .h {
+    padding: 22px 16px 14px;
+  }
+  nav {
+    gap: 4px 32px;
+  }
+}

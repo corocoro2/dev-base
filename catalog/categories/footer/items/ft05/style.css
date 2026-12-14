@@ -26,3 +26,8 @@
 .top svg {
   transform: rotate(-90deg);
 }
+@container (min-width: 560px) {
+  .f {
+    padding: 14px 24px;
+  }
+}

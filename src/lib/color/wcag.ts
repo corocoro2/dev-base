@@ -29,11 +29,11 @@ export function contrast(a: string, b: string): number {
 export const WCAG = { text: 4.5, large: 3, ui: 3 } as const;
 
 // —— oklab での混色（CSS の color-mix(in oklab, a p%, b) と同じ考え方）——
-const toLinear = (hex: string) => channels(hex).map(linear) as [number, number, number];
-const fromLinear = (v: number): number =>
+export const toLinear = (hex: string) => channels(hex).map(linear) as [number, number, number];
+export const fromLinear = (v: number): number =>
   v <= 0.0031308 ? v * 12.92 : 1.055 * Math.max(v, 0) ** (1 / 2.4) - 0.055;
 
-function oklab([r, g, b]: [number, number, number]): [number, number, number] {
+export function oklab([r, g, b]: [number, number, number]): [number, number, number] {
   const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
   const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
   const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
@@ -43,7 +43,7 @@ function oklab([r, g, b]: [number, number, number]): [number, number, number] {
     0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
   ];
 }
-function linearFromOklab([L, a, b]: [number, number, number]): [number, number, number] {
+export function linearFromOklab([L, a, b]: [number, number, number]): [number, number, number] {
   const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
   const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
   const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;

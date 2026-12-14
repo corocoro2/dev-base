@@ -94,6 +94,11 @@ const WIDTHS: [number, string][] = [
         </>
       )}
     </div>
+    {cat.id === "color" && (
+      <p class="to-pal">
+        <a href={url(`palette/#c=${String((item.params as { hex: string }).hex).slice(1)}`)}>この色をメインに配色案をつくる →</a>
+      </p>
+    )}
 
     <div class="take">
       {
@@ -186,6 +191,10 @@ const WIDTHS: [number, string][] = [
     border-radius: var(--site-radius);
   }
   /* 幅を変えて見る：ボタンで決めた幅（--w）か、右下のつまみで変える。見本は @container でこの幅を読む */
+  .to-pal {
+    margin: 0;
+    font-weight: 700;
+  }
   .widths {
     grid-column: 1 / -1;
     display: flex;

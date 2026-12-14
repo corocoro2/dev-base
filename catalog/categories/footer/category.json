@@ -7,5 +7,6 @@
   "definition": "画面下部の共通の帯",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 6
+  "targetCount": 6,
+  "viewports": true
 }

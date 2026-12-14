@@ -45,3 +45,15 @@ button {
 small {
   color: var(--dc-mute, #5b5750);
 }
+/* PC：見出しと登録欄を横並びに */
+@container (min-width: 560px) {
+  .f {
+    grid-template-columns: auto minmax(0, 420px);
+    align-items: center;
+    gap: 12px 24px;
+    padding: 22px 32px;
+  }
+  small {
+    grid-column: 1 / -1;
+  }
+}

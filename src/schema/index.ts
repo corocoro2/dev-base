@@ -56,6 +56,8 @@ export const categorySchema = z.object({
   attributes: z.array(attributeSchema).default([]),
   targetCount: z.number().int().positive(),
   autoAdd: z.boolean().default(false),
+  /** 一覧で PC とスマホの2つの幅を並べて見せる（ヘッダーなど、幅で形が変わる部品） */
+  viewports: z.boolean().default(false),
 });
 
 /** フォントのライセンス：可・不可・条件付き・不明の4値（要件 §10.5） */

@@ -41,3 +41,44 @@ nav a {
 nav:last-child {
   justify-content: flex-end;
 }
+.mb {
+  display: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.mb svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+/* スマホ：左右のナビを畳み、メニューのボタン・ロゴの2つに */
+@container (max-width: 559px) {
+  nav {
+    display: none;
+  }
+  .h {
+    grid-template-columns: 36px 1fr 36px;
+  }
+  .mb {
+    display: grid;
+    border-color: var(--dc-line, #b9b0a4);
+  }
+}
+@container (min-width: 560px) {
+  .h {
+    padding: 16px 24px;
+  }
+  nav {
+    gap: 24px;
+  }
+}

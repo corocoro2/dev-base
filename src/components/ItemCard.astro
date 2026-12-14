@@ -7,6 +7,7 @@ import { url } from "../lib/url";
 import type { Category } from "../schema";
 import FavButton from "./FavButton.astro";
 import ColorSet from "./render/ColorSet.astro";
+import Devices from "./render/Devices.astro";
 import Frame from "./render/Frame.astro";
 import Motion from "./render/Motion.astro";
 import Specimen from "./render/Specimen.astro";
@@ -20,8 +21,10 @@ interface Props {
   anyMedia?: boolean;
   /** 言葉で探すときに照らし合わせる文字列（pages/search） */
   q?: string | undefined;
+  /** 「これにする」で選ばせる（ヒアリング） */
+  pick?: boolean;
 }
-const { item, category, anyMedia = false, q } = Astro.props;
+const { item, category, anyMedia = false, q, pick = false } = Astro.props;
 const no = itemNumber(catalog(), item);
 const label = `${category.name} ${no}`;
 const media = item.media ?? category.media;
@@ -32,6 +35,11 @@ const facets = Object.fromEntries(
 <li class="card" id={item.id} data-for-media={anyMedia ? undefined : media.join(" ")} data-q={q} {...facets}>
   <div class="top">
     <p class="no num"><a href={url(`${categoryPath(category)}${item.id}/`)}>{no}</a></p>
+    {pick && (
+      <button type="button" class="pick" data-hear-pick={item.id} aria-pressed="false" aria-label={`${no} にする`}>
+        <span aria-hidden="true" class="box"></span>選ぶ
+      </button>
+    )}
     <FavButton id={item.id} label={no} />
   </div>
   {category.renderMode === "swatch" &&
@@ -40,7 +48,8 @@ const facets = Object.fromEntries(
     <TokenSample categoryId={category.id} params={item.params} />
   )}
   {category.renderMode === "motion" && <Motion item={item} label={label} />}
-  {category.renderMode === "snippet" && <Frame item={item} label={label} />}
+  {category.renderMode === "snippet" &&
+    (category.viewports ? <Devices item={item} label={label} /> : <Frame item={item} label={label} />)}
   {category.renderMode === "sheet" && (
     <Frame item={item} label={label} sheet={category.media.includes("web") ? "web" : "paper"} />
   )}
@@ -72,6 +81,7 @@ const facets = Object.fromEntries(
   .no {
     margin: 0;
     font-size: 13px;
+    white-space: nowrap;
   }
   .no a {
     display: inline-flex;
@@ -82,5 +92,44 @@ const facets = Object.fromEntries(
   }
   .no a:hover {
     color: var(--site-accent);
+  }
+  .pick {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 32px;
+    margin-left: auto;
+    padding: 0 6px;
+    border: 0;
+    background: none;
+    color: var(--site-ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .box {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid currentColor;
+    border-radius: 3px;
+  }
+  .pick[aria-pressed="true"] .box {
+    background: var(--site-accent);
+    border-color: var(--site-accent);
+  }
+  .pick[aria-pressed="true"] .box::after {
+    content: "";
+    width: 8px;
+    height: 4px;
+    border: solid var(--site-surface);
+    border-width: 0 0 2px 2px;
+    transform: translate(0, -1px) rotate(-45deg);
+  }
+  .card:has(.pick[aria-pressed="true"]) {
+    border-color: var(--site-accent);
+    box-shadow: 0 0 0 1px var(--site-accent);
   }
 </style>

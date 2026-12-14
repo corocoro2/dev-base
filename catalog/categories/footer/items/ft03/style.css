@@ -34,3 +34,12 @@
   text-decoration: none;
   font-weight: 700;
 }
+/* PC：ロゴ・住所・SNS を横の1行に */
+@container (min-width: 560px) {
+  .f {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 32px;
+    padding: 24px 32px;
+  }
+}

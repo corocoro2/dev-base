@@ -51,6 +51,9 @@ const MEDIA = { web: "Web", print: "紙" } as const;
       </p>
     ))}
   {cat.id === "paper-size" && <PaperCompare />}
+  {cat.id === "color" && (
+    <p class="to-pal"><a href={url("palette/")}>1色から7色の配色案をつくる →</a> 見本の色を押して開くと、その色をメインにした案が出ます。</p>
+  )}
   {cat.renderMode === "type-specimen" && <SpecimenInput />}
   {items.length > 1 && <Sorter sorts={sortsFor(cat)} filters={filtersFor(items, cat)} total={items.length} />}
   {
@@ -81,6 +84,13 @@ const MEDIA = { web: "Web", print: "紙" } as const;
   }
 </BaseLayout>
 <style>
+  .to-pal {
+    margin: 0 0 16px;
+    font-size: 14px;
+  }
+  .to-pal a {
+    font-weight: 700;
+  }
   .head {
     margin-bottom: 24px;
   }

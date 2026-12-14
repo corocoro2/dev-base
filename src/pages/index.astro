@@ -61,6 +61,33 @@ const pairs = dressPresets(c).pairs.map((p) => {
     </div>
   </section>
 
+  <section class="ways" aria-labelledby="ways-title">
+    <h2 id="ways-title" class="sec">打ち合わせで使う</h2>
+    <ol>
+      <li>
+        <a href={url("hearing/")}>
+          <span class="wn num">1</span>
+          <span class="wt">ヒアリング</span>
+          <span class="wd">ホームページ・チラシなど、作るものに合わせて決めることを順に聞く。飛ばしたこと・まだ聞いていないことも一覧に残る</span>
+        </a>
+      </li>
+      <li>
+        <a href={url("palette/")}>
+          <span class="wn num">2</span>
+          <span class="wt">配色案</span>
+          <span class="wd">メインの色を1つ選ぶと、色相の関係ごとに7色の組を6案。全部の見本にそのまま着せられる</span>
+        </a>
+      </li>
+      <li>
+        <a href={url("book/")}>
+          <span class="wn num">3</span>
+          <span class="wt">見本帳</span>
+          <span class="wd">お気に入りにした見本だけを並べて、URL で送る・印刷して渡す</span>
+        </a>
+      </li>
+    </ol>
+  </section>
+
   <section class="recent" aria-labelledby="recent-title">
     <h2 id="recent-title" class="sec">最近見た見本</h2>
     <ItemList kind="recent" empty="" />
@@ -90,6 +117,49 @@ const pairs = dressPresets(c).pairs.map((p) => {
   <ItemIndex />
 </BaseLayout>
 <style>
+  .ways ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 0 28px;
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+  }
+  .ways a {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 14px;
+    padding: 16px 0 18px;
+    border-top: 2px solid var(--site-ink);
+    color: var(--site-ink);
+    text-decoration: none;
+  }
+  .wn {
+    grid-row: span 2;
+    font-size: 34px;
+    line-height: 1;
+    color: var(--site-mute);
+    transition: color var(--site-motion-base);
+  }
+  .wt {
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .wt::after {
+    content: " →";
+    display: inline-block;
+    transition: translate var(--site-motion-base);
+  }
+  .wd {
+    font-size: 14px;
+    color: var(--site-mute);
+  }
+  .ways a:hover .wn {
+    color: var(--site-accent);
+  }
+  .ways a:hover .wt::after {
+    translate: 5px 0;
+  }
   .cover {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);

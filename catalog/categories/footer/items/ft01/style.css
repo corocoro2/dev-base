@@ -1,7 +1,6 @@
 .f {
   width: 100%;
   box-sizing: border-box;
-  max-width: 420px;
   padding: 16px;
   border-radius: 10px;
   background: var(--dc-ink, #22252b);
@@ -36,4 +35,20 @@ small {
   padding-top: 10px;
   border-top: 1px solid color-mix(in srgb, var(--dc-surface, #ffffff) 25%, transparent);
   opacity: 0.8;
+}
+@container (min-width: 560px) {
+  .f {
+    padding: 28px 32px 18px;
+    font-size: 13px;
+  }
+  .cols {
+    gap: 40px;
+    grid-template-columns: repeat(3, max-content);
+  }
+}
+/* スマホ：3列だと詰まるので2列に */
+@container (max-width: 359px) {
+  .cols {
+    grid-template-columns: 1fr 1fr;
+  }
 }

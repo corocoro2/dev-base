@@ -27,3 +27,18 @@
   display: inline-flex;
   align-items: center;
 }
+/* PC：文と問い合わせのボタンを横並びに */
+@container (min-width: 560px) {
+  .f {
+    grid-template-columns: 1fr auto;
+    justify-items: start;
+    text-align: left;
+    padding: 28px 32px;
+  }
+  .t {
+    font-size: 18px;
+  }
+  small {
+    grid-column: 1 / -1;
+  }
+}
