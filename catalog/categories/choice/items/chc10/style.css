@@ -1,0 +1,54 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+fieldset {
+  box-sizing: border-box;
+  width: min(100%, 300px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  color: var(--dc-ink, #22252b);
+}
+legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 14px;
+}
+label {
+  cursor: pointer;
+}
+.g {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+label span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-bottom: 2px solid var(--dc-line, #b9b0a4);
+  font-size: 14px;
+  color: var(--dc-mute, #5b5750);
+}
+input:checked + span {
+  border-bottom-color: var(--dc-main, #1f3a5f);
+  color: var(--dc-ink, #22252b);
+  font-weight: 700;
+}
+input:checked + span::before {
+  content: "✓";
+}
+input:focus-visible + span {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}

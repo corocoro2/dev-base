@@ -1,0 +1,37 @@
+.c {
+  box-sizing: border-box;
+  width: min(100%, 300px);
+  margin: auto;
+  color: var(--dc-ink, #22252b);
+}
+p {
+  margin: 0;
+}
+.t {
+  font-weight: 700;
+}
+.x {
+  font-size: 13px;
+  color: var(--dc-mute, #5b5750);
+}
+.c {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 14px;
+  align-items: center;
+}
+.d {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 2px solid var(--dc-main, #1f3a5f);
+  border-radius: 50%;
+  line-height: 1.05;
+  color: var(--dc-main, #1f3a5f);
+  font-weight: 700;
+}
+.d small {
+  font-size: 10px;
+  font-weight: 400;
+}

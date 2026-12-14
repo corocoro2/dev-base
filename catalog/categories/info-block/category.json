@@ -7,5 +7,5 @@
   "definition": "日時・場所・地図・QR・問い合わせ先",
   "media": ["print"],
   "renderMode": "snippet",
-  "targetCount": 6
+  "targetCount": 10
 }

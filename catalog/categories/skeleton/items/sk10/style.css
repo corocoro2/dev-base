@@ -1,0 +1,60 @@
+.k {
+  background: var(--dc-soft, #d8cfc3);
+  border-radius: 6px;
+  animation: p 1.4s ease-in-out infinite;
+  animation-play-state: var(--dc-play, running);
+}
+@keyframes p {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k {
+    animation: none;
+  }
+}
+.w {
+  box-sizing: border-box;
+  width: min(100%, 300px);
+  margin: auto;
+}
+.k {
+  background: linear-gradient(
+    90deg,
+    var(--dc-soft, #d8cfc3) 0 40%,
+    var(--dc-surface, #ffffff) 50%,
+    var(--dc-soft, #d8cfc3) 60% 100%
+  );
+  background-size: 300% 100%;
+  animation: sh 1.6s linear infinite;
+  animation-play-state: var(--dc-play, running);
+}
+@keyframes sh {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k {
+    animation: none;
+    background: var(--dc-soft, #d8cfc3);
+  }
+}
+.w {
+  display: grid;
+  gap: 8px;
+}
+.h {
+  height: 20px;
+  width: 70%;
+}
+.l {
+  height: 12px;
+}
+.l.s {
+  width: 55%;
+}

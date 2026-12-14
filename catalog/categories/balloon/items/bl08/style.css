@@ -1,0 +1,16 @@
+.b {
+  position: relative;
+  box-sizing: border-box;
+  max-width: min(100%, 260px);
+  margin: auto;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--dc-ink, #22252b);
+}
+.b {
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  border-radius: 14px 14px 14px 2px;
+  font-weight: 700;
+}
