@@ -276,3 +276,74 @@ html[data-media="print"] .media-note[data-when="print"] {
   width: min(94vw, 1200px);
   zoom: 1;
 }
+
+/* —— 印刷（どのページでも）——
+   操作用の部品は出さず、画面に貼り付く（fixed・sticky）ものは普通の流れに戻す。
+   横にはみ出すものは紙の幅で折り返す。test/e2e/print.spec.ts で全ページの分類・主な道具のページを確かめる */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  body {
+    background: #fff;
+  }
+  .bar,
+  .tree,
+  .mnav,
+  .skip,
+  .fav,
+  .dress,
+  [data-present-start],
+  .widths,
+  .copy,
+  .sorter,
+  #announce {
+    display: none !important;
+  }
+  .layout {
+    display: block !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .pbar {
+    display: none !important;
+  }
+  /* 画面では貼り付けている帯（一覧の見出し、ヒアリングの送り、プレビューの台）は流れに戻す */
+  .rows,
+  .hear .nav,
+  .stage {
+    position: static !important;
+  }
+  pre,
+  code {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+  }
+  pre {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  img,
+  svg,
+  table {
+    max-width: 100%;
+  }
+  .card,
+  figure,
+  pre,
+  tr {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

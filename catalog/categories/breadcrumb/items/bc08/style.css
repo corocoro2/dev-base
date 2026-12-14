@@ -1,0 +1,50 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+nav {
+  width: min(100%, 320px);
+  margin: auto;
+  font-size: 14px;
+}
+ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: var(--dc-ink, #22252b);
+}
+[aria-current] {
+  color: var(--dc-mute, #5b5750);
+}
+ol {
+  gap: 0;
+}
+li {
+  display: flex;
+  align-items: center;
+}
+a,
+[aria-current] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px 0 18px;
+  background: var(--dc-soft, #d8cfc3);
+  color: var(--dc-ink, #22252b);
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
+}
+li:first-child a {
+  padding-left: 12px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
+}
+[aria-current] {
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+}

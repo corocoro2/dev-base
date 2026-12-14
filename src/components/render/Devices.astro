@@ -71,6 +71,13 @@ const DEVICES = [
     min-height: 0;
     padding: 0;
   }
+  /* 印刷では JS が縮め直せないので、紙の幅（A4 から余白を引いた約 703px）に合わせた倍率を決めておく。
+     2つの枠は 1024:375 で幅を分けるので、どちらも同じ倍率 ≒（使える幅）÷ 1399 になる */
+  @media print {
+    .vp {
+      zoom: 0.46 !important;
+    }
+  }
   @media (max-width: 640px) {
     .devs {
       grid-template-columns: minmax(0, 1fr);

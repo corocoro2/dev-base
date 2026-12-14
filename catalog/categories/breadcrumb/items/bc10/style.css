@@ -1,0 +1,44 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+nav {
+  width: min(100%, 320px);
+  margin: auto;
+  font-size: 14px;
+}
+ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: var(--dc-ink, #22252b);
+}
+[aria-current] {
+  color: var(--dc-mute, #5b5750);
+}
+nav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.bk {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 12px 0 8px;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  border-radius: 999px;
+  color: var(--dc-ink, #22252b);
+  text-decoration: none;
+  font-weight: 700;
+}
+.bk svg {
+  transform: rotate(180deg);
+}

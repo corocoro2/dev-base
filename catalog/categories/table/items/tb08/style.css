@@ -1,0 +1,38 @@
+table {
+  width: min(100%, 320px);
+  margin: auto;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 6px;
+}
+th,
+td {
+  padding: 8px;
+  text-align: left;
+}
+.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+}
+.bar {
+  position: relative;
+}
+.bar i {
+  position: absolute;
+  inset: 6px auto 6px 0;
+  background: var(--dc-soft, #d8cfc3);
+  border-radius: 2px;
+  z-index: 0;
+}
+.bar span {
+  position: relative;
+}
