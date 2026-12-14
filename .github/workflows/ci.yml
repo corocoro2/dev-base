@@ -55,17 +55,23 @@ jobs:
           retention-days: 3
 
   e2e:
-    name: E2E（${{ matrix.browsers }}）
+    name: E2E（${{ matrix.name }}）
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
+        # 見本が増えて1つの job では 10 分を超えるので、PC とスマホを分けて並行に走らせる
         include:
-          - browsers: chromium
-            projects: --project=chromium --project=mobile
-          - browsers: firefox webkit
+          - name: chromium
+            browsers: chromium
+            projects: --project=chromium
+          - name: mobile
+            browsers: chromium
+            projects: --project=mobile
+          - name: firefox webkit
+            browsers: firefox webkit
             projects: --project=firefox --project=webkit
     steps:
       - uses: actions/checkout@v7
