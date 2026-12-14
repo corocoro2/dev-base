@@ -9,6 +9,7 @@ import { setupScope } from "./scope";
 import { setupSearch } from "./search-page";
 import { setupSorter } from "./sorter";
 import { setupSpecimen } from "./specimen";
+import { setupTree } from "./tree";
 import { setupWidths } from "./widths";
 
 const root = document.documentElement;
@@ -50,6 +51,7 @@ for (const b of mediaButtons) {
 }
 syncMedia(store("media:v1") ?? "all");
 
+setupTree();
 setupPlayback();
 // 絞り込み（k）を先に読んで外してから、お気に入りの受け取り（f・p）を読む
 setupDress();

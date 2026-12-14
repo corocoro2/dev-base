@@ -22,14 +22,34 @@ const groups = c.groups.map((g) => ({
 }));
 /** 分類以外の探し方 */
 const more = [
-  { href: url("search/"), label: "言葉で探す" },
-  { href: url("all/"), label: "索引" },
-  { href: url("new/"), label: "新着" },
-  { href: url("favorites/"), label: "お気に入り" },
-  { href: url("book/"), label: "見本帳" },
-  { href: url("preview/"), label: "プレビュー" },
-  { href: url("export/"), label: "書き出し" },
-  { href: url("fonts/"), label: "フォントの出典" },
+  {
+    href: url("search/"),
+    label: "言葉で探す",
+    icon: "M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM10.5 10.5 14 14",
+  },
+  { href: url("all/"), label: "索引", icon: "M5 4h9M5 8h9M5 12h9M2 4h.5M2 8h.5M2 12h.5" },
+  {
+    href: url("new/"),
+    label: "新着",
+    icon: "M8 2v3M8 11v3M2 8h3M11 8h3M4 4l2 2M10 10l2 2M12 4l-2 2M6 10l-2 2",
+  },
+  {
+    href: url("favorites/"),
+    label: "お気に入り",
+    icon: "M8 2l1.8 3.8 4.2.5-3.1 2.9.8 4.1L8 11.3 4.3 13.3l.8-4.1L2 6.3l4.2-.5z",
+  },
+  {
+    href: url("book/"),
+    label: "見本帳",
+    icon: "M2 3h5a1 1 0 0 1 1 1v9a1 1 0 0 0-1-1H2zM14 3H9a1 1 0 0 0-1 1v9a1 1 0 0 1 1-1h5z",
+  },
+  { href: url("preview/"), label: "プレビュー", icon: "M2 3h12v10H2zM2 6h12" },
+  { href: url("export/"), label: "書き出し", icon: "M8 2v8M5 7l3 3 3-3M3 11v3h10v-3" },
+  {
+    href: url("fonts/"),
+    label: "フォント出典",
+    icon: "M2 13 5.5 3h1L10 13M3.3 9.5h5.4M11 8.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM12.8 8v5",
+  },
 ];
 const path = Astro.url.pathname;
 const here = curGroup
@@ -41,7 +61,7 @@ const here = curGroup
     <span>番号・言葉で探す</span><kbd>/</kbd>
   </button>
   <ul class="more">
-    {more.map((m) => <li><a href={m.href} aria-current={path === m.href ? "page" : undefined}>{m.label}</a></li>)}
+    {more.map((m) => <li><a href={m.href} aria-current={path === m.href ? "page" : undefined}><svg viewBox="0 0 16 16" aria-hidden="true"><path d={m.icon} /></svg>{m.label}</a></li>)}
   </ul>
   {
     groups.map((g) => (
@@ -80,7 +100,7 @@ const here = curGroup
       <span>番号・言葉で探す</span><kbd>/</kbd>
     </button>
     <ul class="more">
-      {more.map((m) => <li><a href={m.href} aria-current={path === m.href ? "page" : undefined}>{m.label}</a></li>)}
+      {more.map((m) => <li><a href={m.href} aria-current={path === m.href ? "page" : undefined}><svg viewBox="0 0 16 16" aria-hidden="true"><path d={m.icon} /></svg>{m.label}</a></li>)}
     </ul>
     {
       groups.map((g) => (
@@ -110,27 +130,59 @@ const here = curGroup
   </nav>
 </details>
 <style>
+  /* 分類以外の探し方：線のアイコンと文字の2列。囲みの形は使わず、今いる所は左の線で示す */
   .more {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin: 10px 0 4px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 4px;
+    margin: 8px 0 4px;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--site-line);
   }
   ul.more li a {
-    display: inline-flex;
+    position: relative;
+    display: flex;
     align-items: center;
+    gap: 7px;
     min-height: 32px;
-    padding: 0 10px;
-    border: 1px solid var(--site-line);
-    border-radius: 999px;
-    font-size: 12px;
-    background: var(--site-surface);
+    padding: 0 6px 0 8px;
+    font-size: 12.5px;
+    white-space: nowrap;
+    color: var(--site-mute);
+    transition: color var(--site-motion-fast) ease;
+  }
+  ul.more svg {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  ul.more li a:hover {
+    color: var(--site-ink);
+  }
+  ul.more li a:hover svg {
+    color: var(--site-accent);
   }
   ul.more li a[aria-current="page"] {
-    border-color: var(--site-accent);
-    background: var(--site-accent);
-    color: var(--site-on-accent);
+    color: var(--site-ink);
     font-weight: 700;
+  }
+  ul.more li a[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    bottom: 7px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--site-accent);
+  }
+  ul.more li a[aria-current="page"] svg {
+    color: var(--site-accent);
   }
   a {
     color: inherit;
@@ -210,14 +262,31 @@ const here = curGroup
   [data-empty] {
     color: var(--site-mute);
   }
-  .tree a[aria-current="page"],
-  .mnav a[aria-current="page"] {
-    background: var(--site-accent);
-    color: var(--site-on-accent);
+  /* 今いる分類：塗りの囲みは使わず、左の線と太字で示す */
+  .tree section a[aria-current="page"],
+  .mnav section a[aria-current="page"] {
+    position: relative;
+    color: var(--site-ink);
+    font-weight: 700;
   }
-  .tree a[aria-current="page"] .num,
-  .mnav a[aria-current="page"] .num {
-    color: inherit;
+  .tree section a[aria-current="page"]::before,
+  .mnav section a[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: 22px;
+    top: 7px;
+    bottom: 7px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--site-accent);
+  }
+  .tree section h2 a[aria-current="page"]::before,
+  .mnav section h2 a[aria-current="page"]::before {
+    left: 0;
+  }
+  .tree section a[aria-current="page"] .num,
+  .mnav section a[aria-current="page"] .num {
+    color: var(--site-accent);
   }
 
   /* 狭い画面：開閉式 */
@@ -294,29 +363,29 @@ const here = curGroup
       min-height: 44px;
     }
     .mnav h2 a[aria-current="page"] {
-      padding: 0 8px;
-      border-radius: 6px;
+      padding-left: 10px;
     }
-    .mnav ul {
+    /* 分類：2列の文字の一覧（囲みは使わない） */
+    .mnav section ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 12px;
+      padding: 0 0 10px;
+    }
+    .mnav ul.more {
+      display: grid;
+      padding: 6px 0 10px;
+    }
+    .mnav section li a {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 0 0 12px;
-    }
-    .mnav li a {
-      display: inline-flex;
       align-items: center;
-      min-height: 36px;
-      padding: 0 12px;
+      min-height: 40px;
+      padding: 0 0 0 10px;
       font-size: 14px;
-      background: var(--site-surface);
-      border: 1px solid var(--site-line);
-      border-radius: 999px;
+      border-bottom: 1px solid color-mix(in oklab, var(--site-line) 50%, transparent);
     }
-    .mnav li a[aria-current="page"] {
-      border-color: var(--site-accent);
-      background: var(--site-accent);
-      color: var(--site-on-accent);
+    .mnav section li a::before {
+      left: 0 !important;
     }
   }
 </style>
