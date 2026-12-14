@@ -1,0 +1,50 @@
+.k {
+  background: var(--dc-soft, #d8cfc3);
+  border-radius: 6px;
+  animation: p 1.4s ease-in-out infinite;
+  animation-play-state: var(--dc-play, running);
+}
+@keyframes p {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k {
+    animation: none;
+  }
+}
+.w {
+  box-sizing: border-box;
+  width: min(100%, 300px);
+  margin: auto;
+}
+.w {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  border-radius: 12px;
+  background: var(--dc-surface, #ffffff);
+}
+.r {
+  display: flex;
+  justify-content: space-between;
+}
+.t {
+  width: 40%;
+  height: 14px;
+}
+.n {
+  width: 28%;
+  height: 28px;
+}
+.ch {
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  height: 80px;
+}
+.ch .k {
+  flex: 1;
+}

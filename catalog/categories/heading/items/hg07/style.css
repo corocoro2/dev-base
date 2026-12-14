@@ -1,0 +1,30 @@
+.h {
+  box-sizing: border-box;
+  width: min(100%, 320px);
+  margin: auto;
+  color: var(--dc-ink, #22252b);
+}
+p {
+  margin: 0;
+}
+.ja {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.h {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.h::before,
+.h::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--dc-line, #b9b0a4);
+}
+.ja {
+  font-size: 18px;
+  letter-spacing: 0.1em;
+}

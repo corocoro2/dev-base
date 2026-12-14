@@ -1,0 +1,43 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.e {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: min(100%, 300px);
+  margin: auto;
+  padding: 20px;
+  text-align: center;
+  color: var(--dc-ink, #22252b);
+}
+p {
+  margin: 0;
+}
+.t {
+  font-weight: 700;
+}
+.x {
+  font-size: 13px;
+  color: var(--dc-mute, #5b5750);
+}
+.b {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.n {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--dc-soft, #d8cfc3);
+  -webkit-text-stroke: 1.5px var(--dc-mute, #5b5750);
+}

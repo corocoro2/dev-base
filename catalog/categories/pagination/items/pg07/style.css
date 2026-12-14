@@ -1,0 +1,39 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+a {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 36px;
+  color: var(--dc-ink, #22252b);
+  text-decoration: none;
+}
+a {
+  border-radius: 50%;
+}
+a[aria-current] {
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+a:not([aria-current]):hover {
+  background: var(--dc-soft, #d8cfc3);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

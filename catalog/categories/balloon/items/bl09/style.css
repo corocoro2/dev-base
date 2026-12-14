@@ -1,0 +1,28 @@
+.b {
+  position: relative;
+  box-sizing: border-box;
+  max-width: min(100%, 260px);
+  margin: auto;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--dc-ink, #22252b);
+}
+.b {
+  border: 1.5px dashed var(--dc-mute, #5b5750);
+  border-radius: 12px;
+  background: none;
+}
+.b::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -9px;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  background: var(--dc-surface, #ffffff);
+  border-left: 1.5px dashed var(--dc-mute, #5b5750);
+  border-bottom: 1.5px dashed var(--dc-mute, #5b5750);
+  transform: rotate(45deg);
+}

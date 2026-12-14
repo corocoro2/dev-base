@@ -1,0 +1,29 @@
+.k {
+  background: var(--dc-soft, #d8cfc3);
+  border-radius: 6px;
+  animation: p 1.4s ease-in-out infinite;
+  animation-play-state: var(--dc-play, running);
+}
+@keyframes p {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k {
+    animation: none;
+  }
+}
+.w {
+  box-sizing: border-box;
+  width: min(100%, 300px);
+  margin: auto;
+}
+.w {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.w .k {
+  aspect-ratio: 1;
+}

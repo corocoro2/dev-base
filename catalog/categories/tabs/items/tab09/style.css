@@ -1,0 +1,53 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+[role="tablist"] {
+  display: flex;
+  gap: 0;
+  margin: auto;
+  width: min(100%, 320px);
+}
+[role="tab"] {
+  flex: 1;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--dc-mute, #5b5750);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+[role="tab"][aria-selected="true"] {
+  color: var(--dc-ink, #22252b);
+  font-weight: 700;
+}
+[role="tablist"] {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--dc-line, #b9b0a4);
+  border-radius: 10px;
+  overflow: hidden;
+}
+[role="tab"] {
+  display: grid;
+  gap: 2px;
+  min-height: 64px;
+  align-content: center;
+  border-left: 1px solid var(--dc-line, #b9b0a4);
+}
+[role="tab"]:first-child {
+  border-left: 0;
+}
+[role="tab"] b {
+  font-size: 18px;
+  color: var(--dc-ink, #22252b);
+}
+[role="tab"][aria-selected="true"] {
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+}
+[role="tab"][aria-selected="true"] b {
+  color: var(--dc-on-main, #ffffff);
+}

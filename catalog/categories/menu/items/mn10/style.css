@@ -1,0 +1,71 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.m {
+  box-sizing: border-box;
+  width: min(100%, 260px);
+  margin: auto;
+  font-size: 14px;
+}
+a,
+button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--dc-ink, #22252b);
+  font: inherit;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.m {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--dc-line, #b9b0a4);
+}
+details {
+  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+}
+summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 18px;
+  font-weight: 400;
+}
+details[open] summary::after {
+  content: "−";
+}
+.sub a {
+  padding-left: 16px;
+  color: var(--dc-mute, #5b5750);
+}

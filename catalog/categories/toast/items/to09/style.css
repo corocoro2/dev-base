@@ -1,0 +1,38 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.t {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  box-sizing: border-box;
+  width: min(100%, 320px);
+  margin: auto;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 14px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+.st {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 320px);
+  margin: auto;
+}
+.t {
+  margin: 0;
+  width: 100%;
+}
+.t:nth-child(1) {
+  transform: scale(0.92);
+}
+.t:nth-child(2) {
+  transform: scale(0.96);
+}
