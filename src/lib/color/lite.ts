@@ -27,6 +27,7 @@ const hex2 = (v: number) =>
     .toString(16)
     .padStart(2, "0");
 
+// @made:gamut
 /** OKLCH → #rrggbb。色域の外なら色相と明度を保ったまま彩度だけを落として収める */
 export function hexOf(x: Lch): string {
   const l = Math.min(1, Math.max(0, x.l));
@@ -43,6 +44,7 @@ export function hexOf(x: Lch): string {
   }
   return `#${linearOf({ l, c, h: x.h }).map(hex2).join("")}`;
 }
+// @made:end
 
 /** 背景に対して need を満たすまで明度だけを動かす（すでに満たしていればそのまま） */
 export function fitContrast(fg: string, bg: string, need: number): string {

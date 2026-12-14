@@ -3,7 +3,9 @@ import { expect, test } from "@playwright/test";
 test("用途を選ぶと、1問ずつ聞いて、不要にした質問の続きは出ない", async ({ page }) => {
   await page.goto("hearing/");
   await page.getByRole("link", { name: /ホームページ/ }).click();
-  await expect(page.getByRole("heading", { level: 2, name: "新しく作りますか、作り直しますか" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "新しく作りますか、作り直しますか" }),
+  ).toBeVisible();
   // 作り直すと「困っていること」が増える
   const toc = page.locator('[data-toc="pain"]');
   await expect(toc).toBeHidden();
@@ -33,7 +35,10 @@ test("書いた文章は URL に入らず、送った URL から答えが戻る"
   await page.locator('[data-jump="color"]').click();
   await page.locator('[data-hq="color"] [data-hear-pick]').first().click();
   // 選んだ見本はお気に入りにも入る
-  await expect(page.locator('[data-hq="color"] [data-fav]').first()).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-hq="color"] [data-fav]').first()).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
   const url = page.url();
   expect(url).toContain("color.d.");
   expect(decodeURIComponent(url)).not.toContain("サンプル");

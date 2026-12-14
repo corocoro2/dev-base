@@ -56,6 +56,11 @@ const more = [
   { href: url("preview/"), label: "プレビュー", icon: "M2 3h12v10H2zM2 6h12" },
   { href: url("export/"), label: "書き出し", icon: "M8 2v8M5 7l3 3 3-3M3 11v3h10v-3" },
   {
+    href: url("made/"),
+    label: "サイトの作り",
+    icon: "M5 4 1.5 8 5 12M11 4l3.5 4-3.5 4M9.5 2.5l-3 11",
+  },
+  {
     href: url("fonts/"),
     label: "フォント出典",
     icon: "M2 13 5.5 3h1L10 13M3.3 9.5h5.4M11 8.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM12.8 8v5",
@@ -272,6 +277,7 @@ const here = curGroup
   [data-empty] {
     color: var(--site-mute);
   }
+  /* @made:current */
   /* 今いる分類：塗りの囲みは使わず、左の線と太字で示す */
   .tree section a[aria-current="page"],
   .mnav section a[aria-current="page"] {
@@ -294,6 +300,7 @@ const here = curGroup
   .mnav section h2 a[aria-current="page"]::before {
     left: 0;
   }
+  /* @made:end */
   .tree section a[aria-current="page"] .num,
   .mnav section a[aria-current="page"] .num {
     color: var(--site-accent);

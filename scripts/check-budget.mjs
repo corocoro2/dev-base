@@ -29,7 +29,9 @@ for (const html of files.filter((f) => f.endsWith(".html"))) {
     if (seen.has(path)) return;
     seen.add(path);
     const code = readFileSync(path, "utf8");
-    for (const m of code.matchAll(/(?:^|[;}\s])(?:import|export)\s*(?:[\w$*{},\s]+from\s*)?["']([^"']+\.js)["']/g))
+    for (const m of code.matchAll(
+      /(?:^|[;}\s])(?:import|export)\s*(?:[\w$*{},\s]+from\s*)?["']([^"']+\.js)["']/g,
+    ))
       visit(join(dirname(path), m[1]));
   };
   for (const s of scripts) visit(join(DIST, s.replace(base, "").replace(/^\//, "")));

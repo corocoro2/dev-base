@@ -102,3 +102,26 @@ describe("配色案", () => {
     expect(css.match(/--brand-/g)).toHaveLength(7);
   });
 });
+
+import { readFileSync } from "node:fs";
+import { excerpt } from "../../src/lib/made";
+
+describe("このサイトの作り：抜き出し", () => {
+  it("印の間だけを、字下げをそろえて返す", () => {
+    const src = "a\n  /* @made:x */\n    .a {\n      b: c;\n    }\n  /* @made:end */\nz";
+    expect(excerpt(src, "x")).toBe(".a {\n  b: c;\n}");
+    expect(() => excerpt(src, "y")).toThrow();
+  });
+  it("サイトのソースに印がそろっている", () => {
+    const files: [string, string][] = [
+      ["src/components/FavButton.astro", "fav"],
+      ["src/components/Tree.astro", "current"],
+      ["src/scripts/tree.ts", "tree"],
+      ["src/scripts/devices.ts", "devices"],
+      ["src/pages/hearing/[purpose].astro", "qin"],
+      ["src/lib/color/lite.ts", "gamut"],
+    ];
+    for (const [f, id] of files)
+      expect(excerpt(readFileSync(f, "utf8"), id).length).toBeGreaterThan(40);
+  });
+});

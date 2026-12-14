@@ -1,0 +1,238 @@
+---
+import CopyButton from "../../components/CopyButton.astro";
+import FavButton from "../../components/FavButton.astro";
+// このサイトの作り：サイト自体の UI で使っている工夫を、実際のコード（ソースの @made 印の範囲）で見せる
+import favSrc from "../../components/FavButton.astro?raw";
+import treeCss from "../../components/Tree.astro?raw";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { catalog, itemNumber } from "../../lib/catalog";
+import liteSrc from "../../lib/color/lite.ts?raw";
+import { excerpt } from "../../lib/made";
+import { url } from "../../lib/url";
+import devSrc from "../../scripts/devices.ts?raw";
+import treeSrc from "../../scripts/tree.ts?raw";
+import hearSrc from "../hearing/[purpose].astro?raw";
+
+const c = catalog();
+const demo = c.items.find((i) => i.category === "button") ?? c.items[0];
+const demoNo = demo ? itemNumber(c, demo) : "";
+
+interface Part {
+  id: string;
+  title: string;
+  what: string;
+  why: string;
+  where: { label: string; href: string };
+  lang: "CSS" | "TypeScript";
+  code: string;
+  file: string;
+}
+const parts: Part[] = [
+  {
+    id: "fav",
+    title: "お気に入りの星が弾む",
+    what: "付けたときだけ星が少し膨らみ、6つの点が外へ散る。外すときは縮むだけ。点は1つの疑似要素の box-shadow で描いている。",
+    why: "付けた・外したの違いを、動きの大きさの差で伝える。動きを減らす設定と「すべて停止」では動かない。",
+    where: { label: "下で試せます", href: "#try-fav" },
+    lang: "CSS",
+    code: excerpt(favSrc, "fav"),
+    file: "src/components/FavButton.astro",
+  },
+  {
+    id: "current",
+    title: "今いる場所を、線と太字で示す",
+    what: "左の一覧で、今の分類に左端の細い線を引き、文字を太くする。塗りつぶした囲みは使わない。",
+    why: "一覧の中で目立ちすぎず、目で追ったときに位置だけがわかる。",
+    where: { label: "左の一覧（スマホは「分類」）", href: url("color/color/") },
+    lang: "CSS",
+    code: excerpt(treeCss, "current"),
+    file: "src/components/Tree.astro",
+  },
+  {
+    id: "tree",
+    title: "一覧のスクロール位置を覚える",
+    what: "左の一覧のスクロール位置を、ページを移る直前に sessionStorage に残し、次のページで戻す。今の分類が見えない位置なら真ん中に寄せる。",
+    why: "下の方の分類を選ぶたびに一覧が先頭へ戻り、またスクロールし直す手間をなくす。",
+    where: { label: "下の方の分類を開いてみてください", href: url("status/error-page/") },
+    lang: "TypeScript",
+    code: excerpt(treeSrc, "tree"),
+    file: "src/scripts/tree.ts",
+  },
+  {
+    id: "devices",
+    title: "本来の幅で組んでから縮めて見せる",
+    what: "ヘッダーなどの見本を、PC は 1024px・スマホは 375px の幅で組み、カードの幅に合わせて zoom で縮める。半分より小さくしたときは押せない縮小図にする。",
+    why: "画面の幅で組み替わる部品は、縮めた幅で組むと別物になる。本来の幅で組めば、実際の見え方のまま並べられる。",
+    where: { label: "ヘッダーの一覧", href: url("nav/header/") },
+    lang: "TypeScript",
+    code: excerpt(devSrc, "devices"),
+    file: "src/scripts/devices.ts",
+  },
+  {
+    id: "gamut",
+    title: "色を作るとき、画面に出せる範囲に収める",
+    what: "配色案は OKLCH（明るさ・鮮やかさ・色相）で色を作る。画面に出せない色になったら、明るさと色相はそのままで、鮮やかさだけを二分探索で下げる。",
+    why: "色相の角度どおりの案を、色がずれずに出すため。色ライブラリを使わずブラウザだけで計算する。",
+    where: { label: "配色案", href: url("palette/") },
+    lang: "TypeScript",
+    code: excerpt(liteSrc, "gamut"),
+    file: "src/lib/color/lite.ts",
+  },
+  {
+    id: "qin",
+    title: "質問を1つずつ、下から出す",
+    what: "ヒアリングで次の質問に進むと、少し下から浮かび上がるように出る。from だけを書いた @keyframes なので、終わりは普段の見た目のまま。",
+    why: "画面が切り替わったことを、目で追える短い動きで伝える。動きを減らす設定では出さない。",
+    where: { label: "ヒアリング", href: url("hearing/web/") },
+    lang: "CSS",
+    code: excerpt(hearSrc, "qin"),
+    file: "src/pages/hearing/[purpose].astro",
+  },
+];
+---
+<BaseLayout title="このサイトの作り" description="このサイトの画面で使っている工夫を、実際のコードで見せる">
+  <h1>このサイトの作り</h1>
+  <p class="lead">
+    このサイト自体の画面で使っている工夫を、実際に動いているコードのまま載せています。気に入ったものは、そのままコピーして使えます。
+  </p>
+  <ol class="toc">
+    {parts.map((p, i) => <li><a href={`#${p.id}`}><span class="num">{String(i + 1).padStart(2, "0")}</span>{p.title}</a></li>)}
+  </ol>
+  {parts.map((p, i) => (
+    <section class="part" id={p.id} aria-labelledby={`${p.id}-h`}>
+      <p class="n num">{String(i + 1).padStart(2, "0")}</p>
+      <div class="txt">
+        <h2 id={`${p.id}-h`}>{p.title}</h2>
+        <p>{p.what}</p>
+        <p class="why"><b>なぜ</b>{p.why}</p>
+        <p class="where"><a href={p.where.href}>{p.where.label} →</a></p>
+        {p.id === "fav" && demo && (
+          <p class="try" id="try-fav">
+            <FavButton id={demo.id} label={demoNo} />
+            <span>押すとボタン {demoNo} がお気に入りに入ります（もう一度押すと外れます）</span>
+          </p>
+        )}
+      </div>
+      <div class="src">
+        <div class="head">
+          <span class="file num">{p.file}</span>
+          <CopyButton from={`code-${p.id}`} label={`${p.lang} をコピー`} />
+        </div>
+        <pre class="code" tabindex="0" aria-label={`${p.title}のコード`}><code id={`code-${p.id}`}>{p.code}</code></pre>
+      </div>
+    </section>
+  ))}
+</BaseLayout>
+<style>
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(26px, 4vw, 36px);
+  }
+  .lead {
+    max-width: 44em;
+    margin: 0 0 20px;
+    color: var(--site-mute);
+  }
+  .toc {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 0 24px;
+    margin: 0 0 32px;
+    padding: 0;
+    list-style: none;
+  }
+  .toc a {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--site-line);
+    color: var(--site-ink);
+    text-decoration: none;
+  }
+  .toc a:hover {
+    color: var(--site-accent);
+  }
+  .toc .num {
+    color: var(--site-mute);
+  }
+  .part {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 12px 24px;
+    padding: 28px 0;
+    border-top: 2px solid var(--site-ink);
+    scroll-margin-top: calc(var(--site-bar) + 12px);
+  }
+  .n {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--site-mute);
+  }
+  .txt h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+  }
+  .txt p {
+    margin: 0 0 8px;
+  }
+  .why b {
+    margin-right: 10px;
+    color: var(--site-accent);
+  }
+  .where a {
+    font-weight: 700;
+  }
+  .try {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 12px;
+    border: 1px dashed var(--site-line);
+    font-size: 14px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .file {
+    font-size: 12px;
+    color: var(--site-mute);
+    overflow-wrap: anywhere;
+  }
+  .code {
+    margin: 0;
+    max-height: 420px;
+    overflow: auto;
+    padding: 12px 14px;
+    background: var(--site-surface);
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    font-family: var(--site-mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  .code:focus-visible {
+    outline: 2px solid var(--site-accent);
+  }
+  @media (max-width: 960px) {
+    .part {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .src {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 520px) {
+    .part {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .n {
+      font-size: 28px;
+    }
+  }
+</style>

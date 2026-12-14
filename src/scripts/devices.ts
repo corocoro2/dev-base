@@ -3,6 +3,7 @@
 export function setupDevices(): void {
   const vps = document.querySelectorAll<HTMLElement>("[data-devs] .vp");
   if (vps.length === 0) return;
+  // @made:devices
   const scaleTo = (vp: HTMLElement) => {
     const box = vp.parentElement;
     const w = Number(vp.dataset.vw);
@@ -13,6 +14,7 @@ export function setupDevices(): void {
     // もう一方の枠（スマホ）と詳細ページで、同じ見本を本来の大きさで触れる
     vp.inert = z < 0.5;
   };
+  // @made:end
   const ro = new ResizeObserver((entries) => {
     for (const e of entries) {
       const vp = (e.target as HTMLElement).querySelector<HTMLElement>(".vp");

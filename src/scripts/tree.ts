@@ -14,6 +14,7 @@ export function setupTree(): void {
     const c = cur.getBoundingClientRect();
     box.scrollTop += c.top - b.top - (b.height - c.height) / 2;
   });
+  // @made:tree
   const tree = document.querySelector<HTMLElement>("nav.tree");
   if (!tree) return;
   try {
@@ -38,4 +39,5 @@ export function setupTree(): void {
   };
   addEventListener("pagehide", save);
   tree.addEventListener("click", save);
+  // @made:end
 }
