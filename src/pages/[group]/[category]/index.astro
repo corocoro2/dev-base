@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
 import ItemCard from "../../../components/ItemCard.astro";
+import PaperCompare from "../../../components/PaperCompare.astro";
 import PresentBar from "../../../components/PresentBar.astro";
 import PresentStart from "../../../components/PresentStart.astro";
 import Sorter from "../../../components/Sorter.astro";
@@ -49,6 +50,7 @@ const MEDIA = { web: "Web", print: "紙" } as const;
         この分類は{cat.media.map((x) => MEDIA[x]).join("・")}だけです。{MEDIA[m]}の見本はありません。
       </p>
     ))}
+  {cat.id === "paper-size" && <PaperCompare />}
   {cat.renderMode === "type-specimen" && <SpecimenInput />}
   {items.length > 1 && <Sorter sorts={sortsFor(cat)} filters={filtersFor(items, cat)} total={items.length} />}
   {

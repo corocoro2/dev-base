@@ -1,0 +1,233 @@
+---
+// 用紙の大きさ比べ：A0・B0 を半分ずつ切っていった図（同じ縮尺）と、よく使う大きさの重ね図。
+// 見本1件ずつは同じ大きさで並ぶので、実際の大きさの違いはここで見る
+import { A_SIZES, areaRatio, B_SIZES, COMMON, halve, type Placed } from "../lib/paper";
+
+const series = [
+  { key: "a", base: A_SIZES[0], parts: halve(A_SIZES) },
+  { key: "b", base: B_SIZES[0], parts: halve(B_SIZES) },
+] as const;
+const a4 = A_SIZES[4] ?? { name: "A4", w: 210, h: 297 };
+// 文字の大きさ：区画の短い辺に合わせる。小さすぎる区画は名前だけ・または出さない
+const fs = (p: Placed) => Math.min(p.pw, p.ph) * 0.2;
+const tall = COMMON[0]?.h ?? 420;
+const wide = COMMON[0]?.w ?? 297;
+---
+<section class="pc" aria-labelledby="pc-h">
+  <h2 id="pc-h">大きさを比べる</h2>
+  <p class="lead">
+    A判・B判は、半分に切ると次の番号になります。どちらも同じ縮尺です。下の見本は大きさを揃えて並べているので、実際の大きさの違いはここで確かめてください。
+  </p>
+  <div class="halves">
+    {
+      series.map(({ key, base, parts }) =>
+        base ? (
+          <figure class={`half ${key}`} style={`flex-grow:${base.h}`}>
+            <figcaption>
+              <b>{base.name}</b>
+              <span class="num">{base.w} × {base.h} mm</span>
+            </figcaption>
+            <svg viewBox={`0 0 ${base.h} ${base.w}`} role="img" aria-label={`${base.name} を半分ずつ切った図：${parts.map((p) => `${p.name} ${p.w}×${p.h}`).join("、")}`}>
+              <rect class="frame" x="0" y="0" width={base.h} height={base.w} />
+              {parts.map((p, i) => (
+                <g class={`cell c${i + 1}`}>
+                  <rect x={p.x} y={p.y} width={p.pw} height={p.ph} />
+                  {fs(p) > 14 && (
+                    <text x={p.x + p.pw / 2} y={p.y + p.ph / 2} font-size={fs(p)}>
+                      <tspan x={p.x + p.pw / 2} dy={fs(p) > 40 ? "-0.15em" : "0.35em"} class="nm">{p.name}</tspan>
+                      {fs(p) > 40 && (
+                        <tspan x={p.x + p.pw / 2} dy="1.25em" class="mm">{p.w}×{p.h}</tspan>
+                      )}
+                    </text>
+                  )}
+                </g>
+              ))}
+            </svg>
+          </figure>
+        ) : null,
+      )
+    }
+  </div>
+
+  <div class="over">
+    <figure class="stack">
+      <figcaption>よく使う大きさを重ねる（左下をそろえて同じ縮尺）</figcaption>
+      <svg viewBox={`-2 -2 ${wide + 4} ${tall + 4}`} role="img" aria-label={`よく使う大きさの重ね図：${COMMON.map((s) => `${s.name} ${s.w}×${s.h}`).join("、")}`}>
+        {COMMON.map((s, i) => (
+          <g class={`sz s${i}`}>
+            <rect x="0" y={tall - s.h} width={s.w} height={s.h} />
+            <text x={s.w - 4} y={tall - s.h + 13} text-anchor="end" font-size="11">{s.name}</text>
+          </g>
+        ))}
+      </svg>
+    </figure>
+    <div class="tw" tabindex="0" role="region" aria-label="用紙の大きさの表">
+      <table>
+        <thead>
+          <tr><th scope="col">名前</th><th scope="col">mm</th><th scope="col">A4 との面積比</th></tr>
+        </thead>
+        <tbody>
+          {COMMON.map((s) => (
+            <tr>
+              <th scope="row">{s.name}</th>
+              <td class="num">{s.w} × {s.h}</td>
+              <td class="num">{areaRatio(s, a4)} 倍</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<style>
+  .pc {
+    margin: 0 0 28px;
+    padding: 18px;
+    border: 1px solid var(--site-line);
+    border-radius: var(--site-radius);
+    background: var(--site-surface);
+  }
+  h2 {
+    margin: 0 0 4px;
+    font-size: 17px;
+  }
+  .lead {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--site-mute);
+  }
+  .halves {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+  }
+  .half {
+    flex-basis: 0;
+    min-width: 0;
+    margin: 0;
+  }
+  figcaption {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  figcaption .num {
+    color: var(--site-mute);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  /* A判は差し色、B判は文字色の系統。小さい区画ほど濃く */
+  .a {
+    --k: var(--site-accent);
+  }
+  .b {
+    --k: var(--site-ink);
+  }
+  .frame {
+    fill: none;
+    stroke: var(--k);
+    stroke-width: 6;
+  }
+  .cell rect {
+    stroke: var(--site-surface);
+    stroke-width: 3;
+    transition: fill var(--site-motion-fast) ease;
+  }
+  .c1 rect { fill: color-mix(in oklab, var(--k) 10%, var(--site-surface)); }
+  .c2 rect { fill: color-mix(in oklab, var(--k) 18%, var(--site-surface)); }
+  .c3 rect { fill: color-mix(in oklab, var(--k) 27%, var(--site-surface)); }
+  .c4 rect { fill: color-mix(in oklab, var(--k) 37%, var(--site-surface)); }
+  .c5 rect { fill: color-mix(in oklab, var(--k) 48%, var(--site-surface)); }
+  .c6 rect { fill: color-mix(in oklab, var(--k) 60%, var(--site-surface)); }
+  .c7 rect { fill: color-mix(in oklab, var(--k) 72%, var(--site-surface)); }
+  .cell:hover rect {
+    fill: var(--k);
+  }
+  .cell:hover text {
+    fill: var(--site-surface);
+  }
+  text {
+    fill: var(--site-ink);
+    text-anchor: middle;
+    font-family: var(--site-mono);
+  }
+  .nm {
+    font-weight: 700;
+  }
+  .mm {
+    font-size: 0.55em;
+  }
+  .c5 text, .c6 text, .c7 text {
+    fill: var(--site-surface);
+  }
+  .over {
+    display: grid;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: end;
+    margin-top: 22px;
+  }
+  .stack {
+    margin: 0;
+  }
+  .sz rect {
+    fill: color-mix(in oklab, var(--site-accent) 4%, transparent);
+    stroke: color-mix(in oklab, var(--site-ink) 45%, transparent);
+    stroke-width: 1.2;
+    transition: fill var(--site-motion-fast) ease;
+  }
+  .sz:hover rect {
+    fill: color-mix(in oklab, var(--site-accent) 22%, transparent);
+    stroke: var(--site-accent);
+    stroke-width: 2;
+  }
+  .sz text {
+    text-anchor: end;
+    font-weight: 700;
+    fill: var(--site-ink);
+  }
+  .tw {
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: collapse;
+    font-size: 13px;
+    width: 100%;
+  }
+  th,
+  td {
+    padding: 4px 10px;
+    border-bottom: 1px solid var(--site-line);
+    text-align: left;
+    white-space: nowrap;
+  }
+  thead th {
+    color: var(--site-mute);
+    font-weight: 400;
+  }
+  @media (max-width: 640px) {
+    .halves {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    /* 縦に並べても同じ縮尺：B0 を幅いっぱい、A0 をその 1189/1456 に */
+    .half.b {
+      width: 100%;
+    }
+    .half.a {
+      width: calc(100% * 1189 / 1456);
+    }
+    .over {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .stack {
+      max-width: 260px;
+    }
+  }
+</style>
