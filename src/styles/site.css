@@ -271,3 +271,8 @@ html[data-media="print"] .media-note[data-when="print"] {
     opacity: 0;
   }
 }
+/* PC・スマホを並べる見本は、見せるモードでも2つを並べたまま広く出す */
+:root[data-present] .grid > .card[data-on] > .devs {
+  width: min(94vw, 1200px);
+  zoom: 1;
+}

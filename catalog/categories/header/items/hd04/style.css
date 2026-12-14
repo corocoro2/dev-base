@@ -52,3 +52,30 @@
   font-weight: 700;
   font-size: 13px;
 }
+.sb {
+  display: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+@container (min-width: 560px) {
+  .s input {
+    width: 18em;
+  }
+}
+/* スマホ：検索欄を畳んで、虫めがねのボタンだけに */
+@container (max-width: 559px) {
+  .s {
+    display: none;
+  }
+  .sb {
+    display: grid;
+  }
+}

@@ -1,5 +1,6 @@
 // サイト共通の小さなスクリプト：すべて停止、媒体の切替（保存のみ）、見本の再生制御
 import { setupBook } from "./book";
+import { setupDevices } from "./devices";
 import { setupDress } from "./dress";
 import { setupFavorites } from "./favorites";
 import { setupJump } from "./jump";
@@ -9,6 +10,7 @@ import { setupScope } from "./scope";
 import { setupSearch } from "./search-page";
 import { setupSorter } from "./sorter";
 import { setupSpecimen } from "./specimen";
+import { setupTree } from "./tree";
 import { setupWidths } from "./widths";
 
 const root = document.documentElement;
@@ -50,12 +52,19 @@ for (const b of mediaButtons) {
 }
 syncMedia(store("media:v1") ?? "all");
 
+setupTree();
+setupDevices();
 setupPlayback();
 // 絞り込み（k）を先に読んで外してから、お気に入りの受け取り（f・p）を読む
 setupDress();
 setupScope();
 setupBook();
 setupSearch();
+// ページ専用のものは、そのページでだけ読み込む（ほかのページの JS を軽く保つ）
+if (document.querySelector("[data-palette]"))
+  void import("./palette").then((m) => m.setupPalette());
+if (document.querySelector("[data-hearing]"))
+  void import("./hearing").then((m) => m.setupHearing());
 setupFavorites();
 setupSorter();
 setupJump();

@@ -42,6 +42,7 @@ const { id, label } = Astro.props;
   .fav[aria-pressed="true"] svg {
     fill: currentColor;
   }
+  /* @made:fav */
   /* 付けたとき：弾む＋6つの点が外へ散る。外したとき：縮むだけ */
   .fav[data-anim="on"] svg {
     animation: fav-pop 320ms cubic-bezier(0.3, 1.6, 0.5, 1);
@@ -98,6 +99,7 @@ const { id, label } = Astro.props;
       animation: none;
     }
   }
+  /* @made:end */
   :global(html[data-paused]) .fav[data-anim] svg,
   :global(html[data-paused]) .fav[data-anim]::after {
     animation: none;

@@ -57,3 +57,41 @@ nav a {
   text-decoration: none;
   font-weight: 700;
 }
+.mb {
+  display: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.mb svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+@container (max-width: 559px) {
+  .lang {
+    display: none;
+  }
+  .cta {
+    margin-left: auto;
+  }
+  .mb {
+    display: grid;
+    border-color: var(--dc-line, #b9b0a4);
+  }
+}
+@container (min-width: 560px) {
+  .h {
+    padding: 12px 24px;
+    gap: 16px;
+  }
+}

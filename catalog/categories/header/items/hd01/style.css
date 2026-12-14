@@ -5,7 +5,6 @@
   gap: 8px 16px;
   width: 100%;
   box-sizing: border-box;
-  max-width: 420px;
   padding: 10px 14px;
   border-radius: 10px;
   background: var(--dc-surface, #ffffff);
@@ -45,4 +44,44 @@ a {
   color: var(--dc-on-main, #ffffff);
   font-weight: 700;
   font-size: 13px;
+}
+.mb {
+  display: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.mb svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+/* PC：ナビを並べて余白を広く。スマホ：ナビをメニューのボタンに畳む */
+@container (min-width: 560px) {
+  .h {
+    padding: 14px 24px;
+    gap: 8px 28px;
+  }
+  nav {
+    gap: 24px;
+  }
+}
+@container (max-width: 559px) {
+  nav {
+    display: none;
+  }
+  .mb {
+    display: grid;
+    color: var(--dc-ink, #22252b);
+    border-color: var(--dc-line, #b9b0a4);
+  }
 }

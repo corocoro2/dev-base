@@ -74,7 +74,7 @@ nav a {
   stroke-linecap: round;
 }
 /* 置かれた枠が狭いとき：上の段とナビを畳んで、メニューのボタンだけにする */
-@container (max-width: 400px) {
+@container (max-width: 559px) {
   .ut,
   .mn nav {
     display: none;

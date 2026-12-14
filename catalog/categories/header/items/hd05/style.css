@@ -39,3 +39,11 @@
   display: inline-flex;
   align-items: center;
 }
+@container (min-width: 560px) {
+  .h {
+    padding: 14px 24px;
+  }
+  .n {
+    font-size: 13px;
+  }
+}

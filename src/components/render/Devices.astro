@@ -1,0 +1,82 @@
+---
+// PC とスマホの2つの幅で同じ見本を並べる（同じ縮尺）。見本は @container で枠の幅を読み、形を変える。
+// 枠は本来の幅（1024px・375px）で組み、scripts/devices.ts がカードの幅に合わせて縮める
+import type { LoadedItem } from "../../lib/catalog";
+import ItemFrame from "../ItemFrame.astro";
+
+interface Props {
+  item: LoadedItem;
+  label: string;
+}
+const { item, label } = Astro.props;
+const DEVICES = [
+  { key: "pc", name: "PC", w: 1024 },
+  { key: "sp", name: "スマホ", w: 375 },
+] as const;
+---
+<div class="devs" data-devs>
+  {
+    DEVICES.map((d) => (
+      <figure class={`dev ${d.key}`} style={`--vw:${d.w}`}>
+        <figcaption>
+          {d.name} <span class="num">{d.w}</span>
+        </figcaption>
+        <div class="scr">
+          <div class="vp" data-vw={d.w}>
+            <ItemFrame id={item.id} css={item.css} html={item.html} label={`${label}（${d.name}）`} />
+          </div>
+        </div>
+      </figure>
+    ))
+  }
+</div>
+<style>
+  /* 2つの幅を並べるカードは、一覧の1行を使う */
+  :global(.card:has(> .devs)) {
+    grid-column: 1 / -1;
+  }
+  .devs {
+    display: grid;
+    grid-template-columns: 1024fr 375fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .dev {
+    min-width: 0;
+    margin: 0;
+  }
+  figcaption {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    margin-bottom: 4px;
+    font-size: 11px;
+    color: var(--site-mute);
+  }
+  .scr {
+    overflow: hidden;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: var(--site-bg);
+  }
+  .sp .scr {
+    border-radius: 14px;
+  }
+  .vp {
+    width: calc(var(--vw) * 1px);
+    container-type: inline-size;
+  }
+  .vp :global(dc-item) {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+  @media (max-width: 640px) {
+    .devs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sp {
+      width: min(100%, 300px);
+    }
+  }
+</style>

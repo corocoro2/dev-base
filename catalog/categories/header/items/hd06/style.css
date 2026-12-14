@@ -33,3 +33,29 @@
   text-align: center;
   margin-right: 46px;
 }
+.tx {
+  display: none;
+}
+/* PC：戻る先を文字でも出し、見出しは左に */
+@container (min-width: 560px) {
+  .h {
+    padding: 12px 24px;
+  }
+  .bk {
+    width: auto;
+    gap: 6px;
+    padding: 0 10px;
+    grid-auto-flow: column;
+    font: inherit;
+    font-size: 13px;
+  }
+  .tx {
+    display: inline;
+  }
+  .t {
+    flex: none;
+    order: -1;
+    margin-right: auto;
+    text-align: left;
+  }
+}

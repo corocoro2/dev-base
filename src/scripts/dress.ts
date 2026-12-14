@@ -1,6 +1,7 @@
 // 見本の着せ替え：パネルで選んだ色の組を、全部の見本が読む --dc-* に入れる。
 // 選んだものはこの端末に残し（描画前に boot.js が戻す）、受け渡し URL の d= でも渡せる
 import { unpackDress } from "../lib/dress-pack";
+import { paletteDress, proposalFromId } from "../lib/palette";
 import { DEFAULT_PICK, decodeShare, withoutKeys } from "../lib/share";
 import { DRESS_KEY } from "../lib/store";
 
@@ -26,14 +27,21 @@ function mark(id: string): void {
   for (const b of document.querySelectorAll<HTMLButtonElement>("[data-dress]"))
     b.setAttribute("aria-pressed", String(b.dataset.dress === id));
   document.querySelector<HTMLElement>("[data-dress-box]")?.toggleAttribute("data-on", id !== "");
+  document.dispatchEvent(new CustomEvent("dc-dress", { detail: id }));
+}
+
+/** 着せ替えの値。パネルのボタンにあればその値、配色案の ID（pl-…）ならその場で計算する */
+function varsOf(id: string): Record<string, string> | null {
+  if (!id) return null;
+  const btn = document.querySelector<HTMLButtonElement>(`[data-dress="${CSS.escape(id)}"]`);
+  if (btn?.dataset.v) return unpackDress(btn.dataset.v);
+  const p = proposalFromId(id);
+  return p ? paletteDress(p) : null;
 }
 
 /** ID の着せ替えを当てる。見つからなければ既定に戻して false */
-function wear(id: string): boolean {
-  const btn = id
-    ? document.querySelector<HTMLButtonElement>(`[data-dress="${CSS.escape(id)}"]`)
-    : null;
-  const vars = btn?.dataset.v ? unpackDress(btn.dataset.v) : null;
+export function wear(id: string): boolean {
+  const vars = varsOf(id);
   clear();
   try {
     if (vars) localStorage.setItem(DRESS_KEY, JSON.stringify({ id, vars }));
