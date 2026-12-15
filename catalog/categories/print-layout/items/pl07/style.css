@@ -1,0 +1,83 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.im {
+  background: linear-gradient(135deg, var(--dc-soft, #d8cfc3), var(--dc-line, #b9b0a4));
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  position: relative;
+  height: 100%;
+}
+.ar {
+  position: absolute;
+  inset: 7% 8% 8% 9%;
+  outline: 1px dashed var(--dc-main, #1f3a5f);
+}
+.lb {
+  position: absolute;
+  font:
+    600 2.4cqw / 1 ui-monospace,
+    monospace;
+  color: var(--dc-main, #1f3a5f);
+}
+h1 {
+  margin: 0 0 2cqw;
+  font-size: 5.4cqw;
+  line-height: 1.25;
+}
+.cl {
+  display: grid;
+  gap: 4cqw;
+  height: 100%;
+}
+.ln {
+  height: 1.2cqw;
+  margin-top: 1.2cqw;
+}
+/* 本文の外側（小口側）に細い列をとり、注や補足を本文の横に置く */
+.cl {
+  grid-template-columns: 1fr 24%;
+  gap: 4cqw;
+  align-content: start;
+}
+.nt {
+  padding-left: 2.4cqw;
+  border-left: 1px solid var(--dc-line, #b9b0a4);
+  color: var(--dc-mute, #5b5750);
+  font-size: 2.4cqw;
+}
+.nt p {
+  margin: 2.6cqw 0 0;
+  font-weight: 700;
+}
+.nt .ln {
+  height: 0.9cqw;
+  margin-top: 1cqw;
+}

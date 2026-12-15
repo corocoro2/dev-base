@@ -1,0 +1,18 @@
+{
+  "id": "dm07",
+  "no": 7,
+  "params": {
+    "light": {
+      "bg": "#f4fafa",
+      "ink": "#14282a",
+      "main": "#0e6870"
+    },
+    "dark": {
+      "bg": "#0e1a1b",
+      "ink": "#d9eeee",
+      "main": "#6fd0d6"
+    }
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-15"
+}
