@@ -1,0 +1,36 @@
+.p {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.w {
+  position: relative;
+  width: min(240px, 100%);
+}
+.p {
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+}
+.w::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(transparent 40%, rgb(0 0 0 / 0.65));
+}
+.c {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  z-index: 1;
+  margin: 0;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}

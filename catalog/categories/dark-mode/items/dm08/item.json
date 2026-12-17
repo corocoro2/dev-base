@@ -1,0 +1,18 @@
+{
+  "id": "dm08",
+  "no": 8,
+  "params": {
+    "light": {
+      "bg": "#f3f8f9",
+      "ink": "#13292e",
+      "main": "#0b6f7c"
+    },
+    "dark": {
+      "bg": "#0c1618",
+      "ink": "#d9edf0",
+      "main": "#6fd0dc"
+    }
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-17"
+}

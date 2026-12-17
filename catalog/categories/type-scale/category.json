@@ -7,7 +7,7 @@
   "definition": "文字の大きさと行送りの段階",
   "media": ["web", "print"],
   "renderMode": "token-sample",
-  "targetCount": 8,
+  "targetCount": 12,
   "attributes": [
     {
       "key": "value",

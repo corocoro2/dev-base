@@ -7,5 +7,5 @@
   "definition": "失敗や見つからないことを伝える画面",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 6
+  "targetCount": 10
 }

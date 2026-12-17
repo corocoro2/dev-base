@@ -1,0 +1,30 @@
+.p {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.w {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 6px;
+  width: min(260px, 100%);
+  aspect-ratio: 3 / 2;
+}
+.w .p {
+  border-radius: 4px;
+}
+.w .p:first-child {
+  grid-row: span 2;
+}
+.w .p:nth-child(2) {
+  filter: grayscale(1);
+}
+.w .p:nth-child(3) {
+  filter: sepia(0.6);
+}
