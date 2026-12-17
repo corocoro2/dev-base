@@ -1,0 +1,37 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+.pg {
+  display: grid;
+  gap: 2.4cqw;
+  height: 100%;
+  padding: 3cqw;
+  box-sizing: border-box;
+}
+.pg > * {
+  display: grid;
+  place-items: center;
+  border-radius: 1.6cqw;
+  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 12%, var(--dc-surface, #ffffff));
+  outline: 1px dashed color-mix(in srgb, var(--dc-main, #1f3a5f) 45%, transparent);
+  font:
+    600 2.8cqw / 1.2 ui-monospace,
+    monospace;
+  color: var(--dc-main, #1f3a5f);
+}
+.pg {
+  grid-template-columns: 24cqw 1fr;
+  grid-template-rows: 9cqw 1fr 1fr 9cqw;
+}
+.n {
+  grid-row: 1 / -1;
+}
