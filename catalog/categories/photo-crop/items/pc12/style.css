@@ -1,0 +1,21 @@
+.p {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.p {
+  width: min(220px, 100%);
+  aspect-ratio: 4 / 3;
+  mask:
+    radial-gradient(circle at 0 0, transparent 18px, #000 18.5px) top left,
+    radial-gradient(circle at 100% 0, transparent 18px, #000 18.5px) top right,
+    radial-gradient(circle at 0 100%, transparent 18px, #000 18.5px) bottom left,
+    radial-gradient(circle at 100% 100%, transparent 18px, #000 18.5px) bottom right;
+  mask-size: 51% 51%;
+  mask-repeat: no-repeat;
+}

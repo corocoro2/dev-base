@@ -2,6 +2,30 @@
 import { normalizeNumber } from "../lib/jump";
 import { isWords } from "../lib/search";
 
+// 見本の詳細で ← → を押すと前後の見本へ（入力中・修飾キー・発表中は除く）
+// @made:pager
+export function setupPager(): void {
+  const pager = document.querySelector<HTMLElement>("[data-pager]");
+  if (!pager) return;
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.defaultPrevented) return;
+    const rel = e.key === "ArrowLeft" ? "prev" : e.key === "ArrowRight" ? "next" : "";
+    if (!rel || document.querySelector("dialog[open], html[data-present]")) return;
+    const t = e.target as HTMLElement | null;
+    if (
+      t?.closest(
+        "input, textarea, select, [contenteditable], dc-item, [role=tablist], [role=slider]",
+      )
+    )
+      return;
+    const a = pager.querySelector<HTMLAnchorElement>(`a[rel="${rel}"]`);
+    if (!a) return;
+    e.preventDefault();
+    location.href = a.href;
+  });
+}
+// @made:end
+
 export function setupJump(): void {
   const dlg = document.getElementById("jump") as HTMLDialogElement | null;
   const form = dlg?.querySelector<HTMLFormElement>("[data-jump-form]");
