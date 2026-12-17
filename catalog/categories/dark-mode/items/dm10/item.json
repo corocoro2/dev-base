@@ -1,0 +1,18 @@
+{
+  "id": "dm10",
+  "no": 10,
+  "params": {
+    "light": {
+      "bg": "#fff7f9",
+      "ink": "#2e1a21",
+      "main": "#a3305a"
+    },
+    "dark": {
+      "bg": "#1c1216",
+      "ink": "#f3e1e8",
+      "main": "#f29bbb"
+    }
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-17"
+}

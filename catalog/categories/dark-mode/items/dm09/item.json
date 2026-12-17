@@ -1,0 +1,18 @@
+{
+  "id": "dm09",
+  "no": 9,
+  "params": {
+    "light": {
+      "bg": "#ffffff",
+      "ink": "#000000",
+      "main": "#0050b3"
+    },
+    "dark": {
+      "bg": "#000000",
+      "ink": "#ffffff",
+      "main": "#8cc4ff"
+    }
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-17"
+}
