@@ -1,0 +1,55 @@
+.w {
+  box-sizing: border-box;
+  width: min(100%, 300px);
+  margin: auto;
+  display: grid;
+  gap: 12px;
+}
+.k {
+  position: relative;
+  overflow: hidden;
+  background: var(--dc-soft, #d8cfc3);
+  border-radius: 6px;
+}
+.k::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  transform: translateX(-100%);
+  animation: sh 1.6s infinite;
+  animation-play-state: var(--dc-play, running);
+}
+@keyframes sh {
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k::after {
+    animation: none;
+    display: none;
+  }
+}
+.r {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+.th {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+}
+.c {
+  display: grid;
+  gap: 6px;
+}
+.t {
+  height: 12px;
+}
+.s {
+  height: 10px;
+  width: 50%;
+}

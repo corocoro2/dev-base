@@ -1,0 +1,44 @@
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+p {
+  margin: 0;
+}
+ol {
+  display: flex;
+  font-size: 12px;
+  font-weight: 700;
+}
+li {
+  margin-left: -6px;
+}
+li:first-child {
+  margin-left: 0;
+}
+a,
+span {
+  display: block;
+  padding: 8px 16px 8px 18px;
+  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 50%, var(--dc-surface, #ffffff));
+  color: var(--dc-ink, #22252b);
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
+}
+li:first-child a {
+  padding-left: 12px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
+}
+[aria-current] {
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+}

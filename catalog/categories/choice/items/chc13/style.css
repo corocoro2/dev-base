@@ -1,0 +1,83 @@
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--dc-ink, #22252b);
+}
+legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 13px;
+}
+p {
+  margin: 0;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: min(300px, 100%);
+  border-top: 1px solid var(--dc-soft, #d8cfc3);
+}
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+  font-size: 14px;
+}
+li small {
+  display: block;
+  font-size: 12px;
+  color: var(--dc-mute, #5b5750);
+}
+input {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  border-radius: 99px;
+  background: var(--dc-mute, #5b5750);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+input::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--dc-surface, #ffffff);
+  transition: transform 0.2s;
+}
+input:checked {
+  background: var(--dc-main, #1f3a5f);
+}
+input:checked::after {
+  transform: translateX(18px);
+}
+input:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  input,
+  input::after {
+    transition: none;
+  }
+}

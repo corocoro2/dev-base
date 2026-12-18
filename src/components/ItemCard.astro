@@ -25,7 +25,11 @@ interface Props {
   pick?: boolean;
 }
 const { item, category, anyMedia = false, q, pick = false } = Astro.props;
-const no = itemNumber(catalog(), item);
+const c = catalog();
+const no = itemNumber(c, item);
+// いちばん新しい追加日と、その前日に入ったものに「新着」の印を付ける
+const latest = c.items.map((i) => i.addedAt).sort().at(-1) ?? "";
+const fresh = Date.parse(latest) - Date.parse(item.addedAt) <= 86400000;
 const label = `${category.name} ${no}`;
 const media = item.media ?? category.media;
 const facets = Object.fromEntries(
@@ -34,7 +38,7 @@ const facets = Object.fromEntries(
 ---
 <li class="card" id={item.id} data-for-media={anyMedia ? undefined : media.join(" ")} data-q={q} {...facets}>
   <div class="top">
-    <p class="no num"><a href={url(`${categoryPath(category)}${item.id}/`)}>{no}</a></p>
+    <p class="no num"><a href={url(`${categoryPath(category)}${item.id}/`)}>{no}</a>{fresh && <span class="new">新着</span>}</p>
     {pick && (
       <button type="button" class="pick" data-hear-pick={item.id} aria-pressed="false" aria-label={`${no} にする`}>
         <span aria-hidden="true" class="box"></span>選ぶ
@@ -82,6 +86,15 @@ const facets = Object.fromEntries(
     margin: 0;
     font-size: 13px;
     white-space: nowrap;
+  }
+  .new {
+    margin-left: 8px;
+    padding: 1px 0;
+    border-bottom: 2px solid var(--site-accent);
+    color: var(--site-ink);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
   }
   .no a {
     display: inline-flex;
