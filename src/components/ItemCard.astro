@@ -28,7 +28,11 @@ const { item, category, anyMedia = false, q, pick = false } = Astro.props;
 const c = catalog();
 const no = itemNumber(c, item);
 // いちばん新しい追加日と、その前日に入ったものに「新着」の印を付ける
-const latest = c.items.map((i) => i.addedAt).sort().at(-1) ?? "";
+const latest =
+  c.items
+    .map((i) => i.addedAt)
+    .sort()
+    .at(-1) ?? "";
 const fresh = Date.parse(latest) - Date.parse(item.addedAt) <= 86400000;
 const label = `${category.name} ${no}`;
 const media = item.media ?? category.media;
