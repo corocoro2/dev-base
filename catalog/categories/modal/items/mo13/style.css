@@ -110,7 +110,7 @@ button:focus-visible {
 }
 .r button.on {
   background: color-mix(in srgb, var(--dc-main, #1f3a5f) 10%, var(--dc-surface, #ffffff));
-  color: var(--dc-main, #1f3a5f);
+  color: var(--dc-ink, #22252b);
   font-weight: 700;
 }
 .r small {

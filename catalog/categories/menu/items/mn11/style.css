@@ -42,7 +42,7 @@ p {
   height: 36px;
   border-radius: 8px;
   background: color-mix(in srgb, var(--dc-main, #1f3a5f) 12%, var(--dc-surface, #ffffff));
-  color: var(--dc-main, #1f3a5f);
+  color: var(--dc-ink, #22252b);
   font-weight: 700;
 }
 .t {

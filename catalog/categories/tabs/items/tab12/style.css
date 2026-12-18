@@ -30,6 +30,6 @@
 }
 [role="tab"][aria-selected="true"] {
   border-left-color: var(--dc-main, #1f3a5f);
-  color: var(--dc-main, #1f3a5f);
+  color: var(--dc-ink, #22252b);
   background: color-mix(in srgb, var(--dc-main, #1f3a5f) 7%, transparent);
 }

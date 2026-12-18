@@ -65,6 +65,9 @@ test.describe("見本の着せ替え", () => {
           "parts/button/",
           "nav/tabs/",
           "status/toast/",
+          "nav/menu/",
+          "status/modal/",
+          "status/empty/",
           "parts/tag/",
         ]) {
           await page.goto(path);
