@@ -1,0 +1,41 @@
+.h {
+  box-sizing: border-box;
+  width: min(100%, 320px);
+  margin: auto;
+  color: var(--dc-ink, #22252b);
+}
+p {
+  margin: 0;
+}
+.ja {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.en {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--dc-mute, #5b5750);
+}
+.h {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  height: 180px;
+}
+.ja {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.2em;
+  font-size: 24px;
+}
+.en {
+  writing-mode: vertical-rl;
+  font-family: ui-monospace, monospace;
+  align-self: end;
+}
+.h::before {
+  content: "";
+  width: 1px;
+  background: var(--dc-line, #b9b0a4);
+  align-self: stretch;
+}

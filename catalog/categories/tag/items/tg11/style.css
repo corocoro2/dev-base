@@ -1,0 +1,48 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.av {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--dc-soft, #d8cfc3);
+  color: var(--dc-ink, #22252b);
+  font-weight: 700;
+}
+.av b {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border: 2px solid var(--dc-surface, #ffffff);
+  border-radius: 99px;
+  background: var(--dc-error, #b3261e);
+  color: var(--dc-on-error, #ffffff);
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+}
+.av i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--dc-surface, #ffffff);
+  border-radius: 50%;
+  background: var(--dc-ok, #1e6b3a);
+}
