@@ -91,9 +91,13 @@ const pairs = dressPresets(c).pairs.map((p) => {
   <section class="gal" aria-labelledby="gal-title">
     <div class="gal-head">
       <h2 id="gal-title" class="sec">ひな形を眺める</h2>
-      <button type="button" class="lucky" data-random>おまかせで1件 <span aria-hidden="true">→</span></button>
+      <div class="gal-tools">
+        <button type="button" class="lucky" data-random>おまかせで1件 <span aria-hidden="true">→</span></button>
+        <button type="button" class="nudge" data-strip="-1" aria-controls="gal-strip" aria-label="前のひな形へ送る">←</button>
+        <button type="button" class="nudge" data-strip="1" aria-controls="gal-strip" aria-label="次のひな形へ送る">→</button>
+      </div>
     </div>
-    <ol class="strip">
+    <ol class="strip" id="gal-strip">
       {
         gallery.map((g) => (
           <li>
@@ -334,6 +338,44 @@ const pairs = dressPresets(c).pairs.map((p) => {
     align-items: baseline;
     justify-content: space-between;
     gap: 12px;
+  }
+  .gal-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .gal-tools .lucky {
+    margin-right: 10px;
+  }
+  .nudge {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--site-line);
+    background: var(--site-bg);
+    color: var(--site-ink);
+    font: inherit;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .nudge:hover {
+    background: var(--site-ink);
+    color: var(--site-bg);
+  }
+  .nudge:disabled {
+    opacity: 0.35;
+    cursor: default;
+    background: var(--site-bg);
+    color: var(--site-ink);
+  }
+  /* 指で横に送れる端末では矢印は不要 */
+  @media (hover: none) {
+    .nudge {
+      display: none;
+    }
   }
   .lucky {
     min-height: 36px;

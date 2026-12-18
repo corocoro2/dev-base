@@ -1,0 +1,31 @@
+table {
+  width: min(320px, 100%);
+  border-collapse: collapse;
+  font-size: 13px;
+  color: var(--dc-ink, #22252b);
+}
+caption {
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+th,
+td {
+  padding: 8px 10px;
+  text-align: left;
+}
+th {
+  width: 7em;
+  color: var(--dc-mute, #5b5750);
+  font-weight: 400;
+  vertical-align: top;
+}
+tr {
+  border-bottom: 1px dashed var(--dc-line, #b9b0a4);
+}
+tr:first-child {
+  border-top: 2px solid var(--dc-ink, #22252b);
+}
+tr:last-child {
+  border-bottom: 2px solid var(--dc-ink, #22252b);
+}

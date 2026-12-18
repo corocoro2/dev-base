@@ -21,3 +21,15 @@ test("トップ：ひな形の帯が並び、「おまかせで1件」で見本�
   await page.waitForURL((u) => !u.pathname.endsWith("/dev-base/"));
   await expect(page).toHaveURL(/\/[a-z-]+\/[a-z-]+\/[a-z0-9]+\/$/);
 });
+
+test("トップ：ひな形の帯を → ← ボタンで送れる @desktop", async ({ page, isMobile }) => {
+  test.skip(isMobile, "指で送れる端末ではボタンを出さない");
+  await page.goto("./");
+  const strip = page.locator("#gal-strip");
+  const prev = page.locator('[data-strip="-1"]');
+  const next = page.locator('[data-strip="1"]');
+  await expect(prev).toBeDisabled();
+  await next.click();
+  await expect.poll(() => strip.evaluate((s) => s.scrollLeft)).toBeGreaterThan(100);
+  await expect(prev).toBeEnabled();
+});
