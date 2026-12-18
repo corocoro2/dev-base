@@ -1,0 +1,119 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.fd {
+  display: grid;
+  gap: 1cqw;
+  margin-top: 3cqw;
+  font-size: 2.8cqw;
+  font-weight: 700;
+}
+.in {
+  display: block;
+  height: 7cqw;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  border-radius: 1.4cqw;
+  background: var(--dc-surface, #ffffff);
+}
+.bt {
+  display: block;
+  margin-top: 4cqw;
+  padding: 2cqw;
+  text-align: center;
+}
+.sm {
+  margin-top: 3cqw;
+  font-size: 2.6cqw;
+  color: var(--dc-mute, #5b5750);
+  text-align: center;
+}
+.bd {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  flex: 1;
+}
+.lf {
+  display: grid;
+  align-content: space-between;
+  padding: 6cqw 5cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+}
+h1 {
+  font-size: 6cqw;
+  line-height: 1.2;
+}
+.lf p {
+  margin-top: 2cqw;
+  font-size: 2.6cqw;
+  opacity: 0.9;
+}
+.ct {
+  display: grid;
+  gap: 1.6cqw;
+  font-size: 2.6cqw;
+}
+.ct b {
+  display: block;
+  font-size: 2.2cqw;
+  opacity: 0.8;
+}
+.fm {
+  padding: 5cqw;
+}
+.rq {
+  margin-left: 1cqw;
+  color: var(--dc-error, #b3261e);
+  font-size: 2.2cqw;
+}
+.ta {
+  height: 16cqw;
+}

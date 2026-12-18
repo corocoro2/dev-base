@@ -48,7 +48,14 @@ export function setupJump(): void {
     open();
   });
   document.addEventListener("click", (e) => {
-    if ((e.target as Element | null)?.closest("[data-jump-open]")) open();
+    const t = e.target as Element | null;
+    if (t?.closest("[data-jump-open]")) open();
+    // おまかせ：番号の一覧から1件を選んで開く
+    else if (t?.closest("[data-random]")) {
+      const all = [...known].filter(Boolean);
+      const no = all[Math.floor(Math.random() * all.length)];
+      if (no) location.href = `${dlg.dataset.base}${no}/`;
+    }
   });
   dlg.querySelector("[data-jump-close]")?.addEventListener("click", () => dlg.close());
   form.addEventListener("submit", (e) => {

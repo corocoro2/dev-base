@@ -1,0 +1,120 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.pg {
+  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 30%, var(--dc-surface, #ffffff));
+}
+.tb {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 3cqw 4cqw;
+  background: var(--dc-surface, #ffffff);
+  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+}
+.tb b {
+  margin-right: auto;
+  font-size: 3.6cqw;
+}
+.tb span {
+  font-size: 2.4cqw;
+  padding: 1cqw 2.4cqw;
+  border-radius: 1cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.kb {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.4cqw;
+  padding: 3cqw;
+}
+.cl {
+  display: grid;
+  gap: 1.6cqw;
+  align-content: start;
+}
+.cl h2 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 2.6cqw;
+  color: var(--dc-mute, #5b5750);
+}
+.cd {
+  display: grid;
+  gap: 1.4cqw;
+  padding: 2.4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-surface, #ffffff);
+  box-shadow: 0 0.3cqw 1cqw rgb(0 0 0 / 0.08);
+  font-size: 2.6cqw;
+}
+.cd i {
+  font-style: normal;
+  font-size: 2cqw;
+  padding: 0.2cqw 1.4cqw;
+  justify-self: start;
+  border-radius: 0.6cqw;
+  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 12%, var(--dc-surface, #ffffff));
+  color: var(--dc-main, #1f3a5f);
+  font-weight: 700;
+}
+.cd .w {
+  background: color-mix(in srgb, var(--dc-error, #b3261e) 12%, var(--dc-surface, #ffffff));
+  color: var(--dc-error, #b3261e);
+}
+.cd small {
+  display: flex;
+  justify-content: space-between;
+  color: var(--dc-mute, #5b5750);
+  font-size: 2cqw;
+}
