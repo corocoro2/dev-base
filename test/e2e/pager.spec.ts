@@ -12,3 +12,12 @@ test("見本の詳細：← → キーで前後の見本へ移る @desktop", asy
   await page.keyboard.press("Alt+ArrowRight");
   await expect(page).toHaveURL(/sb02\/$/);
 });
+
+test("トップ：ひな形の帯が並び、「おまかせで1件」で見本が開く @desktop", async ({ page }) => {
+  await page.goto("./");
+  const cards = page.locator(".gal .gcard");
+  expect(await cards.count()).toBeGreaterThanOrEqual(8);
+  await page.locator("[data-random]").click();
+  await page.waitForURL((u) => !u.pathname.endsWith("/dev-base/"));
+  await expect(page).toHaveURL(/\/[a-z-]+\/[a-z-]+\/[a-z0-9]+\/$/);
+});
