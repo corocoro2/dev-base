@@ -1,0 +1,82 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+p,
+h1 {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+.e {
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: min(320px, 100%);
+  padding: 20px;
+  text-align: center;
+  color: var(--dc-ink, #22252b);
+}
+h1 {
+  font-size: 18px;
+}
+.x {
+  font-size: 13px;
+  color: var(--dc-mute, #5b5750);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 16px;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-weight: 700;
+  text-decoration: none;
+}
+.ic {
+  position: relative;
+  width: 96px;
+  height: 64px;
+}
+.ic i {
+  position: absolute;
+  inset: auto 0 0;
+  height: 8px;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ic b {
+  position: absolute;
+  left: 18px;
+  bottom: 8px;
+  width: 60px;
+  height: 40px;
+  border: 3px solid var(--dc-ink, #22252b);
+  border-bottom: 0;
+  border-radius: 30px 30px 0 0;
+}
+.ic b::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 3px;
+  height: 16px;
+  margin-left: -1.5px;
+  background: var(--dc-ink, #22252b);
+  transform-origin: bottom;
+  transform: rotate(40deg);
+}
+.ts {
+  display: flex;
+  gap: 6px;
+  font:
+    600 13px / 1 ui-monospace,
+    monospace;
+}
+.ts span {
+  padding: 6px 8px;
+  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 45%, var(--dc-surface, #ffffff));
+}
