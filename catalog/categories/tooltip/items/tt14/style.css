@@ -1,0 +1,38 @@
+p {
+  margin: 0;
+}
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+.w {
+  position: relative;
+  width: min(280px, 100%);
+  color: var(--dc-ink, #22252b);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.term {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline dotted var(--dc-main, #1f3a5f) 2px;
+  text-underline-offset: 4px;
+}
+.pop {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-top: 3px solid var(--dc-main, #1f3a5f);
+  background: var(--dc-surface, #ffffff);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.14);
+  font-size: 12px;
+}
+.pop b {
+  display: block;
+  margin-bottom: 2px;
+}
