@@ -1,0 +1,42 @@
+.t {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(320px, 100%);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.18);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p {
+  margin: 0;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.t {
+  border-radius: 99px;
+  padding: 8px 16px 8px 8px;
+  width: auto;
+  max-width: 100%;
+}
+.av {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-size: 13px;
+  font-weight: 700;
+}

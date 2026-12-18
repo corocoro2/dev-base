@@ -26,6 +26,22 @@ export function setupPager(): void {
 }
 // @made:end
 
+// 帯の両端では送りボタンを押せなくする
+export function setupStrips(): void {
+  for (const strip of document.querySelectorAll<HTMLElement>("[id][class~=strip]")) {
+    const btns = document.querySelectorAll<HTMLButtonElement>(
+      `[data-strip][aria-controls="${strip.id}"]`,
+    );
+    const sync = () => {
+      const end = strip.scrollWidth - strip.clientWidth - 2;
+      for (const b of btns)
+        b.disabled = b.dataset.strip === "-1" ? strip.scrollLeft <= 2 : strip.scrollLeft >= end;
+    };
+    strip.addEventListener("scroll", sync, { passive: true });
+    sync();
+  }
+}
+
 export function setupJump(): void {
   const dlg = document.getElementById("jump") as HTMLDialogElement | null;
   const form = dlg?.querySelector<HTMLFormElement>("[data-jump-form]");
@@ -50,6 +66,16 @@ export function setupJump(): void {
   document.addEventListener("click", (e) => {
     const t = e.target as Element | null;
     if (t?.closest("[data-jump-open]")) open();
+    // 横並びの帯を1画面ぶん送る（マウスでは横スクロールしにくいため）
+    else if (t?.closest("[data-strip]")) {
+      const b = t.closest("[data-strip]") as HTMLElement;
+      const strip = document.getElementById(b.getAttribute("aria-controls") ?? "");
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      strip?.scrollBy({
+        left: Number(b.dataset.strip) * strip.clientWidth * 0.85,
+        behavior: still ? "auto" : "smooth",
+      });
+    }
     // おまかせ：番号の一覧から1件を選んで開く
     else if (t?.closest("[data-random]")) {
       const all = [...known].filter(Boolean);

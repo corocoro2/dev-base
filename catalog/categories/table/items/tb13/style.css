@@ -1,0 +1,40 @@
+table {
+  width: min(320px, 100%);
+  border-collapse: collapse;
+  font-size: 13px;
+  color: var(--dc-ink, #22252b);
+}
+caption {
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+th,
+td {
+  padding: 8px 10px;
+  text-align: left;
+}
+thead th {
+  border-bottom: 2px solid var(--dc-ink, #22252b);
+  font-size: 12px;
+}
+td {
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+}
+.br {
+  display: block;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--dc-soft, #d8cfc3);
+}
+.br i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--dc-main, #1f3a5f);
+}
+td.n {
+  text-align: right;
+  width: 3em;
+  font-variant-numeric: tabular-nums;
+}
