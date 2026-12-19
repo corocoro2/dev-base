@@ -1,0 +1,12 @@
+{
+  "id": "feature",
+  "group": "page",
+  "no": 10,
+  "name": "特長",
+  "reading": "とくちょう",
+  "definition": "できること・強みを並べる区画",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6,
+  "viewports": true
+}
