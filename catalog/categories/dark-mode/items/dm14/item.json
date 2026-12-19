@@ -1,0 +1,18 @@
+{
+  "id": "dm14",
+  "no": 14,
+  "params": {
+    "light": {
+      "bg": "#f6f7fb",
+      "ink": "#1c2030",
+      "main": "#c2410c"
+    },
+    "dark": {
+      "bg": "#14161f",
+      "ink": "#e4e6ef",
+      "main": "#fb9a6a"
+    }
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-19"
+}
