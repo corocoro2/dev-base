@@ -155,6 +155,10 @@ export function setupPreview(): void {
           slot("heading", "start"),
           h("div", { class: "pv-cards" }, slot("card"), slot("card"), slot("card")),
           h("p", { class: "pv-body" }, COPY.body),
+          slot("feature", "wide"),
+          slot("stats", "wide"),
+          slot("testimonial", "wide"),
+          slot("cta", "wide"),
           slot("footer", "wide"),
         ),
       );

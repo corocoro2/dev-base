@@ -1,0 +1,12 @@
+{
+  "id": "timeline",
+  "group": "page",
+  "no": 14,
+  "name": "沿革・流れ",
+  "reading": "えんかく",
+  "definition": "年表や手順を時間の順に並べる区画",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6,
+  "viewports": true
+}

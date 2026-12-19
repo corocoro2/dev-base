@@ -1,0 +1,12 @@
+{
+  "id": "hero",
+  "group": "page",
+  "no": 9,
+  "name": "ヒーロー",
+  "reading": "ひーろー",
+  "definition": "ページの最初に置く大きな見出しの区画",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6,
+  "viewports": true
+}

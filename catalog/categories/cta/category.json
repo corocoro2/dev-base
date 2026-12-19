@@ -1,0 +1,12 @@
+{
+  "id": "cta",
+  "group": "page",
+  "no": 12,
+  "name": "誘導の帯",
+  "reading": "ゆうどうのおび",
+  "definition": "申し込み・問い合わせへ促す区画",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6,
+  "viewports": true
+}
