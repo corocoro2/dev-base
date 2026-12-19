@@ -1,0 +1,12 @@
+{
+  "id": "testimonial",
+  "group": "page",
+  "no": 11,
+  "name": "お客さまの声",
+  "reading": "おきゃくさまのこえ",
+  "definition": "利用者の言葉と名前を見せる区画",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6,
+  "viewports": true
+}

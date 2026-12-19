@@ -1,0 +1,12 @@
+{
+  "id": "stats",
+  "group": "page",
+  "no": 13,
+  "name": "数字",
+  "reading": "すうじ",
+  "definition": "実績や規模を数字で見せる区画",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6,
+  "viewports": true
+}
