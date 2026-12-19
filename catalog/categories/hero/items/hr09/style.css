@@ -1,0 +1,132 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul,
+ol,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+}
+.s {
+  padding: 40px;
+}
+h2 {
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 28px 18px;
+  }
+}
+.bt {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.bt2 {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--dc-ink, #22252b);
+  color: var(--dc-ink, #22252b);
+  font-weight: 700;
+}
+.s {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 48px 40px;
+  overflow: hidden;
+}
+.c {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+.ey {
+  color: var(--dc-main, #1f3a5f);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+h1 {
+  font-size: 40px;
+  line-height: 1.2;
+}
+.x {
+  color: var(--dc-mute, #5b5750);
+}
+/* 写真3枚を少しずつ傾けて重ねる */
+.col {
+  position: relative;
+  height: 280px;
+}
+.col i {
+  position: absolute;
+  width: 52%;
+  aspect-ratio: 4 / 5;
+  border: 6px solid var(--dc-surface, #ffffff);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--dc-ink, #22252b) 22%, transparent);
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.p1 {
+  left: 0;
+  top: 16px;
+  rotate: -6deg;
+}
+.p2 {
+  left: 26%;
+  top: 0;
+  rotate: 3deg;
+  filter: hue-rotate(40deg);
+}
+.p3 {
+  right: 0;
+  top: 40px;
+  rotate: 8deg;
+  filter: hue-rotate(-50deg) saturate(0.8);
+}
+@container (max-width: 559px) {
+  .s {
+    grid-template-columns: 1fr;
+    padding: 32px 18px;
+  }
+  h1 {
+    font-size: 30px;
+  }
+  .col {
+    height: 200px;
+  }
+}
