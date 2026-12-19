@@ -1,0 +1,122 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul,
+ol,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+}
+.s {
+  padding: 40px;
+}
+h2 {
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 28px 18px;
+  }
+}
+.hd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 24px;
+}
+.hd h2 {
+  margin: 0;
+}
+.hd p {
+  color: var(--dc-mute, #5b5750);
+  font-size: 13px;
+}
+/* 済んだところまで線を塗り、いまの段階に輪を付ける */
+ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+}
+li + li::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: 50%;
+  width: 100%;
+  height: 4px;
+  background: var(--dc-soft, #d8cfc3);
+}
+li.dn + li::before {
+  background: var(--dc-main, #1f3a5f);
+}
+.mk {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 3px solid var(--dc-soft, #d8cfc3);
+  background: var(--dc-surface, #ffffff);
+  margin-bottom: 6px;
+}
+.dn .mk {
+  border-color: var(--dc-main, #1f3a5f);
+  background: var(--dc-main, #1f3a5f);
+}
+.now .mk {
+  border-color: var(--dc-main, #1f3a5f);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--dc-main, #1f3a5f) 20%, transparent);
+}
+.t {
+  font-weight: 700;
+  font-size: 14px;
+}
+.now .t {
+  color: var(--dc-main, #1f3a5f);
+}
+.d {
+  color: var(--dc-mute, #5b5750);
+  font-size: 11px;
+}
+.msg {
+  margin-top: 22px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 8%, var(--dc-surface, #ffffff));
+  font-size: 14px;
+}
+code {
+  font-family: ui-monospace, monospace;
+}
+@container (max-width: 559px) {
+  .t {
+    font-size: 12px;
+  }
+}
