@@ -1,0 +1,10 @@
+{
+  "id": "r10",
+  "no": 10,
+  "params": {
+    "web": 10,
+    "print": 2.5
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-18"
+}

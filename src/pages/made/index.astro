@@ -10,6 +10,7 @@ import liteSrc from "../../lib/color/lite.ts?raw";
 import { excerpt } from "../../lib/made";
 import { url } from "../../lib/url";
 import devSrc from "../../scripts/devices.ts?raw";
+import jumpSrc from "../../scripts/jump.ts?raw";
 import treeSrc from "../../scripts/tree.ts?raw";
 import hearSrc from "../hearing/[purpose].astro?raw";
 
@@ -87,6 +88,18 @@ const parts: Part[] = [
     lang: "CSS",
     code: excerpt(hearSrc, "qin"),
     file: "src/pages/hearing/[purpose].astro",
+  },
+  {
+    id: "pager",
+    title: "← → キーで前後の見本へ",
+    what: "見本の詳細ページで矢印キーを押すと、ページ下の「前・次」のリンクをたどる。入力欄や見本の中を操作しているとき、発表中、修飾キーを押しているときは動かない。",
+    why: "見比べるときにマウスを往復させずに済む。リンク自体はふつうの a 要素なので、キーが使えない環境でも同じ所へ行ける。",
+    where: demo
+      ? { label: `見本 ${demoNo}`, href: url(`n/${demoNo}/`) }
+      : { label: "トップ", href: url("") },
+    lang: "TypeScript",
+    code: excerpt(jumpSrc, "pager"),
+    file: "src/scripts/jump.ts",
   },
 ];
 ---

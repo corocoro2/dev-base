@@ -1,0 +1,68 @@
+p {
+  margin: 0;
+}
+.c {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  color: var(--dc-ink, #22252b);
+}
+.t {
+  font-weight: 700;
+}
+.x {
+  font-size: 13px;
+  color: var(--dc-mute, #5b5750);
+}
+.c {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border-radius: 12px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  --hole: var(--dc-soft, #d8cfc3);
+}
+.m {
+  padding: 16px;
+}
+.big {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+}
+.big small {
+  font-size: 14px;
+}
+.x {
+  color: inherit;
+  opacity: 0.9;
+  margin-top: 6px;
+}
+.s {
+  box-sizing: border-box;
+  width: 48px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-left: 2px dashed color-mix(in srgb, var(--dc-on-main, #ffffff) 55%, transparent);
+  font-size: 12px;
+  font-weight: 700;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.2em;
+}
+.c::before,
+.c::after {
+  content: "";
+  position: absolute;
+  right: 40px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--hole);
+}
+.c::before {
+  top: -8px;
+}
+.c::after {
+  bottom: -8px;
+}

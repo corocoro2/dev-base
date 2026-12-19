@@ -3,16 +3,16 @@
   "no": 10,
   "params": {
     "light": {
-      "bg": "#ffffff",
-      "ink": "#0b1533",
-      "main": "#2a3fb8"
+      "bg": "#fff7f9",
+      "ink": "#2e1a21",
+      "main": "#a3305a"
     },
     "dark": {
-      "bg": "#0a0f24",
-      "ink": "#e6ebff",
-      "main": "#9fb0ff"
+      "bg": "#1c1216",
+      "ink": "#f3e1e8",
+      "main": "#f29bbb"
     }
   },
   "createdBy": "human",
-  "addedAt": "2026-12-15"
+  "addedAt": "2026-12-17"
 }

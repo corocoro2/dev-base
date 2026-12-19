@@ -1,0 +1,75 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+p {
+  margin: 0;
+}
+.s {
+  box-sizing: border-box;
+  width: min(220px, 100%);
+  padding: 14px 10px;
+  border-right: 1px solid var(--dc-line, #b9b0a4);
+  color: var(--dc-ink, #22252b);
+  font-size: 14px;
+}
+.ws {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  margin-bottom: 12px;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  font-weight: 700;
+}
+.ws i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-style: normal;
+  font-size: 12px;
+}
+.ws span {
+  margin-left: auto;
+  color: var(--dc-mute, #5b5750);
+  font-weight: 400;
+}
+.g {
+  margin-top: 12px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--dc-mute, #5b5750);
+  letter-spacing: 0.1em;
+}
+li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 8px;
+}
+li a:hover {
+  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 45%, var(--dc-surface, #ffffff));
+}
+li a[aria-current] {
+  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 60%, var(--dc-surface, #ffffff));
+  font-weight: 700;
+}
+.d {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}

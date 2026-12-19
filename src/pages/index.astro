@@ -2,8 +2,9 @@
 import ItemFrame from "../components/ItemFrame.astro";
 import ItemIndex from "../components/ItemIndex.astro";
 import ItemList from "../components/ItemList.astro";
+import Frame from "../components/render/Frame.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { catalog, categoriesOf, itemNumber, pad2 } from "../lib/catalog";
+import { catalog, categoriesOf, categoryPath, itemNumber, pad2 } from "../lib/catalog";
 import { dressPresets } from "../lib/dress";
 import { url } from "../lib/url";
 
@@ -22,6 +23,32 @@ const show = {
   main: pick("cd01"),
   side: ["bt01", "tg01", "to01"].map(pick),
 };
+// ひな形の帯：ページの型とチラシを新しい順に。色を着せると帯の中も一斉に変わる
+const sheetCats = c.categories.filter(
+  (x) => x.renderMode === "sheet" && (x.group === "page" || x.id === "flyer"),
+);
+const gallery = c.items
+  .filter((i) => sheetCats.some((x) => x.id === i.category))
+  .sort(
+    (a, b) =>
+      b.addedAt.localeCompare(a.addedAt) ||
+      sheetCats.findIndex((x) => x.id === a.category) -
+        sheetCats.findIndex((x) => x.id === b.category) ||
+      b.no - a.no,
+  )
+  .slice(0, 14)
+  .map((i) => {
+    const cat = sheetCats.find((x) => x.id === i.category);
+    if (!cat) throw new Error(i.id);
+    const no = itemNumber(c, i);
+    return {
+      item: i,
+      no,
+      name: cat.name,
+      href: url(`${categoryPath(cat)}${i.id}/`),
+      sheet: cat.media.includes("web") ? ("web" as const) : ("paper" as const),
+    };
+  });
 const pairs = dressPresets(c).pairs.map((p) => {
   const it = c.items.find((i) => i.id === p.id);
   return { ...p, no: it ? itemNumber(c, it) : p.id };
@@ -59,6 +86,32 @@ const pairs = dressPresets(c).pairs.map((p) => {
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="gal" aria-labelledby="gal-title">
+    <div class="gal-head">
+      <h2 id="gal-title" class="sec">ひな形を眺める</h2>
+      <div class="gal-tools">
+        <button type="button" class="lucky" data-random>おまかせで1件 <span aria-hidden="true">→</span></button>
+        <button type="button" class="nudge" data-strip="-1" aria-controls="gal-strip" aria-label="前のひな形へ送る">←</button>
+        <button type="button" class="nudge" data-strip="1" aria-controls="gal-strip" aria-label="次のひな形へ送る">→</button>
+      </div>
+    </div>
+    <ol class="strip" id="gal-strip">
+      {
+        gallery.map((g) => (
+          <li>
+            <a href={g.href} class:list={["gcard", g.sheet]}>
+              <Frame item={g.item} label={`${g.name} ${g.no}`} sheet={g.sheet} />
+              <span class="gcap">
+                <span class="num">{g.no}</span>
+                <span>{g.name}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
   </section>
 
   <section class="ways" aria-labelledby="ways-title">
@@ -279,6 +332,125 @@ const pairs = dressPresets(c).pairs.map((p) => {
   }
   .sw:hover i {
     transform: scale(1.08);
+  }
+  .gal-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .gal-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .gal-tools .lucky {
+    margin-right: 10px;
+  }
+  .nudge {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--site-line);
+    background: var(--site-bg);
+    color: var(--site-ink);
+    font: inherit;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .nudge:hover {
+    background: var(--site-ink);
+    color: var(--site-bg);
+  }
+  .nudge:disabled {
+    opacity: 0.35;
+    cursor: default;
+    background: var(--site-bg);
+    color: var(--site-ink);
+  }
+  /* 指で横に送れる端末では矢印は不要 */
+  @media (hover: none) {
+    .nudge {
+      display: none;
+    }
+  }
+  .lucky {
+    min-height: 36px;
+    padding: 0 2px;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    color: var(--site-ink);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .lucky span {
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+  .lucky:hover span {
+    transform: translateX(4px);
+  }
+  .strip {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 220px;
+    gap: 16px;
+    padding: 6px 2px 18px;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+  .strip li {
+    scroll-snap-align: start;
+  }
+  .gcard {
+    /* 紙面の文字は入れ物の幅（cqw）で決まる。カードを入れ物にする */
+    container-type: inline-size;
+    display: grid;
+    gap: 8px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .gcard :global(.sheet.paper) {
+    max-width: none;
+  }
+  .gcard :global(.sheet) {
+    width: 100%;
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s;
+  }
+  .gcard:hover :global(.sheet),
+  .gcard:focus-visible :global(.sheet) {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgb(0 0 0 / 0.16);
+  }
+  .gcap {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--site-mute);
+  }
+  .gcap .num {
+    color: var(--site-ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gcard :global(.sheet),
+    .lucky span {
+      transition: none;
+    }
+  }
+  @media print {
+    .gal {
+      display: none;
+    }
   }
   .sec {
     font-size: 20px;

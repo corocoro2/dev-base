@@ -3,7 +3,7 @@ import { setupBook } from "./book";
 import { setupDevices } from "./devices";
 import { setupDress } from "./dress";
 import { setupFavorites } from "./favorites";
-import { setupJump } from "./jump";
+import { setupJump, setupPager, setupStrips } from "./jump";
 import { replay, setupPlayback } from "./playback";
 import { setupPresent } from "./present";
 import { setupScope } from "./scope";
@@ -68,6 +68,8 @@ if (document.querySelector("[data-hearing]"))
 setupFavorites();
 setupSorter();
 setupJump();
+setupPager();
+setupStrips();
 setupSpecimen();
 setupPresent();
 setupWidths();

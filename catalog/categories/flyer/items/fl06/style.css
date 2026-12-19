@@ -1,0 +1,120 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.pg {
+  padding: 0;
+  background: var(--dc-surface, #ffffff);
+}
+.tp {
+  display: grid;
+  grid-template-columns: 1fr 34cqw;
+  align-items: end;
+  gap: 3cqw;
+  padding: 7cqw 7cqw 0;
+}
+.ey {
+  display: inline-block;
+  padding: 1cqw 3cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+  font-size: 3cqw;
+}
+h1 {
+  margin-top: 3cqw;
+  font-size: 8.4cqw;
+  line-height: 1.15;
+}
+.tp .ph {
+  aspect-ratio: 3 / 4;
+  border-radius: 50% 50% 0 0;
+}
+.bd {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2cqw;
+  padding: 5cqw 7cqw;
+}
+.bd div {
+  display: grid;
+  justify-items: center;
+  gap: 1cqw;
+  padding: 3cqw 1cqw;
+  border: 0.5cqw solid var(--dc-main, #1f3a5f);
+  text-align: center;
+  font-size: 2.6cqw;
+}
+.bd b {
+  font:
+    800 6cqw / 1 ui-monospace,
+    monospace;
+  color: var(--dc-main, #1f3a5f);
+}
+ul {
+  margin: 0 7cqw;
+  padding: 0 0 0 4cqw;
+  font-size: 3cqw;
+  line-height: 1.8;
+}
+.ft {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding: 4cqw 7cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-size: 3cqw;
+}
+.ft b {
+  font-size: 5cqw;
+  font-family: ui-monospace, monospace;
+}

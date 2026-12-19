@@ -1,0 +1,52 @@
+.f {
+  display: grid;
+  gap: 6px;
+  width: min(260px, 100%);
+  color: var(--dc-ink, #22252b);
+}
+p {
+  margin: 0;
+}
+label,
+.lb {
+  font-weight: 700;
+  font-size: 13px;
+}
+input,
+select,
+textarea {
+  box-sizing: border-box;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--dc-mute, #5b5750);
+  border-radius: 8px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 1px;
+}
+.h {
+  font-size: 12px;
+  color: var(--dc-mute, #5b5750);
+}
+.sel {
+  position: relative;
+}
+.sel select {
+  width: 100%;
+  appearance: none;
+  padding-right: 36px;
+}
+.sel svg {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translateY(-50%) rotate(90deg);
+  pointer-events: none;
+  color: var(--dc-mute, #5b5750);
+}

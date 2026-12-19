@@ -1,0 +1,23 @@
+.d {
+  box-sizing: border-box;
+  width: min(260px, 100%);
+  margin: auto;
+  color: var(--dc-main, #1f3a5f);
+}
+.d {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--dc-mute, #5b5750);
+}
+.d::before,
+.d::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed var(--dc-line, #b9b0a4);
+}
+.d {
+  margin: 0 auto;
+}

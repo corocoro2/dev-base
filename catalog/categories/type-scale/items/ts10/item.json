@@ -1,0 +1,11 @@
+{
+  "id": "ts10",
+  "no": 10,
+  "params": {
+    "web": 56,
+    "lineHeight": 1.2,
+    "print": 44
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-17"
+}

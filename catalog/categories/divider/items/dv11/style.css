@@ -1,0 +1,10 @@
+.d {
+  box-sizing: border-box;
+  width: min(260px, 100%);
+  margin: auto;
+  color: var(--dc-main, #1f3a5f);
+}
+.d {
+  height: 10px;
+  background: repeating-linear-gradient(-45deg, currentColor 0 4px, transparent 4px 8px);
+}

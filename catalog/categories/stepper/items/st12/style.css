@@ -1,0 +1,56 @@
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+p {
+  margin: 0;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.w {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--dc-ink, #22252b);
+}
+svg {
+  width: 64px;
+  height: 64px;
+  transform: rotate(-90deg);
+}
+.bg {
+  stroke: var(--dc-soft, #d8cfc3);
+}
+.fg {
+  stroke: var(--dc-main, #1f3a5f);
+}
+.t {
+  display: grid;
+  gap: 2px;
+}
+.t b {
+  font-size: 15px;
+}
+.t span {
+  font-size: 12px;
+  color: var(--dc-mute, #5b5750);
+}
+.n {
+  position: relative;
+}
+.n span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font:
+    700 14px / 1 ui-monospace,
+    monospace;
+}

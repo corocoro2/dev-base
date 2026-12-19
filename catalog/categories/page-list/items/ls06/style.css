@@ -1,0 +1,134 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2.6cqw 4cqw;
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  margin-right: auto;
+  font-weight: 700;
+}
+.lg::before {
+  content: "";
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 1cqw;
+  background: var(--dc-main, #1f3a5f);
+}
+.nv {
+  display: flex;
+  gap: 3cqw;
+  font-size: 2.8cqw;
+}
+.ft {
+  margin-top: auto;
+  padding: 3cqw 4cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 2.6cqw;
+}
+.tg {
+  display: inline-block;
+  padding: 0.4cqw 1.6cqw;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  border-radius: 1cqw;
+  font-size: 2.3cqw;
+  color: var(--dc-mute, #5b5750);
+}
+.bd {
+  padding: 4cqw;
+}
+h1 {
+  font-size: 5cqw;
+}
+.ct {
+  margin-top: 1cqw;
+  font-size: 2.6cqw;
+  color: var(--dc-mute, #5b5750);
+}
+.jb {
+  display: grid;
+  gap: 1.4cqw;
+  margin-top: 3cqw;
+}
+.jb > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1cqw 2cqw;
+  padding: 2.6cqw 3cqw;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  border-radius: 1.6cqw;
+}
+.jb h2 {
+  font-size: 3.4cqw;
+}
+.jb .m {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 1.4cqw;
+  flex-wrap: wrap;
+}
+.jb .y {
+  font-weight: 700;
+  font-size: 3cqw;
+}
+.jb .y small {
+  font-weight: 400;
+  color: var(--dc-mute, #5b5750);
+  font-size: 2.3cqw;
+}

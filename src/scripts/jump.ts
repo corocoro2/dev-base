@@ -2,6 +2,46 @@
 import { normalizeNumber } from "../lib/jump";
 import { isWords } from "../lib/search";
 
+// 見本の詳細で ← → を押すと前後の見本へ（入力中・修飾キー・発表中は除く）
+// @made:pager
+export function setupPager(): void {
+  const pager = document.querySelector<HTMLElement>("[data-pager]");
+  if (!pager) return;
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.defaultPrevented) return;
+    const rel = e.key === "ArrowLeft" ? "prev" : e.key === "ArrowRight" ? "next" : "";
+    if (!rel || document.querySelector("dialog[open], html[data-present]")) return;
+    const t = e.target as HTMLElement | null;
+    if (
+      t?.closest(
+        "input, textarea, select, [contenteditable], dc-item, [role=tablist], [role=slider]",
+      )
+    )
+      return;
+    const a = pager.querySelector<HTMLAnchorElement>(`a[rel="${rel}"]`);
+    if (!a) return;
+    e.preventDefault();
+    location.href = a.href;
+  });
+}
+// @made:end
+
+// 帯の両端では送りボタンを押せなくする
+export function setupStrips(): void {
+  for (const strip of document.querySelectorAll<HTMLElement>("[id][class~=strip]")) {
+    const btns = document.querySelectorAll<HTMLButtonElement>(
+      `[data-strip][aria-controls="${strip.id}"]`,
+    );
+    const sync = () => {
+      const end = strip.scrollWidth - strip.clientWidth - 2;
+      for (const b of btns)
+        b.disabled = b.dataset.strip === "-1" ? strip.scrollLeft <= 2 : strip.scrollLeft >= end;
+    };
+    strip.addEventListener("scroll", sync, { passive: true });
+    sync();
+  }
+}
+
 export function setupJump(): void {
   const dlg = document.getElementById("jump") as HTMLDialogElement | null;
   const form = dlg?.querySelector<HTMLFormElement>("[data-jump-form]");
@@ -24,7 +64,24 @@ export function setupJump(): void {
     open();
   });
   document.addEventListener("click", (e) => {
-    if ((e.target as Element | null)?.closest("[data-jump-open]")) open();
+    const t = e.target as Element | null;
+    if (t?.closest("[data-jump-open]")) open();
+    // 横並びの帯を1画面ぶん送る（マウスでは横スクロールしにくいため）
+    else if (t?.closest("[data-strip]")) {
+      const b = t.closest("[data-strip]") as HTMLElement;
+      const strip = document.getElementById(b.getAttribute("aria-controls") ?? "");
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      strip?.scrollBy({
+        left: Number(b.dataset.strip) * strip.clientWidth * 0.85,
+        behavior: still ? "auto" : "smooth",
+      });
+    }
+    // おまかせ：番号の一覧から1件を選んで開く
+    else if (t?.closest("[data-random]")) {
+      const all = [...known].filter(Boolean);
+      const no = all[Math.floor(Math.random() * all.length)];
+      if (no) location.href = `${dlg.dataset.base}${no}/`;
+    }
   });
   dlg.querySelector("[data-jump-close]")?.addEventListener("click", () => dlg.close());
   form.addEventListener("submit", (e) => {

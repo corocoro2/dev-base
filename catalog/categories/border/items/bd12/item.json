@@ -1,0 +1,11 @@
+{
+  "id": "bd12",
+  "no": 12,
+  "params": {
+    "web": 6,
+    "print": 0.75,
+    "style": "double"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-17"
+}

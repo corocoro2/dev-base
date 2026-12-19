@@ -1,0 +1,12 @@
+.d {
+  box-sizing: border-box;
+  width: min(260px, 100%);
+  margin: auto;
+  color: var(--dc-main, #1f3a5f);
+}
+.d {
+  height: 14px;
+  background:
+    radial-gradient(circle at 10px 0, transparent 9px, currentColor 9.5px 11px, transparent 11.5px)
+    0 0 / 20px 14px repeat-x;
+}
