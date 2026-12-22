@@ -1,0 +1,29 @@
+---
+// 完成例の一覧：カタログの見本だけで組んだページを、業種ごとに並べる
+import ExampleCard from "../../components/ExampleCard.astro";
+import ToolHead from "../../components/look/ToolHead.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { catalog } from "../../lib/catalog";
+import { EXAMPLES, loadExample } from "../../lib/examples";
+
+const c = catalog();
+const list = EXAMPLES.map((e) => loadExample(c, e));
+---
+<BaseLayout title="完成例" description="カタログの見本だけで組んだページの例">
+  <ToolHead id="examples" title="完成例">
+    <p class="lead">このカタログの見本だけを上から積んで、{list.length} 業種ぶんのページを組みました。どれもプレビューで開いて、色も見本も差し替えられます。</p>
+  </ToolHead>
+  <ul class="exs">
+    {list.map((ex) => <li><ExampleCard ex={ex} /></li>)}
+  </ul>
+</BaseLayout>
+<style>
+  .exs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    gap: 40px 28px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

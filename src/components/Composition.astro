@@ -1,0 +1,53 @@
+---
+// 完成例を、見本そのもの（隔離枠）を上から積んで組む。
+// 本来の幅（data-vw）で組み、scripts/devices.ts が枠の幅に合わせて縮める
+import type { LoadedExample } from "../lib/examples";
+import { isInfinite } from "../lib/extract";
+import { url } from "../lib/url";
+import ItemFrame from "./ItemFrame.astro";
+
+interface Props {
+  ex: LoadedExample;
+  width: number;
+  /** 上からいくつの区画まで出すか（一覧の窓は途中で切る） */
+  take?: number;
+  /** 飾りとして出す（読み上げ・操作の対象にしない） */
+  quiet?: boolean;
+}
+const { ex, width, take = 99, quiet = false } = Astro.props;
+---
+<div class="comp" data-devs inert={quiet} aria-hidden={quiet ? "true" : undefined}>
+  <div class="scr">
+    <div class="vp" data-vw={width} style={`--vw:${width}`}>
+      <div class="page" style={ex.style} data-font={ex.fonts.map((f) => url(`fonts/${String(f.params.package)}.css`)).join(" ")}>
+        {ex.parts.slice(0, take).map((p) => (
+          <ItemFrame id={p.item.id} css={p.item.css} html={p.item.html} loop={isInfinite(p.item.css)} label={`${p.label} ${p.no}`} />
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .scr {
+    overflow: hidden;
+  }
+  .vp {
+    width: calc(var(--vw) * 1px);
+  }
+  .page {
+    container-type: inline-size;
+    background: var(--dc-surface);
+    color: var(--dc-ink);
+    color-scheme: light;
+  }
+  .page :global(dc-item) {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+  @media print {
+    .vp {
+      zoom: 0.46 !important;
+    }
+  }
+</style>

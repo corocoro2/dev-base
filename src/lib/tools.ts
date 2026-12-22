@@ -40,6 +40,12 @@ export const TOOLS: readonly Tool[] = [
     icon: "M8 2a6 6 0 1 0 0 12c1 0 1.3-.8.8-1.5-.6-.8 0-1.8 1-1.8H11a3 3 0 0 0 3-3C14 4.6 11.3 2 8 2zM5 7.5h.01M7 5h.01M10 5.5h.01",
     g: "color",
   },
+  {
+    id: "examples",
+    label: "完成例",
+    icon: "M2 2h7v12H2zM2 5h7M4 8h3M4 10.5h3M11 5h3v9h-3zM12 7h1",
+    g: "section",
+  },
   { id: "preview", label: "プレビュー", icon: "M2 3h12v10H2zM2 6h12", g: "page" },
   { id: "export", label: "書き出し", icon: "M8 2v8M5 7l3 3 3-3M3 11v3h10v-3", g: "shape" },
   {

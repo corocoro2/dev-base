@@ -13,6 +13,6 @@
   "definition": "利用者の言葉と名前を見せる区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 12,
+  "targetCount": 13,
   "viewports": true
 }
