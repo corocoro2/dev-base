@@ -7,5 +7,5 @@
   "definition": "日付を並べて、予定や空きを見せる・選ばせる部品",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 8
+  "targetCount": 12
 }

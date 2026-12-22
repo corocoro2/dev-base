@@ -1,0 +1,80 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+p,
+ul {
+  margin: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(360px, 100%);
+  color: var(--dc-ink, #22252b);
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+.w {
+  display: grid;
+  gap: 8px;
+}
+details {
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 35%, var(--dc-surface, #ffffff));
+}
+summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+summary i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--dc-surface, #ffffff);
+  font-style: normal;
+  font-weight: 800;
+  color: var(--dc-main, #1f3a5f);
+}
+summary b {
+  flex: 1;
+}
+summary::after {
+  content: "＋";
+  color: var(--dc-mute, #5b5750);
+}
+details[open] summary::after {
+  content: "−";
+}
+details[open] {
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+}
+details[open] summary i {
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+details[open] summary::after {
+  color: inherit;
+}
+details p {
+  padding: 0 12px 14px 56px;
+  font-size: 13px;
+  line-height: 1.7;
+  opacity: 0.9;
+}

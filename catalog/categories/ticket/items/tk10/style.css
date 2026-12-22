@@ -1,0 +1,68 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+p,
+h3 {
+  margin: 0;
+}
+.t {
+  box-sizing: border-box;
+  width: min(340px, 100%);
+  color: var(--dc-ink, #22252b);
+}
+.t {
+  position: relative;
+  padding: 18px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.t::before,
+.t::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: var(--dc-surface, #ffffff);
+}
+.t::before {
+  left: -11px;
+}
+.t::after {
+  right: -11px;
+}
+.k {
+  font-size: 12px;
+  opacity: 0.85;
+}
+h3 {
+  margin: 4px 0 14px;
+  font-size: 22px;
+}
+.r {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding-top: 12px;
+  border-top: 1px dashed color-mix(in srgb, var(--dc-on-main, #ffffff) 50%, transparent);
+  font-size: 12px;
+}
+.r b {
+  display: block;
+  font:
+    800 26px / 1 ui-monospace,
+    monospace;
+}
