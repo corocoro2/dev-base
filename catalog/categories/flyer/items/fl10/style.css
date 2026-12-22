@@ -1,0 +1,90 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.pg {
+  position: relative;
+  padding: 0;
+}
+/* 写真を全面に敷き、文字は下に寄せて重ねる */
+.ph {
+  position: absolute;
+  inset: 0;
+}
+.ov {
+  position: relative;
+  margin-top: auto;
+  padding: 24cqw 7cqw 8cqw;
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--dc-ink, #22252b) 85%, transparent) 40%
+  );
+  color: var(--dc-surface, #ffffff);
+}
+.ey {
+  font-size: 3cqw;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+}
+h1 {
+  margin-top: 2cqw;
+  font-size: 13cqw;
+  line-height: 1.05;
+}
+.dt {
+  margin-top: 4cqw;
+  font:
+    700 4.6cqw / 1.2 ui-monospace,
+    monospace;
+}
+.pl {
+  margin-top: 1cqw;
+  font-size: 3cqw;
+}
