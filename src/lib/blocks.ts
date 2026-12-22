@@ -40,8 +40,11 @@ export interface Grab {
 export interface World {
   bodies: Body[];
   gravity: number;
+  /** 落ちる向きと強さ。普段は真下。端末を傾けると変わる */
+  down: Vec;
   held: Map<string, { jn: number; jt: number }>;
-  grab: Grab | null;
+  /** つかんでいるところ。指ごとに1つ */
+  grabs: Map<number, Grab>;
 }
 
 const FRICTION = 0.45;
@@ -52,8 +55,9 @@ const ROUNDS = 10;
 export const makeWorld = (gravity = 2200): World => ({
   bodies: [],
   gravity,
+  down: { x: 0, y: 1 },
   held: new Map(),
-  grab: null,
+  grabs: new Map(),
 });
 
 const cross = (a: Vec, b: Vec) => a.x * b.y - a.y * b.x;
@@ -176,7 +180,11 @@ function kick(b: Body, r: Vec, x: number, y: number, s: number): void {
 /** dt 秒だけ進める */
 export function step(world: World, dt: number): void {
   const { bodies } = world;
-  for (const b of bodies) if (b.im) b.vy += world.gravity * dt;
+  for (const b of bodies) {
+    if (!b.im) continue;
+    b.vx += world.gravity * world.down.x * dt;
+    b.vy += world.gravity * world.down.y * dt;
+  }
 
   const contacts: Contact[] = [];
   bodies.forEach((a, i) => {
@@ -205,7 +213,7 @@ export function step(world: World, dt: number): void {
   for (const c of contacts) push(c, c.jn, c.jt);
 
   for (let r = 0; r < ROUNDS; r++) {
-    if (world.grab) pull(world.grab, dt);
+    for (const g of world.grabs.values()) pull(g, dt);
     for (const c of contacts) {
       const ra = { x: c.p.x - c.a.x, y: c.p.y - c.a.y };
       const rb = { x: c.p.x - c.b.x, y: c.p.y - c.b.y };
