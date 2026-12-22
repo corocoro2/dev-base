@@ -17,8 +17,8 @@ interface Props {
 const { ex, width, take = 99, quiet = false } = Astro.props;
 ---
 <div class="comp" data-devs inert={quiet} aria-hidden={quiet ? "true" : undefined}>
-  <div class="scr">
-    <div class="vp" data-vw={width} style={`--vw:${width}`}>
+  <div class="scr" style={`--vw:${width}`}>
+    <div class="vp" data-vw={width}>
       <div class="page" style={ex.style} data-font={ex.fonts.map((f) => url(`fonts/${String(f.params.package)}.css`)).join(" ")}>
         {ex.parts.slice(0, take).map((p) => (
           <ItemFrame id={p.item.id} css={p.item.css} html={p.item.html} loop={isInfinite(p.item.css)} label={`${p.label} ${p.no}`} />
@@ -29,6 +29,8 @@ const { ex, width, take = 99, quiet = false } = Astro.props;
 </div>
 <style>
   .scr {
+    /* 本来の幅より広い画面では、枠を本来の幅で止める（右にすき間を出さない） */
+    max-width: calc(var(--vw) * 1px + 2px);
     overflow: hidden;
   }
   .vp {
