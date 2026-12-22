@@ -22,6 +22,10 @@ describe("受け渡し用の URL", () => {
     );
     expect(decodeShare(hash, D)).toEqual(s);
   });
+  it("プレビューの区画の並びも書いて読める", () => {
+    const s = { favorites: [], picks: { "web-top:blocks": "hero-feature-team-cta" } };
+    expect(decodeShare(encodeShare(s, D), D)).toEqual(s);
+  });
   it("見本IDと割り当て以外（自由な文字）は書かない・読まない", () => {
     const hash = encodeShare(
       {

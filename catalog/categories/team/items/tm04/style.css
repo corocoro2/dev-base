@@ -82,14 +82,6 @@ h2 {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
-    linear-gradient(
-      160deg,
-      var(--dc-photo-2, #3d7a8a),
-      var(--dc-photo-3, #1f3a5f) 60%,
-      var(--dc-photo-4, #8c6f5a)
-    );
   z-index: 0;
 }
 .g li::after {
@@ -108,17 +100,21 @@ h3 {
 .r {
   font-size: 12px;
 }
-.g li:nth-child(2)::before {
-  filter: hue-rotate(50deg);
-}
-.g li:nth-child(3)::before {
-  filter: hue-rotate(-40deg);
-}
-.g li:nth-child(4)::before {
-  filter: hue-rotate(120deg);
-}
 @container (max-width: 559px) {
   .g {
     grid-template-columns: 1fr 1fr;
   }
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.g li .pic {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.g li::after {
+  z-index: 0;
 }

@@ -67,14 +67,6 @@ h2 {
   min-height: 240px;
   padding: 18px;
   color: #fff;
-  background:
-    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
-    linear-gradient(
-      160deg,
-      var(--dc-photo-2, #3d7a8a),
-      var(--dc-photo-3, #1f3a5f) 60%,
-      var(--dc-photo-4, #8c6f5a)
-    );
 }
 .f::before {
   content: "";
@@ -115,4 +107,20 @@ h2 {
   .f {
     min-height: 180px;
   }
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f .pic {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.f::before {
+  z-index: 1;
+}
+.f > div {
+  z-index: 2;
 }

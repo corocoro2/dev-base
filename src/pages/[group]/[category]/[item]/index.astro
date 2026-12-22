@@ -213,7 +213,7 @@ const WIDTHS: [number, string][] = [
     grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 0 16px;
     align-items: center;
     font-size: 13px;
   }
@@ -221,22 +221,25 @@ const WIDTHS: [number, string][] = [
     color: var(--site-mute);
   }
   .widths button {
-    min-height: 32px;
-    padding: 0 12px;
-    border: 1px solid var(--site-line);
-    border-radius: 999px;
-    background: var(--site-surface);
-    color: var(--site-ink);
+    min-height: 40px;
+    padding: 0;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: var(--site-mute);
     font: inherit;
     cursor: pointer;
   }
+  .widths button:hover {
+    color: var(--site-ink);
+  }
   .widths button[aria-pressed="true"] {
-    background: var(--site-ink);
-    color: var(--site-bg);
-    border-color: var(--site-ink);
+    border-color: var(--site-accent);
+    color: var(--site-ink);
+    font-weight: 700;
   }
   .widths output {
-    margin-left: 4px;
+    margin-left: auto;
     color: var(--site-mute);
   }
   .show[data-mode="snippet"] {

@@ -4,6 +4,7 @@
 import { contrast, mixOklab, WCAG } from "../color/wcag";
 import { fontFallback } from "../fonts";
 import {
+  activeSlots,
   type ColorRole,
   DERIVED_MIX,
   type DerivedRole,
@@ -182,6 +183,7 @@ export function buildModel(
     categoryOf: (id) => data.items[id]?.category,
     firstOf: (c) => data.firstOf[c],
     hexOf: (id) => data.items[id]?.hex,
+    idsOf: (c) => Object.keys(data.items).filter((id) => data.items[id]?.category === c),
   };
 
   // 色：4色＋自動で補う色
@@ -253,9 +255,9 @@ export function buildModel(
     });
   }
 
-  // 部品：ひな形の枠
+  // 部品：ひな形の枠（組んだページに出ているものだけ、上から順に）
   const parts: ModelPart[] = [];
-  for (const s of t.slots) {
+  for (const s of activeSlots(t, state.picks)) {
     if (s.kind !== "item") continue;
     const id = resolvePick(t, s, ctx);
     const it = id && id !== DEFAULT_PICK ? data.items[id] : undefined;

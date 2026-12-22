@@ -79,14 +79,6 @@ h2 {
   gap: 6px;
   padding: 20px;
   color: #fff;
-  background:
-    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
-    linear-gradient(
-      160deg,
-      var(--dc-photo-2, #3d7a8a),
-      var(--dc-photo-3, #1f3a5f) 60%,
-      var(--dc-photo-4, #8c6f5a)
-    );
 }
 .c::before {
   content: "";
@@ -96,12 +88,6 @@ h2 {
 }
 .c > * {
   position: relative;
-}
-.c:nth-child(2) {
-  filter: hue-rotate(50deg);
-}
-.c:nth-child(3) {
-  filter: hue-rotate(-40deg);
 }
 h2 {
   font-size: 22px;
@@ -119,4 +105,20 @@ h2 {
   .c {
     min-height: 120px;
   }
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.c .pic {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.c::before {
+  z-index: 1;
+}
+.c > :not(.pic) {
+  z-index: 2;
 }

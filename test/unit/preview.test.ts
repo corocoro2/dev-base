@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { catalog } from "../../src/lib/catalog";
 import { contrast } from "../../src/lib/color/wcag";
 import {
+  activeSlots,
+  blocksOf,
   candidatesFor,
   colorChecks,
   DEFAULT_COLORS,
@@ -67,5 +69,45 @@ describe("枠の候補", () => {
       () => "a01",
     );
     expect(c).toEqual({ ids: ["a01"], fromFavorites: false });
+  });
+  it("分類の見本すべてを渡すと、お気に入りが無くても全部から選べる", () => {
+    const slot = { key: "x", label: "x", kind: "item" as const, categories: ["a"] };
+    const all = () => ["a01", "a02", "a03"];
+    const none = candidatesFor(
+      slot,
+      [],
+      () => "a",
+      () => "a01",
+      all,
+    );
+    expect(none).toEqual({ ids: ["a01", "a02", "a03"], fromFavorites: false });
+    const fav = candidatesFor(
+      slot,
+      ["a02"],
+      () => "a",
+      () => "a01",
+      all,
+    );
+    expect(fav).toEqual({ ids: ["a02"], fromFavorites: true });
+  });
+});
+
+describe("区画の組み立て", () => {
+  const t = TEMPLATES[0] as (typeof TEMPLATES)[number];
+  const keys = (picks: Record<string, string>) => blocksOf(t, picks).map((b) => b.key);
+  it("区画の枠はすべてひな形にあり、はじめの並びも区画にある", () => {
+    const slots = new Set(t.slots.map((s) => s.key));
+    for (const b of t.blocks ?? []) for (const k of b.slots) expect(slots).toContain(k);
+    expect(keys({})).toEqual(t.start);
+  });
+  it("保存した並びの順に出し、重複と知らない区画は捨てる", () => {
+    expect(keys({ "web-top:blocks": "news-hero-zzz-news" })).toEqual(["news", "hero"]);
+    expect(keys({ "web-top:blocks": "none" })).toEqual([]);
+  });
+  it("書き出す枠は、出ている区画の順。ヘッダーが先、フッターが最後", () => {
+    const parts = activeSlots(t, { "web-top:blocks": "team-lead" })
+      .filter((s) => s.kind === "item")
+      .map((s) => s.key);
+    expect(parts).toEqual(["header", "team", "button", "footer"]);
   });
 });

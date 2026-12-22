@@ -12,11 +12,21 @@ export interface Slot {
   /** 候補になる分類 */
   categories: string[];
 }
+/** 足す・外す・並べ替えができる区画。ヘッダーとフッターは上下に固定なので入らない */
+export interface Block {
+  key: string;
+  label: string;
+  /** 区画の中で見本を選ぶ枠 */
+  slots: string[];
+}
 export interface Template {
   id: string;
   media: "web" | "print";
   name: string;
   slots: Slot[];
+  blocks?: Block[];
+  /** はじめから並べておく区画 */
+  start?: string[];
 }
 
 const COLOR_SLOTS: Slot[] = [
@@ -30,6 +40,28 @@ const FONT_SLOTS: Slot[] = [
   { key: "bodyFont", label: "本文の書体", kind: "font", categories: ["font"] },
 ];
 
+const item = (key: string, label: string, category = key): Slot => ({
+  key,
+  label,
+  kind: "item",
+  categories: [category],
+});
+/** 区画が1つの見本でできているもの（ページの区画の各分類） */
+const SECTIONS: Slot[] = [
+  item("hero", "ヒーロー"),
+  item("feature", "特長"),
+  item("stats", "数字"),
+  item("testimonial", "お客さまの声"),
+  item("logos", "取引先の並び"),
+  item("gallery", "写真の並べ方"),
+  item("price", "料金の区画", "price-section"),
+  item("timeline", "沿革・流れ"),
+  item("team", "チーム紹介"),
+  item("news", "お知らせの並び"),
+  item("access", "アクセス"),
+  item("cta", "誘導の帯"),
+];
+
 export const TEMPLATES: Template[] = [
   {
     id: "web-top",
@@ -38,16 +70,19 @@ export const TEMPLATES: Template[] = [
     slots: [
       ...COLOR_SLOTS,
       ...FONT_SLOTS,
-      { key: "header", label: "ヘッダー", kind: "item", categories: ["header"] },
-      { key: "button", label: "ボタン", kind: "item", categories: ["button"] },
-      { key: "heading", label: "見出し組み", kind: "item", categories: ["heading"] },
-      { key: "card", label: "カード", kind: "item", categories: ["card"] },
-      { key: "feature", label: "特長", kind: "item", categories: ["feature"] },
-      { key: "stats", label: "数字", kind: "item", categories: ["stats"] },
-      { key: "testimonial", label: "お客さまの声", kind: "item", categories: ["testimonial"] },
-      { key: "cta", label: "誘導の帯", kind: "item", categories: ["cta"] },
-      { key: "footer", label: "フッター", kind: "item", categories: ["footer"] },
+      item("header", "ヘッダー"),
+      item("button", "ボタン"),
+      item("heading", "見出し組み"),
+      item("card", "カード"),
+      ...SECTIONS,
+      item("footer", "フッター"),
     ],
+    blocks: [
+      { key: "lead", label: "題と導入文", slots: ["button"] },
+      { key: "cards", label: "仕事の紹介", slots: ["heading", "card"] },
+      ...SECTIONS.map((s) => ({ key: s.key, label: s.label, slots: [s.key] })),
+    ],
+    start: ["lead", "cards", "feature", "stats", "testimonial", "cta"],
   },
   {
     id: "a4-notice",
@@ -74,9 +109,13 @@ export function candidatesFor(
   favorites: string[],
   categoryOf: (id: string) => string | undefined,
   firstOf: (category: string) => string | undefined,
+  idsOf?: (category: string) => string[],
 ): Candidates {
   const ids = favorites.filter((id) => slot.categories.includes(categoryOf(id) ?? ""));
   if (ids.length > 0) return { ids, fromFavorites: true };
+  // お気に入りが無い分類は、全部の見本から選べる（先頭が既定）
+  const all = idsOf ? slot.categories.flatMap(idsOf) : [];
+  if (all.length > 0) return { ids: all, fromFavorites: false };
   const fallback = slot.categories.map(firstOf).filter((x): x is string => !!x);
   return { ids: fallback.slice(0, 1), fromFavorites: false };
 }
@@ -165,13 +204,37 @@ export interface PickContext {
   categoryOf: (id: string) => string | undefined;
   firstOf: (category: string) => string | undefined;
   hexOf: (id: string) => string | undefined;
+  /** 分類の見本すべて（番号順）。渡すと、お気に入りが無い枠でも選べる */
+  idsOf?: (category: string) => string[];
 }
 
 export const pickKey = (t: Template, s: Slot) => `${t.id}:${s.key}`;
 
+/** 区画の並びも割り当ての1つとして持つ（保存・受け渡し URL・書き出しにそのまま乗る）。値は区画のキーを - でつなぐ */
+export const blocksKey = (t: Template) => `${t.id}:blocks`;
+export const EMPTY_BLOCKS = "none";
+export function blocksOf(t: Template, picks: Record<string, string>): Block[] {
+  const all = new Map((t.blocks ?? []).map((b) => [b.key, b]));
+  const saved = picks[blocksKey(t)];
+  const keys = saved ? [...new Set(saved.split("-"))] : (t.start ?? []);
+  return keys.flatMap((k) => all.get(k) ?? []);
+}
+/** 今のページに出ている枠：区画に入る枠は、その区画があるときだけ */
+export function activeSlots(t: Template, picks: Record<string, string>): Slot[] {
+  const inBlocks = new Set((t.blocks ?? []).flatMap((b) => b.slots));
+  const on = blocksOf(t, picks).flatMap((b) => b.slots);
+  const rest = t.slots.filter((s) => !inBlocks.has(s.key));
+  const last = rest.filter((s) => s.key === "footer");
+  return [
+    ...rest.filter((s) => s.key !== "footer"),
+    ...on.flatMap((k) => t.slots.find((s) => s.key === k) ?? []),
+    ...last,
+  ];
+}
+
 /** 枠の候補。色は暗い→明るいの順で、最後に「既定」を足す（お気に入りに色が無いときは候補なし） */
 export function slotCandidates(slot: Slot, ctx: PickContext): Candidates {
-  const c = candidatesFor(slot, ctx.favorites, ctx.categoryOf, ctx.firstOf);
+  const c = candidatesFor(slot, ctx.favorites, ctx.categoryOf, ctx.firstOf, ctx.idsOf);
   if (slot.kind !== "color") return c;
   if (!c.fromFavorites) return { ids: [], fromFavorites: false };
   const ids = [...c.ids].sort(
@@ -182,7 +245,7 @@ export function slotCandidates(slot: Slot, ctx: PickContext): Candidates {
 
 /** 枠に当てる見本ID。色で既定のときは DEFAULT_PICK、候補が無いときは undefined */
 export function resolvePick(t: Template, slot: Slot, ctx: PickContext): string | undefined {
-  const { ids } = slotCandidates(slot, ctx);
+  const { ids, fromFavorites } = slotCandidates(slot, ctx);
   const p = ctx.picks[pickKey(t, slot)];
   if (p && ids.includes(p)) return p;
   if (slot.kind === "color") {
@@ -191,7 +254,7 @@ export function resolvePick(t: Template, slot: Slot, ctx: PickContext): string |
     return at >= 0 ? favIds[at] : ids.length ? DEFAULT_PICK : undefined;
   }
   // 見出しと本文の書体は、お気に入りが2つ以上あれば別のものを初期値にする
-  if (slot.key === "bodyFont" && ids.length > 1) return ids[1];
+  if (slot.key === "bodyFont" && fromFavorites && ids.length > 1) return ids[1];
   return ids[0];
 }
 

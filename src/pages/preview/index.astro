@@ -35,20 +35,28 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
 <BaseLayout title="プレビュー" description="お気に入りの見本を組み合わせて見る">
   <ToolHead id="preview" title="プレビュー">
     <p class="lead">
-    お気に入りの見本をひな形に当てはめます。枠ごとに ‹ › でお気に入りの中から差し替えられます。お気に入りが無い枠は、その分類の最初の見本（既定）で表示します。
+    見本を組み合わせて、1枚のページにして見ます。区画は足す・外す・並べ替えができ、見本は ‹ › で差し替えられます。お気に入りがある分類は、お気に入りの中から選びます。
   </p>
   </ToolHead>
 
   <div class="bar">
     <div class="seg" role="group" aria-label="媒体">
-      <button type="button" class="btn" data-pv-media="web" aria-pressed="true">Web</button>
-      <button type="button" class="btn" data-pv-media="print" aria-pressed="false">紙</button>
+      <button type="button" data-pv-media="web" aria-pressed="true">Web</button>
+      <button type="button" data-pv-media="print" aria-pressed="false">紙</button>
     </div>
-    <p class="tpl" data-pv-template-name></p>
+    <p class="sr" data-pv-template-name></p>
+    <div class="seg" role="group" aria-label="見る幅" data-pv-web-tools>
+      <button type="button" data-pv-view="pc" aria-pressed="false">PC <span class="num">1024</span></button>
+      <button type="button" data-pv-view="sp" aria-pressed="false">スマホ <span class="num">375</span></button>
+    </div>
+    <p class="acts">
+      <button type="button" class="btn" data-pv-shuffle>おまかせで入れ替える</button>
+      <button type="button" class="link" data-pv-reset>はじめに戻す</button>
+    </p>
   </div>
 
   <div class="pv-layout">
-    <figure class="stage" aria-labelledby="pv-cap">
+    <figure class="stage" aria-labelledby="pv-cap" tabindex="0">
       <figcaption id="pv-cap" class="sr">選んだ見本を組み合わせたプレビュー</figcaption>
       <div class="frame" data-pv-stage inert></div>
     </figure>
@@ -64,7 +72,7 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
         <button type="button" class="btn" data-pv-print>実寸で印刷</button>
         <p class="note">校正用です。入稿用ではありません（ブラウザの PDF は RGB）。Chrome・Edge で「余白なし」「背景のグラフィック」を選んでください。</p>
       </div>
-      <ol class="slots" data-pv-slots></ol>
+      <div class="groups" data-pv-slots></div>
       <p class="next"><a class="btn" href={url("export/")}>この内容で書き出す →</a></p>
       <div class="share">
         <button type="button" class="btn" data-share-copy={url("favorites/")}>
@@ -83,7 +91,7 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
     </aside>
   </div>
 
-  <script type="application/json" id="preview-data" set:html={JSON.stringify(data)} />
+  <script type="application/json" id="preview-data" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />
   <ItemIndex />
 </BaseLayout>
 
@@ -102,11 +110,49 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
   }
   .seg {
     display: inline-flex;
-    gap: 4px;
+    gap: 18px;
   }
-  .tpl {
-    margin: 0;
+  .seg[hidden] {
+    display: none;
+  }
+  .seg + .sr + .seg {
+    padding-left: 18px;
+    border-left: 1px solid var(--site-line);
+  }
+  .seg button {
+    min-height: 44px;
+    padding: 0 2px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: var(--site-mute);
+    font: inherit;
+    cursor: pointer;
+  }
+  .seg button:hover {
+    color: var(--site-ink);
+  }
+  .seg button[aria-pressed="true"] {
+    border-color: var(--site-accent);
+    color: var(--site-ink);
     font-weight: 700;
+  }
+  .acts {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 0 auto;
+  }
+  .link {
+    min-height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
   }
   .pv-layout {
     display: grid;
@@ -123,22 +169,43 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
     margin: 0;
     position: sticky;
     top: calc(var(--site-bar) + 12px);
+    max-height: calc(100dvh - var(--site-bar) - 24px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    border: 1px solid var(--site-line);
+    background: var(--site-stage);
   }
+  .stage:focus-visible {
+    outline: 3px solid var(--site-accent);
+    outline-offset: 2px;
+  }
+  /* 狭い画面でも、変えながら見えるように上に残す */
   @media (max-width: 960px) {
     .stage {
-      position: static;
+      top: var(--site-bar);
+      z-index: 2;
+      max-height: 46svh;
     }
+    .acts {
+      margin-left: 0;
+    }
+  }
+  @media print {
+    .stage {
+      position: static;
+      max-height: none;
+      overflow: visible;
+      border: 0;
+    }
+  }
+  .groups {
+    display: grid;
+    gap: 22px;
   }
   .panel {
     display: grid;
     gap: 14px;
-  }
-  .slots {
-    display: grid;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
   .panel h2 {
     margin: 0 0 6px;
@@ -213,34 +280,29 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
   [data-pv-stage] .pv-slot {
     display: block;
     min-height: 0;
-    padding: 8px 0;
-  }
-  [data-pv-stage] .pv-slot.wide {
-    padding: 8px 0 0;
+    padding: 0;
   }
   [data-pv-stage] .pv-slot.start {
     place-items: start;
   }
   .pv-web {
-    display: grid;
-    gap: 18px;
-    padding: 0 0 18px;
-    border: 1px solid var(--site-line);
-    border-radius: 10px;
+    margin-inline: auto;
+    container-type: inline-size;
     overflow: hidden;
     background: var(--dc-surface);
     color: var(--dc-ink);
     font-family: var(--pv-body);
   }
-  .pv-web > :not(.wide) {
-    margin-inline: 5cqi;
+  .pv-work {
+    display: grid;
+    gap: 24px;
+    padding: 6cqi 5cqi;
   }
   .pv-hero {
     display: grid;
     justify-items: start;
     gap: 8px;
     padding: 6cqi 5cqi;
-    margin-inline: 0 !important;
     background: color-mix(in oklab, var(--dc-main) 8%, var(--dc-surface));
   }
   .pv-h1 {
@@ -333,22 +395,78 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
   .pv-paper[data-safe="true"] .pv-safe {
     display: block;
   }
+  [data-pv-slots] h2 {
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--site-ink);
+    font-size: 14px;
+  }
+  [data-pv-slots] .slots,
+  .pv-more {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
   .pv-row {
     display: grid;
     gap: 4px;
-    padding: 8px 10px;
-    border: 1px solid var(--site-line);
-    border-radius: 8px;
-    background: var(--site-surface);
+    padding: 8px 0 10px;
+    border-bottom: 1px solid var(--site-line);
+  }
+  .pv-top {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .pv-top .pv-lb {
+    flex: 1;
   }
   .pv-lb {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
+  }
+  .pv-sub {
+    font-size: 12px;
     color: var(--site-mute);
+  }
+  .pv-act {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--site-ink);
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .pv-act:hover:enabled,
+  .pv-more button:hover {
+    background: var(--site-stage);
+  }
+  .pv-act:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .pv-more {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .pv-more button {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    border-bottom: 1px solid var(--site-line);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
   }
   .pv-pick {
     display: grid;
-    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    grid-template-columns: 40px minmax(0, 1fr) 40px auto;
     align-items: center;
     gap: 6px;
   }
@@ -367,17 +485,16 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
     width: 40px;
     height: 40px;
     border: 1px solid var(--site-line);
-    border-radius: 8px;
     background: var(--site-surface);
     color: var(--site-ink);
     font-size: 18px;
     cursor: pointer;
   }
   .pv-arrow:disabled {
-    opacity: 0.4;
-    cursor: default;
+    visibility: hidden;
   }
   .pv-add {
+    padding: 10px 2px;
     font-size: 12px;
   }
   [data-pv-checks] li {

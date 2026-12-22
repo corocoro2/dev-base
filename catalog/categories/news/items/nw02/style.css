@@ -64,14 +64,6 @@ h2 {
   display: block;
   aspect-ratio: 16 / 10;
   margin-bottom: 10px;
-  background:
-    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
-    linear-gradient(
-      160deg,
-      var(--dc-photo-2, #3d7a8a),
-      var(--dc-photo-3, #1f3a5f) 60%,
-      var(--dc-photo-4, #8c6f5a)
-    );
 }
 time {
   font:
@@ -96,4 +88,12 @@ h3 {
   .g i {
     margin: 0;
   }
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.g i {
+  overflow: hidden;
 }
