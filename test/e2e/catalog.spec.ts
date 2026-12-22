@@ -211,6 +211,11 @@ test.describe("索引・新着・フォントの出典", () => {
   test("新着に見本が並び、フォントの出典に全書体が載る", async ({ page }) => {
     await page.goto("new/");
     await expect(page.locator(".card").first()).toBeVisible();
+    // 1日に大量に足しても、1つの分類だけで埋まらない
+    const cats = await page
+      .locator(".card a[href*='/']")
+      .evaluateAll((as) => new Set(as.map((a) => a.getAttribute("href")?.split("/")[3])).size);
+    expect(cats).toBeGreaterThan(5);
     await page.goto("fonts/");
     await expect(page.locator("tbody tr")).toHaveCount(8);
   });
@@ -236,6 +241,43 @@ test.describe("プレビュー", () => {
     await expect(page.getByRole("button", { name: "実寸で印刷" })).toBeVisible();
     await expect(page.locator(".pv-sheet")).toBeVisible();
     expect(errors).toEqual([]);
+  });
+  test("区画を足す・外す・並べ替えができ、開き直しても書き出しでも同じ並びになる", async ({
+    page,
+  }) => {
+    await page.goto("preview/");
+    const parts = () =>
+      page
+        .locator("[data-pv-part]")
+        .evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.pvPart));
+    await page.getByRole("button", { name: "＋ チーム紹介" }).click();
+    await page.getByRole("button", { name: "＋ ヒーロー" }).click();
+    await page.getByRole("button", { name: "題と導入文を外す" }).click();
+    await page.getByRole("button", { name: "チーム紹介を上へ" }).click();
+    const want = ["header", "hero", "cards", "feature", "stats", "team", "testimonial", "cta"];
+    expect(await parts()).toEqual([...want, "footer"]);
+    // お気に入りが無くても、分類の見本を順に見られる
+    const team = page.locator("[data-pv-row=team]");
+    await expect(team).toContainText("既定");
+    await team.getByRole("button", { name: "チーム紹介を次の候補に" }).click();
+    await expect(team).toContainText("11-08-02");
+    await page.reload();
+    expect(await parts()).toEqual([...want, "footer"]);
+    await expect(team).toContainText("11-08-02");
+    await page.goto("export/");
+    await expect(page.locator("main")).toContainText("11-08-02");
+    await page.goto("preview/");
+    await page.getByRole("button", { name: "はじめに戻す" }).click();
+    await expect(page.locator("[data-pv-part=lead]")).toBeAttached();
+    await expect(page.locator("[data-pv-part=team]")).toHaveCount(0);
+  });
+  test("PC とスマホの本来の幅で組む", async ({ page }) => {
+    await page.goto("preview/");
+    const width = () => page.locator(".pv-web").evaluate((e) => getComputedStyle(e).width);
+    await page.locator("[data-pv-view=pc]").click();
+    expect(await width()).toBe("1024px");
+    await page.locator("[data-pv-view=sp]").click();
+    expect(await width()).toBe("375px");
   });
 });
 

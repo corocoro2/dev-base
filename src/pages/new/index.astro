@@ -1,33 +1,60 @@
 ---
-// 新着：追加日の新しい順。日付ごとにまとめ、最新の NEW_LIMIT 件まで
+// 新着：追加日の新しい順。同じ日に大量に足しても1つの分類で埋まらないよう、
+// 分類ごとに順番に1件ずつ取って NEW_LIMIT 件まで並べる。足した分類の全体は、日付の下の一覧で見せる
 import ItemCard from "../../components/ItemCard.astro";
 import ItemIndex from "../../components/ItemIndex.astro";
 import ToolHead from "../../components/look/ToolHead.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { catalog } from "../../lib/catalog";
+import { catalog, categoryPath } from "../../lib/catalog";
+import { url } from "../../lib/url";
 
 const NEW_LIMIT = 36;
 const c = catalog();
 const order = new Map(c.categories.map((x, i) => [x.id, i]));
+const place = (x: string) => order.get(x) ?? 0;
+// 同じ日・同じ分類の中で何番目に新しいか
+const turn = new Map<string, number>();
+const seen = new Map<string, number>();
+for (const i of [...c.items].sort((a, b) => b.no - a.no)) {
+  const k = `${i.addedAt} ${i.category}`;
+  turn.set(i.id, seen.get(k) ?? 0);
+  seen.set(k, (seen.get(k) ?? 0) + 1);
+}
 const latest = [...c.items]
   .sort(
     (a, b) =>
       b.addedAt.localeCompare(a.addedAt) ||
-      (order.get(a.category) ?? 0) - (order.get(b.category) ?? 0) ||
-      a.no - b.no,
+      (turn.get(a.id) ?? 0) - (turn.get(b.id) ?? 0) ||
+      place(b.category) - place(a.category),
   )
   .slice(0, NEW_LIMIT);
 const days = [...new Set(latest.map((i) => i.addedAt))];
+const addedOn = (d: string) =>
+  c.categories
+    .map((cat) => ({ cat, n: seen.get(`${d} ${cat.id}`) ?? 0 }))
+    .filter((x) => x.n > 0)
+    .reverse();
+const total = (d: string) => c.items.filter((i) => i.addedAt === d).length;
 const catOf = (id: string) => c.categories.find((x) => x.id === id);
 ---
 <BaseLayout title="新着" description="新しく追加した見本">
   <ToolHead id="new" title="新着">
-    <p class="lead">新しく追加した見本を、追加日の新しい順に {latest.length} 件まで並べています。</p>
+    <p class="lead">新しく追加した見本を、追加日の新しい順に、どの分類も少しずつ {latest.length} 件まで並べています。</p>
   </ToolHead>
   {
     days.map((d) => (
       <section aria-labelledby={`d-${d}`}>
-        <h2 id={`d-${d}`} class="num">{d.replaceAll("-", ".")}</h2>
+        <h2 id={`d-${d}`} ><span class="num">{d.replaceAll("-", ".")}</span><small>{total(d)}件を追加</small></h2>
+        <ul class="cats" aria-label="追加した分類">
+          {addedOn(d).map(({ cat, n }) => (
+            <li>
+              <a href={url(categoryPath(cat))} data-g={cat.group}>
+                <span>{cat.name}</span>
+                <span class="num">+{n}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
         <ol class="grid">
           {latest
             .filter((i) => i.addedAt === d)
@@ -44,7 +71,45 @@ const catOf = (id: string) => c.categories.find((x) => x.id === id);
 <style>
   h2 {
     margin: 22px 0 10px;
-    font-size: 16px;
+    font-size: 22px;
+  }
+  h2 small {
+    margin-left: 12px;
+    color: var(--site-mute);
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .cats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0 18px;
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+  }
+  .cats a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    border-bottom: 1px solid var(--site-line);
+    color: var(--site-ink);
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .cats a::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background: var(--g);
+    outline: 1px solid color-mix(in srgb, var(--site-ink) 30%, transparent);
+  }
+  .cats a span:first-of-type {
+    flex: 1;
+  }
+  .cats a:hover {
+    border-color: var(--site-ink);
   }
   .grid {
     display: grid;
