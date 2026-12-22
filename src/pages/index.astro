@@ -61,6 +61,9 @@ const pairs = dressPresets(c).pairs.map((p) => {
       <p class="lead">
         Web と紙もののデザイン要素を、実物で並べています。番号と数値で見分け、コードや値をそのまま持ち帰れます。
       </p>
+      <p class="tour">
+        <a href={url("poster/")}>原稿が、ポスターになるまでを見る <span aria-hidden="true">→</span></a>
+      </p>
       <div class="try" role="group" aria-label="色を着せてみる">
         <span class="try-lb">色を着せてみる</span>
         {pairs.map((p) => (
@@ -233,6 +236,13 @@ const pairs = dressPresets(c).pairs.map((p) => {
     margin: 0 0 18px;
     color: var(--site-mute);
     max-width: 30em;
+  }
+  .tour {
+    margin: 0 0 18px;
+    font-weight: 700;
+  }
+  .tour a {
+    text-underline-offset: 5px;
   }
   .count {
     margin: 0;

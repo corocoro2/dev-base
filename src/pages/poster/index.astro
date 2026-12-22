@@ -1,0 +1,349 @@
+---
+// 原稿が、ポスターになるまで：同じ原稿に決めごとを1つずつ足し、カタログの分類が何をするものかを1枚で見せる
+import Sheet from "../../components/poster/Sheet.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { catalog, categoryPath, itemsOf } from "../../lib/catalog";
+import type { Decision } from "../../lib/poster";
+import { url } from "../../lib/url";
+
+interface Step {
+  id: Decision;
+  name: string;
+  title: string;
+  text: string;
+  from: string;
+  to: string;
+  cats: string[];
+}
+const steps: Step[] = [
+  {
+    id: "space",
+    name: "余白",
+    title: "余白をあける",
+    text: "くっついていた文を、意味のかたまりごとに離します。どこからどこまでが1つの話かが、読む前にわかります。",
+    from: "行間 1.2",
+    to: "行間 1.75",
+    cats: ["spacing"],
+  },
+  {
+    id: "size",
+    name: "大小",
+    title: "大きさに差をつける",
+    text: "いちばん伝えたいひとことだけを4倍に。ほかは小さいままなので、目が最初に行く場所が決まります。",
+    from: "見出し 1倍",
+    to: "見出し 4倍",
+    cats: ["type-scale"],
+  },
+  {
+    id: "font",
+    name: "書体",
+    title: "書体を選ぶ",
+    text: "端末まかせの文字を、古い湯屋に似合う明朝へ。言葉は同じでも、声の調子が変わります。",
+    from: "端末の標準",
+    to: "しっぽり明朝",
+    cats: ["font"],
+  },
+  {
+    id: "layout",
+    name: "配置",
+    title: "置き場所を決める",
+    text: "見出しを縦に立てて右へ、案内は左へ。上から順に読む原稿が、見渡せる1枚の紙面になります。",
+    from: "横書き1列",
+    to: "縦書きと左右2か所",
+    cats: ["layout", "print-layout"],
+  },
+  {
+    id: "rule",
+    name: "罫線",
+    title: "線を引く",
+    text: "料金の行に細い線を引きます。左の言葉と右の金額が、離れていてもつながって見えます。",
+    from: "線 なし",
+    to: "細い線と太い線",
+    cats: ["border", "divider"],
+  },
+  {
+    id: "pic",
+    name: "絵",
+    title: "絵を入れる",
+    text: "銭湯の壁絵といえば山。日の出のかわりに、ゆずの輪切りを昇らせました。まずは線だけで描きます。",
+    from: "文字だけ",
+    to: "線画",
+    cats: ["pattern", "photo-crop"],
+  },
+  {
+    id: "shape",
+    name: "形",
+    title: "形をあたえる",
+    text: "四角い案内を下足札に、ひとことを丸い判子に。何に見えるかが決まると、説明がいらなくなります。",
+    from: "四角",
+    to: "札と判子",
+    cats: ["radius", "shadow"],
+  },
+  {
+    id: "color",
+    name: "色",
+    title: "色をのせる",
+    text: "ゆずの黄色を紙いっぱいに。向かいの青を山に置き、朱色は判子の1か所だけに使います。",
+    from: "白と黒",
+    to: "黄・青・湯の色、朱は1か所",
+    cats: ["color", "gradient"],
+  },
+  {
+    id: "motion",
+    name: "動き",
+    title: "動かす",
+    text: "湯気が立ち、ゆずが揺れて、できあがり。湯をなでると波が立ち、押すとゆずが落ちます。",
+    from: "止まった絵",
+    to: "波とゆずの浮き沈み",
+    cats: ["scroll", "attention"],
+  },
+];
+const c = catalog();
+const links = (ids: string[]) =>
+  ids.flatMap((id) => {
+    const cat = c.categories.find((x) => x.id === id);
+    return cat ? [{ name: cat.name, href: url(categoryPath(cat)), n: itemsOf(c, id).length }] : [];
+  });
+---
+<BaseLayout
+  title="原稿が、ポスターになるまで"
+  description="同じ原稿に、余白・大きさ・書体・色などの決めごとを1つずつ足して、1枚のポスターになるまでを見せる"
+  wide
+>
+  <div class="story">
+    <div class="stage">
+      <Sheet />
+      <div class="bar9" role="group" aria-label="効いている決めごと">
+        {steps.map((s) => (
+          <button type="button" data-decide={s.id} aria-pressed="true">{s.name}</button>
+        ))}
+      </div>
+    </div>
+    <div class="steps">
+      <section class="step first" data-step="0">
+        <h1>原稿が、<br />ポスターに<br />なるまで</h1>
+        <p>
+          このポスターは、短い原稿に9つの決めごとを足しただけのものです。いったん全部外して、1つずつ戻していきます。文章は1文字も変えません。
+        </p>
+        <p class="hint">下へスクロール <span aria-hidden="true">↓</span></p>
+      </section>
+      <section class="step" data-step="1">
+        <h2>まず、原稿だけ</h2>
+        <p>必要なことは全部書いてあります。でも、これを見て湯に入りたくなる人は多くなさそうです。</p>
+      </section>
+      {steps.map((s, i) => (
+        <section class="step" data-step={i + 2}>
+          <h2>{s.title}</h2>
+          <p>{s.text}</p>
+          <p class="diff"><span class="sr">変更前 </span><del>{s.from}</del> <span aria-hidden="true">→</span> <span class="sr">変更後 </span><ins>{s.to}</ins></p>
+          <p class="see">
+            {links(s.cats).map((l) => <a href={l.href}>{l.name}の見本 {l.n}件</a>)}
+          </p>
+        </section>
+      ))}
+      <section class="step last" data-step={steps.length + 2}>
+        <h2>1つだけ、外してみる</h2>
+        <p>
+          紙の下のボタンで、どの決めごとも外せます。色だけ、余白だけと外してみると、それぞれが何を受け持っていたかが見えます。
+        </p>
+        <p class="tally">いま <b class="num" data-decide-count>9</b> / 9</p>
+        <p class="acts">
+          <button type="button" class="btn" data-yuzu-add>ゆずを入れる</button>
+          <button type="button" class="btn" data-poster-full hidden>全画面で見る</button>
+        </p>
+        <p class="see"><a href={url("hearing/")}>自分の1枚を決めていく（ヒアリング）</a></p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 64px);
+  }
+  .stage {
+    grid-area: 1 / 2;
+    position: sticky;
+    top: var(--site-bar);
+    align-self: start;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 14px;
+    height: calc(100vh - var(--site-bar));
+    height: calc(100svh - var(--site-bar));
+  }
+  .stage :global(.sheet:not(:fullscreen)) {
+    max-width: calc((100svh - var(--site-bar) - 100px) * 1.6);
+  }
+  .steps {
+    grid-area: 1 / 1;
+  }
+  .step {
+    display: grid;
+    align-content: center;
+    min-height: 92vh;
+  }
+  .first,
+  .last {
+    min-height: calc(100vh - var(--site-bar));
+    min-height: calc(100svh - var(--site-bar));
+  }
+  h1 {
+    margin: 0 0 20px;
+    font-size: clamp(34px, 3.6vw, 50px);
+    line-height: 1.2;
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-size: 27px;
+    line-height: 1.35;
+  }
+  .step p {
+    margin: 0 0 14px;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .step .hint {
+    margin-top: 10px;
+    font-weight: 700;
+  }
+  .step .diff {
+    padding: 10px 0;
+    border-block: 1px solid var(--site-line);
+    font-size: 15px;
+  }
+  .diff del {
+    color: var(--site-mute);
+    text-decoration: none;
+  }
+  .diff ins {
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .see {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+  .see a {
+    display: inline-block;
+    padding: 4px 0;
+    font-size: 14px;
+    text-underline-offset: 4px;
+  }
+  .see a:hover {
+    color: var(--site-accent);
+  }
+  .tally b {
+    font-size: 40px;
+    line-height: 1;
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .bar9 {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+    max-width: 620px;
+  }
+  .bar9 button {
+    min-height: 44px;
+    padding: 6px 0 0;
+    border: 0;
+    border-top: 4px solid var(--site-line);
+    background: none;
+    color: var(--site-mute);
+    font-size: 14px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      border-color var(--site-motion-base),
+      color var(--site-motion-base);
+  }
+  .bar9 button[aria-pressed="true"] {
+    border-color: var(--site-accent);
+    color: var(--site-ink);
+    font-weight: 700;
+  }
+  .bar9 button:hover {
+    border-color: var(--site-ink);
+  }
+  @media (max-width: 820px) {
+    .story {
+      display: block;
+    }
+    .stage {
+      z-index: 2;
+      height: auto;
+      gap: 6px;
+      margin-inline: calc(max(3vw, 16px) * -1);
+      padding-bottom: 6px;
+      background: var(--site-bg);
+    }
+    .stage :global(.sheet:not(:fullscreen)) {
+      max-width: calc((100svh - var(--site-bar)) * 0.56);
+    }
+    .bar9 {
+      gap: 3px;
+      padding: 0 10px;
+    }
+    .bar9 button {
+      min-height: 38px;
+      font-size: 13px;
+    }
+    .step {
+      min-height: 74vh;
+    }
+    .first {
+      min-height: 60vh;
+      align-content: start;
+      padding-top: 14px;
+    }
+    h1 {
+      margin-bottom: 10px;
+      font-size: 26px;
+    }
+    h1 br {
+      display: none;
+    }
+    h2 {
+      font-size: 22px;
+    }
+    .step p {
+      margin-bottom: 8px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .last {
+      min-height: 52vh;
+    }
+  }
+  @media print {
+    .stage {
+      height: auto;
+      margin-inline: 0;
+      break-inside: avoid;
+    }
+    .bar9 {
+      display: none;
+    }
+    .story {
+      display: block;
+    }
+    .step {
+      min-height: 0;
+      padding: 10px 0;
+      break-inside: avoid;
+    }
+  }
+</style>

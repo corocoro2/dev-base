@@ -65,6 +65,7 @@ if (document.querySelector("[data-palette]"))
   void import("./palette").then((m) => m.setupPalette());
 if (document.querySelector("[data-hearing]"))
   void import("./hearing").then((m) => m.setupHearing());
+if (document.querySelector("[data-sheet]")) void import("./poster").then((m) => m.setupPoster());
 setupFavorites();
 setupSorter();
 setupJump();

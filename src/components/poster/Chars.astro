@@ -1,0 +1,10 @@
+---
+// 文字を1つずつ動かすための分割。読み上げとコピーには元の文をそのまま渡す
+import { phrases } from "../../lib/poster";
+
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+<span class="sr">{text.replaceAll("|", "")}</span><span class="cs" aria-hidden="true">{phrases(text).map((p) => <span class="ph">{p.map((c) => <i data-f>{c}</i>)}</span>)}</span>

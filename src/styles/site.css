@@ -94,6 +94,17 @@ select {
 main {
   padding: 28px max(3vw, 16px) 72px;
 }
+@media (min-width: 821px) {
+  .layout.wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .layout.wide > .tree {
+    display: none;
+  }
+  .layout.wide > main {
+    padding-block: 0;
+  }
+}
 @media (max-width: 820px) {
   .layout {
     grid-template-columns: 1fr;
