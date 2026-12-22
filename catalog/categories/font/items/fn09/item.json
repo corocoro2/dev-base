@@ -1,0 +1,30 @@
+{
+  "id": "fn09",
+  "no": 9,
+  "params": {
+    "family": "Dela Gothic One",
+    "package": "dela-gothic-one",
+    "weights": [400],
+    "familyWeights": 1
+  },
+  "attrs": {
+    "typeface": "極太ゴシック"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)",
+    "version": "v19（@fontsource/dela-gothic-one 5.3.1）",
+    "verifiedAt": "2026-12-22",
+    "desktopDownload": "https://fonts.google.com/specimen/Dela+Gothic+One",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-22"
+}

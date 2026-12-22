@@ -1,0 +1,30 @@
+{
+  "id": "fn11",
+  "no": 11,
+  "params": {
+    "family": "Reggae One",
+    "package": "reggae-one",
+    "weights": [400],
+    "familyWeights": 1
+  },
+  "attrs": {
+    "typeface": "極太ゴシック"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2020 The Reggae Project Authors (https://github.com/fontworks-fonts/Reggae/), all rights reserved.",
+    "version": "v20（@fontsource/reggae-one 5.3.2）",
+    "verifiedAt": "2026-12-22",
+    "desktopDownload": "https://fonts.google.com/specimen/Reggae+One",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-22"
+}

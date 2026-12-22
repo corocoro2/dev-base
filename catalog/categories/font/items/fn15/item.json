@@ -1,0 +1,30 @@
+{
+  "id": "fn15",
+  "no": 15,
+  "params": {
+    "family": "Zen Antique",
+    "package": "zen-antique",
+    "weights": [400],
+    "familyWeights": 1
+  },
+  "attrs": {
+    "typeface": "明朝"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2021 The Zen Antique Project Authors (https://github.com/googlefonts/zen-antique)",
+    "version": "v15（@fontsource/zen-antique 5.3.2）",
+    "verifiedAt": "2026-12-22",
+    "desktopDownload": "https://fonts.google.com/specimen/Zen+Antique",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-22"
+}

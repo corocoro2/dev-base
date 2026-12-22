@@ -41,6 +41,8 @@ const { ex, width, take = 99, quiet = false } = Astro.props;
     background: var(--dc-surface);
     color: var(--dc-ink);
     color-scheme: light;
+    /* 太さが1つしかない書体を、ブラウザに太らせない */
+    font-synthesis: style;
   }
   .page :global(dc-item) {
     display: block;

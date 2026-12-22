@@ -1,0 +1,74 @@
+.c {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  width: min(340px, 100%);
+  aspect-ratio: 91 / 55;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.2),
+    0 10px 22px rgb(0 0 0 / 0.14);
+  line-height: 1.6;
+}
+.c > * {
+  font-size: 3.24cqw;
+}
+.v {
+  width: min(206px, 100%);
+  aspect-ratio: 55 / 91;
+}
+p {
+  margin: 0;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 開いている曜日を7つのマスで見せる店のカード。休みの日だけ塗らない */
+.t {
+  position: absolute;
+  inset: 6cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.h {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+.h b {
+  font-size: 8.4cqw;
+  line-height: 1.1;
+}
+.w {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1.2cqw;
+}
+.w span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 0.5cqw solid var(--dc-main, #1f3a5f);
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-size: 5cqw;
+  font-weight: 700;
+}
+.w .n {
+  background: none;
+  color: var(--dc-mute, #5b5750);
+  border-color: var(--dc-line, #b9b0a4);
+  font-weight: 400;
+}
+.b {
+  display: flex;
+  justify-content: space-between;
+}

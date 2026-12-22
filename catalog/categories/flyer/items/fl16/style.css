@@ -1,0 +1,95 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+h1,
+h2,
+dl,
+dd {
+  margin: 0;
+}
+.p {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 3.4cqw;
+  line-height: 1.6;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 切り取って使う券を下に付ける。点線の上は読む面、下は渡す面 */
+.p {
+  display: grid;
+  grid-template-rows: 54cqw 1fr 38cqw;
+  background: var(--dc-surface, #ffffff);
+}
+.x {
+  padding: 5cqw 7cqw 0;
+}
+h1 {
+  font-size: 10.6cqw;
+  line-height: 1.2;
+}
+h1 em {
+  font-style: normal;
+  color: var(--dc-main, #1f3a5f);
+}
+.x p {
+  margin-top: 2cqw;
+  font-size: 3.9cqw;
+}
+.c {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 0.6cqw dashed var(--dc-ink, #22252b);
+  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 40%, var(--dc-surface, #ffffff));
+}
+.c div {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 2cqw;
+  border-left: 0.6cqw dashed var(--dc-ink, #22252b);
+  text-align: center;
+  font-size: 3.1cqw;
+  line-height: 1.5;
+}
+.c div:first-child {
+  border: 0;
+}
+.c b {
+  font-size: 9.6cqw;
+  line-height: 1.1;
+  color: var(--dc-main, #1f3a5f);
+  font-variant-numeric: tabular-nums;
+}
+.c b small {
+  font-size: 3.8cqw;
+}
+.k {
+  position: absolute;
+  left: 4cqw;
+  top: -3.4cqw;
+  width: 7cqw;
+  height: 7cqw;
+}
+.k svg {
+  display: block;
+  width: 100%;
+}
