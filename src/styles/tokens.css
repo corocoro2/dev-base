@@ -1,17 +1,22 @@
-/* サイト自体のトークン（見本のトークンとは別）。基調は依頼者の初期4色 */
+/* サイト自体のトークン（見本のトークンとは別）。色は「原稿が、ポスターになるまで」のポスターと同じ組 */
 :root {
   color-scheme: light dark;
-  --site-bg: light-dark(#f2ece4, #17181b);
-  --site-surface: light-dark(#ffffff, #222327);
-  --site-ink: light-dark(#22252b, #ece7e0);
-  --site-mute: light-dark(#5b5750, #a8a39b);
-  --site-line: light-dark(#d8cfc3, #3a3b40);
-  --site-accent: light-dark(#1f3a5f, #a9c3e6);
-  --site-on-accent: light-dark(#ffffff, #10203a);
+  --site-bg: light-dark(#ffffff, #0e1424);
+  /* 見本を載せる台。lib/dress.ts の STAGE より暗くしない（明るい側） */
+  --site-stage: light-dark(#eef1f6, #17181b);
+  --site-surface: light-dark(#ffffff, #18203a);
+  --site-ink: light-dark(#14264a, #edf1fa);
+  --site-mute: light-dark(#55607a, #a7b2cc);
+  --site-line: light-dark(#d3dae6, #343f5e);
+  --site-accent: light-dark(#1f57ad, #ffcb2e);
+  --site-on-accent: light-dark(#ffffff, #14264a);
   --site-font: "Zen Kaku Gothic New", system-ui, sans-serif;
   --site-mono: "IBM Plex Mono", ui-monospace, monospace;
   --site-radius: 10px;
   --site-bar: 60px;
+  /* 本文の左右と上の余白。帯はこの分だけ外へ広げて、端まで塗る */
+  --site-pad: max(3vw, 16px);
+  --site-top: 28px;
   --site-motion-fast: 160ms;
   --site-motion-base: 280ms;
   --site-ease: cubic-bezier(0.2, 0, 0, 1);
@@ -49,4 +54,43 @@
     --site-motion-fast: 0ms;
     --site-motion-base: 0ms;
   }
+}
+
+/* 大分類の色：帯・タイル・左の木の番号で共通（--g が地、--gi がその上の文字） */
+[data-g] {
+  --gi: #14264a;
+}
+[data-g="color"] {
+  --g: #ffcb2e;
+}
+[data-g="type"] {
+  --g: #cf3218;
+  --gi: #ffffff;
+}
+[data-g="shape"] {
+  --g: #4fc3c4;
+}
+[data-g="parts"] {
+  --g: #1f57ad;
+  --gi: #ffffff;
+}
+[data-g="nav"] {
+  --g: #8fc0ee;
+}
+[data-g="status"] {
+  --g: #ffb3c4;
+}
+[data-g="motion"] {
+  --g: #ff9a3d;
+}
+[data-g="deco"] {
+  --g: #1a6b41;
+  --gi: #ffffff;
+}
+[data-g="page"] {
+  --g: #14264a;
+  --gi: #ffffff;
+}
+[data-g="print"] {
+  --g: #c5b6f7;
 }

@@ -115,7 +115,7 @@ export function checksOf(c: Record<PaletteRole, string>): Proposal["checks"] {
   ];
 }
 
-/** 見本を載せる台の色（lib/dress.ts の STAGE と同じ） */
+/** 文字の濃さを決めるときの台の色。明るい側は実際の台（tokens.css の --site-stage）より少し暗く取り、余裕を持たせる */
 const STAGE = { light: "#f2ece4", dark: "#17181b" } as const;
 
 function scheme(bg: string, ink: string, mainIn: string, stage: string): Record<string, string> {

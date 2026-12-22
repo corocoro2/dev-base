@@ -1,6 +1,7 @@
 ---
 // 配色案をつくる：メインの色を1つ選ぶと、色相の関係ごとに7色の組を出す。
 // 計算は lib/palette.ts（ブラウザで計算）。URL の #c= に色が残るので、そのまま送れる
+import ToolHead from "../../components/look/ToolHead.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { catalog, itemNumber } from "../../lib/catalog";
 import { PALETTE_ROLES, RELATIONS } from "../../lib/palette";
@@ -13,11 +14,12 @@ const first = colors[0]?.hex ?? "#8c6f5a";
 ---
 <BaseLayout title="配色案をつくる" description="メインの色を1つ選ぶと、色相の関係ごとに7色の配色案を出す">
   <div class="pal" data-palette data-first={first}>
-    <h1>配色案をつくる</h1>
-    <p class="lead">
+    <ToolHead id="palette" title="配色案をつくる">
+      <p class="lead">
       メインにしたい色を1つ選ぶと、色相の関係ごとに7色の組を{RELATIONS.length}案出します。
       どの案も、地と文字は本文に使える濃さにしてあります。
     </p>
+    </ToolHead>
     <section class="pick" aria-labelledby="pick-h">
       <h2 id="pick-h" class="vh">メインの色</h2>
       <div class="row">
@@ -84,15 +86,6 @@ const first = colors[0]?.hex ?? "#8c6f5a";
   </div>
 </BaseLayout>
 <style>
-  h1 {
-    margin: 0 0 8px;
-    font-size: clamp(26px, 4vw, 36px);
-  }
-  .lead {
-    max-width: 44em;
-    margin: 0 0 20px;
-    color: var(--site-mute);
-  }
   .vh {
     position: absolute;
     width: 1px;

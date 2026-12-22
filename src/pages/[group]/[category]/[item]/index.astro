@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from "astro";
 import CopyButton from "../../../../components/CopyButton.astro";
 import FavButton from "../../../../components/FavButton.astro";
+import Band from "../../../../components/look/Band.astro";
 import ColorSet from "../../../../components/render/ColorSet.astro";
 import Frame from "../../../../components/render/Frame.astro";
 import Motion from "../../../../components/render/Motion.astro";
@@ -56,17 +57,16 @@ const WIDTHS: [number, string][] = [
 ];
 ---
 <BaseLayout title={label} current={cat.id}>
-  <header class="head" data-item-page={item.id}>
-    <p class="crumb">
-      <a href={url(`${group.id}/`)}>{group.name}</a>
-      <span aria-hidden="true">/</span>
-      <a href={url(categoryPath(cat))}>{cat.name}</a>
-    </p>
-    <div class="title">
-      <h1><span class="num">{no}</span></h1>
-      <FavButton id={item.id} label={no} />
-    </div>
-  </header>
+  <div data-item-page={item.id}>
+    <Band g={group.id} title={no} mono>
+      <p class="crumb" slot="crumb">
+        <a href={url(`${group.id}/`)}>{group.name}</a>
+        <span aria-hidden="true">/</span>
+        <a href={url(categoryPath(cat))}>{cat.name}</a>
+      </p>
+      <FavButton id={item.id} label={no} slot="beside" />
+    </Band>
+  </div>
 
   <div class="detail" data-detail>
     {cat.renderMode === "snippet" && (
@@ -176,31 +176,19 @@ const WIDTHS: [number, string][] = [
       display: none;
     }
   }
-  .head {
-    margin-bottom: 20px;
-  }
   .crumb {
     display: flex;
     gap: 8px;
     align-items: center;
-    margin: 0 0 4px;
-    font-size: 13px;
-    color: var(--site-mute);
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
   }
   .crumb a {
     display: inline-flex;
     align-items: center;
-    min-height: 24px;
-    color: inherit;
-  }
-  .title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  h1 {
-    margin: 0;
-    font-size: clamp(26px, 4vw, 36px);
+    min-height: 28px;
+    text-underline-offset: 4px;
   }
   .detail {
     display: grid;
@@ -209,6 +197,7 @@ const WIDTHS: [number, string][] = [
     align-items: start;
   }
   .show {
+    view-transition-name: sample;
     container: card / inline-size;
     padding: 16px;
     background: var(--site-surface);

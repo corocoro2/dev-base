@@ -2,14 +2,17 @@
 import ItemFrame from "../components/ItemFrame.astro";
 import ItemIndex from "../components/ItemIndex.astro";
 import ItemList from "../components/ItemList.astro";
+import GroupArt from "../components/look/GroupArt.astro";
+import Playground from "../components/look/Playground.astro";
+import Sheet from "../components/poster/Sheet.astro";
 import Frame from "../components/render/Frame.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { catalog, categoriesOf, categoryPath, itemNumber, pad2 } from "../lib/catalog";
+import { catalog, categoriesOf, categoryPath, itemNumber } from "../lib/catalog";
 import { dressPresets } from "../lib/dress";
+import { TOOLS, tool } from "../lib/tools";
 import { url } from "../lib/url";
 
 const c = catalog();
-const total = c.categories.length;
 const countIn = (groupId: string) =>
   c.items.filter((i) => c.categories.find((x) => x.id === i.category)?.group === groupId).length;
 // 表紙の見本：実際の見本をつないだ小さな画面。「色を着せてみる」で全部が一斉に変わる
@@ -49,23 +52,75 @@ const gallery = c.items
       sheet: cat.media.includes("web") ? ("web" as const) : ("paper" as const),
     };
   });
+const ways = [
+  {
+    t: tool("hearing"),
+    text: "ホームページ・チラシなど、作るものに合わせて決めることを順に聞く。飛ばしたこと・まだ聞いていないことも一覧に残る",
+  },
+  {
+    t: tool("palette"),
+    text: "メインの色を1つ選ぶと、色相の関係ごとに7色の組を6案。全部の見本にそのまま着せられる",
+  },
+  {
+    t: tool("book"),
+    text: "お気に入りにした見本だけを並べて、URL で送る・印刷して渡す",
+  },
+];
 const pairs = dressPresets(c).pairs.map((p) => {
   const it = c.items.find((i) => i.id === p.id);
   return { ...p, no: it ? itemNumber(c, it) : p.id };
 });
 ---
-<BaseLayout title="dev-base カタログ">
-  <section class="cover" aria-labelledby="cover-title">
-    <div class="intro">
-      <h1 id="cover-title">見本で探す、<br />デザインの部品帳。</h1>
+<BaseLayout title="dev-base カタログ" wide>
+  <div class="hero" data-g="parts">
+    <Playground lines={["見本で探す、", "デザインの部品帳。"]} />
+    <div class="floor">
       <p class="lead">
-        Web と紙もののデザイン要素を、実物で並べています。番号と数値で見分け、コードや値をそのまま持ち帰れます。
+        Web と紙もののデザインを、<b>{c.items.length}</b> 件の実物で並べています。コードや値はそのまま持ち帰れます。
       </p>
-      <p class="tour">
-        <a href={url("poster/")}>原稿が、ポスターになるまでを見る <span aria-hidden="true">→</span></a>
-      </p>
+      <div class="floor-acts">
+        <button type="button" class="find" data-jump-open>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d={tool("search").icon} /></svg>
+          番号・言葉で探す
+        </button>
+        <button type="button" class="shake" data-play-shake disabled>部品をはねさせる</button>
+      </div>
+    </div>
+  </div>
+
+  <section aria-label="分類">
+    <ol class="groups">
+      {
+        c.groups.map((g) => (
+          <li class={`g-${g.id}`} data-g={g.id} data-cats={categoriesOf(c, g.id).map((x) => x.id).join(" ")}>
+            <a class="group" href={url(`${g.id}/`)}>
+              <span class="gh">
+                <h2>{g.name}</h2>
+                <span class="cnt num">{countIn(g.id)} 件</span>
+              </span>
+              <span class="cats">
+                {categoriesOf(c, g.id)
+                  .map((x) => x.name)
+                  .join("・")}
+              </span>
+              <GroupArt id={g.id} />
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="recent" aria-labelledby="recent-title">
+    <h2 id="recent-title" class="sec">最近見た見本</h2>
+    <ItemList kind="recent" empty="" />
+  </section>
+
+  <section class="dressing" aria-labelledby="dress-title">
+    <div class="dtxt">
+      <h2 id="dress-title" class="sec">色を着せてみる</h2>
+      <p>色を1つ押すと、このサイトのすべての見本が、その色の組に着替えます。</p>
       <div class="try" role="group" aria-label="色を着せてみる">
-        <span class="try-lb">色を着せてみる</span>
         {pairs.map((p) => (
           <button type="button" class="sw" data-dress={p.id} data-v={p.packed} aria-pressed="false" title={p.no} aria-label={`色の組 ${p.no}`}>
             <i style={`background:${p.chips[2]}`}></i>
@@ -75,9 +130,7 @@ const pairs = dressPresets(c).pairs.map((p) => {
           <i></i>
         </button>
       </div>
-      <p class="count num">
-        <b>{pad2(c.groups.length)}</b> 大分類 · <b>{total}</b> 分類
-      </p>
+      <p><a class="more" href={url("palette/")}>好きな1色から配色案をつくる</a></p>
     </div>
     <div class="show" aria-label="見本をつないだ画面の例">
       <div class="win" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -117,141 +170,322 @@ const pairs = dressPresets(c).pairs.map((p) => {
     </ol>
   </section>
 
+  <section class="poster" data-g="color" aria-labelledby="poster-title">
+    <div class="ptxt">
+      <h2 id="poster-title" class="sec">原稿が、<br />ポスターに<br />なるまで</h2>
+      <p>同じ原稿に、決めごとを1つずつ足していくと1枚のポスターになります。湯をなでると波が立ち、押すとゆずが落ちます。</p>
+      <p><a class="more" href={url("poster/")}>最初から見る</a></p>
+    </div>
+    <div class="psheet"><Sheet /></div>
+  </section>
+
   <section class="ways" aria-labelledby="ways-title">
     <h2 id="ways-title" class="sec">打ち合わせで使う</h2>
     <ol>
-      <li>
-        <a href={url("hearing/")}>
-          <span class="wn num">1</span>
-          <span class="wt">ヒアリング</span>
-          <span class="wd">ホームページ・チラシなど、作るものに合わせて決めることを順に聞く。飛ばしたこと・まだ聞いていないことも一覧に残る</span>
-        </a>
-      </li>
-      <li>
-        <a href={url("palette/")}>
-          <span class="wn num">2</span>
-          <span class="wt">配色案</span>
-          <span class="wd">メインの色を1つ選ぶと、色相の関係ごとに7色の組を6案。全部の見本にそのまま着せられる</span>
-        </a>
-      </li>
-      <li>
-        <a href={url("book/")}>
-          <span class="wn num">3</span>
-          <span class="wt">見本帳</span>
-          <span class="wd">お気に入りにした見本だけを並べて、URL で送る・印刷して渡す</span>
-        </a>
-      </li>
-    </ol>
-  </section>
-
-  <section class="recent" aria-labelledby="recent-title">
-    <h2 id="recent-title" class="sec">最近見た見本</h2>
-    <ItemList kind="recent" empty="" />
-  </section>
-
-  <section aria-labelledby="groups-title">
-    <h2 id="groups-title" class="sec">分類</h2>
-    <ol class="groups">
       {
-        c.groups.map((g) => (
-          <li data-cats={categoriesOf(c, g.id).map((x) => x.id).join(" ")}>
-            <a class="group" href={url(`${g.id}/`)}>
-              <span class="no num">{pad2(g.no)}</span>
-              <h3>{g.name}</h3>
-              <p>
-                {categoriesOf(c, g.id)
-                  .map((x) => x.name)
-                  .join("・")}
-              </p>
-              <span class="soon num">見本 {countIn(g.id)}</span>
+        ways.map((w) => (
+          <li data-g={w.t.g}>
+            <a href={url(`${w.t.id}/`)}>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d={w.t.icon} pathLength="1" /></svg>
+              <span class="wt">{w.t.label}</span>
+              <span class="wd">{w.text}</span>
             </a>
           </li>
         ))
       }
     </ol>
+    <ul class="rest">
+      {
+        TOOLS.filter((t) => t.id !== "poster" && !ways.some((w) => w.t.id === t.id)).map((t) => (
+          <li>
+            <a href={url(`${t.id}/`)}>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d={t.icon} /></svg>
+              {t.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </section>
   <ItemIndex />
 </BaseLayout>
 <style>
-  .ways ol {
+  /* —— 表紙 —— */
+  .hero {
+    margin: 0 calc(var(--site-pad) * -1);
+    background: var(--g);
+    color: var(--gi);
+    container-type: inline-size;
+  }
+  .floor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 32px;
+    padding: 18px var(--site-pad);
+    background: #14264a;
+  }
+  .lead {
+    flex: 1 1 300px;
+    margin: 0;
+    max-width: 36em;
+  }
+  .floor-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .floor button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 18px;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #14264a;
+    font-weight: 700;
+    cursor: pointer;
+    transition: translate var(--site-motion-fast) var(--site-ease);
+  }
+  .floor .shake {
+    background: none;
+    color: #ffffff;
+  }
+  .floor button:hover:not(:disabled) {
+    translate: 0 -3px;
+  }
+  .floor button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .floor button:focus-visible {
+    outline-color: #ffcb2e;
+  }
+  .find svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  /* —— 分類：10 枚の色の面 —— */
+  .groups {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-    gap: 0 28px;
-    margin: 0 0 8px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0 calc(var(--site-pad) * -1);
     padding: 0;
     list-style: none;
   }
-  .ways a {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 2px 14px;
-    padding: 16px 0 18px;
-    border-top: 2px solid var(--site-ink);
-    color: var(--site-ink);
+  .g-color,
+  .g-print {
+    grid-column: span 2;
+  }
+  .group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    padding: 20px 22px 0;
+    background: var(--g);
+    color: var(--gi);
     text-decoration: none;
   }
-  .wn {
-    grid-row: span 2;
-    font-size: 34px;
-    line-height: 1;
-    color: var(--site-mute);
-    transition: color var(--site-motion-base);
+  .gh {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
   }
-  .wt {
-    font-size: 19px;
+  .group h2 {
+    margin: 0;
+    font-size: clamp(24px, 2.5vw, 36px);
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .cnt {
+    flex: none;
+    font-size: 14px;
+  }
+  .cats {
+    margin: 4px 0 18px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .group :global(.art) {
+    width: min(100%, 300px);
+    margin: auto auto 0;
+    transition: scale var(--site-motion-base) var(--site-ease);
+    transform-origin: 50% 100%;
+  }
+  /* 2枚分の面は、名前の横に絵を大きく置く */
+  @media (min-width: 1001px) {
+    :is(.g-color, .g-print) :global(.art) {
+      width: 340px;
+      margin: -52px 8% 0 auto;
+    }
+  }
+  .group:hover :global(.art) {
+    scale: 1.07;
+  }
+  .g-deco :global(.art) {
+    width: calc(100% + 44px);
+    max-width: none;
+    margin-inline: -22px;
+  }
+  .group:focus-visible {
+    outline: 4px solid var(--gi);
+    outline-offset: -8px;
+  }
+
+  /* —— 見出しと文字のリンク —— */
+  .sec {
+    margin: 0;
+    font-size: clamp(26px, 3.4vw, 44px);
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .more {
     font-weight: 700;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
-  .wt::after {
+  .more::after {
     content: "→";
     display: inline-block;
     margin-left: 6px;
-    transition: translate var(--site-motion-base);
+    transition: translate var(--site-motion-base) var(--site-ease);
   }
-  .wd {
-    font-size: 14px;
-    color: var(--site-mute);
+  .more:hover::after {
+    translate: 6px 0;
   }
-  .ways a:hover .wn {
-    color: var(--site-accent);
+
+  /* —— 最近見た見本（無いときは見出しごと出さない） —— */
+  .recent {
+    padding-top: 48px;
   }
-  .ways a:hover .wt::after {
-    translate: 5px 0;
+  .recent .sec {
+    margin-bottom: 16px;
   }
-  .cover {
+  .recent:has(ol:empty) {
+    display: none;
+  }
+
+  /* —— 着せ替え —— */
+  .dressing {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: clamp(20px, 4vw, 48px);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(24px, 5vw, 80px);
     align-items: center;
-    padding-bottom: 36px;
-    border-bottom: 1px solid var(--site-line);
+    padding: clamp(48px, 7vw, 96px) 0;
   }
-  h1 {
-    font-size: clamp(30px, 4vw, 48px);
-    line-height: 1.12;
-    letter-spacing: -0.01em;
-    margin: 0 0 14px;
-    text-wrap: balance;
+  .dtxt .try {
+    margin: 20px 0 0 -4px;
   }
-  .lead {
-    margin: 0 0 18px;
-    color: var(--site-mute);
-    max-width: 30em;
+  .dtxt p {
+    margin: 14px 0 0;
+    max-width: 28em;
   }
-  .tour {
-    margin: 0 0 18px;
+
+  /* —— ポスター —— */
+  .poster {
+    display: grid;
+    grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: center;
+    margin: 48px calc(var(--site-pad) * -1) 0;
+    padding: clamp(32px, 5vw, 72px) var(--site-pad);
+    background: #0f7c8b;
+    color: #ffffff;
+  }
+  .poster a:focus-visible {
+    outline-color: currentColor;
+  }
+  .ptxt p {
+    max-width: 26em;
+  }
+
+  /* —— 打ち合わせ —— */
+  .ways {
+    padding-top: clamp(48px, 6vw, 80px);
+  }
+  .ways ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    margin: 22px calc(var(--site-pad) * -1) 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ways ol a {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    height: 100%;
+    padding: 30px var(--site-pad) 34px;
+    background: var(--g);
+    color: var(--gi);
+    text-decoration: none;
+  }
+  .ways ol a:focus-visible {
+    outline: 4px solid var(--gi);
+    outline-offset: -8px;
+  }
+  .ways svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ways ol svg {
+    width: 88px;
+    margin-bottom: 10px;
+    stroke-width: 1;
+  }
+  .ways ol path {
+    stroke-dasharray: 1.02;
+  }
+  .ways ol a:hover path {
+    animation: draw 900ms var(--site-ease) var(--dc-play, running);
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1.02;
+    }
+  }
+  .wt {
+    font-size: 26px;
+    font-weight: 900;
+  }
+  .rest {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rest a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
     font-weight: 700;
+    text-decoration: none;
   }
-  .tour a {
-    text-underline-offset: 5px;
-  }
-  .count {
-    margin: 0;
-    font-size: 14px;
-  }
-  .count b {
-    font-size: 22px;
+  .rest a:hover {
     color: var(--site-accent);
   }
+  .rest svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.4;
+  }
+
   .show {
     display: grid;
     gap: 10px;
@@ -284,7 +518,7 @@ const pairs = dressPresets(c).pairs.map((p) => {
   }
   .cell {
     display: grid;
-    background: var(--site-bg);
+    background: var(--site-stage);
     border-radius: var(--site-radius);
     overflow: hidden;
     animation: cell-in calc(var(--site-motion-base) * 2) var(--site-ease) both;
@@ -310,11 +544,6 @@ const pairs = dressPresets(c).pairs.map((p) => {
     align-items: center;
     gap: 6px;
     margin: 0 0 18px;
-  }
-  .try-lb {
-    margin-right: 4px;
-    font-size: 13px;
-    font-weight: 700;
   }
   .sw {
     display: grid;
@@ -462,101 +691,73 @@ const pairs = dressPresets(c).pairs.map((p) => {
       display: none;
     }
   }
-  .sec {
-    font-size: 20px;
-    margin: 32px 0 14px;
-  }
-  /* 最近見た見本が無いときは見出しごと出さない */
-  .recent:has(ol:empty) {
-    display: none;
-  }
-  .recent {
-    margin-bottom: 32px;
-  }
-  .groups {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 12px;
-  }
-  .group {
-    display: block;
-    height: 100%;
-    color: inherit;
-    text-decoration: none;
-    transition: border-color var(--site-motion-fast) var(--site-ease);
-    position: relative;
-    background: var(--site-surface);
-    border: 1px solid var(--site-line);
-    border-radius: var(--site-radius);
-    padding: 14px 16px;
-  }
-  .no {
-    font-size: 26px;
-    color: var(--site-accent);
-    line-height: 1;
-  }
-  .group:hover {
-    border-color: var(--site-accent);
-  }
-  .group h3 {
-    margin: 6px 0 4px;
-    font-size: 17px;
-  }
-  .group p {
-    margin: 0;
-    font-size: 13px;
-    color: var(--site-mute);
-  }
-  .soon {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    font-size: 12px;
-    color: var(--site-mute);
-    border: 1px solid var(--site-line);
-    border-radius: 99px;
-    padding: 0 8px;
-  }
-  @media (max-width: 900px) {
-    .cover {
-      grid-template-columns: 1fr;
+  @media (prefers-reduced-motion: reduce) {
+    .ways ol a:hover path {
+      animation: none;
     }
   }
-  @media (max-width: 480px) {
+  @media (max-width: 1000px) {
+    .groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .g-color,
+    .g-print {
+      grid-column: auto;
+    }
+    .dressing,
+    .poster {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .poster br {
+      display: none;
+    }
+  }
+  @media (max-width: 560px) {
+    .group {
+      padding: 14px 14px 0;
+    }
+    /* 分類の名前は、上の「分類」の一覧と次のページで見られる */
+    .cats {
+      display: none;
+    }
+    .group :global(.art) {
+      margin-top: 10px;
+    }
+    .group h2 {
+      font-size: 21px;
+    }
+    .cnt {
+      font-size: 12px;
+    }
+    .g-deco :global(.art) {
+      width: calc(100% + 28px);
+      margin-inline: -14px;
+    }
+    .floor-acts,
+    .floor-acts button {
+      width: 100%;
+      justify-content: center;
+    }
     .body {
       grid-template-columns: minmax(0, 1fr);
     }
-    /* 番号と名前を1行に詰め、縦に長くなりすぎないようにする */
-    .group {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      grid-template-areas: "no name count" "list list list";
-      align-items: center;
-      gap: 6px 10px;
-      padding: 12px 14px;
+    .gal-head {
+      flex-wrap: wrap;
     }
-    .no {
-      grid-area: no;
-      font-size: 20px;
+  }
+  @media print {
+    .poster,
+    .dressing,
+    .group :global(.art),
+    .floor-acts {
+      display: none;
     }
-    .group h3 {
-      grid-area: name;
-      margin: 0;
-      font-size: 16px;
-    }
-    .soon {
-      grid-area: count;
-      position: static;
-    }
-    .group p {
-      grid-area: list;
-      font-size: 12px;
-    }
-    .groups {
-      gap: 8px;
+    .hero,
+    .floor,
+    .group,
+    .ways ol a {
+      background: none;
+      color: #000000;
     }
   }
 </style>

@@ -1,8 +1,22 @@
 ---
+import Playground from "../components/look/Playground.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { url } from "../lib/url";
 ---
-<BaseLayout title="ページが見つかりません" noindex>
-  <h1>ページが見つかりません</h1>
-  <p><a class="btn" href={url()}>トップへ戻る</a></p>
+<BaseLayout title="ページが見つかりません" noindex wide>
+  <div class="lost" data-g="parts">
+    <Playground lines={["ページが", "見つかりません。"]} />
+  </div>
+  <p class="back"><a class="btn" href={url()}>トップへ戻る</a></p>
 </BaseLayout>
+<style>
+  .lost {
+    margin: 0 calc(var(--site-pad) * -1);
+    background: var(--g);
+    color: var(--gi);
+    container-type: inline-size;
+  }
+  .back {
+    margin: 24px 0;
+  }
+</style>

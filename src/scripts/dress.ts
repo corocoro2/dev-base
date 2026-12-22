@@ -4,6 +4,7 @@ import { unpackDress } from "../lib/dress-pack";
 import { paletteDress, proposalFromId } from "../lib/palette";
 import { DEFAULT_PICK, decodeShare, withoutKeys } from "../lib/share";
 import { DRESS_KEY } from "../lib/store";
+import { hooks } from "./hooks";
 
 const say = (text: string) => document.getElementById("announce")?.replaceChildren(text);
 const root = document.documentElement;
@@ -72,12 +73,14 @@ export function setupDress(): void {
     const t = e.target as Element | null;
     const b = t?.closest<HTMLButtonElement>("[data-dress]");
     if (b) {
-      const ok = wear(b.dataset.dress ?? "");
-      say(
-        ok
-          ? `見本の色を ${b.title || b.textContent?.trim() || b.dataset.dress} にしました`
-          : "見本の色を既定に戻しました",
-      );
+      hooks.reveal(b, () => {
+        const ok = wear(b.dataset.dress ?? "");
+        say(
+          ok
+            ? `見本の色を ${b.title || b.textContent?.trim() || b.dataset.dress} にしました`
+            : "見本の色を既定に戻しました",
+        );
+      });
       return;
     }
     if (box?.open && t && !box.contains(t)) box.open = false;

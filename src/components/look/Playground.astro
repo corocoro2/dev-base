@@ -1,0 +1,315 @@
+---
+// 表紙の遊び場：10 の大分類が部品になって落ちてくる。見出しの文字は台になり、部品はその上に積もる。
+// つかんで投げられ、押すとその分類へ移る。スクリプトが動く前・動きを減らす設定では、上に並んだまま
+import { catalog } from "../../lib/catalog";
+import { url } from "../../lib/url";
+
+interface Props {
+  /** 台になる見出し。1要素が1行 */
+  lines: string[];
+}
+const { lines } = Astro.props;
+const names = new Map(catalog().groups.map((g) => [g.id, g.name]));
+const ring = (cx: number, cy: number, r: number, n = 18) =>
+  Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2;
+    return [
+      Math.round((cx + r * Math.cos(a)) * 10) / 10,
+      Math.round((cy + r * Math.sin(a)) * 10) / 10,
+    ];
+  });
+const N = "#14264a";
+interface Piece {
+  id: string;
+  w: number;
+  h: number;
+  /** 当たりの形（右回り） */
+  hull: number[][];
+}
+const pieces: Piece[] = [
+  { id: "color", w: 124, h: 124, hull: ring(62, 62, 62) },
+  {
+    id: "type",
+    w: 108,
+    h: 108,
+    hull: [
+      [0, 0],
+      [108, 0],
+      [108, 108],
+      [0, 108],
+    ],
+  },
+  {
+    id: "shape",
+    w: 140,
+    h: 122,
+    hull: [
+      [62, 0],
+      [78, 0],
+      [140, 108],
+      [132, 122],
+      [8, 122],
+      [0, 108],
+    ],
+  },
+  {
+    id: "parts",
+    w: 184,
+    h: 84,
+    hull: [
+      [42, 0],
+      [142, 0],
+      [163, 6],
+      [178, 21],
+      [184, 42],
+      [178, 63],
+      [163, 78],
+      [142, 84],
+      [42, 84],
+      [21, 78],
+      [6, 63],
+      [0, 42],
+      [6, 21],
+      [21, 6],
+    ],
+  },
+  {
+    id: "nav",
+    w: 176,
+    h: 92,
+    hull: [
+      [0, 0],
+      [128, 0],
+      [176, 46],
+      [128, 92],
+      [0, 92],
+    ],
+  },
+  {
+    id: "status",
+    w: 128,
+    h: 132,
+    hull: [
+      [54, 0],
+      [74, 0],
+      [100, 18],
+      [110, 44],
+      [128, 104],
+      [124, 112],
+      [78, 132],
+      [50, 132],
+      [4, 112],
+      [0, 104],
+      [18, 44],
+      [28, 18],
+    ],
+  },
+  { id: "motion", w: 116, h: 116, hull: ring(58, 58, 58) },
+  { id: "deco", w: 132, h: 132, hull: ring(66, 66, 64, 16) },
+  {
+    id: "page",
+    w: 190,
+    h: 128,
+    hull: [
+      [0, 0],
+      [190, 0],
+      [190, 128],
+      [0, 128],
+    ],
+  },
+  {
+    id: "print",
+    w: 104,
+    h: 142,
+    hull: [
+      [0, 0],
+      [74, 0],
+      [104, 30],
+      [104, 142],
+      [0, 142],
+    ],
+  },
+];
+---
+<div class="play" data-play>
+  <ul class="pieces">
+    {pieces.map((p) => (
+      <li>
+        <a
+          class="piece"
+          href={url(`${p.id}/`)}
+          aria-label={names.get(p.id)}
+          draggable="false"
+          data-hull={p.hull.map((q) => q.join(",")).join(" ")}
+          style={`--w:${p.w};--h:${p.h}`}
+        >
+          <svg viewBox={`0 0 ${p.w} ${p.h}`} aria-hidden="true">
+            {p.id === "color" && (
+              <g>
+                <circle cx="62" cy="62" r="62" fill="#ffcb2e" />
+                <path d="M62 62V0A62 62 0 0 1 115.7 93Z" fill="#dd3b1f" />
+                <path d="M62 62L115.7 93A62 62 0 0 1 8.3 93Z" fill="#35aeb5" />
+                <circle cx="62" cy="62" r="31" fill="#fff" />
+                <text x="62" y="74" font-size="33" fill={N}>色</text>
+              </g>
+            )}
+            {p.id === "type" && (
+              <g>
+                <rect width="108" height="108" rx="7" fill="#dd3b1f" />
+                <rect x="9" y="9" width="90" height="90" fill="none" stroke="#fff" stroke-width="2" />
+                <text x="54" y="67" font-size="38" fill="#fff">文字</text>
+              </g>
+            )}
+            {p.id === "shape" && (
+              <g>
+                <path d="M62 5Q70 -4 78 5L138 108Q143 122 128 122H12Q-3 122 2 108Z" fill="#35aeb5" />
+                <text x="70" y="102" font-size="42" fill={N}>形</text>
+              </g>
+            )}
+            {p.id === "parts" && (
+              <g>
+                <rect width="184" height="84" rx="42" fill="#2f9e5e" />
+                <circle cx="142" cy="42" r="34" fill="#fff" />
+                <text x="62" y="55" font-size="36" fill={N}>部品</text>
+              </g>
+            )}
+            {p.id === "nav" && (
+              <g>
+                <path d="M8 0H122Q128 0 132 4L173 40Q179 46 173 52L132 88Q128 92 122 92H8Q0 92 0 84V8Q0 0 8 0Z" fill="#8fc0ee" />
+                <text x="76" y="60" font-size="38" fill={N}>移動</text>
+              </g>
+            )}
+            {p.id === "status" && (
+              <g>
+                <circle cx="64" cy="116" r="16" fill="#ff8a1f" />
+                <path d="M64 0a10 10 0 0 1 10 10c26 6 34 26 35 48 1 24 6 34 17 44 4 5 2 12-6 12H8c-8 0-10-7-6-12 11-10 16-20 17-44 1-22 9-42 35-48A10 10 0 0 1 64 0Z" fill="#ffb3c4" />
+                <text x="64" y="86" font-size="34" fill={N}>通知</text>
+              </g>
+            )}
+            {p.id === "motion" && (
+              <g>
+                <circle cx="58" cy="58" r="58" fill="#ff8a1f" />
+                <path d="M14 20Q58 52 102 20A58 58 0 0 0 14 20ZM14 96Q58 64 102 96A58 58 0 0 1 14 96Z" fill="#fff" />
+                <text x="58" y="70" font-size="35" fill={N}>動き</text>
+              </g>
+            )}
+            {p.id === "deco" && (
+              <g>
+                {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+                  <circle cx="66" cy="23" r="23" fill="#fff" transform={`rotate(${i * 45} 66 66)`} />
+                ))}
+                <circle cx="66" cy="66" r="40" fill="#ffcb2e" />
+                <text x="66" y="78" font-size="32" fill={N}>装飾</text>
+              </g>
+            )}
+            {p.id === "page" && (
+              <g>
+                <rect width="190" height="128" rx="9" fill="#fff" />
+                <path d="M0 30V9Q0 0 9 0H181Q190 0 190 9V30Z" fill={N} />
+                {[17, 33, 49].map((x, i) => <circle cx={x} cy="15" r="5" fill={["#dd3b1f", "#ffcb2e", "#35aeb5"][i]} />)}
+                <text x="95" y="91" font-size="32" fill={N}>ページの型</text>
+              </g>
+            )}
+            {p.id === "print" && (
+              <g>
+                <path d="M0 0H74L104 30V142H0Z" fill="#c5b6f7" />
+                <path d="M74 0V30H104Z" fill="#fff" />
+                <text x="52" y="82" font-size="36" fill={N}>紙面</text>
+                <path d="M16 104H88M16 120H64" stroke={N} stroke-width="5" />
+              </g>
+            )}
+          </svg>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <h1 aria-label={lines.join("")}>
+    {lines.map((l) => (
+      <span class="ln" aria-hidden="true">{[...l].map((ch) => <span data-solid>{ch}</span>)}</span>
+    ))}
+  </h1>
+</div>
+<style>
+  .play {
+    --u: clamp(0.5px, 0.02vw + 0.42px, 1px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: min(56svh, 460px);
+    overflow: hidden;
+    padding: 18px var(--site-pad) 0;
+  }
+  @media (min-width: 700px) {
+    .play {
+      --u: clamp(0.62px, 0.066vw, 1.15px);
+      min-height: min(68svh, 720px);
+    }
+  }
+  .pieces {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .piece {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u));
+    cursor: grab;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .piece svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transition: scale 200ms var(--site-ease);
+  }
+  .piece:hover svg {
+    scale: 1.05;
+  }
+  .piece:active {
+    cursor: grabbing;
+  }
+  .piece:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+  text {
+    font-family: var(--site-font);
+    font-weight: 900;
+    text-anchor: middle;
+  }
+  h1 {
+    margin: 0;
+    font-size: min(10.2cqw, 124px, 21svh);
+    font-weight: 900;
+    line-height: 1.12;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .ln {
+    display: block;
+  }
+  [data-solid] {
+    display: inline-block;
+  }
+  @media print {
+    .play {
+      min-height: 0;
+    }
+    .pieces {
+      display: none;
+    }
+  }
+</style>

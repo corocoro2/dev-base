@@ -2,6 +2,7 @@
 // 言葉で探す：分類の名前・読み・定義、番号、客観属性、見本の中の文字から探し、実物で並べる。
 // 照らし合わせは scripts/search-page.ts。URL の ?q= に言葉が残るので、そのまま送れる
 import AllItems from "../../components/AllItems.astro";
+import ToolHead from "../../components/look/ToolHead.astro";
 import PresentBar from "../../components/PresentBar.astro";
 import PresentStart from "../../components/PresentStart.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -21,7 +22,7 @@ const HINTS = [
 ---
 <BaseLayout title="言葉で探す" description="分類の名前や見本の中の言葉で、全部の見本から探す">
   <div data-search>
-    <h1>言葉で探す</h1>
+    <ToolHead id="search" title="言葉で探す"></ToolHead>
     <form class="box" role="search" data-search-form>
       <label for="q">探す言葉</label>
       <div class="row">
@@ -44,10 +45,6 @@ const HINTS = [
   <PresentBar title="探した見本" />
 </BaseLayout>
 <style>
-  h1 {
-    margin: 0 0 12px;
-    font-size: clamp(26px, 4vw, 36px);
-  }
   .box {
     display: grid;
     gap: 6px;

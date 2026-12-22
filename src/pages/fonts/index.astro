@@ -1,5 +1,6 @@
 ---
 // フォントの出典一覧：同梱している書体のライセンス・著作権表示・配布元
+import ToolHead from "../../components/look/ToolHead.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { catalog, categoryPath, itemNumber } from "../../lib/catalog";
 import { permissionLabel } from "../../lib/fonts";
@@ -10,10 +11,11 @@ const fonts = c.items.filter((i) => i.font);
 const catOf = (id: string) => c.categories.find((x) => x.id === id);
 ---
 <BaseLayout title="フォントの出典" description="同梱している書体のライセンスと出典">
-  <h1>フォントの出典</h1>
-  <p class="lead">
+  <ToolHead id="fonts" title="フォントの出典">
+    <p class="lead">
     このサイトに同梱している書体と、そのライセンス・著作権表示・配布元です。書体ファイルは自サイトから読み込み、外部へは通信しません。
   </p>
+  </ToolHead>
   <div class="wrap" tabindex="0" role="region" aria-label="フォントの出典の表">
     <table>
       <thead>
@@ -53,15 +55,6 @@ const catOf = (id: string) => c.categories.find((x) => x.id === id);
   </div>
 </BaseLayout>
 <style>
-  h1 {
-    margin: 0 0 6px;
-    font-size: clamp(26px, 4vw, 36px);
-  }
-  .lead {
-    margin: 0 0 16px;
-    color: var(--site-mute);
-    max-width: 44em;
-  }
   .wrap {
     overflow-x: auto;
     border: 1px solid var(--site-line);

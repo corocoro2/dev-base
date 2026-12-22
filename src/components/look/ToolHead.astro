@@ -1,0 +1,14 @@
+---
+// 道具のページの見出し：左の木と同じ絵を大きく描く
+import { tool } from "../../lib/tools";
+import Band from "./Band.astro";
+
+interface Props {
+  id: string;
+  title: string;
+  focusable?: boolean;
+}
+const { id, title, focusable = false } = Astro.props;
+const t = tool(id);
+---
+<Band g={t.g} title={title} icon={t.icon} focusable={focusable}><slot /></Band>

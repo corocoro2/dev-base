@@ -1,6 +1,7 @@
 ---
 import "@fontsource/zen-kaku-gothic-new/400.css";
 import "@fontsource/zen-kaku-gothic-new/700.css";
+import "@fontsource/zen-kaku-gothic-new/900.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "../styles/tokens.css";
 import "../styles/site.css";
@@ -44,6 +45,8 @@ const csp = [
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
+    {/* ページをまたぐ動きの許可。外の CSS に書くと読み込みが間に合わず動かないことがあるので、先頭に直に置く */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="Content-Security-Policy" content={csp} />
     <title>{title === "dev-base カタログ" ? title : `${title}｜dev-base カタログ`}</title>

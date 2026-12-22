@@ -62,14 +62,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 見本が増えて1つの job では 10 分を超えるので、PC とスマホを分けて並行に走らせる
+        # 見本が増えて1つの job では 10 分を超えるので、PC とスマホを分け、それぞれ2つに割って並行に走らせる
         include:
-          - name: chromium
+          - name: chromium 1/2
             browsers: chromium
-            projects: --project=chromium
-          - name: mobile
+            projects: --project=chromium --shard=1/2
+          - name: chromium 2/2
             browsers: chromium
-            projects: --project=mobile
+            projects: --project=chromium --shard=2/2
+          - name: mobile 1/2
+            browsers: chromium
+            projects: --project=mobile --shard=1/2
+          - name: mobile 2/2
+            browsers: chromium
+            projects: --project=mobile --shard=2/2
           - name: firefox webkit
             browsers: firefox webkit
             projects: --project=firefox --project=webkit

@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
 import ItemCard from "../../../components/ItemCard.astro";
+import Band from "../../../components/look/Band.astro";
 import PaperCompare from "../../../components/PaperCompare.astro";
 import PresentBar from "../../../components/PresentBar.astro";
 import PresentStart from "../../../components/PresentStart.astro";
@@ -27,22 +28,15 @@ const related = cat.related
 const MEDIA = { web: "Web", print: "紙" } as const;
 ---
 <BaseLayout title={cat.name} description={cat.definition} current={cat.id}>
-  <header class="head">
-    <p class="crumb">
-      <a href={url(`${group.id}/`)}>{group.name}</a>
-      <span aria-hidden="true">/</span>
-      <span class="num">{categoryNumber(c, cat)}</span>
-    </p>
-    <h1>{cat.name}</h1>
-    <p class="def">{cat.definition}</p>
+  <Band g={group.id} title={cat.name} no={categoryNumber(c, cat)} art>
+    <p class="crumb" slot="crumb"><a href={url(`${group.id}/`)}>{group.name}</a></p>
+    <p>{cat.definition}</p>
     <p class="meta">
-      {cat.media.map((m) => <span class="tag">{MEDIA[m]}</span>)}
-      <span class="num">{items.length} / {cat.targetCount}</span>
-      {items.length > 0 && (
-        <PresentStart />
-      )}
+      <span>{cat.media.map((m) => MEDIA[m]).join("・")}</span>
+      <span class="num">{items.length} 件</span>
+      {items.length > 0 && <PresentStart />}
     </p>
-  </header>
+  </Band>
   {(["web", "print"] as const)
     .filter((m) => !cat.media.includes(m))
     .map((m) => (
@@ -91,43 +85,23 @@ const MEDIA = { web: "Web", print: "紙" } as const;
   .to-pal a {
     font-weight: 700;
   }
-  .head {
-    margin-bottom: 24px;
-  }
   .crumb {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    margin: 0 0 4px;
-    font-size: 13px;
-    color: var(--site-mute);
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
   }
   .crumb a {
     display: inline-flex;
     align-items: center;
-    min-height: 24px;
-    color: inherit;
-  }
-  h1 {
-    margin: 0;
-    font-size: clamp(28px, 4vw, 40px);
-  }
-  .def {
-    margin: 6px 0 0;
+    min-height: 28px;
+    text-underline-offset: 4px;
   }
   .meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px 16px;
     align-items: center;
-    margin: 10px 0 0;
-    font-size: 13px;
-    color: var(--site-mute);
-  }
-  .tag {
-    padding: 1px 8px;
-    border: 1px solid var(--site-line);
-    border-radius: 999px;
+    font-size: 14px;
   }
   .grid {
     margin: 0;

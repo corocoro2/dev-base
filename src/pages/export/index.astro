@@ -2,6 +2,7 @@
 // 書き出し（要件 §8）：お気に入りとプレビューの割り当てから、定義書・tokens.css などを作る。
 // 組み立ては src/scripts/export.ts（すべてこの端末のブラウザの中で作る。外へは送らない）
 import ItemIndex from "../../components/ItemIndex.astro";
+import ToolHead from "../../components/look/ToolHead.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { catalog, itemNumber, itemsOf } from "../../lib/catalog";
 import { TOKEN_CATEGORIES } from "../../lib/export/tokenvars";
@@ -43,10 +44,11 @@ const data = { items, firstOf, catNames, templates: TEMPLATES };
 const json = JSON.stringify(data).replace(/</g, "\\u003c");
 ---
 <BaseLayout title="書き出し" description="お気に入りとプレビューの割り当てから、定義書と tokens.css などを書き出す">
-  <h1>書き出し</h1>
-  <p class="lead">
+  <ToolHead id="export" title="書き出し">
+    <p class="lead">
     お気に入りと、<a href={url("preview/")}>プレビュー</a>で選んだ割り当てから作ります。すべてこのブラウザの中で作り、どこにも送りません。
   </p>
+  </ToolHead>
   <div class="bar">
     <div class="seg" role="group" aria-label="媒体">
       <button type="button" class="btn" data-ex-media="web" aria-pressed="true">Web</button>
@@ -104,15 +106,6 @@ const json = JSON.stringify(data).replace(/</g, "\\u003c");
 </script>
 
 <style>
-  h1 {
-    margin: 0 0 6px;
-    font-size: clamp(26px, 4vw, 36px);
-  }
-  .lead {
-    margin: 0 0 16px;
-    color: var(--site-mute);
-    max-width: 48em;
-  }
   .bar {
     display: flex;
     flex-wrap: wrap;

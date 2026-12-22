@@ -10,7 +10,7 @@ test.describe("見本の着せ替え", () => {
     await page.locator(".dress summary").click();
     await page.locator('[data-dress="dm03"]').click();
     await expect(page.locator('[data-dress="dm03"]')).toHaveAttribute("aria-pressed", "true");
-    expect(await main(page)).toMatch(/^light-dark\(#[0-9a-f]{6}, #[0-9a-f]{6}\)$/);
+    await expect.poll(() => main(page)).toMatch(/^light-dark\(#[0-9a-f]{6}, #[0-9a-f]{6}\)$/);
     // 影の中の見本が実際にその色で描かれる
     const inner = await page
       .locator("dc-item")
@@ -25,7 +25,7 @@ test.describe("見本の着せ替え", () => {
 
     await page.locator(".dress summary").click();
     await page.getByRole("button", { name: "既定の色に戻す" }).click();
-    expect(await main(page)).toBe("");
+    await expect.poll(() => main(page)).toBe("");
   });
 
   test("受け渡し URL の d= で開くと、その色で見える（d= は読んだら外す）", async ({ page }) => {
@@ -46,6 +46,7 @@ test.describe("見本の着せ替え", () => {
     await page.goto("parts/button/");
     await page.locator(".dress summary").click();
     await page.locator('[data-dress="dm05"]').click();
+    await expect(page.locator('[data-dress="dm05"]')).toHaveAttribute("aria-pressed", "true");
     await page.keyboard.press("Escape");
     await page.locator(".fav").first().click();
     await page.goto("favorites/");

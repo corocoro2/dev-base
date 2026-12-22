@@ -1,0 +1,300 @@
+---
+// 大分類ごとの動く絵。その分類が受け持つことを、絵自身がやって見せる
+// （色は混ざり、形は丸くなり、部品は押され、紙は刷られる）。動きはすべて CSS で、止めても絵として成り立つ
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const N = "#14264a";
+const Y = "#ffcb2e";
+const B = "#1f57ad";
+const R = "#dd3b1f";
+const T = "#35aeb5";
+const O = "#ff8a1f";
+const quarter = "M0 0H100A100 100 0 0 1 0 100Z";
+// 装飾：4×3 のタイル。向き（90°単位）と色を決めておく
+const tiles = Array.from({ length: 12 }, (_, i) => ({
+  x: (i % 4) * 100,
+  y: Math.floor(i / 4) * 100,
+  r: (i * 7 + Math.floor(i / 4)) % 4,
+  c: [Y, "#ffffff", "#8fd6a5", O][(i * 5 + Math.floor(i / 4)) % 4],
+}));
+---
+<svg class={`art art-${id}`} data-art viewBox="0 0 400 300" aria-hidden="true" focusable="false" style={`view-transition-name:art-${id}`}>
+  {id === "color" && (
+    <g class="mix">
+      <circle class="c1" cx="200" cy="112" r="82" fill="#22c1ea" />
+      <circle class="c2" cx="156" cy="186" r="82" fill="#ff5c9d" />
+      <circle class="c3" cx="244" cy="186" r="82" fill="#ffe600" />
+    </g>
+  )}
+  {id === "type" && (
+    <g>
+      <g stroke="#fff" stroke-width="2.5" fill="none">
+        <path d="M80 30H320V270H80ZM80 150H320M200 30V270" opacity=".55" />
+      </g>
+      <g fill="#fff" text-anchor="middle">
+        <text class="f1" x="200" y="237" font-size="232">あ</text>
+        <text class="f2" x="200" y="237" font-size="232">あ</text>
+        <text class="f3" x="200" y="230" font-size="232">A</text>
+      </g>
+      <g fill={Y}>
+        {[[80, 30], [320, 30], [80, 270], [320, 270]].map(([x = 0, y = 0]) => (
+          <rect x={x - 8} y={y - 8} width="16" height="16" />
+        ))}
+      </g>
+    </g>
+  )}
+  {id === "shape" && (
+    <g>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <rect class="sh" style={`--i:${i}`} x={44 + (i % 3) * 108} y={48 + Math.floor(i / 3) * 108} width="96" height="96" rx="0" fill={[N, "#fff", Y, Y, N, "#fff"][i]} />
+      ))}
+    </g>
+  )}
+  {id === "parts" && (
+    <g>
+      <rect x="50" y="44" width="300" height="118" rx="59" fill="#0f2f66" />
+      <rect class="tg-on" x="50" y="44" width="300" height="118" rx="59" fill={Y} />
+      <circle class="tg-knob" cx="109" cy="103" r="48" fill="#fff" />
+      <rect x="50" y="196" width="150" height="66" rx="14" fill="#0f2f66" />
+      <g class="bt">
+        <rect x="50" y="184" width="150" height="66" rx="14" fill="#fff" />
+        <path d="M112 217h26m-11-11 11 11-11 11" fill="none" stroke={B} stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <rect x="232" y="186" width="66" height="66" rx="12" fill="none" stroke="#fff" stroke-width="7" />
+      <path class="ck" d="M248 219l13 14 24-29" pathLength="1" fill="none" stroke={Y} stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  )}
+  {id === "nav" && (
+    <g>
+      <path d="M62 236H338" stroke="#fff" stroke-width="12" stroke-linecap="round" />
+      <path class="nv-line" d="M62 236H338" pathLength="1" stroke={N} stroke-width="12" stroke-linecap="round" />
+      {[0, 1, 2, 3].map((i) => (
+        <g>
+          <circle cx={62 + i * 92} cy="236" r="21" fill="#fff" />
+          <circle class="nv-dot" style={`--i:${i}`} cx={62 + i * 92} cy="236" r="21" fill={N} />
+        </g>
+      ))}
+      <g class="nv-pin">
+        <g class="nv-hop">
+          <path d="M62 206C34 160 10 140 10 100a52 52 0 0 1 104 0C114 140 90 160 62 206Z" fill={R} />
+          <circle cx="62" cy="100" r="21" fill="#fff" />
+        </g>
+      </g>
+    </g>
+  )}
+  {id === "status" && (
+    <g>
+      <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round">
+        <path class="rg" style="--i:0" d="M84 92Q58 140 74 192" />
+        <path class="rg" style="--i:1" d="M50 72Q12 140 38 212" />
+        <path class="rg" style="--i:0" d="M316 92Q342 140 326 192" />
+        <path class="rg" style="--i:1" d="M350 72Q388 140 362 212" />
+      </g>
+      <g class="bell">
+        <circle class="clap" cx="200" cy="244" r="23" fill={O} />
+        <path d="M200 40a18 18 0 0 1 18 18c40 10 56 42 58 82 2 44 12 62 30 78 6 8 2 16-8 16H102c-10 0-14-8-8-16 18-16 28-34 30-78 2-40 18-72 58-82a18 18 0 0 1 18-18Z" fill={N} />
+      </g>
+      <g class="badge">
+        <circle cx="272" cy="82" r="37" fill={R} />
+        <path d="M262 74l12-9v35" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+  )}
+  {id === "motion" && (
+    <g>
+      <path d="M20 252H380" stroke={N} stroke-width="10" stroke-linecap="round" />
+      <path d="M50 212Q105 -60 150 212Q205 -60 250 212Q305 -60 350 212" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" />
+      <g class="mv-x">
+        <g class="mv-y">
+          <g class="mv-s">
+            <circle cx="50" cy="211" r="36" fill="#fff" />
+            <path d="M50 175a36 36 0 0 1 0 72Z" fill={B} />
+          </g>
+        </g>
+      </g>
+    </g>
+  )}
+  {id === "deco" && (
+    <g>
+      {tiles.map((t, i) => (
+        <g transform={`translate(${t.x} ${t.y}) rotate(${t.r * 90} 50 50)`}>
+          <g class="tl" style={`--i:${i}`}>
+            <path d={quarter} fill={t.c} />
+          </g>
+        </g>
+      ))}
+    </g>
+  )}
+  {id === "page" && (
+    <g>
+      <rect x="50" y="26" width="300" height="274" rx="14" fill="#fff" />
+      <path d="M50 58V40a14 14 0 0 1 14-14H336a14 14 0 0 1 14 14V58Z" fill="#8fc0ee" />
+      {[70, 88, 106].map((x) => <circle cx={x} cy="42" r="5" fill="#fff" />)}
+      <rect class="pg pg0" x="66" y="72" width="268" height="22" rx="5" fill={B} />
+      <rect class="pg pg1" x="66" y="104" width="150" height="92" rx="7" fill={Y} />
+      <rect class="pg pg2" x="226" y="104" width="108" height="41" rx="7" fill={R} />
+      <rect class="pg pg3" x="226" y="155" width="108" height="41" rx="7" fill={T} />
+      <rect class="pg pg4" x="66" y="206" width="82" height="94" rx="7" fill={O} />
+      <rect class="pg pg5" x="159" y="206" width="82" height="94" rx="7" fill="#8fc0ee" />
+      <rect class="pg pg6" x="252" y="206" width="82" height="94" rx="7" fill="#1e7a4a" />
+    </g>
+  )}
+  {id === "print" && (
+    <g>
+      <svg x="0" y="84" width="400" height="216" viewBox="0 84 400 216" overflow="hidden">
+        <g class="feed">
+          <rect x="92" y="60" width="216" height="228" fill="#fff" />
+          <circle cx="200" cy="146" r="60" fill={Y} />
+          <path d="M92 208L166 130 204 170 236 138 308 208Z" fill={B} />
+          <path d="M92 208H308V240H92Z" fill={T} />
+          <path d="M112 262H288" stroke={N} stroke-width="9" />
+        </g>
+      </svg>
+      <rect x="40" y="30" width="320" height="58" rx="14" fill={N} />
+      <rect x="72" y="70" width="256" height="9" rx="4.5" fill="#000" opacity=".55" />
+      <circle class="lamp" cx="330" cy="51" r="8" fill={Y} />
+      {["#22c1ea", "#ff5c9d", "#ffe600"].map((c, i) => <circle cx={74 + i * 24} cy="51" r="8" fill={c} />)}
+    </g>
+  )}
+</svg>
+<style is:global>
+  @font-face {
+    font-family: "Art Mincho";
+    font-weight: 800;
+    font-display: swap;
+    src: url("@fontsource/shippori-mincho/files/shippori-mincho-119-800-normal.woff2") format("woff2");
+    unicode-range: U+3042;
+  }
+  .art {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .art * {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-play-state: var(--dc-play, var(--art, running)) !important;
+  }
+  /* 置き場所を決める transform 属性は、絵の左上から数える */
+  .art g[transform] {
+    transform-box: view-box;
+    transform-origin: 0 0;
+  }
+  /* 画面の外にある絵は止めておく（scripts/fx.ts） */
+  .art[data-off] {
+    --art: paused;
+  }
+
+  /* 色：3つの色が寄ったり離れたりして混ざる */
+  .art-color .mix {
+    isolation: isolate;
+    animation: ar-turn 24s linear infinite;
+  }
+  .art-color circle {
+    mix-blend-mode: multiply;
+    animation: ar-part 5s ease-in-out infinite alternate;
+  }
+  .art-color .c1 { --to: 0 -14px; }
+  .art-color .c2 { --to: 34px -18px; animation-delay: -1.5s; }
+  .art-color .c3 { --to: 12px 14px; animation-delay: -3s; }
+  @keyframes ar-part { to { translate: var(--to); } }
+  @keyframes ar-turn { to { rotate: 1turn; } }
+
+  /* 文字：同じ枠の中で書体が入れ替わる */
+  .art-type .f1 { font-family: var(--site-font); font-weight: 900; }
+  .art-type .f2 { font-family: "Art Mincho", serif; font-weight: 800; }
+  .art-type .f3 { font-family: var(--site-mono); }
+  .art-type text { animation: ar-face 4.8s steps(1) infinite; }
+  .art-type :is(.f2, .f3) { opacity: 0; }
+  .art-type .f2 { animation-delay: -3.2s; }
+  .art-type .f3 { animation-delay: -1.6s; }
+  @keyframes ar-face {
+    0% { opacity: 1; }
+    33.4%, 100% { opacity: 0; }
+  }
+
+  /* 形：角がとれて丸になり、また四角へ */
+  .art-shape .sh { animation: ar-round 5s cubic-bezier(0.6, 0, 0.2, 1) calc(var(--i) * -0.55s) infinite; }
+  .art-shape .sh:nth-child(2n) { rx: 48px; animation-delay: calc(var(--i) * -0.55s - 2.5s); }
+  @keyframes ar-round {
+    0%, 12% { rx: 0; rotate: 0deg; }
+    50%, 62% { rx: 48px; rotate: 90deg; }
+    100% { rx: 0; rotate: 180deg; }
+  }
+
+  /* 部品：ボタンを押すと、スイッチと印が続けて入る */
+  .art-parts .bt { animation: ar-press 3.6s ease infinite; }
+  .art-parts .tg-knob { animation: ar-knob 3.6s cubic-bezier(0.3, 1.4, 0.5, 1) infinite; }
+  .art-parts .tg-on { animation: ar-on 3.6s ease infinite; }
+  .art-parts .ck { stroke-dasharray: 1.05; animation: ar-check 3.6s ease infinite; }
+  .art-parts .tg-knob { translate: 182px 0; }
+  @keyframes ar-press { 0%, 8%, 18%, 58%, 68%, 100% { translate: 0; } 12%, 62% { translate: 0 11px; } }
+  @keyframes ar-knob { 0%, 14% { translate: 0; } 24%, 64% { translate: 182px 0; } 74%, 100% { translate: 0; } }
+  @keyframes ar-on { 0%, 14% { opacity: 0; } 22%, 64% { opacity: 1; } 72%, 100% { opacity: 0; } }
+  @keyframes ar-check { 0%, 20% { stroke-dashoffset: 1.05; opacity: 0; } 21% { opacity: 1; } 32%, 66% { stroke-dashoffset: 0; opacity: 1; } 74%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+  /* 移動：ピンが次の場所へ跳んで、通った所が塗られる */
+  .art-nav .nv-pin { translate: 92px 0; animation: ar-pin 7.2s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+  .art-nav .nv-hop { transform-origin: 50% 100%; animation: ar-hop 7.2s infinite; }
+  .art-nav .nv-line { stroke-dasharray: 1.02; stroke-dashoffset: 0.68; animation: ar-line 7.2s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+  .art-nav .nv-dot { animation: ar-dot 7.2s calc(var(--i) * 1.44s - 7.2s) infinite; }
+  .art-nav g:nth-of-type(n + 3) .nv-dot { scale: 0; }
+  @keyframes ar-pin { 0%, 12% { translate: 0; } 20%, 32% { translate: 92px 0; } 40%, 52% { translate: 184px 0; } 60%, 88% { translate: 276px 0; } 96%, 100% { translate: 0; } }
+  @keyframes ar-hop {
+    0%, 12%, 20%, 32%, 40%, 52%, 60%, 88%, 97% { translate: 0; scale: 1; }
+    16%, 36%, 56% { translate: 0 -44px; scale: 0.96 1.05; }
+    92% { translate: 0 -30px; }
+    21.5%, 41.5%, 61.5% { scale: 1.12 0.86; }
+  }
+  @keyframes ar-line { 0%, 12% { stroke-dashoffset: 1.02; } 20%, 32% { stroke-dashoffset: 0.68; } 40%, 52% { stroke-dashoffset: 0.34; } 60%, 88% { stroke-dashoffset: 0; } 96%, 100% { stroke-dashoffset: 1.02; } }
+  @keyframes ar-dot { 0% { scale: 0; } 4%, 34% { scale: 1; } 40%, 100% { scale: 0; } }
+
+  /* 通知：鈴が鳴って、数が付く */
+  .art-status .bell { transform-origin: 50% 0; animation: ar-ring 3.4s ease-in-out infinite; }
+  .art-status .clap { animation: ar-clap 3.4s ease-in-out infinite; }
+  .art-status .badge { animation: ar-badge 3.4s cubic-bezier(0.3, 1.7, 0.5, 1) infinite; }
+  .art-status .rg { animation: ar-wave 3.4s calc(var(--i) * 120ms) infinite; }
+  @keyframes ar-ring { 0%, 52%, 100% { rotate: 0deg; } 6% { rotate: 16deg; } 14% { rotate: -14deg; } 22% { rotate: 11deg; } 30% { rotate: -8deg; } 38% { rotate: 5deg; } 45% { rotate: -2deg; } }
+  @keyframes ar-clap { 0%, 56%, 100% { translate: 0; } 9% { translate: -20px 0; } 17% { translate: 18px 0; } 25% { translate: -13px 0; } 33% { translate: 9px 0; } 42% { translate: -5px 0; } }
+  @keyframes ar-badge { 0%, 10% { scale: 0; } 24%, 90% { scale: 1; } 98%, 100% { scale: 0; } }
+  @keyframes ar-wave { 0%, 100% { opacity: 0; } 8%, 34% { opacity: 1; } 56% { opacity: 0; } }
+
+  /* 動き：点線の上を、つぶれたり伸びたりしながら跳ねる */
+  .art-motion .mv-x { translate: 47px 0; animation: ar-go 3s linear infinite alternate; }
+  .art-motion .mv-y { translate: 0 -136px; animation: ar-bounce 0.5s cubic-bezier(0.2, 0.6, 0.4, 1) infinite alternate; }
+  .art-motion .mv-s { transform-origin: 50% 100%; animation: ar-squash 1s linear infinite; }
+  @keyframes ar-go { from { translate: 0; } to { translate: 300px 0; } }
+  @keyframes ar-bounce { from { translate: 0; } to { translate: 0 -136px; } }
+  @keyframes ar-squash { 0%, 100% { scale: 1.22 0.76; } 9%, 91% { scale: 0.92 1.1; } 50% { scale: 1; } }
+
+  /* 装飾：タイルが順に向きを変えて、模様が組み替わる */
+  .art-deco .tl { animation: ar-tile 8s cubic-bezier(0.7, 0, 0.2, 1) calc(var(--i) * 90ms) infinite; }
+  @keyframes ar-tile { 0%, 12% { rotate: 0deg; } 25%, 37% { rotate: 90deg; } 50%, 62% { rotate: 180deg; } 75%, 87% { rotate: 270deg; } 100% { rotate: 360deg; } }
+
+  /* ページの型：同じ部品が、2つの型を行き来する */
+  .art-page .pg { animation: 7s cubic-bezier(0.7, 0, 0.2, 1) infinite alternate; transform-origin: 0 0; }
+  .art-page .pg1 { animation-name: ar-p1; }
+  .art-page .pg2 { animation-name: ar-p2; }
+  .art-page .pg3 { animation-name: ar-p3; }
+  .art-page .pg4 { animation-name: ar-p4; }
+  .art-page .pg5 { animation-name: ar-p5; }
+  .art-page .pg6 { animation-name: ar-p6; }
+  @keyframes ar-p1 { 0%, 30% { transform: none; } 44%, 100% { transform: scale(0.44, 2.13); } }
+  @keyframes ar-p2 { 0%, 34% { transform: none; } 48%, 100% { transform: translate(-83px, 0) scale(1.768, 2.24); } }
+  @keyframes ar-p3 { 0%, 38% { transform: none; } 52%, 100% { transform: translate(-83px, 51px) scale(0.84, 1.1); } }
+  @keyframes ar-p4 { 0%, 42% { transform: none; } 56%, 100% { transform: translate(177px, 0) scale(1.11, 0.48); } }
+  @keyframes ar-p5 { 0%, 46% { transform: none; } 60%, 100% { transform: translate(-16px, 55px) scale(1.11, 0.42); } }
+  @keyframes ar-p6 { 0%, 50% { transform: none; } 64%, 100% { transform: translate(-9px, 55px) scale(1.11, 0.42); } }
+
+  /* 紙面：刷り上がった紙が出てくる */
+  .art-print .feed { animation: ar-feed 5s infinite; }
+  .art-print .lamp { animation: ar-lamp 1s steps(1) infinite; }
+  @keyframes ar-feed { 0% { translate: 0 -204px; } 14% { translate: 0 -160px; } 20% { translate: 0 -160px; } 34% { translate: 0 -104px; } 40% { translate: 0 -104px; } 54% { translate: 0 -44px; } 60% { translate: 0 -44px; } 72%, 90% { translate: 0; } 100% { translate: 0 250px; } }
+  @keyframes ar-lamp { 0% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .art * { animation: none !important; }
+  }
+</style>
