@@ -112,6 +112,9 @@ test("着せ替えの円・並べ替えの動きのあとも、画面が正し�
 
 // 指で触る端末だけの確かめ。本物の指の動き（スクロールの横取りも起きる）を CDP で送る
 test.describe("指でつかむ・傾ける @mobile", () => {
+  // Chrome も傾きの許可を尋ねる。許可の画面を持たないブラウザで試すので、許可した状態から始める
+  test.use({ permissions: ["accelerometer", "gyroscope"] });
+
   const center = async (page: Page, name: string) => {
     const b = await page.getByRole("link", { name, exact: true }).boundingBox();
     if (!b) throw new Error("部品が見えない");
@@ -197,6 +200,19 @@ test.describe("指でつかむ・傾ける @mobile", () => {
     await tilt.click();
     await expect(tilt).toHaveAttribute("aria-pressed", "false");
     await expect.poll(() => mean("y")).toBeGreaterThan(0.5);
+  });
+
+  test("傾きの利用を断られたら、そう伝えて元のまま遊べる", async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.assign(DeviceOrientationEvent, { requestPermission: async () => "denied" });
+    });
+    await page.goto("./");
+    await moved(page);
+    const tilt = page.locator("[data-play-tilt]");
+    await tilt.click();
+    await expect(tilt).toHaveText("傾きの利用が許可されていません");
+    await expect(tilt).toHaveAttribute("aria-pressed", "false");
+    await expect(tilt).toBeEnabled();
   });
 
   test("センサーのない端末では、使えないと伝える", async ({ page }) => {

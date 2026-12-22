@@ -265,7 +265,7 @@ export function setupPlay(): void {
     if (tilting) setTilt(false);
     if (tilt) tilt.textContent = text;
   };
-  /** iPhone は、押したときに1度だけ許可を尋ねる。ほかの端末はそのまま使える */
+  /** iPhone と新しい Chrome は、押したときに許可を尋ねることがある。ほかはそのまま使える */
   const allowed = async (): Promise<boolean> => {
     type Asks = { requestPermission?: () => Promise<string> };
     const kinds = [globalThis.DeviceOrientationEvent, globalThis.DeviceMotionEvent] as (
