@@ -1,0 +1,66 @@
+---
+// 銭湯の壁絵と湯船。塗りはすべて CSS（色を外すと線画になる）。湯とゆずは scripts/poster.ts が動かす
+import { FLOAT, ROWS, swell, waterPath, YUZU } from "../../lib/poster";
+
+// ゆずの輪切り：10 房。中心から少し離した角の丸い三角
+const N = 10;
+const pt = (r: number, a: number) =>
+  `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`;
+const segs = Array.from({ length: N }, (_, i) => {
+  const a = (i / N) * Math.PI * 2;
+  const g = (Math.PI / N) * 0.86;
+  return `M${pt(26, a)}L${pt(214, a - g)}Q${pt(252, a)} ${pt(214, a + g)}Z`;
+});
+const tiles = Array.from({ length: 21 }, (_, i) => i * 80);
+---
+<svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="yuzu">
+      <path class="y1" d="M0-50C14-54 33-44 42-29 53-13 52 9 44 25 34 43 17 51 0 50-18 52-36 42-45 25-54 8-52-14-42-30-32-45-14-53 0-50Z" pathLength="1"></path>
+      <path class="y2 flat" d="M44 25C34 43 17 51 0 50-18 52-36 42-45 25-20 40 22 34 47-20 52-4 51 12 44 25Z"></path>
+      <path class="y3 flat" d="M-32-14C-29-27-19-36-8-38-12-31-22-20-32-14Z"></path>
+      <path class="y4" d="M2-46C10-66 31-72 47-64 41-48 22-39 2-46Z" pathLength="1"></path>
+    </g>
+  </defs>
+  <g class="far" style="--d:0">
+    <rect class="sky" width="1600" height="1000"></rect>
+    <g transform="translate(760 330)">
+      <g class="slice">
+        <circle class="rind" r="272" pathLength="1"></circle>
+        <circle class="pith" r="248" pathLength="1"></circle>
+        {segs.map((d) => <path class="seg" d={d} pathLength="1"></path>)}
+      </g>
+    </g>
+  </g>
+  <g style="--d:1">
+    <path class="hill" d="M0 610C120 560 210 575 320 600 470 560 560 600 700 610 900 570 1010 590 1130 606 1260 566 1400 560 1600 596V720H0Z" pathLength="1"></path>
+    <path class="mt" d="M180 700C410 610 560 440 686 262Q720 240 760 252 804 238 836 264C970 450 1130 610 1360 700Z" pathLength="1"></path>
+    <path class="mt2 flat" d="M760 252Q804 238 836 264C970 450 1130 610 1360 700H910C860 600 880 520 820 440 840 380 780 330 760 252Z"></path>
+    <path class="snow" d="M686 262Q720 240 760 252 804 238 836 264 876 320 920 378L872 358 848 410 804 356 766 424 724 362 676 402 660 352 604 376Q650 316 686 262Z" pathLength="1"></path>
+    <path class="snow2 flat" d="M760 252Q804 238 836 264 876 320 920 378L872 358 848 410 804 356 792 377C800 330 775 300 760 252Z"></path>
+  </g>
+  <g style="--d:2">
+    <path class="pine" d="M1600 560C1560 540 1530 556 1524 580 1484 570 1462 592 1466 612 1428 606 1408 630 1414 650 1384 654 1372 676 1380 700H1600Z" pathLength="1"></path>
+    <path class="pine" d="M0 590C34 574 62 588 70 610 104 604 126 624 120 646 148 652 158 676 148 700H0Z" pathLength="1"></path>
+  </g>
+  <g class="tile" style="--d:3">
+    <rect class="rim" x="-10" y="664" width="1620" height="350" pathLength="1"></rect>
+    {tiles.map((x) => <path class="grout" d={`M${x} 664V760`} pathLength="1"></path>)}
+    <path class="grout" d="M0 700H1600" pathLength="1"></path>
+  </g>
+  {ROWS.map((r, row) => (
+    <g style={`--d:${4 + row}`}>
+      <g data-row={row}>
+        {YUZU.filter((y) => y[0] === row).map(([, x, a]) => (
+          <use href="#yuzu" class="yuzu" data-x={x} data-a={a} transform={`translate(${x} ${(r.y + swell(row, x, 0) - r.r * FLOAT).toFixed(1)}) rotate(${a}) scale(${r.r / 50})`} />
+        ))}
+      </g>
+      <path class={`water w${row}`} data-water={row} d={waterPath(row, 0)} pathLength="1"></path>
+    </g>
+  ))}
+  <g class="steam" style="--d:7">
+    <path class="puff" style="--i:1" d="M700 640c-22-26 22-50 0-76s22-50 0-76" pathLength="1"></path>
+    <path class="puff" style="--i:0" d="M760 640c-26-34 26-66 0-100s26-66 0-100" pathLength="1"></path>
+    <path class="puff" style="--i:2" d="M820 640c-22-26 22-50 0-76s22-50 0-76" pathLength="1"></path>
+  </g>
+</svg>
