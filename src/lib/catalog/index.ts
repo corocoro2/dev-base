@@ -94,6 +94,9 @@ export function buildCatalog(raw: RawCatalog): Catalog {
   return { groups: [...groups].sort((a, b) => a.no - b.no), vocab, categories, items };
 }
 
+/** 大分類の数の上限（要件 §4.1・ADR 0014） */
+export const MAX_GROUPS = 11;
+
 /** 分類と要素をまたぐ検査（要件 §10.2・§10.3） */
 export function crossCheck(c: Catalog): string[] {
   const errors: string[] = [];
@@ -102,7 +105,7 @@ export function crossCheck(c: Catalog): string[] {
   const dup = <T>(xs: T[]) => xs.filter((x, i) => xs.indexOf(x) !== i);
 
   for (const d of dup(c.groups.map((g) => g.no))) errors.push(`大分類の番号 ${d} が重複`);
-  if (c.groups.length > 10) errors.push("大分類は10個まで");
+  if (c.groups.length > MAX_GROUPS) errors.push(`大分類は${MAX_GROUPS}個まで`);
   for (const cat of c.categories) {
     if (!groupIds.has(cat.group)) errors.push(`${cat.id}: 大分類「${cat.group}」がありません`);
     for (const r of cat.related)
@@ -112,7 +115,10 @@ export function crossCheck(c: Catalog): string[] {
         errors.push(`${cat.id}: 決められた語「${a.vocab}」が vocab.json にありません`);
   }
   for (const g of c.groups) {
-    const nos = c.categories.filter((x) => x.group === g.id).map((x) => x.no);
+    // 移った分類の古い番号も欠番として数え、使い回しを止める
+    const nos = c.categories.flatMap((x) =>
+      [x, ...x.movedFrom].filter((p) => p.group === g.id).map((p) => p.no),
+    );
     for (const d of dup(nos)) errors.push(`${g.id}: 分類の番号 ${d} が重複`);
   }
   for (const d of dup(c.items.map((i) => i.id))) errors.push(`要素の ID「${d}」が重複`);
@@ -200,6 +206,12 @@ export function itemNumber(c: Catalog, item: LoadedItem): string {
   return cat ? `${categoryNumber(c, cat)}-${pad2(item.no)}` : pad2(item.no);
 }
 export const categoryPath = (cat: Category): string => `${cat.group}/${cat.id}/`;
+/** 大分類を移る前の番号と URL。古いリンクを今のページへつなぐのに使う（ADR 0014） */
+export const formerPlaces = (c: Catalog, cat: Category): { no: string; path: string }[] =>
+  cat.movedFrom.map((p) => ({
+    no: categoryNumber(c, { ...cat, ...p }),
+    path: categoryPath({ ...cat, ...p }),
+  }));
 export const categoriesOf = (c: Catalog, groupId: string): Category[] =>
   c.categories.filter((x) => x.group === groupId);
 export const itemsOf = (c: Catalog, categoryId: string): LoadedItem[] =>

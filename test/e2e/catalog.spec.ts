@@ -158,6 +158,28 @@ test.describe("並べ替え・絞り込み・番号で移動", () => {
     await page.goto("n/07-01/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("ローディング");
   });
+
+  test("大分類を移った分類は、古い URL と古い番号からも開ける", async ({ page }) => {
+    await page.goto("page/hero/hr01/?x=1#k=v");
+    // 見本そのものにも見出しがあるので、番号の見出しを名前で探す
+    await expect(page.getByRole("heading", { level: 1, name: "11-01-01" })).toBeVisible();
+    await expect(page).toHaveURL(/\/section\/hero\/hr01\/\?x=1#k=v$/);
+    await page.goto("page/gallery/");
+    await expect(page).toHaveURL(/\/section\/gallery\/$/);
+    await page.goto("n/09-09-01/");
+    await expect(page).toHaveURL(/\/section\/hero\/hr01\/$/);
+    await page.goto("n/09-15/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("写真の並べ方");
+  });
+
+  test("番号の入力でも、移る前の古い番号を受け付ける @desktop", async ({ page }) => {
+    await page.goto("./");
+    await page.keyboard.press("/");
+    const input = page.getByRole("textbox", { name: "番号" });
+    await input.fill("09-15");
+    await input.press("Enter");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("写真の並べ方");
+  });
 });
 
 test.describe("書体の見本", () => {

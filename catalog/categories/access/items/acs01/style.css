@@ -1,0 +1,128 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul,
+ol,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+figure,
+blockquote,
+dd {
+  margin: 0;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 40px;
+  color: var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+}
+h2 {
+  font-size: 24px;
+  margin-bottom: 22px;
+}
+.x {
+  color: var(--dc-mute, #5b5750);
+  line-height: 1.8;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 28px 18px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+}
+.mp {
+  position: relative;
+  min-height: 220px;
+  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 40%, var(--dc-surface, #ffffff));
+  overflow: hidden;
+}
+.mp .rd {
+  position: absolute;
+  background: var(--dc-surface, #ffffff);
+}
+.mp .h {
+  left: 0;
+  right: 0;
+  top: 45%;
+  height: 14px;
+}
+.mp .v {
+  top: 0;
+  bottom: 0;
+  left: 60%;
+  width: 14px;
+}
+.mp .rl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 18%;
+  height: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--dc-ink, #22252b) 0 14px,
+    var(--dc-surface, #ffffff) 14px 24px
+  );
+  border-block: 1px solid var(--dc-ink, #22252b);
+}
+.mp .pin {
+  position: absolute;
+  left: calc(60% + 24px);
+  top: calc(45% + 26px);
+  width: 18px;
+  height: 18px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--dc-error, #b3261e);
+}
+.mp .st {
+  position: absolute;
+  left: 12%;
+  top: calc(18% + 10px);
+  font-size: 11px;
+  font-weight: 700;
+}
+.w {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 28px;
+}
+dl {
+  display: grid;
+  grid-template-columns: 5em 1fr;
+  gap: 10px 12px;
+  font-size: 14px;
+}
+dt {
+  color: var(--dc-mute, #5b5750);
+}
+@container (max-width: 559px) {
+  .w {
+    grid-template-columns: 1fr;
+  }
+}

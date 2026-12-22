@@ -1,0 +1,12 @@
+{
+  "id": "team",
+  "group": "section",
+  "no": 8,
+  "name": "チーム紹介",
+  "reading": "ちーむしょうかい",
+  "definition": "人の顔と役割を並べる区画",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6,
+  "viewports": true
+}

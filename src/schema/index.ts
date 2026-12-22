@@ -46,6 +46,8 @@ export const categorySchema = z.object({
   group: id,
   /** 大分類の中での番号。一度付けたら変えない・使い回さない（ADR 0005） */
   no: z.number().int().positive(),
+  /** 大分類を移る前の場所。古い番号と URL を今のページへつなぎ、欠番として残す（ADR 0014） */
+  movedFrom: z.array(z.object({ group: id, no: z.number().int().positive() })).default([]),
   name: z.string().min(1),
   /** 名前の読み（ひらがな）。索引の五十音順に使う */
   reading: z.string().regex(/^[ぁ-ゖー]+$/, "読みはひらがなで書く"),

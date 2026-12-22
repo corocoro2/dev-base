@@ -94,3 +94,6 @@
 [data-g="print"] {
   --g: #c5b6f7;
 }
+[data-g="section"] {
+  --g: #c6dc5a;
+}

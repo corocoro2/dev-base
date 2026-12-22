@@ -316,4 +316,6 @@ export function setupHearing(): void {
   // URL に答えを映しておく（コピーしやすいように）
   store();
   show(now, false);
+  // 準備ができるまでは押せないようにしてある（先に押した答えが消えないように）
+  root.inert = false;
 }

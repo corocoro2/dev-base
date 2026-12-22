@@ -1,0 +1,12 @@
+{
+  "id": "news",
+  "group": "section",
+  "no": 10,
+  "name": "お知らせの並び",
+  "reading": "おしらせのならび",
+  "definition": "日付つきのお知らせを並べる区画",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6,
+  "viewports": true
+}

@@ -1,7 +1,13 @@
 {
   "id": "feature",
-  "group": "page",
-  "no": 10,
+  "group": "section",
+  "no": 2,
+  "movedFrom": [
+    {
+      "group": "page",
+      "no": 10
+    }
+  ],
   "name": "特長",
   "reading": "とくちょう",
   "definition": "できること・強みを並べる区画",

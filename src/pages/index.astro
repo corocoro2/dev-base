@@ -26,7 +26,7 @@ const show = {
   main: pick("cd01"),
   side: ["bt01", "tg01", "to01"].map(pick),
 };
-// ひな形の帯：ページの型とチラシを新しい順に。色を着せると帯の中も一斉に変わる
+// ひな形の帯：ページ全体とチラシを新しい順に。色を着せると帯の中も一斉に変わる
 const sheetCats = c.categories.filter(
   (x) => x.renderMode === "sheet" && (x.group === "page" || x.id === "flyer"),
 );
@@ -273,7 +273,7 @@ const pairs = dressPresets(c).pairs.map((p) => {
     stroke-linecap: round;
   }
 
-  /* —— 分類：10 枚の色の面 —— */
+  /* —— 分類：11 枚の色の面 —— */
   .groups {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -281,8 +281,7 @@ const pairs = dressPresets(c).pairs.map((p) => {
     padding: 0;
     list-style: none;
   }
-  .g-color,
-  .g-print {
+  .g-color {
     grid-column: span 2;
   }
   .group {
@@ -325,7 +324,7 @@ const pairs = dressPresets(c).pairs.map((p) => {
   }
   /* 2枚分の面は、名前の横に絵を大きく置く */
   @media (min-width: 1001px) {
-    :is(.g-color, .g-print) :global(.art) {
+    .g-color :global(.art) {
       width: 340px;
       margin: -52px 8% 0 auto;
     }
@@ -700,10 +699,6 @@ const pairs = dressPresets(c).pairs.map((p) => {
     .groups {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .g-color,
-    .g-print {
-      grid-column: auto;
-    }
     .dressing,
     .poster {
       grid-template-columns: minmax(0, 1fr);
@@ -723,8 +718,14 @@ const pairs = dressPresets(c).pairs.map((p) => {
     .group :global(.art) {
       margin-top: 10px;
     }
+    /* 長い名前は途中で折らず、件数のほうを下へ送る */
+    .gh {
+      flex-wrap: wrap;
+      gap: 0 10px;
+    }
     .group h2 {
       font-size: 21px;
+      white-space: nowrap;
     }
     .cnt {
       font-size: 12px;

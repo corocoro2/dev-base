@@ -1,7 +1,13 @@
 {
   "id": "timeline",
-  "group": "page",
-  "no": 14,
+  "group": "section",
+  "no": 6,
+  "movedFrom": [
+    {
+      "group": "page",
+      "no": 14
+    }
+  ],
   "name": "沿革・流れ",
   "reading": "えんかく",
   "definition": "年表や手順を時間の順に並べる区画",
