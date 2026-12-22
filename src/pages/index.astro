@@ -800,4 +800,16 @@ const pairs = dressPresets(c).pairs.map((p) => {
       color: #000000;
     }
   }
+  @media print {
+    .ways ol {
+      break-inside: avoid;
+    }
+    .ways h2 {
+      break-after: avoid;
+    }
+    .exs ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
 </style>

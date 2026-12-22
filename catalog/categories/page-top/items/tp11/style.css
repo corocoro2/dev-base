@@ -1,0 +1,160 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2.6cqw 4cqw;
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  margin-right: auto;
+  font-weight: 700;
+}
+.lg::before {
+  content: "";
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 1cqw;
+  background: var(--dc-main, #1f3a5f);
+}
+.nv {
+  display: flex;
+  gap: 3cqw;
+  font-size: 2.8cqw;
+}
+.ft {
+  margin-top: auto;
+  padding: 3cqw 4cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 2.6cqw;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 現在の状況を最初に見せるトップ。開いているか・混み具合・次の便を、文字の大きさで分ける */
+.hr {
+  position: relative;
+  isolation: isolate;
+  height: 58cqw;
+  color: #fff;
+}
+.hr .f {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.hr .f::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.72));
+}
+.hr > div:last-child {
+  position: absolute;
+  inset: auto 4cqw 3cqw;
+}
+h1 {
+  font-size: 7.4cqw;
+  line-height: 1.25;
+}
+.hr p {
+  font-size: 2.8cqw;
+}
+.st {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+}
+.st div {
+  padding: 2.6cqw 4cqw;
+  border-left: 1px solid rgb(255 255 255 / 0.2);
+}
+.st small {
+  display: block;
+  font-size: 2.3cqw;
+}
+.st b {
+  font-size: 4.6cqw;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.nx {
+  padding: 3cqw 4cqw;
+}
+h2 {
+  font-size: 3.4cqw;
+}
+.nx div {
+  display: grid;
+  grid-template-columns: 12cqw 1fr auto;
+  padding: 1.7cqw 0;
+  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+  font-size: 2.8cqw;
+}
+.nx b {
+  font-variant-numeric: tabular-nums;
+}
+.nx i {
+  font-style: normal;
+  color: var(--dc-mute, #5b5750);
+}

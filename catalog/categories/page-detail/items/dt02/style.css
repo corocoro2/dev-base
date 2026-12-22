@@ -52,7 +52,7 @@
 }
 
 .ar {
-  padding: 5cqw 8cqw;
+  padding: 4cqw 8cqw;
 }
 
 .mt {
@@ -67,7 +67,7 @@ h1 {
 }
 
 .im {
-  aspect-ratio: 16 / 9;
+  height: 35cqw;
   border-radius: 2cqw;
 }
 

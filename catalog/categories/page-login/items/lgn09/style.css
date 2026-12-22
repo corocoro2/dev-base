@@ -1,0 +1,100 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 家族や店員など、同じ端末を使う人を顔で選ぶ。名前を打つ手間をなくす */
+.pg {
+  justify-content: center;
+  gap: 6cqw;
+  padding: 6cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  box-sizing: border-box;
+}
+h1 {
+  text-align: center;
+  font-size: 5.6cqw;
+}
+.us {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4cqw;
+}
+.us div {
+  text-align: center;
+  font-size: 3cqw;
+  font-weight: 700;
+}
+.us .f {
+  aspect-ratio: 1;
+  margin-bottom: 1.4cqw;
+}
+.us .on .f {
+  outline: 1cqw solid var(--dc-surface, #ffffff);
+  outline-offset: 1cqw;
+}
+.us small {
+  display: block;
+  font-size: 2.4cqw;
+  font-weight: 400;
+}
+.sm {
+  text-align: center;
+  font-size: 2.7cqw;
+  text-decoration: underline;
+}

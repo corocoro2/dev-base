@@ -196,4 +196,26 @@ const ROLES = [
       order: -1;
     }
   }
+  /* 印刷：PC とスマホを横に並べ、同じ倍率（部品側の 0.46）で1枚に収める */
+  @media print {
+    .pair {
+      grid-template-columns: 1024fr 375fr;
+      gap: 14px;
+    }
+    /* 長いページなので、途中で紙をまたいでよい（またげないと、1枚目が見出しだけになる） */
+    .pair,
+    figure,
+    figure :global(*) {
+      break-inside: auto !important;
+    }
+    .made {
+      break-inside: avoid;
+    }
+    .pager {
+      display: none;
+    }
+    .sp {
+      order: 0;
+    }
+  }
 </style>

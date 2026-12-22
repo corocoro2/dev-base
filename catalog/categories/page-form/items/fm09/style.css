@@ -1,0 +1,175 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2.6cqw 4cqw;
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  margin-right: auto;
+  font-weight: 700;
+}
+.lg::before {
+  content: "";
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 1cqw;
+  background: var(--dc-main, #1f3a5f);
+}
+.nv {
+  display: flex;
+  gap: 3cqw;
+  font-size: 2.8cqw;
+}
+.ft {
+  margin-top: auto;
+  padding: 3cqw 4cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 2.6cqw;
+}
+.fd {
+  display: grid;
+  gap: 0.8cqw;
+  font-size: 2.6cqw;
+  font-weight: 700;
+}
+.in {
+  display: block;
+  padding: 1.6cqw 2cqw;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  background: var(--dc-surface, #ffffff);
+  font-size: 2.8cqw;
+  font-weight: 400;
+  color: var(--dc-ink, #22252b);
+}
+.bt {
+  border-radius: 0;
+  text-align: center;
+}
+/* 払う前の最後の画面。左に入力、右に合計を固定し、押すボタンに金額を書く */
+.bd {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  flex: 1;
+}
+.l {
+  display: grid;
+  align-content: start;
+  gap: 2.6cqw;
+  padding: 4cqw;
+}
+h1 {
+  font-size: 4.8cqw;
+}
+.tb {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--dc-ink, #22252b);
+  font-size: 2.6cqw;
+  text-align: center;
+}
+.tb span {
+  padding: 1.6cqw 0;
+}
+.tb .on {
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-weight: 700;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.4cqw;
+}
+.er .in {
+  border: 0.5cqw solid var(--dc-error, #b3261e);
+}
+.er small {
+  color: var(--dc-error, #b3261e);
+  font-weight: 400;
+  font-size: 2.3cqw;
+}
+.l .bt {
+  padding: 2.6cqw;
+  font-size: 3.4cqw;
+}
+.r {
+  padding: 4cqw 4cqw 4cqw 3cqw;
+  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 45%, var(--dc-surface, #ffffff));
+}
+h2 {
+  font-size: 3.2cqw;
+}
+.r div {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.8cqw 0;
+  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+  font-size: 2.6cqw;
+  font-variant-numeric: tabular-nums;
+}
+.r .t {
+  border: 0;
+  font-size: 4.6cqw;
+  font-weight: 700;
+}
+.r p {
+  margin-top: 2cqw;
+  font-size: 2.3cqw;
+  line-height: 1.7;
+}
