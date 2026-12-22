@@ -1,0 +1,30 @@
+{
+  "id": "fn13",
+  "no": 13,
+  "params": {
+    "family": "BIZ UDPMincho",
+    "package": "biz-udpmincho",
+    "weights": [400, 700],
+    "familyWeights": 2
+  },
+  "attrs": {
+    "typeface": "明朝"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2022 The BIZ UDMincho Project Authors (https://github.com/googlefonts/morisawa-biz-ud-mincho)",
+    "version": "v11（@fontsource/biz-udpmincho 5.3.1）",
+    "verifiedAt": "2026-12-22",
+    "desktopDownload": "https://fonts.google.com/specimen/BIZ+UDPMincho",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-22"
+}

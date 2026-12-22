@@ -119,6 +119,10 @@ jobs:
           path: dist
       - uses: actions/upload-pages-artifact@v5
         with:
+          # やり直すと同じ名前の成果物が2つになって公開できないので、何回目の実行かを名前に付ける
+          name: github-pages-${{ github.run_attempt }}
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

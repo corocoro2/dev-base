@@ -217,7 +217,9 @@ test.describe("索引・新着・フォントの出典", () => {
       .evaluateAll((as) => new Set(as.map((a) => a.getAttribute("href")?.split("/")[3])).size);
     expect(cats).toBeGreaterThan(5);
     await page.goto("fonts/");
-    await expect(page.locator("tbody tr")).toHaveCount(8);
+    await expect(page.locator("tbody tr")).toHaveCount(
+      readdirSync("catalog/categories/font/items").filter((d) => d.startsWith("fn")).length,
+    );
   });
 });
 

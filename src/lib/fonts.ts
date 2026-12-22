@@ -2,7 +2,7 @@
 
 /** 書体分類ごとの代わりの書体（書体が読めないときに使う総称） */
 export function fontFallback(typeface: string): string {
-  return typeface === "明朝" ? "serif" : "sans-serif";
+  return typeface === "明朝" || typeface === "筆文字" ? "serif" : "sans-serif";
 }
 
 const LABELS = { yes: "可", no: "不可", conditional: "条件付き", unknown: "不明" } as const;

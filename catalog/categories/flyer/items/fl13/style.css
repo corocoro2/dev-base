@@ -1,0 +1,118 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+h1,
+h2,
+dl,
+dd {
+  margin: 0;
+}
+.p {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 3.4cqw;
+  line-height: 1.6;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 4つの商品に同じ広さを与え、値段だけを地の色で目立たせる特売の紙面 */
+.p {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--dc-surface, #ffffff);
+}
+.h {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 5cqw 6cqw;
+  background: var(--dc-error, #b3261e);
+  color: var(--dc-on-error, #ffffff);
+}
+h1 {
+  font-size: 10.6cqw;
+  line-height: 1.05;
+  font-weight: 900;
+}
+.h p {
+  display: grid;
+  place-content: center;
+  width: 27cqw;
+  height: 27cqw;
+  border-radius: 50%;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-error, #b3261e);
+  text-align: center;
+  font-size: 3.6cqw;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.h p b {
+  font-size: 11cqw;
+  line-height: 1;
+}
+.g {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.6cqw;
+  background: var(--dc-ink, #22252b);
+  border-block: 0.6cqw solid var(--dc-ink, #22252b);
+}
+.g div {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+}
+.g .f {
+  position: absolute;
+  inset: 0;
+  background: none;
+}
+.g h2 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 1cqw 2.4cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 4cqw;
+}
+.g p {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 1cqw 2.4cqw;
+  background: var(--dc-error, #b3261e);
+  color: var(--dc-on-error, #ffffff);
+  font-size: 9cqw;
+  font-weight: 900;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.g small {
+  font-size: 3.6cqw;
+}
+.b {
+  padding: 3cqw 6cqw;
+  font-size: 3.6cqw;
+  font-weight: 700;
+}

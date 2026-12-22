@@ -1,0 +1,70 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+h1,
+h2,
+dl,
+dd {
+  margin: 0;
+}
+.p {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 3.4cqw;
+  line-height: 1.6;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 丸・四角・三角だけで組む展覧会の紙面。文字は1つの太さ、大きさは2つに絞る */
+.p {
+  display: grid;
+  grid-template-rows: 95cqw 1fr;
+  background: var(--dc-surface, #ffffff);
+}
+.a svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.t {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 5cqw;
+  align-content: space-between;
+  padding: 4.4cqw 6cqw;
+  font-weight: 700;
+}
+h1 {
+  font-size: 12cqw;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.d {
+  font-size: 12cqw;
+  line-height: 1.1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.t p:not(.d) {
+  font-size: 3.4cqw;
+}
+.t p:last-child {
+  text-align: right;
+}
