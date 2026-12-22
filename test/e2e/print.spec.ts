@@ -1,4 +1,4 @@
-import { readdirSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 
@@ -10,12 +10,9 @@ const walk = (d: string): string[] =>
   );
 const depth = (p: string) => p.split("/").filter(Boolean).length;
 const pages = walk("dist")
-  .filter((f) => f.endsWith("index.html"))
+  .filter((f) => f.endsWith("index.html") && !readFileSync(f, "utf8").includes("/moved.js"))
   .map((f) => f.slice("dist".length).replace(/index\.html$/, ""))
-  .filter(
-    (p) =>
-      !p.startsWith("/n/") && !p.startsWith("/lab/") && !p.startsWith("/preview/") && depth(p) <= 2,
-  );
+  .filter((p) => !p.startsWith("/lab/") && !p.startsWith("/preview/") && depth(p) <= 2);
 
 // A4（210mm）から左右 12mm の余白を引いた幅 ≒ 703px
 const PAPER = 703;

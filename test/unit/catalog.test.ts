@@ -5,7 +5,7 @@ const c = catalog();
 
 describe("カタログ全体", () => {
   it("読み込めて、全分類がそろっている", () => {
-    expect(c.groups.length).toBe(10);
+    expect(c.groups.length).toBe(11);
     expect(c.categories.length).toBeGreaterThanOrEqual(57);
   });
 });
@@ -115,6 +115,19 @@ describe("壊れたデータは止まる", () => {
     const categories = {
       ...base.categories,
       "x/categories/spinner/category.json": { ...loading, id: "spinner" },
+    };
+    expect(() => buildCatalog({ ...base, categories })).toThrow(/分類の番号 1 が重複/);
+  });
+  it("移った分類の古い番号を使い回すと止まる", () => {
+    const loading = base.categories["x/categories/loading/category.json"];
+    const categories = {
+      ...base.categories,
+      "x/categories/spinner/category.json": {
+        ...loading,
+        id: "spinner",
+        no: 2,
+        movedFrom: [{ group: loading.group, no: 1 }],
+      },
     };
     expect(() => buildCatalog({ ...base, categories })).toThrow(/分類の番号 1 が重複/);
   });

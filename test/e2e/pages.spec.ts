@@ -1,4 +1,4 @@
-import { readdirSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
@@ -10,9 +10,9 @@ const walk = (d: string): string[] =>
   );
 const pages = walk("dist")
   .filter((f) => f.endsWith(".html") && !f.endsWith("404.html"))
-  .map((f) => relative("dist", f).replace(/index\.html$/, ""))
-  // 番号の固定リンク（/n/…）は転送だけのページなので、catalog.spec で別に確かめる
-  .filter((p) => !p.startsWith("n/"));
+  // 転送だけのページ（番号の固定リンク、移った分類の古い URL）は、catalog.spec で別に確かめる
+  .filter((f) => !readFileSync(f, "utf8").includes("/moved.js"))
+  .map((f) => relative("dist", f).replace(/index\.html$/, ""));
 
 // 見本の詳細ページは作りが同じなので、axe は分類ごとに最初の1件だけにかける（時間の節約）
 const depth = (p: string) => p.split("/").filter(Boolean).length;

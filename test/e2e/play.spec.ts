@@ -37,7 +37,7 @@ test.describe("表紙の部品 @xbrowser", () => {
     await moved(page);
     await settled(page);
     const all = await spots(page);
-    expect(all).toHaveLength(10);
+    expect(all).toHaveLength(11);
     for (const p of all) {
       expect(p.x).toBeGreaterThan(0);
       expect(p.x).toBeLessThan(p.w);

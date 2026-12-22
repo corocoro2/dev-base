@@ -158,6 +158,27 @@ const tiles = Array.from({ length: 12 }, (_, i) => ({
       {["#22c1ea", "#ff5c9d", "#ffe600"].map((c, i) => <circle cx={74 + i * 24} cy="51" r="8" fill={c} />)}
     </g>
   )}
+  {id === "section" && (
+    <g>
+      <rect x="70" y="20" width="260" height="280" fill="#fff" />
+      <rect x="86" y="34" width="64" height="10" rx="5" fill={N} />
+      <path d="M214 39H314" stroke={N} stroke-width="6" stroke-dasharray="24 14" />
+      <g class="sc sc0">
+        <rect x="50" y="58" width="300" height="72" rx="6" fill={B} />
+        <path d="M74 84H190M74 104H150" stroke="#fff" stroke-width="10" stroke-linecap="round" />
+        <circle cx="296" cy="94" r="24" fill={Y} />
+      </g>
+      <g class="sc sc1">
+        <rect x="50" y="138" width="300" height="72" rx="6" fill={O} />
+        {[70, 162, 254].map((x) => <rect x={x} y="154" width="76" height="40" rx="5" fill="#fff" />)}
+      </g>
+      <g class="sc sc2">
+        <rect x="50" y="218" width="300" height="72" rx="6" fill={T} />
+        {[96, 148, 200].map((x) => <circle cx={x} cy="254" r="20" fill="#fff" />)}
+        <rect x="246" y="240" width="80" height="28" rx="5" fill={N} />
+      </g>
+    </g>
+  )}
 </svg>
 <style is:global>
   @font-face {
@@ -273,7 +294,16 @@ const tiles = Array.from({ length: 12 }, (_, i) => ({
   .art-deco .tl { animation: ar-tile 8s cubic-bezier(0.7, 0, 0.2, 1) calc(var(--i) * 90ms) infinite; }
   @keyframes ar-tile { 0%, 12% { rotate: 0deg; } 25%, 37% { rotate: 90deg; } 50%, 62% { rotate: 180deg; } 75%, 87% { rotate: 270deg; } 100% { rotate: 360deg; } }
 
-  /* ページの型：同じ部品が、2つの型を行き来する */
+  /* ページの区画：帯が抜けて、並ぶ順が入れ替わる */
+  .art-section .sc { animation: 9s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
+  .art-section .sc0 { animation-name: ar-s0; }
+  .art-section .sc1 { animation-name: ar-s1; }
+  .art-section .sc2 { animation-name: ar-s2; }
+  @keyframes ar-s0 { 0%, 14% { translate: 0; } 28%, 47% { translate: 0 80px; } 61%, 80% { translate: 0 160px; } 87% { translate: 44px 80px; } 94%, 100% { translate: 0; } }
+  @keyframes ar-s1 { 0%, 14% { translate: 0; } 28%, 47% { translate: 0 80px; } 54% { translate: 44px 0; } 61%, 80% { translate: 0 -80px; } 94%, 100% { translate: 0; } }
+  @keyframes ar-s2 { 0%, 14% { translate: 0; } 21% { translate: 44px -80px; } 28%, 47% { translate: 0 -160px; } 61%, 80% { translate: 0 -80px; } 94%, 100% { translate: 0; } }
+
+  /* ページ全体：同じ部品が、2つの型を行き来する */
   .art-page .pg { animation: 7s cubic-bezier(0.7, 0, 0.2, 1) infinite alternate; transform-origin: 0 0; }
   .art-page .pg1 { animation-name: ar-p1; }
   .art-page .pg2 { animation-name: ar-p2; }

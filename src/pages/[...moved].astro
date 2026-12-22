@@ -1,0 +1,26 @@
+---
+// 大分類を移った分類の古い URL（/page/hero/ など）から、今のページへ移す（ADR 0014）
+import type { GetStaticPaths } from "astro";
+import Redirect from "../layouts/Redirect.astro";
+import { catalog, categoryPath, formerPlaces, itemNumber, itemsOf } from "../lib/catalog";
+import { url } from "../lib/url";
+
+export const getStaticPaths = (() => {
+  const c = catalog();
+  return c.categories.flatMap((cat) =>
+    formerPlaces(c, cat).flatMap((old) => [
+      {
+        params: { moved: old.path.replace(/\/$/, "") },
+        props: { to: url(categoryPath(cat)), label: cat.name },
+      },
+      ...itemsOf(c, cat.id).map((item) => ({
+        params: { moved: `${old.path}${item.id}` },
+        props: { to: url(`${categoryPath(cat)}${item.id}/`), label: itemNumber(c, item) },
+      })),
+    ]),
+  );
+}) satisfies GetStaticPaths;
+
+const { to, label } = Astro.props;
+---
+<Redirect to={to} label={label} />

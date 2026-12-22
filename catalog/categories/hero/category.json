@@ -1,7 +1,13 @@
 {
   "id": "hero",
-  "group": "page",
-  "no": 9,
+  "group": "section",
+  "no": 1,
+  "movedFrom": [
+    {
+      "group": "page",
+      "no": 9
+    }
+  ],
   "name": "ヒーロー",
   "reading": "ひーろー",
   "definition": "ページの最初に置く大きな見出しの区画",

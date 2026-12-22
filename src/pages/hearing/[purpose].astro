@@ -16,7 +16,7 @@ const c = catalog();
 const cat = (id: string) => c.categories.find((x) => x.id === id);
 ---
 <BaseLayout title={`ヒアリング：${p.name}`} description={p.lead}>
-  <div class="hear" data-hearing={p.id} data-when={JSON.stringify(Object.fromEntries(p.questions.filter((q) => q.when).map((q) => [q.id, q.when])))}>
+  <div class="hear" data-hearing={p.id} inert data-when={JSON.stringify(Object.fromEntries(p.questions.filter((q) => q.when).map((q) => [q.id, q.when])))}>
     <header class="hh">
       <p class="crumb"><a href={url("hearing/")}>ヒアリング</a></p>
       <h1>{p.name}</h1>

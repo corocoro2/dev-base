@@ -1,6 +1,6 @@
 ---
 // 番号で移動（/ キーでも開く）。正しい番号の一覧を持っておき、無い番号はその場で知らせる
-import { catalog, categoryNumber, itemNumber, pad2 } from "../lib/catalog";
+import { catalog, categoryNumber, formerPlaces, itemNumber, itemsOf, pad2 } from "../lib/catalog";
 import { url } from "../lib/url";
 
 const c = catalog();
@@ -8,6 +8,13 @@ const known = [
   ...c.groups.map((g) => pad2(g.no)),
   ...c.categories.map((x) => categoryNumber(c, x)),
   ...c.items.map((i) => itemNumber(c, i)),
+  // 大分類を移る前の番号でも開ける
+  ...c.categories.flatMap((x) =>
+    formerPlaces(c, x).flatMap((old) => [
+      old.no,
+      ...itemsOf(c, x.id).map((i) => `${old.no}-${pad2(i.no)}`),
+    ]),
+  ),
 ].join(" ");
 ---
 <dialog id="jump" class="jump" aria-labelledby="jump-title" data-base={url("n/")} data-search={url("search/")} data-known={known}>

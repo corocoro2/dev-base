@@ -1,0 +1,12 @@
+{
+  "id": "access",
+  "group": "section",
+  "no": 11,
+  "name": "アクセス",
+  "reading": "あくせす",
+  "definition": "所在地・地図・行き方を見せる区画",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6,
+  "viewports": true
+}

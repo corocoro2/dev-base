@@ -1,0 +1,12 @@
+{
+  "id": "logos",
+  "group": "section",
+  "no": 9,
+  "name": "取引先の並び",
+  "reading": "とりひきさきのならび",
+  "definition": "取引先や掲載先の名前・印を並べる区画",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 6,
+  "viewports": true
+}

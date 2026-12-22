@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { catalog } from "../../src/lib/catalog";
+import { catalog, MAX_GROUPS } from "../../src/lib/catalog";
 
 describe("大分類データ", () => {
   const c = catalog();
-  it("大分類は10個以内（要件 §4.1）", () => {
-    expect(c.groups.length).toBeLessThanOrEqual(10);
+  it("大分類は上限以内（要件 §4.1・ADR 0014）", () => {
+    expect(c.groups.length).toBeLessThanOrEqual(MAX_GROUPS);
   });
   it("番号と ID が重複しない", () => {
     const nos = c.groups.map((g) => g.no);
