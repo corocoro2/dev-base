@@ -1,17 +1,20 @@
 p {
   margin: 0;
 }
+
 .w {
   box-sizing: border-box;
   width: min(300px, 100%);
   color: var(--dc-ink, #22252b);
   font-size: 14px;
 }
+
 .w {
   display: flex;
   gap: 10px;
   align-items: start;
 }
+
 .th {
   display: grid;
   gap: 3px;
@@ -21,6 +24,7 @@ p {
   border: 1px dashed var(--dc-mute, #5b5750);
   position: relative;
 }
+
 .th::before,
 .th::after {
   content: "";
@@ -29,18 +33,21 @@ p {
   border-radius: 50%;
   background: var(--dc-surface, #ffffff);
 }
+
 .th::before {
   left: -12px;
   bottom: -4px;
   width: 10px;
   height: 10px;
 }
+
 .th::after {
   left: -20px;
   bottom: -12px;
   width: 6px;
   height: 6px;
 }
+
 .av {
   flex: none;
   margin-top: 28px;
@@ -52,6 +59,7 @@ p {
   background: var(--dc-soft, #d8cfc3);
   font-weight: 700;
 }
+
 .th small {
   color: var(--dc-mute, #5b5750);
   font-size: 11px;

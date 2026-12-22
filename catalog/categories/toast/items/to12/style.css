@@ -11,17 +11,21 @@
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
 }
+
 p {
   margin: 0;
 }
+
 button {
   font: inherit;
   cursor: pointer;
 }
+
 button:focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .t {
   flex-direction: column;
   align-items: stretch;
@@ -29,17 +33,20 @@ button:focus-visible {
   background: var(--dc-ink, #22252b);
   color: var(--dc-surface, #ffffff);
 }
+
 .r {
   display: flex;
   justify-content: space-between;
   font-size: 13px;
 }
+
 .br {
   height: 4px;
   border-radius: 99px;
   background: color-mix(in srgb, var(--dc-surface, #ffffff) 25%, transparent);
   overflow: hidden;
 }
+
 .br i {
   display: block;
   width: 100%;
@@ -49,16 +56,19 @@ button:focus-visible {
   animation: dn 5s linear infinite;
   animation-play-state: var(--dc-play, running);
 }
+
 @keyframes dn {
   to {
     transform: scaleX(0);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .br i {
     animation: none;
   }
 }
+
 .u {
   align-self: start;
   border: 0;

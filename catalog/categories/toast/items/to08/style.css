@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .t {
   display: flex;
   gap: 10px;
@@ -16,10 +17,12 @@
   font-size: 14px;
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
 }
+
 button {
   font: inherit;
   cursor: pointer;
 }
+
 .t {
   border-radius: 999px;
   width: auto;
@@ -29,10 +32,12 @@ button {
   margin: auto;
   justify-content: center;
 }
+
 .w {
   display: flex;
   justify-content: center;
 }
+
 .b {
   min-height: 32px;
   padding: 0 14px;
@@ -41,4 +46,33 @@ button {
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
   font-weight: 700;
+}
+
+.t {
+  gap: 6px;
+  padding-left: 16px;
+  font-size: 13px;
+}
+
+.b {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* 画面に入ったとき1回だけ動く */
+.t {
+  animation: drop 450ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t {
+    animation: none;
+  }
 }

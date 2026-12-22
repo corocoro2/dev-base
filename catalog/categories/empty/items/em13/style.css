@@ -1,10 +1,12 @@
 p {
   margin: 0;
 }
+
 :focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .e {
   box-sizing: border-box;
   display: grid;
@@ -14,13 +16,16 @@ p {
   color: var(--dc-ink, #22252b);
   text-align: center;
 }
+
 .t {
   font-weight: 700;
 }
+
 .x {
   font-size: 13px;
   color: var(--dc-mute, #5b5750);
 }
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -34,11 +39,13 @@ p {
   font-weight: 700;
   cursor: pointer;
 }
+
 .e {
   padding: 20px 16px;
   border-radius: 12px;
   background: color-mix(in srgb, var(--dc-error, #b3261e) 6%, var(--dc-surface, #ffffff));
 }
+
 .ic {
   display: grid;
   place-items: center;
@@ -50,6 +57,7 @@ p {
   font-weight: 800;
   font-size: 20px;
 }
+
 .btn {
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);

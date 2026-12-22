@@ -5,6 +5,7 @@
   min-height: 96px;
   color: var(--dc-ink, #22252b);
 }
+
 .bg {
   position: absolute;
   font-size: 64px;
@@ -13,6 +14,7 @@
   color: var(--dc-soft, #d8cfc3);
   line-height: 1;
 }
+
 .ja {
   position: relative;
   font-size: 20px;

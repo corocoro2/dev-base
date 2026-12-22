@@ -4,22 +4,18 @@
   margin: auto;
   color: var(--dc-ink, #22252b);
 }
+
 p {
   margin: 0;
 }
-.t {
-  font-weight: 700;
-}
-.x {
-  font-size: 13px;
-  color: var(--dc-mute, #5b5750);
-}
+
 .c {
   position: relative;
   padding: 18px 14px 14px;
   border: 2px solid var(--dc-ink, #22252b);
   border-radius: 4px;
 }
+
 .lb {
   position: absolute;
   top: -11px;
@@ -29,6 +25,7 @@ p {
   font-size: 13px;
   font-weight: 700;
 }
+
 ul {
   margin: 0;
   padding-left: 1.2em;

@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .h {
   display: flex;
   align-items: center;
@@ -15,24 +16,29 @@
   border-radius: 10px;
   font-size: 13px;
 }
+
 .lg {
   font-weight: 700;
   font-size: 15px;
 }
+
 nav {
   display: flex;
   gap: 12px;
 }
+
 nav a {
   color: inherit;
   text-decoration: none;
 }
+
 .h {
   display: grid;
   gap: 0;
   padding: 0;
   overflow: hidden;
 }
+
 .ut {
   display: flex;
   justify-content: flex-end;
@@ -41,18 +47,22 @@ nav a {
   background: var(--dc-soft, #d8cfc3);
   font-size: 11px;
 }
+
 .ut a {
   color: inherit;
 }
+
 .mn {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
 }
+
 .mn nav {
   margin-left: auto;
 }
+
 .mb {
   display: none;
   place-items: center;
@@ -65,6 +75,7 @@ nav a {
   color: inherit;
   cursor: pointer;
 }
+
 .mb svg {
   width: 18px;
   height: 18px;
@@ -73,12 +84,14 @@ nav a {
   stroke-width: 1.8;
   stroke-linecap: round;
 }
+
 /* 置かれた枠が狭いとき：上の段とナビを畳んで、メニューのボタンだけにする */
 @container (max-width: 559px) {
   .ut,
   .mn nav {
     display: none;
   }
+
   .mb {
     display: grid;
   }

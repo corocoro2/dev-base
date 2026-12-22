@@ -2,16 +2,19 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 p,
 h1,
 h2,
 h3 {
   margin: 0;
 }
+
 a {
   color: inherit;
   text-decoration: none;
 }
+
 ul,
 ol,
 dl {
@@ -19,29 +22,35 @@ dl {
   padding: 0;
   list-style: none;
 }
+
 .s {
   box-sizing: border-box;
   width: 100%;
   color: var(--dc-ink, #22252b);
   background: var(--dc-surface, #ffffff);
 }
+
 .s {
   padding: 40px;
 }
+
 h2 {
   font-size: 24px;
   margin-bottom: 24px;
 }
+
 @container (max-width: 559px) {
   .s {
     padding: 28px 18px;
   }
 }
+
 ol {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   counter-reset: s;
 }
+
 li {
   position: relative;
   display: grid;
@@ -50,6 +59,7 @@ li {
   text-align: center;
   justify-items: center;
 }
+
 li::before {
   counter-increment: s;
   content: counter(s);
@@ -64,6 +74,7 @@ li::before {
   position: relative;
   z-index: 1;
 }
+
 li + li::after {
   content: "";
   position: absolute;
@@ -73,34 +84,71 @@ li + li::after {
   height: 2px;
   background: var(--dc-soft, #d8cfc3);
 }
+
 h3 {
   font-size: 15px;
 }
+
 .x {
   color: var(--dc-mute, #5b5750);
   font-size: 13px;
 }
+
 .d {
   font-size: 12px;
   font-weight: 700;
   color: var(--dc-main, #1f3a5f);
 }
+
 @container (max-width: 559px) {
   ol {
     grid-template-columns: 1fr;
     gap: 18px;
   }
+
   li {
     grid-template-columns: 40px 1fr;
     text-align: left;
     justify-items: start;
     align-items: center;
   }
+
   li + li::after {
     display: none;
   }
+
   li .x,
   li .d {
     grid-column: 2;
+  }
+}
+
+/* 画面に入ったとき1回だけ動く */
+li {
+  animation: pop 450ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+li:nth-child(2) {
+  animation-delay: 130ms;
+}
+
+li:nth-child(3) {
+  animation-delay: 260ms;
+}
+
+li:nth-child(4) {
+  animation-delay: 390ms;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  li {
+    animation: none;
   }
 }

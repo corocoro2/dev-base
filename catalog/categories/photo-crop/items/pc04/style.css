@@ -1,13 +1,7 @@
 .p {
-  background:
-    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
-    linear-gradient(
-      160deg,
-      var(--dc-photo-2, #3d7a8a),
-      var(--dc-photo-3, #1f3a5f) 60%,
-      var(--dc-photo-4, #8c6f5a)
-    );
+  background: var(--dc-soft, #d8cfc3);
 }
+
 .w {
   position: relative;
   width: min(220px, 100%);
@@ -15,11 +9,13 @@
   border-radius: 10px;
   overflow: hidden;
 }
+
 .p {
   position: absolute;
   inset: 0;
   filter: grayscale(1) brightness(1.3);
 }
+
 .w::after {
   content: "";
   position: absolute;
@@ -27,4 +23,17 @@
   background: var(--dc-sub, #8c6f5a);
   mix-blend-mode: multiply;
   opacity: 0.8;
+}
+
+.p {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.pic {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
 }

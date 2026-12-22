@@ -28,5 +28,6 @@ pnpm build && pnpm budget && pnpm e2e
 ```
 
 - `catalog/`：カタログのデータ（1要素＝1データ）
+- `catalog/scenes/`：見本の写真の場所に入れる絵の元。使うときは中身を `<svg class="pic">` として `markup.html` に貼る
 - `src/`：サイト本体（Astro）
 - `test/unit`：Vitest、`test/e2e`：Playwright（axe-core を含む）

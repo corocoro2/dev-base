@@ -2,12 +2,14 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .m {
   box-sizing: border-box;
   width: min(100%, 260px);
   margin: auto;
   font-size: 14px;
 }
+
 a,
 button {
   display: flex;
@@ -26,6 +28,7 @@ button {
   cursor: pointer;
   box-sizing: border-box;
 }
+
 svg {
   width: 18px;
   height: 18px;
@@ -36,10 +39,12 @@ svg {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
 .m {
   display: grid;
   gap: 2px;
 }
+
 .g {
   margin: 8px 12px 2px;
   font-size: 11px;
@@ -47,15 +52,18 @@ svg {
   letter-spacing: 0.08em;
   color: var(--dc-mute, #5b5750);
 }
+
 a[aria-current] {
   background: var(--dc-soft, #d8cfc3);
   font-weight: 700;
 }
+
 .c {
   margin-left: auto;
   font-size: 12px;
   color: var(--dc-mute, #5b5750);
 }
+
 a[aria-current] .c {
   color: var(--dc-ink, #22252b);
 }

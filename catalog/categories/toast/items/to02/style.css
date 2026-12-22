@@ -1,3 +1,7 @@
+* {
+  box-sizing: border-box;
+}
+
 .t {
   display: flex;
   align-items: center;
@@ -8,6 +12,7 @@
   font-size: 14px;
   box-shadow: 0 8px 20px rgb(0 0 0 / 0.18);
 }
+
 .i {
   flex: none;
   display: grid;
@@ -18,18 +23,22 @@
   font-size: 13px;
   font-weight: 700;
 }
+
 .t {
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
   border-left: 4px solid var(--dc-error, #b3261e);
 }
+
 .i {
   background: var(--dc-error, #b3261e);
   color: var(--dc-on-error, #ffffff);
 }
+
 .m {
   flex: 1;
 }
+
 button {
   min-height: 32px;
   padding: 0 8px;
@@ -39,6 +48,36 @@ button {
   font-weight: 700;
   cursor: pointer;
 }
+
 button:focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
+}
+
+.m {
+  min-width: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+button {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* 画面に入ったとき1回だけ動く */
+.t {
+  animation: right 450ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes right {
+  from {
+    opacity: 0;
+    translate: 24px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t {
+    animation: none;
+  }
 }

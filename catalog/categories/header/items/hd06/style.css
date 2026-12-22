@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .h {
   display: flex;
   align-items: center;
@@ -13,6 +14,7 @@
   color: var(--dc-ink, #22252b);
   border-bottom: 1px solid var(--dc-line, #b9b0a4);
 }
+
 .bk {
   display: grid;
   place-items: center;
@@ -24,23 +26,28 @@
   color: inherit;
   cursor: pointer;
 }
+
 .bk svg {
   transform: scaleX(-1);
 }
+
 .t {
   flex: 1;
   font-weight: 700;
   text-align: center;
   margin-right: 46px;
 }
+
 .tx {
   display: none;
 }
+
 /* PC：戻る先を文字でも出し、見出しは左に */
 @container (min-width: 560px) {
   .h {
     padding: 12px 24px;
   }
+
   .bk {
     width: auto;
     gap: 6px;
@@ -49,9 +56,11 @@
     font: inherit;
     font-size: 13px;
   }
+
   .tx {
     display: inline;
   }
+
   .t {
     flex: none;
     order: -1;

@@ -1,12 +1,14 @@
 p {
   margin: 0;
 }
+
 .w {
   box-sizing: border-box;
   width: min(300px, 100%);
   color: var(--dc-ink, #22252b);
   font-size: 14px;
 }
+
 .w {
   position: relative;
   padding: 14px 16px;
@@ -15,6 +17,7 @@ p {
   text-align: center;
   background: var(--dc-surface, #ffffff);
 }
+
 .w::before,
 .w::after {
   content: "";
@@ -23,11 +26,13 @@ p {
   border-style: solid;
   border-color: transparent;
 }
+
 .w::before {
   bottom: -18px;
   border-width: 18px 14px 0 0;
   border-top-color: var(--dc-ink, #22252b);
 }
+
 .w::after {
   bottom: -13px;
   left: calc(26% + 2px);

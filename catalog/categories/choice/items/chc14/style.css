@@ -4,29 +4,25 @@ fieldset {
   border: 0;
   color: var(--dc-ink, #22252b);
 }
+
 legend {
   padding: 0;
   margin-bottom: 8px;
   font-weight: 700;
   font-size: 13px;
 }
+
 p {
   margin: 0;
 }
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
+
 .g {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
   width: min(320px, 100%);
 }
+
 label {
   position: relative;
   display: grid;
@@ -38,19 +34,23 @@ label {
     monospace;
   cursor: pointer;
 }
+
 input {
   position: absolute;
   opacity: 0;
 }
+
 label:has(:checked) {
   background: var(--dc-ink, #22252b);
   color: var(--dc-surface, #ffffff);
   border-color: var(--dc-ink, #22252b);
 }
+
 label:has(:focus-visible) {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 label:has(:disabled) {
   color: var(--dc-mute, #5b5750);
   background: repeating-linear-gradient(
@@ -61,6 +61,7 @@ label:has(:disabled) {
   cursor: not-allowed;
   text-decoration: line-through;
 }
+
 .h {
   margin-top: 8px;
   font-size: 12px;

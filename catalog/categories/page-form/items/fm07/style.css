@@ -10,32 +10,14 @@
   font-size: 3.4cqw;
   line-height: 1.45;
 }
+
 p,
 h1,
 h2,
 h3 {
   margin: 0;
 }
-.ln {
-  display: block;
-  height: 1.6cqw;
-  margin-top: 1.6cqw;
-  border-radius: 1cqw;
-  background: var(--dc-soft, #d8cfc3);
-}
-.ln.s {
-  width: 60%;
-}
-.ph {
-  background:
-    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
-    linear-gradient(
-      160deg,
-      var(--dc-photo-2, #3d7a8a),
-      var(--dc-photo-3, #1f3a5f) 60%,
-      var(--dc-photo-4, #8c6f5a)
-    );
-}
+
 .bt {
   display: inline-block;
   padding: 1.4cqw 4cqw;
@@ -44,11 +26,13 @@ h3 {
   color: var(--dc-on-main, #ffffff);
   font-weight: 700;
 }
+
 .pg {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
+
 .hd {
   display: flex;
   align-items: center;
@@ -56,6 +40,7 @@ h3 {
   padding: 2.6cqw 4cqw;
   border-bottom: 1px solid var(--dc-soft, #d8cfc3);
 }
+
 .lg {
   display: flex;
   align-items: center;
@@ -63,6 +48,7 @@ h3 {
   margin-right: auto;
   font-weight: 700;
 }
+
 .lg::before {
   content: "";
   width: 3.4cqw;
@@ -70,11 +56,13 @@ h3 {
   border-radius: 1cqw;
   background: var(--dc-main, #1f3a5f);
 }
+
 .nv {
   display: flex;
   gap: 3cqw;
   font-size: 2.8cqw;
 }
+
 .ft {
   margin-top: auto;
   padding: 3cqw 4cqw;
@@ -82,17 +70,21 @@ h3 {
   color: var(--dc-surface, #ffffff);
   font-size: 2.6cqw;
 }
+
 .bd {
   padding: 4cqw;
 }
+
 h1 {
   font-size: 4.6cqw;
 }
+
 .ld {
   margin-top: 1cqw;
   font-size: 2.6cqw;
   color: var(--dc-mute, #5b5750);
 }
+
 .sc {
   display: grid;
   grid-template-columns: 1fr repeat(5, 6cqw);
@@ -101,11 +93,13 @@ h1 {
   margin-top: 3cqw;
   font-size: 2.8cqw;
 }
+
 .sc .h {
   font-size: 2.2cqw;
   color: var(--dc-mute, #5b5750);
   text-align: center;
 }
+
 .sc span:not(.h):not(.q) {
   justify-self: center;
   width: 3.4cqw;
@@ -114,14 +108,17 @@ h1 {
   border: 0.5cqw solid var(--dc-line, #b9b0a4);
   box-sizing: border-box;
 }
+
 .sc span.on:not(.h) {
   background: var(--dc-main, #1f3a5f);
   border-color: var(--dc-main, #1f3a5f);
 }
+
 .sc .q {
   padding: 1.4cqw 0;
   border-top: 1px solid var(--dc-soft, #d8cfc3);
 }
+
 .ta {
   display: block;
   height: 12cqw;
@@ -129,6 +126,7 @@ h1 {
   border: 1px solid var(--dc-line, #b9b0a4);
   border-radius: 1.4cqw;
 }
+
 .bt {
   margin-top: 3cqw;
 }

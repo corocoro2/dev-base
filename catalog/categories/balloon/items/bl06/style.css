@@ -6,6 +6,7 @@
   line-height: 1.6;
   max-width: 220px;
 }
+
 .b {
   background: var(--dc-hl, #f5d77a);
   color: var(--dc-ink, #22252b);

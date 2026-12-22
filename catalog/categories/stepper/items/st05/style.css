@@ -6,9 +6,11 @@ ol {
   color: var(--dc-ink, #22252b);
   font-size: 13px;
 }
+
 ol {
   counter-reset: s;
 }
+
 li {
   counter-increment: s;
   display: flex;
@@ -20,20 +22,24 @@ li {
   clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
   margin-left: -6px;
 }
+
 li:first-child {
   margin-left: 0;
   padding-left: 14px;
   clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
 }
+
 li::before {
   content: counter(s) ". ";
   margin-right: 2px;
 }
+
 li.done,
 li[aria-current] {
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
 }
+
 li[aria-current] {
   font-weight: 700;
 }

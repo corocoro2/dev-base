@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -9,6 +10,7 @@
   align-items: center;
   justify-content: center;
 }
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -22,18 +24,22 @@
   font-weight: 700;
   cursor: pointer;
 }
+
 .p {
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
 }
+
 .o {
   background: var(--dc-surface, #ffffff);
   color: var(--dc-main, #1f3a5f);
   border-color: var(--dc-main, #1f3a5f);
 }
+
 .btn[aria-busy="true"] {
   cursor: progress;
 }
+
 .sp {
   width: 16px;
   height: 16px;
@@ -43,11 +49,13 @@
   animation: r 0.8s linear infinite;
   animation-play-state: var(--dc-play, running);
 }
+
 @keyframes r {
   to {
     transform: rotate(360deg);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .sp {
     animation: none;

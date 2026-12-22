@@ -1,19 +1,23 @@
 a {
   color: inherit;
 }
+
 :focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 ol,
 ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
+
 p {
   margin: 0;
 }
+
 nav {
   box-sizing: border-box;
   display: flex;
@@ -25,6 +29,7 @@ nav {
   color: var(--dc-surface, #ffffff);
   font-size: 12px;
 }
+
 .lb {
   flex: none;
   padding-right: 12px;
@@ -32,24 +37,29 @@ nav {
   font-size: 10px;
   letter-spacing: 0.2em;
 }
+
 ol {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
+
 li + li::before {
   content: "—";
   margin-right: 8px;
   opacity: 0.6;
 }
+
 a {
   text-decoration: none;
   opacity: 0.8;
 }
+
 a:hover {
   opacity: 1;
   text-decoration: underline;
 }
+
 [aria-current] {
   font-weight: 700;
 }

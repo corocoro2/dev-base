@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .f {
   display: grid;
   gap: 12px;
@@ -13,9 +14,11 @@
   color: var(--dc-surface, #ffffff);
   text-align: center;
 }
+
 .t {
   font-weight: 700;
 }
+
 .btn {
   min-height: 40px;
   padding: 0 20px;
@@ -27,6 +30,7 @@
   display: inline-flex;
   align-items: center;
 }
+
 /* PC：文と問い合わせのボタンを横並びに */
 @container (min-width: 560px) {
   .f {
@@ -35,9 +39,11 @@
     text-align: left;
     padding: 28px 32px;
   }
+
   .t {
     font-size: 18px;
   }
+
   small {
     grid-column: 1 / -1;
   }

@@ -4,27 +4,33 @@ table {
   font-size: 13px;
   color: var(--dc-ink, #22252b);
 }
+
 caption {
   text-align: left;
   font-weight: 700;
   margin-bottom: 6px;
 }
+
 th,
 td {
   padding: 8px 10px;
   text-align: left;
 }
+
 :focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 table {
   border: 1px solid var(--dc-line, #b9b0a4);
 }
+
 thead th {
   background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 45%, var(--dc-surface, #ffffff));
   font-size: 12px;
 }
+
 th button {
   display: inline-flex;
   align-items: center;
@@ -38,18 +44,22 @@ th button {
   font-weight: 700;
   cursor: pointer;
 }
+
 td {
   border-top: 1px solid var(--dc-soft, #d8cfc3);
 }
+
 td:first-child {
   width: 24px;
 }
+
 input {
   width: 16px;
   height: 16px;
   margin: 0;
   accent-color: var(--dc-main, #1f3a5f);
 }
+
 tr.on td {
   background: color-mix(in srgb, var(--dc-main, #1f3a5f) 9%, var(--dc-surface, #ffffff));
 }

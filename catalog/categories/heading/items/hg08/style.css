@@ -4,14 +4,17 @@
   margin: auto;
   color: var(--dc-ink, #22252b);
 }
+
 p {
   margin: 0;
 }
+
 .ja {
   font-size: 22px;
   font-weight: 700;
   line-height: 1.3;
 }
+
 .ja {
   display: inline;
   background: linear-gradient(transparent 62%, var(--dc-hl, #f5d77a) 62%);

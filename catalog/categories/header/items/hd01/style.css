@@ -10,6 +10,7 @@
   background: var(--dc-surface, #ffffff);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
 }
+
 .lg {
   display: flex;
   align-items: center;
@@ -17,23 +18,27 @@
   margin-right: auto;
   font-weight: 700;
 }
+
 .lg i {
   width: 18px;
   height: 18px;
   border-radius: 5px;
   background: var(--dc-main, #1f3a5f);
 }
+
 nav {
   display: flex;
   gap: 14px;
   font-size: 13px;
   white-space: nowrap;
 }
+
 a {
   color: var(--dc-ink, #22252b);
   text-decoration: none;
   white-space: nowrap;
 }
+
 .btn {
   display: inline-grid;
   place-items: center;
@@ -45,6 +50,7 @@ a {
   font-weight: 700;
   font-size: 13px;
 }
+
 .mb {
   display: none;
   place-items: center;
@@ -57,6 +63,7 @@ a {
   color: inherit;
   cursor: pointer;
 }
+
 .mb svg {
   width: 18px;
   height: 18px;
@@ -65,20 +72,24 @@ a {
   stroke-width: 1.8;
   stroke-linecap: round;
 }
+
 /* PC：ナビを並べて余白を広く。スマホ：ナビをメニューのボタンに畳む */
 @container (min-width: 560px) {
   .h {
     padding: 14px 24px;
     gap: 8px 28px;
   }
+
   nav {
     gap: 24px;
   }
 }
+
 @container (max-width: 559px) {
   nav {
     display: none;
   }
+
   .mb {
     display: grid;
     color: var(--dc-ink, #22252b);

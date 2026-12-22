@@ -2,6 +2,7 @@
 // 組んだ見本（snippet）と紙面（sheet）：隔離枠にそのまま出す。
 // 紙面は、紙なら A・B 判の縦横比（1:√2）、Web なら窓の枠に入れる。中身は枠いっぱいに広がる
 import type { LoadedItem } from "../../lib/catalog";
+import { isInfinite } from "../../lib/extract";
 import ItemFrame from "../ItemFrame.astro";
 
 interface Props {
@@ -13,7 +14,7 @@ const { item, label, sheet } = Astro.props;
 ---
 <div class:list={["stage", sheet && `sheet ${sheet}`]}>
   {sheet === "web" && <span class="chrome" aria-hidden="true"><i /><i /><i /></span>}
-  <ItemFrame id={item.id} css={item.css} html={item.html} label={label} />
+  <ItemFrame id={item.id} css={item.css} html={item.html} loop={isInfinite(item.css)} label={label} />
 </div>
 <style>
   .stage {

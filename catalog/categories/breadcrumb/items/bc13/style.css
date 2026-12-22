@@ -1,19 +1,23 @@
 a {
   color: inherit;
 }
+
 :focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 ol,
 ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
+
 p {
   margin: 0;
 }
+
 ol {
   display: flex;
   flex-wrap: wrap;
@@ -22,32 +26,39 @@ ol {
   font-size: 13px;
   color: var(--dc-mute, #5b5750);
 }
+
 li {
   display: flex;
   align-items: center;
   gap: 4px;
 }
+
 li + li::before {
   content: "›";
   color: var(--dc-line, #b9b0a4);
   font-size: 16px;
 }
+
 a {
   display: inline-flex;
   align-items: center;
   min-height: 28px;
   text-decoration: none;
 }
+
 a:hover {
   color: var(--dc-ink, #22252b);
 }
+
 svg {
   width: 16px;
   height: 16px;
 }
+
 [aria-current] {
   color: var(--dc-ink, #22252b);
 }
+
 .sr {
   position: absolute;
   width: 1px;

@@ -10,36 +10,18 @@
   font-size: 3.4cqw;
   line-height: 1.45;
 }
-.ln {
-  display: block;
-  height: 1.6cqw;
-  margin-top: 1.6cqw;
-  border-radius: 1cqw;
-  background: var(--dc-soft, #d8cfc3);
-}
-.ln.s {
-  width: 60%;
-}
-.im {
-  background: linear-gradient(135deg, var(--dc-soft, #d8cfc3), var(--dc-line, #b9b0a4));
-}
-.bt {
-  display: inline-block;
-  padding: 1.4cqw 4cqw;
-  border-radius: 1.4cqw;
-  background: var(--dc-main, #1f3a5f);
-  color: var(--dc-on-main, #ffffff);
-  font-weight: 700;
-}
+
 .pg {
   position: relative;
   height: 100%;
 }
+
 .ar {
   position: absolute;
   inset: 7% 8% 8% 9%;
   outline: 1px dashed var(--dc-main, #1f3a5f);
 }
+
 .lb {
   position: absolute;
   font:
@@ -47,20 +29,19 @@
     monospace;
   color: var(--dc-main, #1f3a5f);
 }
+
 h1 {
   margin: 0 0 2cqw;
   font-size: 5.4cqw;
   line-height: 1.25;
 }
+
 .cl {
   display: grid;
   gap: 4cqw;
   height: 100%;
 }
-.ln {
-  height: 1.2cqw;
-  margin-top: 1.2cqw;
-}
+
 /* 扉（章のはじまり）：文字は少なく、余白を広く。天地の中央より少し上に置く */
 .cl {
   align-content: center;
@@ -69,12 +50,14 @@ h1 {
   padding-bottom: 12%;
   text-align: center;
 }
+
 .no {
   color: var(--dc-main, #1f3a5f);
   font-size: 2.8cqw;
   font-weight: 700;
   letter-spacing: 0.3em;
 }
+
 h1 {
   margin: 0;
   padding-top: 2cqw;
@@ -82,6 +65,7 @@ h1 {
   font-size: 7cqw;
   letter-spacing: 0.08em;
 }
+
 .sb {
   color: var(--dc-mute, #5b5750);
   font-size: 2.8cqw;

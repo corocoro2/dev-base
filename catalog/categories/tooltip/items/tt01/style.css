@@ -3,6 +3,7 @@
   justify-items: center;
   gap: 8px;
 }
+
 .tip {
   position: relative;
   padding: 6px 10px;
@@ -11,6 +12,7 @@
   color: var(--dc-surface, #ffffff);
   font-size: 12px;
 }
+
 .tip::after {
   content: "";
   position: absolute;
@@ -22,6 +24,7 @@
   background: inherit;
   transform: rotate(45deg);
 }
+
 .b {
   display: grid;
   place-items: center;

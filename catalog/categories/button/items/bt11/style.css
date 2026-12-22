@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -9,6 +10,7 @@
   align-items: center;
   justify-content: center;
 }
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -21,10 +23,12 @@
   font-weight: 700;
   cursor: pointer;
 }
+
 .p {
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
 }
+
 .p {
   border-radius: 10px;
   box-shadow: 0 4px 0 color-mix(in srgb, var(--dc-main, #1f3a5f) 60%, #000);
@@ -32,10 +36,12 @@
     transform 0.08s,
     box-shadow 0.08s;
 }
+
 .p:active {
   transform: translateY(3px);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--dc-main, #1f3a5f) 60%, #000);
 }
+
 @media (prefers-reduced-motion: reduce) {
   .p {
     transition: none;

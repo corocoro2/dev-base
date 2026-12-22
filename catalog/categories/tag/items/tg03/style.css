@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -9,6 +10,7 @@
   align-items: center;
   justify-content: center;
 }
+
 .t {
   display: inline-flex;
   align-items: center;
@@ -20,6 +22,7 @@
   color: var(--dc-ink, #22252b);
   font-size: 13px;
 }
+
 button {
   display: grid;
   place-items: center;
@@ -32,6 +35,7 @@ button {
   cursor: pointer;
   font-size: 14px;
 }
+
 button:hover {
   background: var(--dc-surface, #ffffff);
 }

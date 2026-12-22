@@ -6,6 +6,7 @@ ol {
   list-style: none;
   width: min(220px, 100%);
 }
+
 li {
   position: relative;
   display: grid;
@@ -14,6 +15,7 @@ li {
   padding-bottom: 14px;
   font-size: 13px;
 }
+
 li::before {
   content: "";
   width: 12px;
@@ -24,6 +26,7 @@ li::before {
   background: var(--dc-surface, #ffffff);
   box-sizing: border-box;
 }
+
 li:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -33,20 +36,25 @@ li:not(:last-child)::after {
   width: 2px;
   background: var(--dc-line, #b9b0a4);
 }
+
 li.done::before {
   border-color: var(--dc-main, #1f3a5f);
   background: var(--dc-main, #1f3a5f);
 }
+
 li.done::after {
   background: var(--dc-main, #1f3a5f);
 }
+
 li[aria-current]::before {
   border-color: var(--dc-main, #1f3a5f);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--dc-main, #1f3a5f) 20%, transparent);
 }
+
 li[aria-current] {
   font-weight: 700;
 }
+
 small {
   display: block;
   color: var(--dc-mute, #5b5750);

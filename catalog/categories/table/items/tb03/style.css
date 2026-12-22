@@ -4,25 +4,25 @@ table {
   color: var(--dc-ink, #22252b);
   min-width: min(280px, 100%);
 }
+
 caption {
   margin-bottom: 6px;
   text-align: left;
   font-weight: 700;
 }
+
 th,
 td {
   padding: 8px 10px;
   text-align: left;
 }
-.n {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
+
 thead th {
   border-bottom: 2px solid var(--dc-ink, #22252b);
   font-size: 12px;
   color: var(--dc-mute, #5b5750);
 }
+
 tbody tr:nth-child(even) {
   background: var(--dc-soft, #d8cfc3);
 }

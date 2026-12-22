@@ -4,11 +4,13 @@
   margin: auto;
   color: var(--dc-main, #1f3a5f);
 }
+
 .d {
   display: flex;
   align-items: center;
   gap: 8px;
 }
+
 .d::before,
 .d::after {
   content: "";
@@ -17,6 +19,7 @@
   border-top: 1px solid currentColor;
   border-bottom: 1px solid currentColor;
 }
+
 .d i {
   width: 8px;
   height: 8px;

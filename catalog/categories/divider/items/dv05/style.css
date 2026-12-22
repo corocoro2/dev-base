@@ -6,11 +6,13 @@
   color: var(--dc-mute, #5b5750);
   font-size: 11px;
 }
+
 .d::after {
   content: "";
   flex: 1;
   border-top: 1.5px dashed currentColor;
 }
+
 svg {
   width: 18px;
   height: 18px;

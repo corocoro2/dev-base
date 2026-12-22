@@ -10,32 +10,14 @@
   font-size: 3.4cqw;
   line-height: 1.45;
 }
+
 p,
 h1,
 h2,
 h3 {
   margin: 0;
 }
-.ln {
-  display: block;
-  height: 1.6cqw;
-  margin-top: 1.6cqw;
-  border-radius: 1cqw;
-  background: var(--dc-soft, #d8cfc3);
-}
-.ln.s {
-  width: 60%;
-}
-.ph {
-  background:
-    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
-    linear-gradient(
-      160deg,
-      var(--dc-photo-2, #3d7a8a),
-      var(--dc-photo-3, #1f3a5f) 60%,
-      var(--dc-photo-4, #8c6f5a)
-    );
-}
+
 .bt {
   display: inline-block;
   padding: 1.4cqw 4cqw;
@@ -44,11 +26,13 @@ h3 {
   color: var(--dc-on-main, #ffffff);
   font-weight: 700;
 }
+
 .pg {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
+
 .hd {
   display: flex;
   align-items: center;
@@ -56,6 +40,7 @@ h3 {
   padding: 2.6cqw 4cqw;
   border-bottom: 1px solid var(--dc-soft, #d8cfc3);
 }
+
 .lg {
   display: flex;
   align-items: center;
@@ -63,6 +48,7 @@ h3 {
   margin-right: auto;
   font-weight: 700;
 }
+
 .lg::before {
   content: "";
   width: 3.4cqw;
@@ -70,27 +56,24 @@ h3 {
   border-radius: 1cqw;
   background: var(--dc-main, #1f3a5f);
 }
+
 .nv {
   display: flex;
   gap: 3cqw;
   font-size: 2.8cqw;
 }
-.ft {
-  margin-top: auto;
-  padding: 3cqw 4cqw;
-  background: var(--dc-ink, #22252b);
-  color: var(--dc-surface, #ffffff);
-  font-size: 2.6cqw;
-}
+
 .bd {
   width: 74cqw;
   margin: 0 auto;
   padding: 5cqw 0;
 }
+
 h1 {
   font-size: 5cqw;
   text-align: center;
 }
+
 .st {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -99,44 +82,53 @@ h1 {
   text-align: center;
   color: var(--dc-mute, #5b5750);
 }
+
 .st span {
   padding-top: 1.6cqw;
   border-top: 0.8cqw solid var(--dc-soft, #d8cfc3);
 }
+
 .st .on {
   border-color: var(--dc-main, #1f3a5f);
   color: var(--dc-main, #1f3a5f);
   font-weight: 700;
 }
+
 .st .dn {
   border-color: var(--dc-main, #1f3a5f);
 }
+
 dl {
   display: grid;
   grid-template-columns: 22cqw 1fr auto;
   margin: 4cqw 0 0;
   font-size: 2.8cqw;
 }
+
 dt,
 dd {
   margin: 0;
   padding: 2.4cqw 0;
   border-bottom: 1px solid var(--dc-soft, #d8cfc3);
 }
+
 dt {
   color: var(--dc-mute, #5b5750);
 }
+
 dd.e {
   color: var(--dc-main, #1f3a5f);
   font-size: 2.4cqw;
   text-decoration: underline;
 }
+
 .ac {
   display: flex;
   gap: 2cqw;
   justify-content: center;
   margin-top: 5cqw;
 }
+
 .bk {
   display: inline-block;
   padding: 1.4cqw 4cqw;

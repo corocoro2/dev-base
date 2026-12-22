@@ -5,12 +5,14 @@
   width: min(260px, 100%);
   color: var(--dc-sub, #8c6f5a);
 }
+
 .d::before,
 .d::after {
   content: "";
   flex: 1;
   border-top: 2px dotted currentColor;
 }
+
 i {
   width: 8px;
   height: 8px;

@@ -1,7 +1,12 @@
+* {
+  box-sizing: border-box;
+}
+
 :focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .m {
   width: min(220px, 100%);
   padding: 6px;
@@ -11,6 +16,7 @@
   color: var(--dc-ink, #22252b);
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
 }
+
 button {
   display: flex;
   align-items: center;
@@ -27,9 +33,11 @@ button {
   text-align: left;
   cursor: pointer;
 }
+
 button:hover {
   background: var(--dc-soft, #d8cfc3);
 }
+
 kbd {
   margin-left: auto;
   font: 12px / 1 inherit;

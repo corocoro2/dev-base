@@ -13,6 +13,9 @@
   color: var(--dc-ink, #22252b);
   font-size: 14px;
   line-height: 1.5;
+  /* 日本語を文節で折り返し、最後の行に1〜2文字だけ残るのを防ぐ（対応するブラウザだけ） */
+  word-break: auto-phrase;
+  text-wrap: pretty;
   --dc-state: paused;
 }
 :host([data-playing]) {

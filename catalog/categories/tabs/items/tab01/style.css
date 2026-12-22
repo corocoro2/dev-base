@@ -3,6 +3,7 @@
   gap: 4px;
   border-bottom: 1px solid var(--dc-line, #b9b0a4);
 }
+
 [role="tab"] {
   min-height: 40px;
   padding: 0 14px;
@@ -14,10 +15,12 @@
   font-weight: 700;
   cursor: pointer;
 }
+
 [role="tab"][aria-selected="true"] {
   border-bottom-color: var(--dc-main, #1f3a5f);
   color: var(--dc-main, #1f3a5f);
 }
+
 [role="tab"]:focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: -2px;

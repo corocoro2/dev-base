@@ -5,6 +5,7 @@ ol {
   padding: 0;
   list-style: none;
 }
+
 a {
   display: grid;
   place-items: center;
@@ -16,27 +17,44 @@ a {
   text-decoration: none;
   font-variant-numeric: tabular-nums;
 }
+
 a[aria-current] {
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
   font-weight: 700;
 }
+
 .gap {
   display: grid;
   place-items: center;
   width: 24px;
   color: var(--dc-mute, #5b5750);
 }
+
 /* 置かれた枠が狭いとき：数字の幅と間を詰めて、1行に収める */
 @container (max-width: 340px) {
   ol {
     gap: 1px;
   }
+
   a {
     min-width: 30px;
     padding: 0 2px;
   }
+
   .gap {
     width: 16px;
+  }
+}
+
+@container (max-width: 260px) {
+  a {
+    min-width: 26px;
+    padding: 0;
+    font-size: 13px;
+  }
+
+  .gap {
+    width: 14px;
   }
 }

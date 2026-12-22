@@ -2,11 +2,13 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 nav {
   width: min(100%, 320px);
   margin: auto;
   font-size: 14px;
 }
+
 ol {
   display: flex;
   flex-wrap: wrap;
@@ -16,27 +18,33 @@ ol {
   padding: 0;
   list-style: none;
 }
+
 a {
   color: var(--dc-ink, #22252b);
 }
+
 [aria-current] {
   color: var(--dc-mute, #5b5750);
 }
+
 li {
   display: flex;
   align-items: center;
   gap: 4px;
 }
+
 li + li::before {
   content: "/";
   color: var(--dc-line, #b9b0a4);
   margin-right: 4px;
 }
+
 a {
   text-decoration: none;
   padding: 4px 6px;
   border-radius: 4px;
 }
+
 a:hover {
   background: var(--dc-soft, #d8cfc3);
 }

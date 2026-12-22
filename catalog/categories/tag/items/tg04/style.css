@@ -5,6 +5,7 @@
   align-items: center;
   justify-content: center;
 }
+
 .ic {
   position: relative;
   display: grid;
@@ -15,6 +16,7 @@
   background: var(--dc-soft, #d8cfc3);
   color: var(--dc-ink, #22252b);
 }
+
 .n {
   position: absolute;
   top: -6px;
@@ -30,6 +32,7 @@
   line-height: 18px;
   text-align: center;
 }
+
 .d {
   position: absolute;
   top: 2px;
