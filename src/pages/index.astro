@@ -793,6 +793,12 @@ const pairs = dressPresets(c).pairs.map((p) => {
       width: 100%;
       justify-content: center;
     }
+    /* 部品を動かす2つは横に並べる（片方しか出ない端末では幅いっぱい） */
+    .floor-acts .shake {
+      flex: 1 1 40%;
+      width: auto;
+      padding: 0 8px;
+    }
     .body {
       grid-template-columns: minmax(0, 1fr);
     }
