@@ -85,6 +85,22 @@ export const colorSetSpecs: Record<string, ColorSetSpec> = {
       ];
     },
   },
+  scheme: {
+    css: (p) =>
+      ["bg", "ink", "main", "accent"]
+        .map((k) => `--color-${k}: ${normalizeHex(String(p[k]))};`)
+        .join("\n"),
+    chip: (p) => hardStops([p.bg, p.main, p.accent, p.ink].map(String)),
+    sort: { label: "背景の明るさ", value: (p) => oklch(normalizeHex(String(p.bg))).l },
+    values: (p) => {
+      const s = p as unknown as Scheme & { accent: string };
+      return [
+        ["文字と背景", r2(contrast(s.ink, s.bg))],
+        ["主色と背景", r2(contrast(s.main, s.bg))],
+        ["差し色と背景", r2(contrast(s.accent, s.bg))],
+      ];
+    },
+  },
   "chart-colors": {
     css: (p) =>
       (p.colors as string[]).map((c, i) => `--series-${i + 1}: ${normalizeHex(c)};`).join("\n"),

@@ -21,6 +21,7 @@ import {
   slotCandidates,
   type Template,
 } from "../lib/preview";
+import { decodeShare } from "../lib/share";
 import { FAV_KEY, PREVIEW_KEY, readList } from "../lib/store";
 
 interface ItemData {
@@ -29,6 +30,7 @@ interface ItemData {
   css: string;
   html: string;
   hex?: string;
+  scheme?: Record<ColorRole, string>;
   family?: string;
   pkg?: string;
   typeface?: string;
@@ -46,6 +48,8 @@ interface State {
   overlays: Record<string, boolean>;
   /** Web をどの幅で見るか。決めるまでは画面の広さに合わせる */
   view?: View;
+  /** リンクから開いたとき、それまでの割り当てをとっておく（戻せるように） */
+  before?: Record<string, string>;
 }
 type View = "pc" | "sp";
 const VIEW_WIDTH: Record<View, number> = { pc: 1024, sp: 375 };
@@ -67,6 +71,23 @@ function save(s: State): void {
   }
 }
 
+/** 割り当ての入ったリンク（見本や完成例の「プレビューする」）から開いたとき */
+function openShared(state: State): void {
+  const picks = decodeShare(location.hash, DEFAULT_PICK)?.picks;
+  if (!picks || Object.keys(picks).length === 0) return;
+  state.media = "web";
+  state.before = state.picks;
+  // 区画の並びまで入っていれば1ページ分まるごと。そうでなければ、今の組み立てにその枠だけ当てる
+  state.picks = Object.keys(picks).some((k) => k.endsWith(":blocks"))
+    ? picks
+    : { ...state.picks, ...picks };
+  if ("web-top:scheme" in picks)
+    for (const r of Object.keys(DEFAULT_COLORS))
+      if (!(`web-top:${r}` in picks)) delete state.picks[`web-top:${r}`];
+  // 読み直しても、触ったあとの状態が残るようにする
+  history.replaceState(null, "", location.pathname + location.search);
+}
+
 const h = (
   tag: string,
   attrs: Record<string, string> = {},
@@ -85,6 +106,7 @@ export function setupPreview(): void {
   if (!raw || !stage || !slotList) return;
   const data: Data = JSON.parse(raw);
   const state = load();
+  openShared(state);
   const favs = readList(FAV_KEY);
   const categoryOf = (id: string) => data.items[id]?.category;
   const firstOf = (cat: string) => data.firstOf[cat];
@@ -103,6 +125,7 @@ export function setupPreview(): void {
     categoryOf,
     firstOf,
     hexOf: (id) => data.items[id]?.hex,
+    schemeOf: (id) => data.items[id]?.scheme,
     idsOf: (cat) => byCat.get(cat) ?? [],
   });
   const candidates = (slot: Slot) => slotCandidates(slot, ctx());
@@ -146,6 +169,9 @@ export function setupPreview(): void {
     if (name) name.textContent = t.name;
     const tools = document.querySelector<HTMLElement>("[data-pv-paper-tools]");
     if (tools) tools.hidden = t.media !== "print";
+
+    const was = document.querySelector<HTMLElement>("[data-pv-was]");
+    if (was) was.hidden = !state.before;
 
     // 色と書体
     const resolved = resolveColors(t, ctx());
@@ -260,18 +286,25 @@ export function setupPreview(): void {
       const at = id ? c.ids.indexOf(id) : -1;
       const it = id ? data.items[id] : undefined;
       const chosen = state.picks[pickKey(s)] === id;
+      const mix = s.kind === "color" ? resolved[s.key as ColorRole] : undefined;
       const what =
-        s.kind === "color"
-          ? c.ids.length === 0 || id === DEFAULT_PICK
-            ? `${DEFAULT_COLORS[s.key as ColorRole]}（既定）`
-            : (it?.hex ?? "")
-          : it
-            ? `${it.no}${s.kind === "font" && it.family ? ` ${it.family}` : ""}${c.fromFavorites || chosen ? "" : "（既定）"}`
-            : "—";
+        s.kind === "scheme"
+          ? (it?.no ?? "使わない")
+          : mix?.fromScheme
+            ? `${mix.hex}（組の色）`
+            : s.kind === "color"
+              ? c.ids.length === 0 || id === DEFAULT_PICK
+                ? `${DEFAULT_COLORS[s.key as ColorRole]}（既定）`
+                : (it?.hex ?? "")
+              : it
+                ? `${it.no}${s.kind === "font" && it.family ? ` ${it.family}` : ""}${c.fromFavorites || chosen ? "" : "（既定）"}`
+                : "—";
       const count =
-        c.ids.length === 0
-          ? "お気に入りなし"
-          : `${at + 1} / ${c.ids.length}${c.fromFavorites ? "（お気に入り）" : ""}`;
+        s.kind === "scheme" && id === DEFAULT_PICK
+          ? `全 ${c.ids.length - 1} 組`
+          : c.ids.length === 0
+            ? "お気に入りなし"
+            : `${at + (s.kind === "scheme" && !c.fromFavorites ? 0 : 1)} / ${c.ids.length - (s.kind === "scheme" ? 1 : 0)}${c.fromFavorites ? "（お気に入り）" : ""}`;
       const many = c.ids.length > 1;
       const href = data.catHref[s.categories[0] ?? ""] ?? data.base;
       const arrow = (d: 1 | -1) =>
@@ -290,10 +323,16 @@ export function setupPreview(): void {
         s.kind === "color"
           ? h("i", {
               class: "pv-chip",
-              style: `background:${it?.hex ?? DEFAULT_COLORS[s.key as ColorRole]}`,
+              style: `background:${mix?.hex ?? DEFAULT_COLORS[s.key as ColorRole]}`,
               "aria-hidden": "true",
             })
-          : "";
+          : it?.scheme
+            ? h(
+                "span",
+                { class: "pv-four", "aria-hidden": "true" },
+                ...Object.values(it.scheme).map((x) => h("i", { style: `background:${x}` })),
+              )
+            : "";
       return [
         h(
           "span",
@@ -334,6 +373,7 @@ export function setupPreview(): void {
       const used = new Set(blocks.map((b) => b.key));
       const rest = t.blocks.filter((b) => !used.has(b.key));
       slotList.replaceChildren(
+        group("色の組", [plain(slotOf("scheme"))]),
         group("ページの組み立て", [
           plain(slotOf("header")),
           ...blocks.map((b, i) =>
@@ -382,7 +422,7 @@ export function setupPreview(): void {
               ),
             ]
           : []),
-        group("色", t.slots.filter((s) => s.kind === "color").map(plain)),
+        group("役割ごとの色", t.slots.filter((s) => s.kind === "color").map(plain)),
         group("書体", t.slots.filter((s) => s.kind === "font").map(plain)),
       );
     } else slotList.replaceChildren(group("枠の差し替え", t.slots.map(plain)));
@@ -472,6 +512,13 @@ export function setupPreview(): void {
       say("見本を入れ替えました");
       return;
     }
+    if (target?.closest("[data-pv-back]")) {
+      state.picks = state.before ?? {};
+      delete state.before;
+      render();
+      say("開く前の組み立てに戻しました");
+      return;
+    }
     if (target?.closest("[data-pv-reset]")) {
       const id = `${template().id}:`;
       for (const k of Object.keys(state.picks)) if (k.startsWith(id)) delete state.picks[k];
@@ -489,6 +536,9 @@ export function setupPreview(): void {
       const i = cur ? ids.indexOf(cur) : 0;
       const next = ids[(i + Number(d) + ids.length) % ids.length];
       if (next) state.picks[pickKey(s)] = next;
+      // 組を替えたら、役割ごとの色の上書きは外す（組の4色がそのまま出るように）
+      if (s.kind === "scheme")
+        for (const x of template().slots) if (x.kind === "color") delete state.picks[pickKey(x)];
       render();
       reveal(template().blocks?.find((b) => b.slots.includes(s.key))?.key ?? s.key);
       // 押したボタンにフォーカスを戻す（組み直しで消えるため）

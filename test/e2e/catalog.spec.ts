@@ -271,6 +271,26 @@ test.describe("プレビュー", () => {
     await expect(page.locator("[data-pv-part=lead]")).toBeAttached();
     await expect(page.locator("[data-pv-part=team]")).toHaveCount(0);
   });
+  test("4色の組の見本から、その色でプレビューを開き、元の組み立てに戻せる", async ({ page }) => {
+    await page.addInitScript(() => {
+      if (!localStorage.getItem("preview:v1"))
+        localStorage.setItem(
+          "preview:v1",
+          JSON.stringify({ media: "web", picks: { "web-top:button": "bt04" }, overlays: {} }),
+        );
+    });
+    await page.goto("color/scheme/pal02/");
+    await page.getByRole("link", { name: "この4色でプレビューする" }).click();
+    const main = () =>
+      page.locator("[data-pv-stage]").evaluate((e) => e.style.getPropertyValue("--dc-main"));
+    await expect.poll(main).toBe("#1f4fd8");
+    // 前の組み立て（ボタン）は残したまま、色だけ替わる
+    await expect(page.locator(".pv-row", { hasText: "ボタン" })).toContainText("04-01-04");
+    await page.getByRole("button", { name: "4色の組を次の候補に" }).click();
+    await expect.poll(main).not.toBe("#1f4fd8");
+    await page.getByRole("button", { name: "開く前の組み立てに戻す" }).click();
+    await expect.poll(main).toBe("#1f3a5f");
+  });
   test("PC とスマホの本来の幅で組む", async ({ page }) => {
     await page.goto("preview/");
     const width = () => page.locator(".pv-web").evaluate((e) => getComputedStyle(e).width);

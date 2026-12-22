@@ -1,0 +1,12 @@
+{
+  "id": "scheme",
+  "group": "color",
+  "no": 5,
+  "name": "4色の組",
+  "reading": "よんしょくのくみ",
+  "definition": "背景・文字・主色・差し色の4色をそろえた組",
+  "media": ["web", "print"],
+  "renderMode": "swatch",
+  "targetCount": 30,
+  "related": ["color", "dark-mode"]
+}

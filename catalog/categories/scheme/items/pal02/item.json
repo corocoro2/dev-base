@@ -1,0 +1,12 @@
+{
+  "id": "pal02",
+  "no": 2,
+  "params": {
+    "bg": "#ffffff",
+    "ink": "#1b1f2a",
+    "main": "#1f4fd8",
+    "accent": "#e0553a"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-22"
+}
