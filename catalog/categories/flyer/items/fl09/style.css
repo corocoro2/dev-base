@@ -10,49 +10,25 @@
   font-size: 3.4cqw;
   line-height: 1.45;
 }
+
 p,
 h1,
 h2,
 h3 {
   margin: 0;
 }
-.ln {
-  display: block;
-  height: 1.6cqw;
-  margin-top: 1.6cqw;
-  border-radius: 1cqw;
-  background: var(--dc-soft, #d8cfc3);
-}
-.ln.s {
-  width: 60%;
-}
-.ph {
-  background:
-    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
-    linear-gradient(
-      160deg,
-      var(--dc-photo-2, #3d7a8a),
-      var(--dc-photo-3, #1f3a5f) 60%,
-      var(--dc-photo-4, #8c6f5a)
-    );
-}
-.bt {
-  display: inline-block;
-  padding: 1.4cqw 4cqw;
-  border-radius: 1.4cqw;
-  background: var(--dc-main, #1f3a5f);
-  color: var(--dc-on-main, #ffffff);
-  font-weight: 700;
-}
+
 .pg {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
+
 .pg {
   padding: 0;
   background: var(--dc-surface, #ffffff);
 }
+
 /* 上に太い帯の見出し：お知らせ・回覧の形 */
 .bn {
   padding: 8cqw 7cqw 6cqw;
@@ -62,6 +38,7 @@ h3 {
   font-size: 7.6cqw;
   line-height: 1.2;
 }
+
 .bd {
   flex: 1;
   display: grid;
@@ -69,39 +46,47 @@ h3 {
   gap: 5cqw;
   padding: 7cqw;
 }
+
 .dt {
   font-size: 3.6cqw;
   font-weight: 700;
 }
+
 .dt b {
   margin-right: 2cqw;
   color: var(--dc-main, #1f3a5f);
-  font:
-    800 12cqw / 1 ui-monospace,
-    monospace;
+  font-size: 12cqw;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
+
 dl {
   display: grid;
   grid-template-columns: 14cqw 1fr;
   margin: 0;
   font-size: 3.2cqw;
 }
+
 dt,
 dd {
   margin: 0;
   padding: 2.4cqw 0;
   border-bottom: 1px solid var(--dc-line, #b9b0a4);
 }
+
 dt {
   color: var(--dc-mute, #5b5750);
   font-weight: 700;
 }
+
 .nt {
   padding: 2.4cqw 3cqw;
   border-left: 1cqw solid var(--dc-warn, #8a5300);
   background: color-mix(in srgb, var(--dc-warn, #8a5300) 10%, var(--dc-surface, #ffffff));
   font-size: 3cqw;
 }
+
 .ft {
   padding: 3cqw 7cqw;
   border-top: 1px solid var(--dc-line, #b9b0a4);

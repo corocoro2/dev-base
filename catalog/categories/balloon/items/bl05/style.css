@@ -6,12 +6,14 @@
   line-height: 1.6;
   max-width: 220px;
 }
+
 .b {
   border: 1px solid var(--dc-line, #b9b0a4);
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
   border-radius: 10px;
 }
+
 .b::before {
   content: "";
   position: absolute;
@@ -24,11 +26,13 @@
   background: var(--dc-surface, #ffffff);
   transform: rotate(45deg);
 }
+
 .r {
   display: flex;
   gap: 10px;
   align-items: flex-start;
 }
+
 .av {
   flex: none;
   display: grid;

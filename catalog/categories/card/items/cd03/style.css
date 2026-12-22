@@ -1,7 +1,12 @@
+* {
+  box-sizing: border-box;
+}
+
 :focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .c {
   display: grid;
   grid-template-columns: 72px 1fr;
@@ -14,23 +19,95 @@
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
 }
+
 .im {
   aspect-ratio: 1;
   border-radius: 8px;
-  background: linear-gradient(135deg, var(--dc-main, #1f3a5f), var(--dc-sub, #8c6f5a));
+  background: var(--dc-soft, #d8cfc3);
 }
+
 .t {
   font-weight: 700;
   font-size: 14px;
 }
+
 .x {
   font-size: 12px;
   color: var(--dc-mute, #5b5750);
 }
+
 a {
   color: inherit;
   text-decoration: none;
 }
+
 a:hover .t {
   text-decoration: underline;
+}
+
+.im {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.pic {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+/* 絵の一部だけを、ゆっくり動かし続ける */
+.swy {
+  transform-origin: 0 60px;
+  animation: sway 5s ease-in-out infinite;
+}
+
+.swy + .swy {
+  animation-delay: -1.7s;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: skewX(0deg);
+  }
+  50% {
+    transform: skewX(-2.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swy {
+    animation: none;
+  }
+}
+
+/* 触れたとき：少し浮いて、絵が寄る */
+.c {
+  transition:
+    translate 220ms,
+    box-shadow 220ms;
+}
+
+.c:hover {
+  translate: 0 -3px;
+  box-shadow: 0 12px 26px rgb(0 0 0 / 0.16);
+}
+
+.pic {
+  transition: scale 500ms;
+}
+
+.c:hover .pic {
+  scale: 1.06;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c,
+  .pic {
+    transition: none;
+  }
 }

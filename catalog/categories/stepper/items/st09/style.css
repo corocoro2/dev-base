@@ -7,28 +7,39 @@ ol {
   font-size: 13px;
   color: var(--dc-mute, #5b5750);
 }
+
 li {
   flex: 1;
   text-align: center;
 }
+
 [aria-current] {
   color: var(--dc-ink, #22252b);
   font-weight: 700;
 }
+
 ol {
   gap: 4px;
 }
+
 li {
   display: grid;
   gap: 6px;
 }
+
 li::before {
   content: "";
   height: 4px;
   border-radius: 2px;
   background: var(--dc-line, #b9b0a4);
 }
+
 li.done::before,
 [aria-current]::before {
   background: var(--dc-main, #1f3a5f);
+}
+
+li {
+  font-size: 12px;
+  white-space: nowrap;
 }

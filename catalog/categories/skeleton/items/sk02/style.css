@@ -2,29 +2,35 @@
   background: var(--dc-soft, #d8cfc3);
   border-radius: 6px;
 }
+
 .r {
   display: flex;
   gap: 10px;
   align-items: center;
   width: min(240px, 100%);
 }
+
 .r + .r {
   margin-top: 12px;
 }
+
 .av {
   flex: none;
   width: 36px;
   height: 36px;
   border-radius: 50%;
 }
+
 .ls {
   flex: 1;
   display: grid;
   gap: 6px;
 }
+
 .l {
   height: 10px;
 }
+
 .s {
   width: 50%;
 }

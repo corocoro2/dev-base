@@ -1,3 +1,7 @@
+* {
+  box-sizing: border-box;
+}
+
 .c {
   display: grid;
   gap: 6px;
@@ -10,16 +14,19 @@
     0 1px 2px rgb(0 0 0 / 0.1),
     0 6px 16px rgb(0 0 0 / 0.08);
 }
+
 .k {
   font-size: 12px;
   color: var(--dc-mute, #5b5750);
 }
+
 .v {
   font-size: 30px;
   font-weight: 700;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
+
 .d {
   display: inline-flex;
   align-items: center;
@@ -32,4 +39,22 @@
   color: var(--dc-ok, #1e6b3a);
   font-size: 12px;
   font-weight: 700;
+}
+
+/* 触れたとき：少し浮いて、絵が寄る */
+.c {
+  transition:
+    translate 220ms,
+    box-shadow 220ms;
+}
+
+.c:hover {
+  translate: 0 -3px;
+  box-shadow: 0 12px 26px rgb(0 0 0 / 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c {
+    transition: none;
+  }
 }

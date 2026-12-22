@@ -4,10 +4,12 @@
   width: min(260px, 100%);
   color: var(--dc-ink, #22252b);
 }
+
 label {
   font-weight: 700;
   font-size: 13px;
 }
+
 input,
 textarea {
   box-sizing: border-box;
@@ -20,18 +22,22 @@ textarea {
   color: var(--dc-ink, #22252b);
   font: inherit;
 }
+
 input:focus-visible,
 textarea:focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 1px;
   border-color: var(--dc-main, #1f3a5f);
 }
+
 .w {
   display: flex;
 }
+
 .w input {
   border-radius: 8px 0 0 8px;
 }
+
 .u {
   display: grid;
   place-items: center;

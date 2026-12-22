@@ -8,6 +8,7 @@
   line-height: 1.6;
   color: var(--dc-ink, #22252b);
 }
+
 .b {
   border: 2px solid var(--dc-ink, #22252b);
   border-radius: 50% / 40%;
@@ -15,6 +16,7 @@
   padding: 20px 22px;
   background: var(--dc-surface, #ffffff);
 }
+
 .b::after {
   content: "";
   position: absolute;

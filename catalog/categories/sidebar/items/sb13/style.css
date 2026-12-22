@@ -2,18 +2,22 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 a {
   color: inherit;
   text-decoration: none;
 }
+
 ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
+
 p {
   margin: 0;
 }
+
 .s {
   box-sizing: border-box;
   width: min(240px, 100%);
@@ -22,13 +26,16 @@ p {
   color: var(--dc-ink, #22252b);
   font-size: 13px;
 }
+
 .s p {
   font-weight: 700;
   margin-bottom: 8px;
 }
+
 details {
   border-top: 1px solid var(--dc-soft, #d8cfc3);
 }
+
 summary {
   display: flex;
   justify-content: space-between;
@@ -38,28 +45,34 @@ summary {
   list-style: none;
   font-weight: 700;
 }
+
 summary::-webkit-details-marker {
   display: none;
 }
+
 summary::after {
   content: "+";
   color: var(--dc-mute, #5b5750);
 }
+
 details[open] summary::after {
   content: "−";
 }
+
 label {
   display: flex;
   align-items: center;
   gap: 8px;
   min-height: 28px;
 }
+
 input {
   width: 16px;
   height: 16px;
   margin: 0;
   accent-color: var(--dc-main, #1f3a5f);
 }
+
 .n {
   margin-left: auto;
   color: var(--dc-mute, #5b5750);

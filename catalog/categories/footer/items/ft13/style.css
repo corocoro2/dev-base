@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .f {
   width: 100%;
   box-sizing: border-box;
@@ -11,9 +12,11 @@
   border-top: 1px solid var(--dc-line, #b9b0a4);
   font-size: 13px;
 }
+
 details {
   border-bottom: 1px solid var(--dc-line, #b9b0a4);
 }
+
 summary {
   display: flex;
   align-items: center;
@@ -23,17 +26,21 @@ summary {
   cursor: pointer;
   list-style: none;
 }
+
 summary::-webkit-details-marker {
   display: none;
 }
+
 summary::after {
   content: "+";
   color: var(--dc-main, #1f3a5f);
   font-size: 18px;
 }
+
 details[open] summary::after {
   content: "−";
 }
+
 ul {
   display: grid;
   gap: 2px;
@@ -41,6 +48,7 @@ ul {
   padding: 0;
   list-style: none;
 }
+
 a {
   display: flex;
   align-items: center;
@@ -48,11 +56,13 @@ a {
   color: var(--dc-mute, #5b5750);
   text-decoration: none;
 }
+
 small {
   display: block;
   margin-top: 12px;
   color: var(--dc-mute, #5b5750);
 }
+
 /* PC：3列に並べる（開閉はそのまま） */
 @container (min-width: 560px) {
   .f {
@@ -62,6 +72,7 @@ small {
     gap: 0 32px;
     padding: 16px 32px 18px;
   }
+
   small {
     grid-column: 1 / -1;
   }

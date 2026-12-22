@@ -10,19 +10,7 @@
   font-size: 3.4cqw;
   line-height: 1.45;
 }
-.ln {
-  display: block;
-  height: 1.6cqw;
-  margin-top: 1.6cqw;
-  border-radius: 1cqw;
-  background: var(--dc-soft, #d8cfc3);
-}
-.ln.s {
-  width: 60%;
-}
-.im {
-  background: linear-gradient(135deg, var(--dc-soft, #d8cfc3), var(--dc-line, #b9b0a4));
-}
+
 .bt {
   display: inline-block;
   padding: 1.4cqw 4cqw;
@@ -31,6 +19,7 @@
   color: var(--dc-on-main, #ffffff);
   font-weight: 700;
 }
+
 .hd {
   display: flex;
   align-items: center;
@@ -38,6 +27,7 @@
   padding: 2.6cqw 4cqw;
   border-bottom: 1px solid var(--dc-soft, #d8cfc3);
 }
+
 .lg {
   display: flex;
   align-items: center;
@@ -45,6 +35,7 @@
   margin-right: auto;
   font-weight: 700;
 }
+
 .lg::before {
   content: "";
   width: 3.4cqw;
@@ -52,11 +43,13 @@
   border-radius: 1cqw;
   background: var(--dc-main, #1f3a5f);
 }
+
 .nv {
   display: flex;
   gap: 3cqw;
   font-size: 2.8cqw;
 }
+
 .ft {
   margin-top: auto;
   padding: 3cqw 4cqw;
@@ -64,16 +57,19 @@
   color: var(--dc-surface, #ffffff);
   font-size: 2.6cqw;
 }
+
 .pg {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
+
 h1 {
   margin: 0;
   font-size: 7cqw;
   line-height: 1.2;
 }
+
 .hero {
   position: relative;
   display: grid;
@@ -83,10 +79,9 @@ h1 {
   padding: 5cqw;
   box-sizing: border-box;
   color: #fff;
-  background:
-    linear-gradient(transparent 30%, rgb(0 0 0 / 0.6)),
-    linear-gradient(135deg, var(--dc-soft, #d8cfc3), var(--dc-line, #b9b0a4));
+  background: linear-gradient(transparent 30%, rgb(0 0 0 / 0.6)), var(--dc-soft, #d8cfc3);
 }
+
 .nb {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -95,17 +90,21 @@ h1 {
   text-align: center;
   font-size: 2.6cqw;
 }
+
 .nb b {
   display: block;
-  font:
-    800 6cqw / 1.1 ui-monospace,
-    monospace;
+  font-size: 6cqw;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
   color: var(--dc-main, #1f3a5f);
 }
+
 .nw {
   margin: 0 4cqw;
   font-size: 2.6cqw;
 }
+
 .nw p {
   display: flex;
   gap: 3cqw;
@@ -113,6 +112,32 @@ h1 {
   padding: 1.6cqw 0;
   border-top: 1px solid var(--dc-soft, #d8cfc3);
 }
+
 .nw time {
   color: var(--dc-mute, #5b5750);
+}
+
+.hero {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.pic {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.75));
+}
+
+.pic {
+  z-index: -2;
 }

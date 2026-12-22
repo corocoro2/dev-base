@@ -4,16 +4,15 @@
   margin: auto;
   color: var(--dc-ink, #22252b);
 }
+
 p {
   margin: 0;
 }
+
 .t {
   font-weight: 700;
 }
-.x {
-  font-size: 13px;
-  color: var(--dc-mute, #5b5750);
-}
+
 .c {
   padding: 14px;
   border: 1px solid var(--dc-line, #b9b0a4);
@@ -22,6 +21,7 @@ p {
   display: grid;
   gap: 8px;
 }
+
 .r {
   display: flex;
   justify-content: space-between;
@@ -30,6 +30,7 @@ p {
   border-bottom: 1px dashed var(--dc-line, #b9b0a4);
   font-size: 14px;
 }
+
 .r:last-child {
   border: 0;
   padding: 0;

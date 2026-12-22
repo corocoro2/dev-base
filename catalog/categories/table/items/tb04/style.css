@@ -4,35 +4,38 @@ table {
   color: var(--dc-ink, #22252b);
   min-width: min(280px, 100%);
 }
+
 caption {
   margin-bottom: 6px;
   text-align: left;
   font-weight: 700;
 }
+
 th,
 td {
   padding: 8px 10px;
   text-align: left;
 }
-.n {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
+
 table {
   border: 1px solid var(--dc-line, #b9b0a4);
 }
+
 th,
 td {
   border: 1px solid var(--dc-line, #b9b0a4);
 }
+
 thead th {
   background: var(--dc-soft, #d8cfc3);
 }
+
 td.y {
   color: var(--dc-ok, #1e6b3a);
   font-weight: 700;
   text-align: center;
 }
+
 td.x {
   color: var(--dc-mute, #5b5750);
   text-align: center;

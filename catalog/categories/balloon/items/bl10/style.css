@@ -8,6 +8,7 @@
   line-height: 1.6;
   color: var(--dc-ink, #22252b);
 }
+
 .r {
   display: grid;
   gap: 4px;
@@ -15,11 +16,13 @@
   width: min(100%, 260px);
   margin: auto;
 }
+
 .b {
   margin: 0;
   background: var(--dc-soft, #d8cfc3);
   border-radius: 14px 14px 2px 14px;
 }
+
 .m {
   font-size: 11px;
   color: var(--dc-mute, #5b5750);

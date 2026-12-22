@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .m {
   display: flex;
   flex-wrap: wrap;
@@ -10,6 +11,7 @@
   border-radius: 999px;
   background: var(--dc-soft, #d8cfc3);
 }
+
 a {
   min-height: 34px;
   display: inline-flex;
@@ -21,8 +23,19 @@ a {
   font-size: 13px;
   font-weight: 700;
 }
+
 a[aria-current] {
   background: var(--dc-surface, #ffffff);
   color: var(--dc-main, #1f3a5f);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.m {
+  flex-wrap: nowrap;
+  gap: 0;
+}
+
+a {
+  padding: 0 11px;
+  white-space: nowrap;
 }

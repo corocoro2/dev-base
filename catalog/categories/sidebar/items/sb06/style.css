@@ -2,10 +2,12 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
 :focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .s {
   width: 200px;
   padding: 4px 0 4px 14px;
@@ -13,6 +15,7 @@ a {
   color: var(--dc-mute, #5b5750);
   font-size: 13px;
 }
+
 .t {
   margin-bottom: 6px;
   color: var(--dc-ink, #22252b);
@@ -20,6 +23,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.1em;
 }
+
 ol {
   display: grid;
   gap: 6px;
@@ -27,15 +31,18 @@ ol {
   padding: 0;
   list-style: none;
 }
+
 ol ol {
   padding-left: 12px;
   gap: 4px;
 }
+
 a[aria-current] {
   position: relative;
   color: var(--dc-main, #1f3a5f);
   font-weight: 700;
 }
+
 a[aria-current]::before {
   content: "";
   position: absolute;

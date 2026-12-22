@@ -4,15 +4,18 @@ svg {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
 .g {
   display: flex;
   gap: 14px;
   color: var(--dc-ink, #22252b);
 }
+
 .f {
   position: relative;
   width: 40px;
 }
+
 svg {
   display: block;
   width: 40px;
@@ -20,6 +23,7 @@ svg {
   stroke-width: 1.3;
   color: var(--dc-mute, #5b5750);
 }
+
 .f span {
   position: absolute;
   left: -4px;
@@ -31,16 +35,20 @@ svg {
   font-weight: 700;
   letter-spacing: 0.04em;
 }
+
 .f .p {
   background: var(--dc-error, #b3261e);
   color: var(--dc-on-error, #ffffff);
 }
+
 .f .c {
   background: var(--dc-ok, #1e6b3a);
 }
+
 .f .z {
   background: var(--dc-main, #1f3a5f);
 }
+
 .f .x {
   background: var(--dc-ink, #22252b);
   color: var(--dc-surface, #ffffff);

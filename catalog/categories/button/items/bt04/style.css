@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -9,6 +10,7 @@
   align-items: center;
   justify-content: center;
 }
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -20,15 +22,51 @@
   font-weight: 700;
   cursor: pointer;
 }
+
 .p {
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
 }
+
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
 .pill {
   border-radius: 999px;
   padding: 0 14px 0 20px;
+}
+
+/* 触れたとき・押したときの反応 */
+.btn {
+  transition:
+    background-color 160ms,
+    color 160ms,
+    border-color 160ms,
+    box-shadow 160ms,
+    translate 120ms;
+}
+
+.p:hover {
+  background-color: color-mix(in srgb, var(--dc-main, #1f3a5f) 86%, var(--dc-ink, #22252b));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--dc-main, #1f3a5f) 30%, transparent);
+}
+
+.btn:active {
+  translate: 0 1px;
+}
+
+.btn svg {
+  transition: translate 200ms;
+}
+
+.btn:hover svg {
+  translate: 4px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
 }

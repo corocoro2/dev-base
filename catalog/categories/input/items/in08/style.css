@@ -2,18 +2,20 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .f {
   display: grid;
   gap: 6px;
   width: min(100%, 440px);
   margin: auto;
 }
-label,
-.lb {
+
+label {
   font-size: 13px;
   font-weight: 700;
   color: var(--dc-ink, #22252b);
 }
+
 input {
   box-sizing: border-box;
   width: 100%;
@@ -25,20 +27,24 @@ input {
   color: var(--dc-ink, #22252b);
   font: inherit;
 }
+
 .h {
   margin: 0;
   font-size: 12px;
   color: var(--dc-mute, #5b5750);
 }
+
 .two {
   display: grid;
   grid-template-columns: 3fr 2fr;
   gap: 8px;
 }
+
 .two div {
   display: grid;
   gap: 6px;
 }
+
 /* 置かれた枠が狭いとき：日付と時間を縦に並べる */
 @container (max-width: 340px) {
   .two {

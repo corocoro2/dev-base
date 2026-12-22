@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .e {
   display: grid;
   justify-items: center;
@@ -13,16 +14,20 @@
   text-align: center;
   color: var(--dc-ink, #22252b);
 }
+
 p {
   margin: 0;
 }
+
 .t {
   font-weight: 700;
 }
+
 .x {
   font-size: 13px;
   color: var(--dc-mute, #5b5750);
 }
+
 .b {
   min-height: 40px;
   padding: 0 16px;
@@ -34,10 +39,12 @@ p {
   font-weight: 700;
   cursor: pointer;
 }
+
 .e {
   border: 2px dashed var(--dc-line, #b9b0a4);
   border-radius: 12px;
 }
+
 .ic {
   font-size: 28px;
   line-height: 1;

@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -9,6 +10,7 @@
   align-items: center;
   justify-content: center;
 }
+
 .fab {
   display: inline-flex;
   align-items: center;
@@ -24,10 +26,12 @@
   box-shadow: 0 6px 16px rgb(0 0 0 / 0.22);
   cursor: pointer;
 }
+
 .fab svg {
   width: 22px;
   height: 22px;
 }
+
 .up {
   display: grid;
   place-items: center;
@@ -39,4 +43,41 @@
   color: var(--dc-ink, #22252b);
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
   cursor: pointer;
+}
+
+/* 触れたとき・押したときの反応 */
+.fab,
+.up {
+  transition:
+    background-color 160ms,
+    color 160ms,
+    border-color 160ms,
+    box-shadow 160ms,
+    translate 120ms;
+}
+
+.fab:hover {
+  background-color: color-mix(in srgb, var(--dc-main, #1f3a5f) 86%, var(--dc-ink, #22252b));
+}
+
+.fab svg,
+.up svg {
+  transition:
+    rotate 260ms,
+    translate 200ms;
+}
+
+.fab:hover svg {
+  rotate: 90deg;
+}
+
+.up:hover svg {
+  translate: 0 -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab,
+  .up {
+    transition: none;
+  }
 }

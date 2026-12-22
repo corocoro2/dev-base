@@ -2,16 +2,19 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 p,
 h1,
 h2,
 h3 {
   margin: 0;
 }
+
 a {
   color: inherit;
   text-decoration: none;
 }
+
 ul,
 ol,
 dl {
@@ -19,12 +22,14 @@ dl {
   padding: 0;
   list-style: none;
 }
+
 .s {
   box-sizing: border-box;
   width: 100%;
   color: var(--dc-ink, #22252b);
   background: var(--dc-surface, #ffffff);
 }
+
 .bt {
   display: inline-flex;
   align-items: center;
@@ -34,20 +39,13 @@ dl {
   color: var(--dc-on-main, #ffffff);
   font-weight: 700;
 }
-.bt2 {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 20px;
-  border: 1px solid var(--dc-ink, #22252b);
-  color: var(--dc-ink, #22252b);
-  font-weight: 700;
-}
+
 @container (max-width: 559px) {
   .s {
     padding: 28px 18px;
   }
 }
+
 .s {
   display: flex;
   align-items: center;
@@ -55,6 +53,7 @@ dl {
   padding: 14px 20px;
   border: 2px solid var(--dc-ink, #22252b);
 }
+
 .ic {
   flex: none;
   display: grid;
@@ -65,24 +64,47 @@ dl {
   color: var(--dc-surface, #ffffff);
   font-weight: 800;
 }
+
 .x {
   flex: 1;
   font-size: 14px;
 }
+
 .x b {
   display: block;
   font-size: 15px;
 }
+
 .bt {
   min-height: 38px;
   padding: 0 16px;
 }
+
 @container (max-width: 559px) {
   .s {
     flex-wrap: wrap;
   }
+
   .bt {
     width: 100%;
     justify-content: center;
+  }
+}
+
+/* ボタンに触れたとき */
+.bt {
+  transition:
+    translate 160ms,
+    box-shadow 160ms;
+}
+
+.bt:hover {
+  translate: 0 -2px;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt {
+    transition: none;
   }
 }

@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .f {
   display: flex;
   flex-wrap: wrap;
@@ -16,6 +17,7 @@
   color: var(--dc-mute, #5b5750);
   font-size: 12px;
 }
+
 .top {
   display: inline-flex;
   align-items: center;
@@ -23,9 +25,11 @@
   color: var(--dc-ink, #22252b);
   text-decoration: none;
 }
+
 .top svg {
   transform: rotate(-90deg);
 }
+
 @container (min-width: 560px) {
   .f {
     padding: 14px 24px;

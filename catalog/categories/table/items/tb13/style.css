@@ -4,37 +4,62 @@ table {
   font-size: 13px;
   color: var(--dc-ink, #22252b);
 }
+
 caption {
   text-align: left;
   font-weight: 700;
   margin-bottom: 6px;
 }
+
 th,
 td {
   padding: 8px 10px;
   text-align: left;
 }
+
 thead th {
   border-bottom: 2px solid var(--dc-ink, #22252b);
   font-size: 12px;
 }
+
 td {
   border-bottom: 1px solid var(--dc-soft, #d8cfc3);
 }
+
 .br {
   display: block;
   height: 8px;
   border-radius: 99px;
   background: var(--dc-soft, #d8cfc3);
 }
+
 .br i {
   display: block;
   height: 100%;
   border-radius: inherit;
   background: var(--dc-main, #1f3a5f);
 }
+
 td.n {
   text-align: right;
   width: 3em;
   font-variant-numeric: tabular-nums;
+}
+
+/* 画面に入ったとき1回だけ動く */
+.br i {
+  transform-origin: left;
+  animation: growx 800ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes growx {
+  from {
+    scale: 0 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .br i {
+    animation: none;
+  }
 }

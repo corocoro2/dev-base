@@ -2,6 +2,7 @@
   width: min(280px, 100%);
   color: var(--dc-sub, #8c6f5a);
 }
+
 svg {
   display: block;
   width: 100%;

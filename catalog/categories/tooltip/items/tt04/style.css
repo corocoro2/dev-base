@@ -1,15 +1,21 @@
+* {
+  box-sizing: border-box;
+}
+
 .w {
   display: grid;
   justify-items: center;
   gap: 8px;
   color: var(--dc-ink, #22252b);
 }
+
 .tip {
   position: relative;
   padding: 6px 10px;
   border-radius: 6px;
   font-size: 12px;
 }
+
 .tip {
   width: 200px;
   padding: 12px;
@@ -20,10 +26,12 @@
   font-size: 13px;
   line-height: 1.6;
 }
+
 .tip b {
   display: block;
   margin-bottom: 2px;
 }
+
 .tip::after {
   content: "";
   position: absolute;
@@ -37,6 +45,7 @@
   background: var(--dc-surface, #ffffff);
   transform: rotate(45deg);
 }
+
 .u {
   border-bottom: 1px dashed var(--dc-mute, #5b5750);
   font-size: 14px;

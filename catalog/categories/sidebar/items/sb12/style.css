@@ -2,18 +2,22 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 a {
   color: inherit;
   text-decoration: none;
 }
+
 ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
+
 p {
   margin: 0;
 }
+
 .s {
   box-sizing: border-box;
   display: grid;
@@ -24,6 +28,7 @@ p {
   background: var(--dc-ink, #22252b);
   color: var(--dc-surface, #ffffff);
 }
+
 .s a {
   display: grid;
   place-items: center;
@@ -31,14 +36,17 @@ p {
   height: 44px;
   opacity: 0.7;
 }
+
 .s a:hover {
   opacity: 1;
 }
+
 .s a[aria-current] {
   opacity: 1;
   background: color-mix(in srgb, var(--dc-surface, #ffffff) 16%, transparent);
   box-shadow: inset 3px 0 var(--dc-surface, #ffffff);
 }
+
 .s svg {
   width: 20px;
   height: 20px;
@@ -46,16 +54,19 @@ p {
   stroke: currentColor;
   stroke-width: 1.8;
 }
+
 .s ul {
   display: grid;
   gap: 6px;
 }
+
 .lg {
   width: 28px;
   height: 28px;
   margin-bottom: 8px;
   background: var(--dc-surface, #ffffff);
 }
+
 .sr {
   position: absolute;
   width: 1px;

@@ -6,9 +6,11 @@ ol {
   color: var(--dc-ink, #22252b);
   font-size: 13px;
 }
+
 ol {
   gap: 2px;
 }
+
 li {
   display: grid;
   justify-items: center;
@@ -17,6 +19,7 @@ li {
   text-align: center;
   font-size: 12px;
 }
+
 li::before {
   counter-increment: s;
   content: counter(s);
@@ -30,19 +33,35 @@ li::before {
   color: var(--dc-mute, #5b5750);
   font-weight: 700;
 }
+
 ol {
   counter-reset: s;
 }
+
 li.done::before {
   content: "✓";
   border-color: var(--dc-main, #1f3a5f);
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
 }
+
 li[aria-current]::before {
   border-color: var(--dc-main, #1f3a5f);
   color: var(--dc-main, #1f3a5f);
 }
+
 li[aria-current] {
   font-weight: 700;
+}
+
+ol {
+  gap: 0;
+  width: min(100%, 260px);
+}
+
+li {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  white-space: nowrap;
 }

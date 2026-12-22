@@ -1,3 +1,7 @@
+* {
+  box-sizing: border-box;
+}
+
 .m {
   width: min(240px, 100%);
   padding: 14px;
@@ -5,12 +9,14 @@
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
 }
+
 ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
 }
+
 a {
   display: flex;
   justify-content: space-between;
@@ -20,6 +26,7 @@ a {
   text-decoration: none;
   font-weight: 700;
 }
+
 a::after {
   content: "›";
 }

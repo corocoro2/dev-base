@@ -7,14 +7,17 @@
   color: var(--dc-ink, #22252b);
   text-align: center;
 }
+
 .t {
   font-weight: 700;
   font-size: 15px;
 }
+
 .x {
   font-size: 13px;
   color: var(--dc-mute, #5b5750);
 }
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -29,10 +32,12 @@
   cursor: pointer;
   text-decoration: none;
 }
+
 :focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .ic {
   display: grid;
   place-items: center;

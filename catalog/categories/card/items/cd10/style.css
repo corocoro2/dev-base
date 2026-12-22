@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .g {
   display: grid;
   gap: 8px;
@@ -10,11 +11,13 @@
   border: 0;
   padding: 0;
 }
+
 legend {
   margin-bottom: 6px;
   font-weight: 700;
   font-size: 14px;
 }
+
 label {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -27,19 +30,23 @@ label {
   color: var(--dc-ink, #22252b);
   cursor: pointer;
 }
+
 label:has(:checked) {
   border: 2px solid var(--dc-main, #1f3a5f);
   padding: 11px 13px;
 }
+
 input {
   accent-color: var(--dc-main, #1f3a5f);
   margin: 0;
   width: 18px;
   height: 18px;
 }
+
 .n {
   font-weight: 700;
 }
+
 .p {
   font-size: 13px;
   color: var(--dc-mute, #5b5750);

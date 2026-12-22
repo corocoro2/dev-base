@@ -4,24 +4,29 @@ table {
   font-size: 13px;
   color: var(--dc-ink, #22252b);
 }
+
 caption {
   text-align: left;
   font-weight: 700;
   margin-bottom: 6px;
 }
+
 th,
 td {
   padding: 8px 10px;
   text-align: left;
 }
+
 thead th {
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
   font-size: 12px;
 }
+
 tbody tr:nth-child(even) {
   background: color-mix(in srgb, var(--dc-main, #1f3a5f) 7%, var(--dc-surface, #ffffff));
 }
+
 td.n {
   text-align: right;
   font-variant-numeric: tabular-nums;

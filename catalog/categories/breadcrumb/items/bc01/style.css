@@ -8,14 +8,17 @@ ol {
   list-style: none;
   font-size: 13px;
 }
+
 a {
   color: var(--dc-main, #1f3a5f);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
 [aria-current] {
   color: var(--dc-ink, #22252b);
 }
+
 li + li::before {
   content: "/";
   margin-right: 6px;

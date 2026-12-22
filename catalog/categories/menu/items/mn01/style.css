@@ -6,11 +6,13 @@
   background: var(--dc-surface, #ffffff);
   box-shadow: 0 8px 20px rgb(0 0 0 / 0.14);
 }
+
 ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
+
 a {
   display: flex;
   align-items: center;
@@ -21,15 +23,18 @@ a {
   text-decoration: none;
   font-size: 14px;
 }
+
 a[aria-current] {
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
 }
+
 hr {
   margin: 6px 4px;
   border: 0;
   border-top: 1px solid var(--dc-soft, #d8cfc3);
 }
+
 .d {
   color: var(--dc-error, #b3261e);
 }

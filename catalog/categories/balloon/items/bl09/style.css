@@ -8,11 +8,13 @@
   line-height: 1.6;
   color: var(--dc-ink, #22252b);
 }
+
 .b {
   border: 1.5px dashed var(--dc-mute, #5b5750);
   border-radius: 12px;
   background: none;
 }
+
 .b::before {
   content: "";
   position: absolute;

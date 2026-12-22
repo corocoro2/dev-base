@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .c {
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
@@ -12,15 +13,18 @@
   width: min(100%, 280px);
   margin: auto;
 }
+
 p {
   margin: 0;
 }
+
 .c {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 14px;
   align-items: center;
 }
+
 .d {
   display: grid;
   place-items: center;
@@ -31,17 +35,39 @@ p {
   color: var(--dc-on-main, #ffffff);
   line-height: 1.1;
 }
+
 .d b {
   font-size: 22px;
 }
+
 .d span {
   font-size: 11px;
 }
+
 .t {
   font-weight: 700;
 }
+
 .x {
   margin-top: 2px;
   font-size: 13px;
   color: var(--dc-mute, #5b5750);
+}
+
+/* 触れたとき：少し浮いて、絵が寄る */
+.c {
+  transition:
+    translate 220ms,
+    box-shadow 220ms;
+}
+
+.c:hover {
+  translate: 0 -3px;
+  box-shadow: 0 12px 26px rgb(0 0 0 / 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c {
+    transition: none;
+  }
 }

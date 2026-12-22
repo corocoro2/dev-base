@@ -2,16 +2,19 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 p,
 h1,
 h2,
 h3 {
   margin: 0;
 }
+
 a {
   color: inherit;
   text-decoration: none;
 }
+
 ul,
 ol,
 dl {
@@ -19,24 +22,29 @@ dl {
   padding: 0;
   list-style: none;
 }
+
 .s {
   box-sizing: border-box;
   width: 100%;
   color: var(--dc-ink, #22252b);
   background: var(--dc-surface, #ffffff);
 }
+
 .s {
   padding: 40px;
 }
+
 h2 {
   font-size: 24px;
   margin-bottom: 24px;
 }
+
 @container (max-width: 559px) {
   .s {
     padding: 28px 18px;
   }
 }
+
 .bt {
   display: inline-flex;
   align-items: center;
@@ -46,15 +54,7 @@ h2 {
   color: var(--dc-on-main, #ffffff);
   font-weight: 700;
 }
-.bt2 {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 20px;
-  border: 1px solid var(--dc-ink, #22252b);
-  color: var(--dc-ink, #22252b);
-  font-weight: 700;
-}
+
 .s {
   display: grid;
   justify-items: center;
@@ -64,12 +64,14 @@ h2 {
   color: var(--dc-surface, #ffffff);
   text-align: center;
 }
+
 .ey {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
   opacity: 0.85;
 }
+
 /* 日付そのものを見出しに */
 h1 {
   display: flex;
@@ -77,24 +79,30 @@ h1 {
   justify-content: center;
   align-items: baseline;
   gap: 4px 10px;
-  font:
-    800 64px / 1 ui-monospace,
-    monospace;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
+
 .w {
   font-size: 18px;
 }
+
 .to {
   font-size: 32px;
   opacity: 0.6;
 }
+
 .x {
   opacity: 0.85;
 }
+
 .cd {
   display: flex;
   gap: 8px;
 }
+
 .cd li {
   display: grid;
   min-width: 64px;
@@ -103,21 +111,78 @@ h1 {
   border-radius: 8px;
   font-size: 11px;
 }
+
 .cd b {
-  font:
-    700 24px / 1.1 ui-monospace,
-    monospace;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
+
 .bt {
   margin-top: 6px;
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
 }
+
 @container (max-width: 559px) {
   .s {
     padding: 36px 16px;
   }
+
   h1 {
     font-size: 40px;
+  }
+}
+
+/* 画面に入ったとき1回だけ動く */
+.s > * {
+  animation: rise 550ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.s > *:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.s > *:nth-child(3) {
+  animation-delay: 200ms;
+}
+
+.s > *:nth-child(4) {
+  animation-delay: 300ms;
+}
+
+.s > *:nth-child(5) {
+  animation-delay: 400ms;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s > * {
+    animation: none;
+  }
+}
+
+/* ボタンに触れたとき */
+.bt {
+  transition:
+    translate 160ms,
+    box-shadow 160ms;
+}
+
+.bt:hover {
+  translate: 0 -2px;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt {
+    transition: none;
   }
 }

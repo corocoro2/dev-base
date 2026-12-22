@@ -1,14 +1,7 @@
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 p {
   margin: 0;
 }
+
 dl,
 ol,
 ul {
@@ -16,15 +9,18 @@ ul {
   padding: 0;
   list-style: none;
 }
+
 .c {
   box-sizing: border-box;
   width: min(100%, 300px);
   margin: auto;
   color: var(--dc-ink, #22252b);
 }
+
 .t {
   font-weight: 700;
 }
+
 .c {
   display: grid;
   grid-template-columns: 84px 1fr;
@@ -33,6 +29,7 @@ ul {
   padding: 12px;
   border: 2px solid var(--dc-ink, #22252b);
 }
+
 .qr {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -43,16 +40,19 @@ ul {
   background: var(--dc-surface, #ffffff);
   outline: 1px solid var(--dc-line, #b9b0a4);
 }
+
 .qr i:nth-child(3n),
 .qr i:nth-child(7n + 1),
 .qr i:nth-child(5n + 2) {
   background: var(--dc-ink, #22252b);
 }
+
 .x {
   font-size: 12px;
   color: var(--dc-mute, #5b5750);
   margin-top: 4px;
 }
+
 .u {
   margin-top: 6px;
   font:

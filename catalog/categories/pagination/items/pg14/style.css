@@ -1,25 +1,30 @@
 a {
   color: inherit;
 }
+
 :focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 ol,
 ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
+
 p {
   margin: 0;
 }
+
 a,
 button {
   font: inherit;
   cursor: pointer;
   text-decoration: none;
 }
+
 ol {
   display: flex;
   align-items: center;
@@ -27,6 +32,7 @@ ol {
   color: var(--dc-ink, #22252b);
   font-size: 14px;
 }
+
 a {
   display: grid;
   place-items: center;
@@ -36,13 +42,24 @@ a {
   box-sizing: border-box;
   border-bottom: 2px solid transparent;
 }
+
 a:hover {
   border-bottom-color: var(--dc-line, #b9b0a4);
 }
+
 [aria-current] {
   border-bottom-color: var(--dc-ink, #22252b);
   font-weight: 700;
 }
+
 .e {
   color: var(--dc-mute, #5b5750);
+}
+
+ol {
+  gap: 0;
+}
+
+a {
+  min-width: 30px;
 }

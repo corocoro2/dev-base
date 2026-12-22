@@ -6,12 +6,15 @@
   padding-bottom: 8px;
   border-bottom: 1px solid var(--dc-ink, #22252b);
 }
+
 .n {
-  font:
-    700 28px / 1 ui-monospace,
-    monospace;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
   color: var(--dc-sub, #8c6f5a);
 }
+
 .ja {
   font-size: 20px;
   font-weight: 700;

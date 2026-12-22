@@ -5,6 +5,7 @@
   align-items: center;
   justify-content: center;
 }
+
 .s {
   display: inline-flex;
   align-items: center;
@@ -16,6 +17,7 @@
   color: var(--dc-ink, #22252b);
   background: var(--dc-surface, #ffffff);
 }
+
 .s::before {
   content: "";
   width: 8px;
@@ -23,13 +25,16 @@
   border-radius: 50%;
   background: var(--dc-mute, #5b5750);
 }
+
 .on::before {
   background: var(--dc-ok, #1e6b3a);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--dc-ok, #1e6b3a) 25%, transparent);
 }
+
 .aw::before {
   background: var(--dc-warn, #8a5300);
 }
+
 .of::before {
   background: transparent;
   border: 1.5px solid var(--dc-mute, #5b5750);

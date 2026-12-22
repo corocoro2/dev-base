@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .f {
   display: grid;
   gap: 10px;
@@ -13,14 +14,17 @@
   border-top: 4px solid var(--dc-main, #1f3a5f);
   font-size: 13px;
 }
+
 .t {
   font-weight: 700;
 }
+
 .r {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
 }
+
 input {
   flex: 1;
   min-width: 0;
@@ -32,6 +36,7 @@ input {
   color: var(--dc-ink, #22252b);
   font: inherit;
 }
+
 button {
   min-height: 38px;
   padding: 0 14px;
@@ -42,9 +47,11 @@ button {
   font-weight: 700;
   cursor: pointer;
 }
+
 small {
   color: var(--dc-mute, #5b5750);
 }
+
 /* PC：見出しと登録欄を横並びに */
 @container (min-width: 560px) {
   .f {
@@ -53,6 +60,7 @@ small {
     gap: 12px 24px;
     padding: 22px 32px;
   }
+
   small {
     grid-column: 1 / -1;
   }

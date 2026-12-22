@@ -5,6 +5,7 @@
   width: min(260px, 100%);
   color: var(--dc-main, #1f3a5f);
 }
+
 .d i {
   width: 6px;
   height: 6px;

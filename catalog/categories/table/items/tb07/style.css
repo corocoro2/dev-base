@@ -5,23 +5,23 @@ table {
   font-size: 14px;
   color: var(--dc-ink, #22252b);
 }
+
 caption {
   text-align: left;
   font-weight: 700;
   padding-bottom: 6px;
 }
+
 th,
 td {
   padding: 8px;
   text-align: left;
 }
-.n {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
+
 tbody tr:nth-child(odd) {
   background: var(--dc-soft, #d8cfc3);
 }
+
 thead th {
   border-bottom: 2px solid var(--dc-ink, #22252b);
 }

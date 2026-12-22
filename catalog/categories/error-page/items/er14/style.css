@@ -2,13 +2,16 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 p,
 h1 {
   margin: 0;
 }
+
 a {
   color: inherit;
 }
+
 .e {
   box-sizing: border-box;
   display: grid;
@@ -19,13 +22,16 @@ a {
   text-align: center;
   color: var(--dc-ink, #22252b);
 }
+
 h1 {
   font-size: 18px;
 }
+
 .x {
   font-size: 13px;
   color: var(--dc-mute, #5b5750);
 }
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -36,14 +42,17 @@ h1 {
   font-weight: 700;
   text-decoration: none;
 }
+
 .e {
   background: var(--dc-ink, #22252b);
   color: var(--dc-surface, #ffffff);
 }
+
 .e .x {
   color: inherit;
   opacity: 0.8;
 }
+
 .k {
   font:
     700 12px / 1 ui-monospace,
@@ -51,10 +60,12 @@ h1 {
   letter-spacing: 0.2em;
   opacity: 0.7;
 }
+
 .btn {
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
 }
+
 .l {
   font-size: 12px;
 }

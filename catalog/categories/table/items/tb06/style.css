@@ -7,12 +7,14 @@ dl {
   color: var(--dc-ink, #22252b);
   font-size: 13px;
 }
+
 dt,
 dd {
   margin: 0;
   padding: 10px 8px;
   border-bottom: 1px solid var(--dc-line, #b9b0a4);
 }
+
 dt {
   color: var(--dc-mute, #5b5750);
   font-weight: 700;

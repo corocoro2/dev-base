@@ -7,21 +7,25 @@ fieldset {
   padding: 0;
   border: 0;
 }
+
 legend {
   margin-bottom: 6px;
   font-weight: 700;
   font-size: 13px;
   color: var(--dc-ink, #22252b);
 }
+
 label {
   position: relative;
 }
+
 input {
   position: absolute;
   opacity: 0;
   width: 1px;
   height: 1px;
 }
+
 span {
   display: inline-flex;
   align-items: center;
@@ -35,15 +39,18 @@ span {
   font-size: 13px;
   cursor: pointer;
 }
+
 input:checked + span {
   border-color: var(--dc-main, #1f3a5f);
   background: var(--dc-soft, #d8cfc3);
   color: var(--dc-ink, #22252b);
   font-weight: 700;
 }
+
 input:checked + span::before {
   content: "✓";
 }
+
 input:focus-visible + span {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;

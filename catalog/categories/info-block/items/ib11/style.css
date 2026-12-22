@@ -1,14 +1,7 @@
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 p {
   margin: 0;
 }
+
 dl,
 ol,
 ul {
@@ -16,41 +9,49 @@ ul {
   padding: 0;
   list-style: none;
 }
+
 .c {
   box-sizing: border-box;
   width: min(100%, 300px);
   margin: auto;
   color: var(--dc-ink, #22252b);
 }
+
 .t {
   font-weight: 700;
 }
+
 .c {
   padding: 14px;
   border: 1px solid var(--dc-line, #b9b0a4);
 }
+
 .mp {
   position: relative;
   height: 120px;
   margin-top: 8px;
   background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 35%, var(--dc-surface, #ffffff));
 }
+
 .rd {
   position: absolute;
   background: var(--dc-surface, #ffffff);
 }
+
 .h1 {
   left: 0;
   right: 0;
   top: 44px;
   height: 12px;
 }
+
 .v1 {
   top: 0;
   bottom: 0;
   left: 62%;
   width: 12px;
 }
+
 .rl {
   position: absolute;
   left: 0;
@@ -64,6 +65,7 @@ ul {
   );
   border-block: 1px solid var(--dc-ink, #22252b);
 }
+
 .pt {
   position: absolute;
   display: flex;
@@ -72,19 +74,23 @@ ul {
   font-size: 10px;
   font-weight: 700;
 }
+
 .st {
   left: 8px;
   top: 24px;
 }
+
 .st i {
   width: 10px;
   height: 10px;
   background: var(--dc-ink, #22252b);
 }
+
 .vn {
   left: calc(62% + 18px);
   top: 72px;
 }
+
 .vn i {
   width: 14px;
   height: 14px;
@@ -92,6 +98,7 @@ ul {
   transform: rotate(-45deg);
   background: var(--dc-error, #b3261e);
 }
+
 .pa {
   position: absolute;
   left: 30px;
@@ -99,6 +106,7 @@ ul {
   width: calc(62% - 24px);
   border-top: 2px dashed var(--dc-error, #b3261e);
 }
+
 .pb {
   position: absolute;
   left: calc(62% + 5px);
@@ -106,6 +114,7 @@ ul {
   height: 26px;
   border-left: 2px dashed var(--dc-error, #b3261e);
 }
+
 .x {
   margin-top: 8px;
   font-size: 12px;

@@ -4,35 +4,32 @@ fieldset {
   border: 0;
   color: var(--dc-ink, #22252b);
 }
+
 legend {
   padding: 0;
   margin-bottom: 8px;
   font-weight: 700;
   font-size: 13px;
 }
+
 p {
   margin: 0;
 }
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
+
 .st {
   display: flex;
   flex-direction: row-reverse;
   justify-content: flex-end;
   gap: 2px;
 }
+
 .st input {
   position: absolute;
   opacity: 0;
   width: 1px;
   height: 1px;
 }
+
 .st label {
   font-size: 28px;
   line-height: 1;
@@ -40,15 +37,18 @@ p {
   cursor: pointer;
   padding: 2px;
 }
+
 .st input:checked ~ label,
 .st label:hover,
 .st label:hover ~ label {
   color: var(--dc-warn, #8a5300);
 }
+
 .st input:focus-visible + label {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 1px;
 }
+
 .h {
   margin-top: 4px;
   font-size: 12px;

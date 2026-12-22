@@ -2,37 +2,22 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 a {
   color: inherit;
   text-decoration: none;
 }
+
 ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
+
 p {
   margin: 0;
 }
-.mb {
-  display: none;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 1px solid var(--dc-line, #b9b0a4);
-  background: none;
-  color: inherit;
-  cursor: pointer;
-}
-.mb svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
+
 .sr {
   position: absolute;
   width: 1px;
@@ -41,6 +26,7 @@ p {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
 .w {
   box-sizing: border-box;
   width: 100%;
@@ -48,16 +34,19 @@ p {
   color: var(--dc-ink, #22252b);
   border: 1px solid var(--dc-line, #b9b0a4);
 }
+
 .t {
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 10px 14px;
 }
+
 .lg {
   font-weight: 800;
   font-size: 15px;
 }
+
 .s {
   flex: 1;
   display: flex;
@@ -70,6 +59,7 @@ p {
   color: var(--dc-mute, #5b5750);
   font-size: 13px;
 }
+
 .s input {
   flex: 1;
   min-width: 0;
@@ -78,17 +68,21 @@ p {
   color: var(--dc-ink, #22252b);
   font: inherit;
 }
+
 .s input:focus-visible {
   outline: none;
 }
+
 .s:focus-within {
   outline: 2px solid var(--dc-main, #1f3a5f);
 }
+
 .ic {
   display: flex;
   gap: 12px;
   font-size: 12px;
 }
+
 .c {
   display: flex;
   gap: 18px;
@@ -98,10 +92,12 @@ p {
   overflow-x: auto;
   white-space: nowrap;
 }
+
 @container (max-width: 559px) {
   .ic {
     display: none;
   }
+
   .lg {
     font-size: 14px;
   }

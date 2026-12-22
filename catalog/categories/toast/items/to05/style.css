@@ -1,3 +1,7 @@
+* {
+  box-sizing: border-box;
+}
+
 .t {
   display: flex;
   align-items: center;
@@ -11,6 +15,7 @@
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
   font-size: 14px;
 }
+
 button {
   margin-left: auto;
   min-height: 30px;
@@ -23,28 +28,51 @@ button {
   font-weight: 700;
   cursor: pointer;
 }
+
 button:focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .t {
   display: grid;
   gap: 8px;
 }
+
 .r {
   display: flex;
   align-items: center;
   gap: 8px;
 }
+
 .bar {
   height: 4px;
   border-radius: 2px;
   background: var(--dc-soft, #d8cfc3);
   overflow: hidden;
 }
+
 .bar i {
   display: block;
   width: 62%;
   height: 100%;
   background: var(--dc-main, #1f3a5f);
+}
+
+/* 画面に入ったとき1回だけ動く */
+.bar i {
+  transform-origin: left;
+  animation: growx 1400ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes growx {
+  from {
+    scale: 0 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar i {
+    animation: none;
+  }
 }
