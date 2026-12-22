@@ -58,7 +58,8 @@ jobs:
     name: E2E（${{ matrix.name }}）
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # ブラウザの部品の取得（apt）が遅い日は、それだけで7〜10分かかる。検査の途中で打ち切られないよう長めに取る
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
