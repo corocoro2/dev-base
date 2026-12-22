@@ -1,0 +1,50 @@
+.art {
+  display: block;
+  width: min(420px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.art :where([class]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cl {
+  animation: drift 26s linear infinite;
+}
+.c2 {
+  animation-duration: 40s;
+}
+.fl {
+  animation: rise 6s ease-in-out infinite alternate;
+}
+.f2 {
+  animation-duration: 7.5s;
+  animation-delay: -3s;
+}
+.f3 {
+  animation-duration: 9s;
+  animation-delay: -5s;
+}
+@keyframes drift {
+  to {
+    translate: -400px 0;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 9px;
+    rotate: -1.5deg;
+  }
+  to {
+    translate: 0 -11px;
+    rotate: 1.5deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl,
+  .fl {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,73 @@
+.art {
+  display: block;
+  width: min(420px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.art :where([class]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.beam {
+  transform-box: view-box;
+  transform-origin: 296px 87px;
+  animation: sweep 7s ease-in-out infinite alternate;
+}
+.w1 {
+  animation: roll 4s linear infinite;
+}
+.w2 {
+  animation: roll 5.5s linear infinite reverse;
+}
+.boat {
+  animation: bob 3s ease-in-out infinite alternate;
+}
+@keyframes sweep {
+  from {
+    rotate: -20deg;
+  }
+  to {
+    rotate: 24deg;
+  }
+}
+@keyframes roll {
+  to {
+    translate: 80px 0;
+  }
+}
+@keyframes bob {
+  from {
+    translate: 0 -4px;
+    rotate: -4deg;
+  }
+  to {
+    translate: 0 5px;
+    rotate: 4deg;
+  }
+}
+.st {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+.s1 {
+  animation-delay: -1.2s;
+}
+.s2 {
+  animation-delay: -2.4s;
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam,
+  .w1,
+  .w2,
+  .boat,
+  .st {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "name-card",
+  "group": "print",
+  "no": 5,
+  "name": "名刺",
+  "reading": "めいし",
+  "definition": "名刺や店のカードなど、手のひら大の紙のひな形",
+  "media": ["print"],
+  "renderMode": "snippet",
+  "targetCount": 10
+}

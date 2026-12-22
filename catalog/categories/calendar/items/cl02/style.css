@@ -1,0 +1,146 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+p,
+h3 {
+  margin: 0;
+}
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c {
+  box-sizing: border-box;
+  width: min(340px, 100%);
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-variant-numeric: tabular-nums;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+}
+th {
+  padding: 4px 0;
+  color: var(--dc-mute, #5b5750);
+  font-size: 11px;
+  font-weight: 700;
+}
+td {
+  padding: 1px 0;
+  font-size: 14px;
+}
+.hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.hd h3 {
+  font-size: 17px;
+}
+.hd button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--dc-ink, #22252b);
+  font-size: 18px;
+  cursor: pointer;
+}
+.hd button:hover {
+  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 12%, var(--dc-surface, #ffffff));
+}
+
+/* 空きを ○△× で見せ、そのまま選べる。選べない日は薄くして印も変える */
+.c {
+  margin: 0;
+  border: 0;
+}
+legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+td {
+  padding: 2px;
+}
+label {
+  position: relative;
+  display: grid;
+  padding: 4px 0 3px;
+  border-radius: 8px;
+  line-height: 1.25;
+  cursor: pointer;
+  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 7%, var(--dc-surface, #ffffff));
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: inherit;
+}
+label span {
+  font-size: 13px;
+}
+label b {
+  color: var(--dc-main, #1f3a5f);
+  font-size: 13px;
+}
+.t b {
+  color: var(--dc-warn, #8a5300);
+}
+.x {
+  background: none;
+  color: var(--dc-mute, #5b5750);
+  cursor: not-allowed;
+}
+.x b {
+  color: inherit;
+  font-weight: 400;
+}
+label:not(.x):hover {
+  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 20%, var(--dc-surface, #ffffff));
+}
+label:has(:checked),
+label:has(:checked):hover {
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+}
+label:has(:checked) b {
+  color: inherit;
+}
+label:has(:focus-visible) {
+  outline: 2px solid var(--dc-ink, #22252b);
+  outline-offset: 1px;
+}
+.c > p {
+  margin-top: 10px;
+  color: var(--dc-mute, #5b5750);
+  font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  label {
+    animation: none;
+    transition: none;
+  }
+}

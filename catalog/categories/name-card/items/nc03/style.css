@@ -1,0 +1,66 @@
+.c {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  width: min(340px, 100%);
+  aspect-ratio: 91 / 55;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.2),
+    0 10px 22px rgb(0 0 0 / 0.14);
+  line-height: 1.6;
+}
+.c > * {
+  font-size: 3.24cqw;
+}
+.p {
+  width: min(206px, 100%);
+  aspect-ratio: 55 / 91;
+}
+p {
+  margin: 0;
+}
+.in {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  padding: 7cqw;
+}
+
+/* 片側に絵を敷く。売っているものが、もらった瞬間に伝わる */
+.l {
+  position: absolute;
+  inset: 0 56% 0 0;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.in {
+  left: 44%;
+  padding: 6cqw;
+  display: flex;
+  flex-direction: column;
+}
+.o {
+  color: var(--dc-main, #1f3a5f);
+  font-size: 6.76cqw;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.s {
+  font-size: 3.24cqw;
+}
+.n {
+  margin-top: auto;
+  font-size: 4.41cqw;
+  font-weight: 700;
+}
+.n small {
+  margin-right: 2.35cqw;
+  font-size: 3.24cqw;
+  font-weight: 400;
+}

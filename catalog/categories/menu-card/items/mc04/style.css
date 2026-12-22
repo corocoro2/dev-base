@@ -1,0 +1,99 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+h1,
+h2,
+dl,
+dd {
+  margin: 0;
+}
+.m {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 8cqw;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 3.4cqw;
+  line-height: 1.5;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 看板の1品を大きな絵と値段で。ほかの品は下に短く並べる */
+.m {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+.t {
+  position: relative;
+  height: 76cqw;
+  background: var(--dc-error, #b3261e);
+  color: var(--dc-on-error, #ffffff);
+}
+.b {
+  position: absolute;
+  left: 19cqw;
+  bottom: 2cqw;
+  width: 78cqw;
+}
+h1 {
+  position: absolute;
+  left: 6cqw;
+  top: 6cqw;
+  writing-mode: vertical-rl;
+  font-size: 13cqw;
+  font-weight: 900;
+  line-height: 1;
+}
+.y {
+  position: absolute;
+  right: 6cqw;
+  top: 4cqw;
+  font-size: 5cqw;
+  font-weight: 700;
+}
+.y b {
+  font-size: 15cqw;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+dl {
+  flex: 1;
+  display: grid;
+  align-content: space-evenly;
+  padding: 2cqw 7cqw;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 0.3cqw solid var(--dc-line, #b9b0a4);
+  font-size: 5.8cqw;
+  font-weight: 700;
+}
+.k {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 3.4cqw 5cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  text-align: center;
+  font-size: 3.6cqw;
+}
+.k b {
+  display: block;
+  font-size: 5cqw;
+  line-height: 1.3;
+}

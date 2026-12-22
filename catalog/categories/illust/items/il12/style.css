@@ -1,0 +1,124 @@
+.art {
+  display: block;
+  width: min(420px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.art :where([class]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.whl {
+  animation: float 8s ease-in-out infinite alternate;
+}
+.fin {
+  transform-origin: left top;
+  animation: fin 2.4s ease-in-out infinite alternate;
+}
+.sch {
+  animation: school 17s linear infinite;
+}
+.jl {
+  transform-origin: top;
+  animation: pulse 2.8s ease-in-out infinite alternate;
+}
+.j2 {
+  animation-delay: -1.4s;
+}
+.wd {
+  transform-origin: bottom;
+  animation: sway 3.4s ease-in-out infinite alternate;
+}
+.w2 {
+  animation-delay: -1.8s;
+}
+.ray {
+  animation: ray 6s ease-in-out infinite alternate;
+}
+.r1 {
+  animation-delay: -3s;
+}
+.bu {
+  animation: bubble 5s ease-in infinite;
+}
+.b1 {
+  animation-delay: -1s;
+}
+.b2 {
+  animation-delay: -2s;
+}
+.b3 {
+  animation-delay: -3s;
+}
+.b4 {
+  animation-delay: -4s;
+}
+@keyframes float {
+  from {
+    translate: 16px 10px;
+    rotate: 3deg;
+  }
+  to {
+    translate: -16px -10px;
+    rotate: -3deg;
+  }
+}
+@keyframes fin {
+  to {
+    rotate: 24deg;
+  }
+}
+@keyframes school {
+  to {
+    translate: 560px -30px;
+  }
+}
+@keyframes pulse {
+  from {
+    translate: 0 10px;
+    scale: 1.08 0.94;
+  }
+  to {
+    translate: 0 -10px;
+    scale: 0.92 1.08;
+  }
+}
+@keyframes sway {
+  from {
+    rotate: -7deg;
+  }
+  to {
+    rotate: 7deg;
+  }
+}
+@keyframes ray {
+  to {
+    opacity: 0.04;
+    translate: 14px 0;
+  }
+}
+@keyframes bubble {
+  from {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    translate: 8px -100px;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .whl,
+  .fin,
+  .sch,
+  .jl,
+  .wd,
+  .ray,
+  .bu {
+    animation: none;
+    transition: none;
+  }
+}

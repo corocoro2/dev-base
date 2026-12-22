@@ -1,0 +1,195 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+p,
+h2,
+h3,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 40px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+h2 {
+  font-size: 24px;
+}
+.hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.hd p {
+  color: var(--dc-mute, #5b5750);
+  font-size: 13px;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 28px 18px;
+  }
+  h2 {
+    font-size: 21px;
+  }
+}
+
+/* 3枚がゆっくり溶けて入れ替わる。写真は少しずつ寄り続け、下の線が残り時間を示す */
+.s {
+  padding: 0;
+}
+.m {
+  position: relative;
+  display: grid;
+  height: 420px;
+  overflow: hidden;
+  background: #222;
+}
+.m figure {
+  position: relative;
+  grid-area: 1 / 1;
+  min-height: 0;
+  overflow: hidden;
+  animation: fade 15s linear infinite backwards;
+}
+.m figure:nth-child(1) {
+  animation-delay: -1s;
+}
+.m figure:nth-child(2) {
+  animation-delay: -11s;
+}
+.m figure:nth-child(3) {
+  animation-delay: -6s;
+}
+.pic {
+  animation: near 15s linear infinite;
+  animation-delay: inherit;
+}
+figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 6px;
+  padding: 90px 40px 52px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+  color: #fff;
+}
+figcaption b {
+  font-size: 32px;
+  line-height: 1.2;
+}
+.d {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 24px;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.d i {
+  height: 3px;
+  background: linear-gradient(#fff, #fff) no-repeat rgb(255 255 255 / 0.35);
+  background-size: 0 100%;
+  animation: bar 15s linear infinite;
+}
+.d i:nth-child(1) {
+  animation-delay: -1s;
+}
+.d i:nth-child(2) {
+  animation-delay: -11s;
+}
+.d i:nth-child(3) {
+  animation-delay: -6s;
+}
+@keyframes fade {
+  0% {
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  34% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes near {
+  0% {
+    scale: 1;
+  }
+  40% {
+    scale: 1.12;
+  }
+  100% {
+    scale: 1.12;
+  }
+}
+@keyframes bar {
+  0% {
+    background-size: 0 100%;
+  }
+  33.3% {
+    background-size: 100% 100%;
+  }
+  33.4% {
+    background-size: 0 100%;
+  }
+  100% {
+    background-size: 0 100%;
+  }
+}
+@container (max-width: 559px) {
+  .m {
+    height: 380px;
+  }
+  figcaption {
+    padding: 80px 20px 46px;
+  }
+  figcaption b {
+    font-size: 25px;
+  }
+  .d {
+    left: 20px;
+    right: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m figure:not(:first-child) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m figure,
+  .pic,
+  .d i {
+    animation: none;
+    transition: none;
+  }
+}

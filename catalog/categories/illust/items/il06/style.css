@@ -1,0 +1,89 @@
+.art {
+  display: block;
+  width: min(420px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.art :where([class]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.f1,
+.f2,
+.f3 {
+  transform-origin: bottom;
+  animation: flick 900ms ease-in-out infinite alternate;
+}
+.f2 {
+  animation-duration: 640ms;
+}
+.f3 {
+  animation-duration: 420ms;
+}
+.glow {
+  animation: glow 1.4s ease-in-out infinite alternate;
+}
+.sp {
+  animation: spark 3s ease-out infinite;
+}
+.p1 {
+  animation-delay: -0.7s;
+}
+.p2 {
+  animation-delay: -1.3s;
+}
+.p3 {
+  animation-delay: -1.9s;
+}
+.p4 {
+  animation-delay: -2.5s;
+}
+@keyframes flick {
+  from {
+    scale: 1 0.92;
+    rotate: -2deg;
+  }
+  to {
+    scale: 0.94 1.12;
+    rotate: 3deg;
+  }
+}
+@keyframes glow {
+  to {
+    scale: 1.08;
+    opacity: 0.8;
+  }
+}
+@keyframes spark {
+  to {
+    translate: 14px -120px;
+    opacity: 0;
+  }
+}
+.st {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+.s1 {
+  animation-delay: -1.2s;
+}
+.s2 {
+  animation-delay: -2.4s;
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .f1,
+  .f2,
+  .f3,
+  .glow,
+  .sp,
+  .st {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,90 @@
+p,
+dl,
+dd {
+  margin: 0;
+}
+.w {
+  width: min(360px, 100%);
+  color: var(--dc-ink, #22252b);
+  filter: drop-shadow(0 6px 12px rgb(0 0 0 / 0.18));
+  line-height: 1.5;
+  container-type: inline-size;
+}
+.t {
+  font-size: 12px;
+  position: relative;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+}
+b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* スマホで見せる引換券。写真・内容・「使う」の順で縦に切り離す形 */
+.w {
+  width: min(270px, 100%);
+}
+.t {
+  border-radius: 16px;
+  text-align: center;
+  mask:
+    radial-gradient(circle at 0 calc(100% - 68px), transparent 9.5px, #000 10px) left / 51% 100%
+    no-repeat,
+    radial-gradient(circle at 100% calc(100% - 68px), transparent 9.5px, #000 10px) right / 51% 100%
+    no-repeat;
+}
+.a {
+  height: 120px;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.b {
+  padding: 14px 16px 12px;
+  border-bottom: 2px dashed var(--dc-line, #b9b0a4);
+}
+.b p {
+  font-size: 17px;
+  font-weight: 700;
+}
+.b b {
+  display: block;
+  color: var(--dc-error, #b3261e);
+  font-size: 40px;
+  line-height: 1.25;
+}
+small {
+  font-size: 12px;
+}
+a {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  margin: 12px;
+  border-radius: 99px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    translate 150ms,
+    box-shadow 150ms;
+}
+a:hover {
+  translate: 0 -2px;
+  box-shadow: 0 6px 12px rgb(0 0 0 / 0.2);
+}
+a:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a {
+    animation: none;
+    transition: none;
+  }
+}

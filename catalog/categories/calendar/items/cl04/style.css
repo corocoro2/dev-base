@@ -1,0 +1,151 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+p,
+h3 {
+  margin: 0;
+}
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c {
+  box-sizing: border-box;
+  width: min(340px, 100%);
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 1週間の帯。選ぶと印が横にすべり、その日の予定が下に出る */
+.c {
+  position: relative;
+}
+h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+input {
+  position: absolute;
+  opacity: 0;
+}
+.wk {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+label {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 56px;
+  align-content: center;
+  cursor: pointer;
+  transition: color 250ms;
+}
+label small {
+  font-size: 11px;
+}
+label b {
+  font-size: 17px;
+  line-height: 1.3;
+}
+.wk i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(100% / 7);
+  height: 56px;
+  border-radius: 12px;
+  background: var(--dc-main, #1f3a5f);
+  transition: translate 380ms cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.ls {
+  display: grid;
+  min-height: 84px;
+  margin-top: 12px;
+}
+.ls ul {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 8px;
+}
+.ls li {
+  padding: 7px 10px;
+  border-left: 3px solid var(--dc-main, #1f3a5f);
+  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 7%, var(--dc-surface, #ffffff));
+  font-size: 13px;
+}
+input:nth-of-type(1):checked ~ .wk i {
+  translate: 0% 0;
+}
+input:nth-of-type(2):checked ~ .wk i {
+  translate: 100% 0;
+}
+input:nth-of-type(3):checked ~ .wk i {
+  translate: 200% 0;
+}
+input:nth-of-type(4):checked ~ .wk i {
+  translate: 300% 0;
+}
+input:nth-of-type(5):checked ~ .wk i {
+  translate: 400% 0;
+}
+input:nth-of-type(6):checked ~ .wk i {
+  translate: 500% 0;
+}
+input:nth-of-type(7):checked ~ .wk i {
+  translate: 600% 0;
+}
+input:nth-of-type(1):checked ~ .wk label:nth-child(1),
+input:nth-of-type(2):checked ~ .wk label:nth-child(2),
+input:nth-of-type(3):checked ~ .wk label:nth-child(3),
+input:nth-of-type(4):checked ~ .wk label:nth-child(4),
+input:nth-of-type(5):checked ~ .wk label:nth-child(5),
+input:nth-of-type(6):checked ~ .wk label:nth-child(6),
+input:nth-of-type(7):checked ~ .wk label:nth-child(7) {
+  color: var(--dc-on-main, #ffffff);
+}
+input:nth-of-type(1):checked ~ .ls ul:nth-child(1),
+input:nth-of-type(2):checked ~ .ls ul:nth-child(2),
+input:nth-of-type(3):checked ~ .ls ul:nth-child(3),
+input:nth-of-type(4):checked ~ .ls ul:nth-child(4),
+input:nth-of-type(5):checked ~ .ls ul:nth-child(5),
+input:nth-of-type(6):checked ~ .ls ul:nth-child(6),
+input:nth-of-type(7):checked ~ .ls ul:nth-child(7) {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 300ms,
+    translate 300ms;
+}
+input:nth-of-type(1):focus-visible ~ .wk label:nth-child(1),
+input:nth-of-type(2):focus-visible ~ .wk label:nth-child(2),
+input:nth-of-type(3):focus-visible ~ .wk label:nth-child(3),
+input:nth-of-type(4):focus-visible ~ .wk label:nth-child(4),
+input:nth-of-type(5):focus-visible ~ .wk label:nth-child(5),
+input:nth-of-type(6):focus-visible ~ .wk label:nth-child(6),
+input:nth-of-type(7):focus-visible ~ .wk label:nth-child(7) {
+  outline: 2px solid var(--dc-ink, #22252b);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wk i,
+  .ls ul {
+    animation: none;
+    transition: none;
+  }
+}

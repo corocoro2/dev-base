@@ -1,0 +1,58 @@
+.c {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  width: min(340px, 100%);
+  aspect-ratio: 91 / 55;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.2),
+    0 10px 22px rgb(0 0 0 / 0.14);
+  line-height: 1.6;
+}
+.c > * {
+  font-size: 11px;
+}
+.p {
+  width: min(206px, 100%);
+  aspect-ratio: 55 / 91;
+}
+p {
+  margin: 0;
+}
+.in {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  padding: 7cqw;
+}
+
+/* 縦型。絵を大きく丸く切り取り、下に店名をそろえる */
+.f {
+  position: absolute;
+  inset: 0 0 38%;
+  overflow: hidden;
+  border-radius: 0 0 50% 50% / 0 0 26% 26%;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.in {
+  top: 62%;
+  padding: 5cqw 8cqw 7cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+.o {
+  font-size: 11px;
+}
+.o b {
+  font-size: 21px;
+  line-height: 1.25;
+}

@@ -1,0 +1,45 @@
+.art {
+  display: block;
+  width: min(420px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.art :where([class]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.wheel {
+  animation: turn 32s linear infinite;
+}
+.gon {
+  animation: turn 32s linear infinite reverse;
+}
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+.st {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+.s1 {
+  animation-delay: -1.2s;
+}
+.s2 {
+  animation-delay: -2.4s;
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel,
+  .gon,
+  .st {
+    animation: none;
+    transition: none;
+  }
+}

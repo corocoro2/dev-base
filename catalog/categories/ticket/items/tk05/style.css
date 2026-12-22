@@ -1,0 +1,105 @@
+p,
+dl,
+dd {
+  margin: 0;
+}
+.w {
+  width: min(360px, 100%);
+  color: var(--dc-ink, #22252b);
+  filter: drop-shadow(0 6px 12px rgb(0 0 0 / 0.18));
+  line-height: 1.5;
+  container-type: inline-size;
+}
+.t {
+  font-size: 3.49cqw;
+  position: relative;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+}
+b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 回数券。使った分は色を抜いて判を押す。残りがひと目でわかる */
+.t {
+  padding: 3.49cqw;
+  border-radius: 2.33cqw;
+}
+.h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 1.16cqw 2.33cqw;
+}
+.h b {
+  color: var(--dc-ok, #1e6b3a);
+  font-size: 4.94cqw;
+}
+ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--dc-ok, #1e6b3a);
+}
+li {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  height: 15.12cqw;
+  outline: 1px dashed var(--dc-surface, #ffffff);
+  background: var(--dc-ok, #1e6b3a);
+  color: var(--dc-surface, #ffffff);
+}
+li b {
+  font-size: 5.81cqw;
+  line-height: 1.2;
+}
+small {
+  font-size: 3.2cqw;
+}
+.u {
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-mute, #5b5750);
+  outline-color: var(--dc-line, #b9b0a4);
+}
+.u b {
+  font-weight: 400;
+}
+.u small {
+  width: 9.88cqw;
+  border: 1.5px solid var(--dc-error, #b3261e);
+  border-radius: 28.78cqw;
+  color: var(--dc-error, #b3261e);
+  font-weight: 700;
+  text-align: center;
+  rotate: -10deg;
+  animation: stamp 350ms cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+.u:nth-child(1) small {
+  animation-delay: 300ms;
+}
+.u:nth-child(2) small {
+  animation-delay: 600ms;
+}
+.u:nth-child(3) small {
+  animation-delay: 900ms;
+}
+.i {
+  background: color-mix(in srgb, var(--dc-ok, #1e6b3a) 14%, var(--dc-surface, #ffffff));
+  color: var(--dc-ink, #22252b);
+}
+@keyframes stamp {
+  from {
+    scale: 2;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u small {
+    animation: none;
+    transition: none;
+  }
+}

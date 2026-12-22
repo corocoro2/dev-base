@@ -1,0 +1,82 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+p,
+ul {
+  margin: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(360px, 100%);
+  color: var(--dc-ink, #22252b);
+  interpolate-size: allow-keywords;
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+/* 高さをなめらかに開く（対応しないブラウザではすぐ開く） */
+details::details-content {
+  height: 0;
+  overflow: hidden;
+  transition:
+    height 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    content-visibility 350ms allow-discrete;
+}
+details[open]::details-content {
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  details::details-content {
+    transition: none;
+  }
+}
+
+/* 罫線だけの基本の形。＋の縦棒が回って − になる */
+details {
+  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+}
+details:first-child {
+  border-top: 1px solid var(--dc-line, #b9b0a4);
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  font-weight: 700;
+}
+summary::after {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(var(--dc-main, #1f3a5f), var(--dc-main, #1f3a5f)) center / 100% 2px no-repeat,
+    linear-gradient(var(--dc-main, #1f3a5f), var(--dc-main, #1f3a5f)) center / 2px 100% no-repeat;
+  transition:
+    rotate 350ms,
+    background-size 350ms;
+}
+[open] summary::after {
+  rotate: 180deg;
+  background-size:
+    100% 2px,
+    2px 0;
+}
+p {
+  padding: 0 24px 16px 0;
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  summary::after {
+    animation: none;
+    transition: none;
+  }
+}

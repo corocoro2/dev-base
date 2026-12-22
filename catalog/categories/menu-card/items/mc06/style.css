@@ -1,0 +1,84 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+h1,
+h2,
+dl,
+dd {
+  margin: 0;
+}
+.m {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 8cqw;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 3.4cqw;
+  line-height: 1.5;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 暗い地に明るい文字。味を短い言葉で添えて、選びやすくする */
+.m {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 4.4cqw;
+  background: var(--dc-night, #14161c);
+  color: #f2f2f2;
+}
+.f {
+  position: absolute;
+  inset: 0 0 48%;
+  z-index: -1;
+}
+.f::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 30%, var(--dc-night, #14161c));
+}
+h1 {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-size: 12cqw;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+h2 {
+  color: var(--dc-hl, #f5d77a);
+  font-size: 3.6cqw;
+  letter-spacing: 0.2em;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5cqw 0;
+  border-bottom: 0.25cqw solid rgb(255 255 255 / 0.25);
+  font-size: 4.3cqw;
+}
+small {
+  margin-left: 2.4cqw;
+  color: #bbb;
+  font-size: 3.1cqw;
+}
+dd {
+  font-variant-numeric: tabular-nums;
+}
+.s {
+  font-size: 3.4cqw;
+}

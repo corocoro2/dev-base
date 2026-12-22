@@ -1,0 +1,11 @@
+{
+  "id": "menu-card",
+  "group": "print",
+  "no": 6,
+  "name": "お品書き",
+  "reading": "おしながき",
+  "definition": "飲食店や教室が、品名と値段を並べて見せる紙",
+  "media": ["print"],
+  "renderMode": "sheet",
+  "targetCount": 6
+}
