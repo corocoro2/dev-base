@@ -1,0 +1,150 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2.6cqw 4cqw;
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  margin-right: auto;
+  font-weight: 700;
+}
+.lg::before {
+  content: "";
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 1cqw;
+  background: var(--dc-main, #1f3a5f);
+}
+.nv {
+  display: flex;
+  gap: 3cqw;
+  font-size: 2.8cqw;
+}
+.ft {
+  margin-top: auto;
+  padding: 3cqw 4cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 2.6cqw;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 作業の手順を1枚ずつ見せる。いまの手順だけを大きく、残りは下に並べる */
+.f0 {
+  height: 44cqw;
+}
+.f0 .f {
+  height: 100%;
+}
+.bd {
+  padding: 3.4cqw 4cqw;
+}
+.no {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  font-size: 2.6cqw;
+  color: var(--dc-mute, #5b5750);
+}
+.no b {
+  display: grid;
+  place-items: center;
+  width: 8cqw;
+  height: 8cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-size: 4.6cqw;
+}
+h1 {
+  margin-top: 1.6cqw;
+  font-size: 5.4cqw;
+  line-height: 1.35;
+}
+.bd > p {
+  margin-top: 1cqw;
+  font-size: 2.9cqw;
+  line-height: 1.7;
+}
+.st {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.4cqw;
+  margin-top: auto;
+  padding: 0 4cqw 3cqw;
+}
+.st div {
+  font-size: 2.3cqw;
+}
+.st .f {
+  height: 12cqw;
+  margin-bottom: 0.8cqw;
+  opacity: 0.55;
+}
+.st .on {
+  font-weight: 700;
+}
+.st .on .f {
+  opacity: 1;
+  outline: 0.7cqw solid var(--dc-main, #1f3a5f);
+}

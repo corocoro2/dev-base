@@ -7,6 +7,6 @@
   "definition": "所在地・地図・行き方を見せる区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 10,
+  "targetCount": 12,
   "viewports": true
 }

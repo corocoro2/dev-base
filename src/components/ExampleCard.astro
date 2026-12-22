@@ -1,0 +1,108 @@
+---
+// 完成例の窓：組んだページの上のほうを見せる。指すと、窓の中のページが下へ送られる
+import type { LoadedExample } from "../lib/examples";
+import { url } from "../lib/url";
+import Composition from "./Composition.astro";
+
+interface Props {
+  ex: LoadedExample;
+  take?: number;
+}
+const { ex, take = 4 } = Astro.props;
+---
+<article class="exc">
+  <div class="win"><Composition ex={ex} width={1024} take={take} quiet /></div>
+  <div class="cap">
+    <h3><a href={url(`examples/${ex.id}/`)}>{ex.name}</a></h3>
+    <span class="dots" aria-hidden="true">
+      {(["bg", "main", "accent", "ink"] as const).map((k) => <i style={`background:${ex.colors[k]}`} />)}
+    </span>
+    <p>{ex.text}</p>
+  </div>
+</article>
+<style>
+  .exc {
+    position: relative;
+    display: grid;
+    align-content: start;
+    min-width: 0;
+  }
+  .win {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--site-line);
+    background: var(--site-stage);
+    transition: box-shadow var(--site-motion-base) var(--site-ease);
+  }
+  .win :global(.page) {
+    transition: translate 1.2s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  .exc:hover .win {
+    box-shadow: 0 0 0 3px var(--site-ink);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .exc:hover .win :global(.page) {
+      translate: 0 -48%;
+      transition-duration: 7s;
+      transition-timing-function: linear;
+    }
+    :global([data-paused]) .exc:hover .win :global(.page) {
+      translate: none;
+    }
+  }
+  /* 印刷：2列に並べたときの窓の幅（約 340px）に、1024px を収める */
+  @media print {
+    .exc {
+      break-inside: avoid;
+    }
+    .win :global(.vp) {
+      zoom: 0.32 !important;
+    }
+    .win {
+      width: 332px;
+      height: 249px;
+      overflow: hidden !important;
+    }
+  }
+  .cap {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    align-items: center;
+    padding: 12px 0 0;
+  }
+  h3 {
+    margin: 0;
+    font-size: 20px;
+  }
+  h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  h3 a:focus-visible {
+    outline: none;
+  }
+  h3 a:focus-visible::after {
+    outline: 3px solid var(--site-accent);
+    outline-offset: 3px;
+  }
+  .dots {
+    display: flex;
+    border: 1px solid var(--site-line);
+  }
+  .dots i {
+    width: 20px;
+    height: 16px;
+  }
+  p {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--site-mute);
+    font-size: 14px;
+  }
+</style>

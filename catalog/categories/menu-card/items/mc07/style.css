@@ -1,0 +1,79 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+h1,
+h2,
+dl,
+dd {
+  margin: 0;
+}
+.m {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 8cqw;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 3.6cqw;
+  line-height: 1.5;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3cqw;
+}
+dd {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 髪を切る店の料金。区分ごとに太い線で切り、数字を右でそろえる */
+.m {
+  display: flex;
+  flex-direction: column;
+  gap: 5cqw;
+  border-top: 5cqw solid var(--dc-main, #1f3a5f);
+}
+.t {
+  display: grid;
+  grid-template-columns: 1fr 26cqw;
+  align-items: end;
+  gap: 4cqw;
+}
+.t .f {
+  height: 26cqw;
+}
+h1 {
+  font-size: 11cqw;
+  line-height: 1.15;
+}
+h2 {
+  padding-bottom: 1cqw;
+  border-bottom: 0.7cqw solid var(--dc-ink, #22252b);
+  font-size: 4.2cqw;
+}
+dl div {
+  padding: 1.7cqw 0;
+  border-bottom: 0.25cqw solid var(--dc-line, #b9b0a4);
+  font-size: 4.2cqw;
+}
+.n {
+  margin-top: auto;
+  font-size: 3.2cqw;
+}

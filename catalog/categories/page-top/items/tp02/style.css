@@ -65,7 +65,7 @@
   grid-template-columns: 1.1fr 1fr;
   gap: 4cqw;
   align-items: center;
-  padding: 7cqw 4cqw;
+  padding: 3cqw 4cqw;
 }
 
 .hero h1 {
@@ -75,7 +75,7 @@
 }
 
 .hero .im {
-  aspect-ratio: 1;
+  height: 26cqw;
   border-radius: 3cqw;
 }
 
@@ -86,7 +86,7 @@
 .lgs {
   display: flex;
   justify-content: space-around;
-  padding: 3cqw 4cqw;
+  padding: 2cqw 4cqw;
   background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 35%, var(--dc-surface, #ffffff));
 }
 
@@ -101,11 +101,11 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3cqw;
-  padding: 5cqw 4cqw;
+  padding: 3cqw 4cqw;
 }
 
 .cs .im {
-  aspect-ratio: 16 / 9;
+  height: 15cqw;
   border-radius: 1.6cqw;
 }
 

@@ -7,6 +7,6 @@
   "definition": "ページの中に置く料金の区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 10,
+  "targetCount": 11,
   "viewports": true
 }

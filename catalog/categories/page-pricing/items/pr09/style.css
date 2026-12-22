@@ -1,0 +1,152 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2.6cqw 4cqw;
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  margin-right: auto;
+  font-weight: 700;
+}
+.lg::before {
+  content: "";
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 1cqw;
+  background: var(--dc-main, #1f3a5f);
+}
+.nv {
+  display: flex;
+  gap: 3cqw;
+  font-size: 2.8cqw;
+}
+.ft {
+  margin-top: auto;
+  padding: 3cqw 4cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 2.6cqw;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 絵で選ばせる料金。1つを横長に、残りを半分の幅にして、すすめる順を大きさで伝える */
+.bd {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2cqw;
+  flex: 1;
+  padding: 3.4cqw 4cqw;
+}
+.bd h1 {
+  grid-column: 1 / -1;
+  font-size: 4.8cqw;
+}
+.p {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  border: 1px solid var(--dc-line, #b9b0a4);
+}
+.p .f {
+  height: 22cqw;
+}
+.w {
+  grid-column: 1 / -1;
+  grid-template-columns: 1.2fr 1fr;
+  grid-template-rows: auto;
+  border: 0.5cqw solid var(--dc-ink, #22252b);
+}
+.w .f {
+  height: 36cqw;
+}
+.p > div:last-child {
+  padding: 2cqw 2.6cqw;
+}
+.w > div:last-child {
+  align-self: center;
+}
+h2 {
+  font-size: 3.4cqw;
+}
+.p p {
+  font-size: 2.4cqw;
+  line-height: 1.6;
+  color: var(--dc-mute, #5b5750);
+}
+.p b {
+  font-size: 5cqw;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.p b small {
+  font-size: 2.3cqw;
+  font-weight: 400;
+}
+.w b {
+  font-size: 7cqw;
+}
+.w .bt {
+  margin-top: 1.4cqw;
+  border-radius: 0;
+  font-size: 2.8cqw;
+}

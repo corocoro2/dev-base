@@ -1,0 +1,101 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+h1,
+h2,
+dl,
+dd {
+  margin: 0;
+}
+.m {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 8cqw;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 3.6cqw;
+  line-height: 1.5;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3cqw;
+}
+dd {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 小皿の店。値段で3つに分け、同じ値段の品は値段を繰り返さない */
+.m {
+  display: grid;
+  grid-template-rows: auto 1fr 1fr 1fr auto;
+  padding: 0;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+}
+.t {
+  display: grid;
+  grid-template-columns: 1fr 38cqw;
+  align-items: center;
+}
+.t .f {
+  height: 32cqw;
+}
+h1 {
+  padding-left: 8cqw;
+  font-size: 9.6cqw;
+  line-height: 1.2;
+}
+.r {
+  display: grid;
+  grid-template-columns: 29cqw 1fr;
+  align-items: center;
+  gap: 5cqw;
+  padding: 0 8cqw 0 0;
+  border-top: 0.4cqw solid var(--dc-surface, #ffffff);
+}
+.r b {
+  display: grid;
+  place-content: center;
+  align-self: stretch;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-size: 11cqw;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.r b small {
+  font-size: 3.4cqw;
+}
+.r:nth-of-type(3) b {
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+.r p {
+  font-size: 4.7cqw;
+  line-height: 1.75;
+}
+.n {
+  padding: 3cqw 8cqw;
+  border-top: 0.4cqw solid var(--dc-surface, #ffffff);
+  font-size: 3.1cqw;
+}

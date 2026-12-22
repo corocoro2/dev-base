@@ -1,0 +1,117 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+h1,
+h2,
+dl,
+dd {
+  margin: 0;
+}
+.m {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 8cqw;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 3.6cqw;
+  line-height: 1.5;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3cqw;
+}
+dd {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 外国から来た人にも通じる品書き。絵・番号・3つの言葉・辛さを1つの枠に入れる */
+.m {
+  display: flex;
+  flex-direction: column;
+  gap: 4cqw;
+  padding: 7cqw;
+}
+.t {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding-bottom: 2.4cqw;
+  border-bottom: 1cqw solid var(--dc-main, #1f3a5f);
+}
+h1 {
+  font-size: 9cqw;
+  line-height: 1.1;
+}
+.t p {
+  font-size: 3.4cqw;
+  text-align: right;
+}
+.g {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4cqw;
+  flex: 1;
+}
+.g > div {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  border: 0.3cqw solid var(--dc-line, #b9b0a4);
+}
+.w {
+  position: relative;
+  min-height: 0;
+}
+.w .f {
+  position: absolute;
+  inset: 0;
+}
+.w i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 9cqw;
+  height: 9cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font: 700 5cqw / 1 sans-serif;
+}
+.x {
+  padding: 1.8cqw 2.4cqw;
+  font-size: 3cqw;
+  line-height: 1.5;
+}
+h2 {
+  font-size: 4.2cqw;
+}
+.x p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.x b {
+  font-size: 4.8cqw;
+}
+.n {
+  font-size: 3cqw;
+}

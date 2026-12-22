@@ -1,0 +1,173 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2.6cqw 4cqw;
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  margin-right: auto;
+  font-weight: 700;
+}
+.lg::before {
+  content: "";
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 1cqw;
+  background: var(--dc-main, #1f3a5f);
+}
+.nv {
+  display: flex;
+  gap: 3cqw;
+  font-size: 2.8cqw;
+}
+.ft {
+  margin-top: auto;
+  padding: 3cqw 4cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 2.6cqw;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 絵を大きく見せ、右に買うための欄を縦に積む。選んだ色は塗りの見本で示す */
+.bd {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  flex: 1;
+}
+.l {
+  display: grid;
+  grid-template-rows: 1fr 22cqw;
+  gap: 1cqw;
+}
+.th {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1cqw;
+}
+.th .f {
+  height: 22cqw;
+}
+.r {
+  display: grid;
+  align-content: start;
+  gap: 2.8cqw;
+  padding: 4cqw 4cqw 4cqw 3.4cqw;
+}
+h1 {
+  font-size: 4.8cqw;
+  line-height: 1.35;
+}
+.r > p:not(.pr) {
+  font-size: 2.5cqw;
+  line-height: 1.7;
+  color: var(--dc-mute, #5b5750);
+}
+.pr {
+  font-size: 5.4cqw;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.pr small {
+  font-size: 2.3cqw;
+  font-weight: 400;
+}
+.cl {
+  display: flex;
+  gap: 1.4cqw;
+}
+.cl i {
+  width: 6cqw;
+  height: 6cqw;
+  background: var(--dc-main, #1f3a5f);
+}
+.cl i:nth-child(2) {
+  background: var(--dc-sub, #8c6f5a);
+}
+.cl i:nth-child(3) {
+  background: var(--dc-ink, #22252b);
+}
+.cl .on {
+  outline: 0.5cqw solid var(--dc-ink, #22252b);
+  outline-offset: 0.6cqw;
+}
+.r .bt {
+  border-radius: 0;
+  text-align: center;
+  padding: 2.4cqw;
+}
+dl {
+  margin: 0;
+  font-size: 2.5cqw;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.4cqw 0;
+  border-top: 1px solid var(--dc-line, #b9b0a4);
+}
+dd {
+  margin: 0;
+}

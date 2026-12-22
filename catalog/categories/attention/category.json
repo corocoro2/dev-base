@@ -7,7 +7,7 @@
   "definition": "状態の変化を知らせる動き（点滅なし）",
   "media": ["web"],
   "renderMode": "motion",
-  "targetCount": 12,
+  "targetCount": 15,
   "attributes": [
     {
       "key": "durationMs",

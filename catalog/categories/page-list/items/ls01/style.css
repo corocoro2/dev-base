@@ -52,7 +52,7 @@
 }
 
 .tl {
-  padding: 5cqw 4cqw 0;
+  padding: 4cqw 4cqw 0;
 }
 
 h1 {
@@ -89,7 +89,7 @@ h1 {
 
 .rw {
   display: grid;
-  grid-template-columns: 18cqw 1fr;
+  grid-template-columns: 14cqw 1fr;
   gap: 3cqw;
   margin: 0 4cqw;
   padding: 3cqw 0;

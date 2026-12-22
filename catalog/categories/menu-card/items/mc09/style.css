@@ -1,0 +1,107 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+h1,
+h2,
+dl,
+dd {
+  margin: 0;
+}
+.m {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 8cqw;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 3.6cqw;
+  line-height: 1.5;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3cqw;
+}
+dd {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 弁当の選び方を図で示す。主菜を1つ、副菜を2つ、番号で頼める */
+.m {
+  display: flex;
+  flex-direction: column;
+  gap: 4cqw;
+  background: var(--dc-surface, #ffffff);
+}
+h1 {
+  font-size: 9cqw;
+  line-height: 1.2;
+}
+h1 em {
+  font-style: normal;
+  color: var(--dc-main, #1f3a5f);
+}
+.bn {
+  position: relative;
+}
+.bn svg {
+  display: block;
+  width: 100%;
+}
+.bn i {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 8cqw;
+  height: 8cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font: 700 4.6cqw / 1 sans-serif;
+}
+.g {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5cqw;
+}
+h2 {
+  padding: 1cqw 2cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 3.7cqw;
+}
+dl div {
+  padding: 1.4cqw 0;
+  border-bottom: 0.25cqw solid var(--dc-line, #b9b0a4);
+  font-size: 3.8cqw;
+}
+.n {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: auto;
+  padding-top: 3cqw;
+  border-top: 0.8cqw solid var(--dc-ink, #22252b);
+  font-size: 4cqw;
+  font-weight: 700;
+}
+.n b {
+  font-size: 9cqw;
+  line-height: 1;
+}

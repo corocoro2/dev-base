@@ -249,11 +249,8 @@ html[data-media="print"] .media-note[data-when="print"] {
   display: inline-flex;
   align-items: center;
   min-height: 32px;
-  padding: 0 10px;
-  border: 1px solid var(--site-line);
-  border-radius: 999px;
   color: inherit;
-  text-decoration: none;
+  text-underline-offset: 4px;
 }
 .scope .btn {
   justify-self: start;

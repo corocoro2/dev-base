@@ -1,0 +1,114 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+.fd {
+  display: grid;
+  gap: 0.8cqw;
+  font-size: 2.6cqw;
+  font-weight: 700;
+}
+.in {
+  display: block;
+  padding: 1.6cqw 2cqw;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  background: var(--dc-surface, #ffffff);
+  font-size: 2.8cqw;
+  font-weight: 400;
+  color: var(--dc-ink, #22252b);
+}
+.bt {
+  border-radius: 0;
+  text-align: center;
+}
+/* 絵を画面いっぱいに敷き、入力は下の白い面にまとめる。親指が届く位置に押すところが来る */
+.pg {
+  position: relative;
+  isolation: isolate;
+  justify-content: end;
+}
+.pg > .f {
+  position: absolute;
+  inset: 0 0 34%;
+  z-index: -1;
+}
+.bx {
+  display: grid;
+  gap: 2.6cqw;
+  padding: 5cqw 8cqw 6cqw;
+  background: var(--dc-surface, #ffffff);
+  border-top: 1.4cqw solid var(--dc-main, #1f3a5f);
+}
+h1 {
+  font-size: 5.6cqw;
+}
+.bx p {
+  font-size: 2.6cqw;
+  color: var(--dc-mute, #5b5750);
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.6cqw;
+}
+.sm {
+  display: flex;
+  justify-content: space-between;
+  font-size: 2.5cqw;
+  text-decoration: underline;
+}

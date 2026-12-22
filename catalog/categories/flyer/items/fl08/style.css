@@ -34,6 +34,7 @@ h3 {
 }
 
 .pg {
+  box-sizing: border-box;
   padding: 7cqw;
   gap: 4cqw;
   background: color-mix(in srgb, var(--dc-main, #1f3a5f) 6%, var(--dc-surface, #ffffff));

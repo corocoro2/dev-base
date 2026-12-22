@@ -70,7 +70,7 @@ h3 {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: 4cqw;
-  padding: 5cqw 4cqw;
+  padding: 3cqw 4cqw;
 }
 
 .ey {
@@ -89,14 +89,14 @@ h1 {
 }
 
 .mg .ph {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   margin-top: 3cqw;
   border-radius: 1cqw;
 }
 
 ol {
   display: grid;
-  gap: 3cqw;
+  gap: 2cqw;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -106,7 +106,7 @@ ol {
 ol li {
   display: grid;
   gap: 1cqw;
-  padding-bottom: 3cqw;
+  padding-bottom: 2cqw;
   border-bottom: 1px solid var(--dc-line, #b9b0a4);
   counter-increment: n;
 }
@@ -125,7 +125,7 @@ ol b {
 }
 
 ol .ph {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2 / 1;
   border-radius: 1cqw;
 }
 

@@ -1,4 +1,5 @@
 ---
+import ExampleCard from "../components/ExampleCard.astro";
 import ItemFrame from "../components/ItemFrame.astro";
 import ItemIndex from "../components/ItemIndex.astro";
 import ItemList from "../components/ItemList.astro";
@@ -9,6 +10,7 @@ import Frame from "../components/render/Frame.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { catalog, categoriesOf, categoryPath, itemNumber } from "../lib/catalog";
 import { dressPresets } from "../lib/dress";
+import { EXAMPLES, loadExample } from "../lib/examples";
 import { TOOLS, tool } from "../lib/tools";
 import { url } from "../lib/url";
 
@@ -66,6 +68,11 @@ const ways = [
     text: "お気に入りにした見本だけを並べて、URL で送る・印刷して渡す",
   },
 ];
+// 完成例：業種の違うものを4つ。組んだページの上のほうだけを窓に出す
+const examples = ["inn", "event", "dental", "shop"].flatMap((id) => {
+  const e = EXAMPLES.find((x) => x.id === id);
+  return e ? [loadExample(c, e)] : [];
+});
 const pairs = dressPresets(c).pairs.map((p) => {
   const it = c.items.find((i) => i.id === p.id);
   return { ...p, no: it ? itemNumber(c, it) : p.id };
@@ -109,6 +116,16 @@ const pairs = dressPresets(c).pairs.map((p) => {
         ))
       }
     </ol>
+  </section>
+
+  <section class="exs" aria-labelledby="exs-title">
+    <div class="exs-head">
+      <h2 id="exs-title" class="sec">見本だけで、ここまで組める</h2>
+      <a class="more" href={url("examples/")}>完成例を全部見る</a>
+    </div>
+    <ul>
+      {examples.map((ex) => <li><ExampleCard ex={ex} take={3} /></li>)}
+    </ul>
   </section>
 
   <section class="recent" aria-labelledby="recent-title">
@@ -210,6 +227,28 @@ const pairs = dressPresets(c).pairs.map((p) => {
   <ItemIndex />
 </BaseLayout>
 <style>
+  .exs {
+    margin-top: 56px;
+  }
+  .exs-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 20px;
+    margin-bottom: 20px;
+  }
+  .exs-head h2 {
+    margin: 0;
+  }
+  .exs ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(max(40%, min(100%, 300px)), 1fr));
+    gap: 32px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
   /* —— 表紙 —— */
   .hero {
     margin: 0 calc(var(--site-pad) * -1);
@@ -759,6 +798,18 @@ const pairs = dressPresets(c).pairs.map((p) => {
     .ways ol a {
       background: none;
       color: #000000;
+    }
+  }
+  @media print {
+    .ways ol {
+      break-inside: avoid;
+    }
+    .ways h2 {
+      break-after: avoid;
+    }
+    .exs ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
   }
 </style>

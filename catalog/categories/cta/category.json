@@ -13,6 +13,6 @@
   "definition": "申し込み・問い合わせへ促す区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 12,
+  "targetCount": 16,
   "viewports": true
 }
