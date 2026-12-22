@@ -91,6 +91,7 @@ const pairs = dressPresets(c).pairs.map((p) => {
           番号・言葉で探す
         </button>
         <button type="button" class="shake" data-play-shake disabled>部品をはねさせる</button>
+        <button type="button" class="shake tilt" data-play-tilt aria-pressed="false" disabled>傾けて転がす</button>
       </div>
     </div>
   </div>
@@ -292,6 +293,20 @@ const pairs = dressPresets(c).pairs.map((p) => {
   .floor .shake {
     background: none;
     color: #ffffff;
+  }
+  /* 端末の傾きで転がすボタンは、指で触る端末にだけ出す */
+  .floor .tilt {
+    display: none;
+  }
+  @media (hover: none) and (pointer: coarse) {
+    .floor .tilt {
+      display: inline-flex;
+    }
+  }
+  .floor .tilt[aria-pressed="true"] {
+    background: #ffcb2e;
+    border-color: #ffcb2e;
+    color: #14264a;
   }
   .floor button:hover:not(:disabled) {
     translate: 0 -3px;
@@ -777,6 +792,12 @@ const pairs = dressPresets(c).pairs.map((p) => {
     .floor-acts button {
       width: 100%;
       justify-content: center;
+    }
+    /* 部品を動かす2つは横に並べる（片方しか出ない端末では幅いっぱい） */
+    .floor-acts .shake {
+      flex: 1 1 40%;
+      width: auto;
+      padding: 0 8px;
     }
     .body {
       grid-template-columns: minmax(0, 1fr);

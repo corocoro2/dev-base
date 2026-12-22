@@ -282,10 +282,20 @@ const pieces: Piece[] = [
     width: calc(var(--w) * var(--u));
     height: calc(var(--h) * var(--u));
     cursor: grab;
-    touch-action: pan-y;
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
+  }
+  /* 動いている間は、部品に触れた指を必ず「つかむ」に使う（縦に引いたときスクロールに取られない）。
+     ページを送るのは部品のないところから。止めているとき・動きを減らす設定では、部品の上からも送れる */
+  .play[data-live] .piece {
+    touch-action: none;
+  }
+  .piece[data-held] {
+    z-index: 2;
+  }
+  .piece[data-held] svg {
+    scale: 1.12;
   }
   .piece svg {
     display: block;
@@ -294,8 +304,10 @@ const pieces: Piece[] = [
     overflow: visible;
     transition: scale 200ms var(--site-ease);
   }
-  .piece:hover svg {
-    scale: 1.05;
+  @media (hover: hover) {
+    .piece:not([data-held]):hover svg {
+      scale: 1.05;
+    }
   }
   .piece:active {
     cursor: grabbing;

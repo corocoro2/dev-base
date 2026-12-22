@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { describe, expect, it, test } from "vitest";
 import { box, calm, makeBody, makeWorld, massOf, step, touch, turn } from "../../src/lib/blocks";
 
 const DT = 1 / 120;
@@ -66,7 +66,30 @@ test("つかんだ部品は指の位置までついてくる", () => {
   const w = room();
   const b = at(300, 420);
   w.bodies.push(b);
-  w.grab = { body: b, at: { x: 0, y: 0 }, to: { x: 500, y: 200 } };
+  w.grabs.set(1, { body: b, at: { x: 0, y: 0 }, to: { x: 500, y: 200 } });
   for (let i = 0; i < 240; i++) step(w, DT);
   expect(Math.hypot(b.x - 500, b.y - 200)).toBeLessThan(12);
+});
+
+describe("落ちる向きと、指ごとのつかみ", () => {
+  it("向きを右に変えると、右へ落ちる", () => {
+    const w = makeWorld();
+    const b = makeBody(box(0, 0, 40, 40));
+    w.bodies = [b];
+    w.down = { x: 1, y: 0 };
+    for (let i = 0; i < 60; i++) step(w, 1 / 120);
+    expect(b.x).toBeGreaterThan(100);
+    expect(b.y).toBeCloseTo(20);
+  });
+  it("2つを別々の指で同時に持てる", () => {
+    const w = makeWorld();
+    const a = makeBody(box(0, 0, 40, 40));
+    const b = makeBody(box(300, 0, 340, 40));
+    w.bodies = [a, b];
+    w.grabs.set(1, { body: a, at: { x: 0, y: 0 }, to: { x: 20, y: 200 } });
+    w.grabs.set(2, { body: b, at: { x: 0, y: 0 }, to: { x: 320, y: -200 } });
+    for (let i = 0; i < 120; i++) step(w, 1 / 120);
+    expect(Math.abs(a.y - 200)).toBeLessThan(12);
+    expect(Math.abs(b.y + 200)).toBeLessThan(12);
+  });
 });
