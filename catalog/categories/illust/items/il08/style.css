@@ -1,0 +1,107 @@
+.art {
+  display: block;
+  width: min(420px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.art :where([class]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ct {
+  transform-origin: left top;
+  animation: tail 2.6s ease-in-out infinite alternate;
+}
+.ey {
+  animation: blink 5s infinite;
+}
+.cu {
+  transform-origin: left top;
+  animation: curtain 5s ease-in-out infinite alternate;
+}
+.u2 {
+  transform-origin: right top;
+  animation-delay: -2.5s;
+}
+.pl {
+  transform-origin: bottom;
+  animation: sway 4s ease-in-out infinite alternate;
+}
+.cd {
+  animation: cloud 18s ease-in-out infinite alternate;
+}
+.bf {
+  animation: fly 12s ease-in-out infinite;
+}
+.wg {
+  animation: flap 220ms ease-in-out infinite alternate;
+}
+@keyframes tail {
+  from {
+    rotate: -14deg;
+  }
+  to {
+    rotate: 22deg;
+  }
+}
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    scale: 1 1;
+  }
+  96% {
+    scale: 1 0.08;
+  }
+}
+@keyframes curtain {
+  to {
+    scale: 1.12 1;
+  }
+}
+@keyframes sway {
+  from {
+    rotate: -4deg;
+  }
+  to {
+    rotate: 4deg;
+  }
+}
+@keyframes cloud {
+  to {
+    translate: 60px 0;
+  }
+}
+@keyframes fly {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 40px -40px;
+  }
+  50% {
+    translate: 110px 4px;
+  }
+  75% {
+    translate: 52px 24px;
+  }
+}
+@keyframes flap {
+  to {
+    scale: 0.35 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct,
+  .ey,
+  .cu,
+  .pl,
+  .cd,
+  .bf,
+  .wg {
+    animation: none;
+    transition: none;
+  }
+}

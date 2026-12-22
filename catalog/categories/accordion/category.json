@@ -1,0 +1,11 @@
+{
+  "id": "accordion",
+  "group": "parts",
+  "no": 8,
+  "name": "開閉",
+  "reading": "かいへい",
+  "definition": "見出しを押すと中身が開く部品",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 8
+}

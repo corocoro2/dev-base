@@ -1,0 +1,153 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+p,
+h2,
+h3,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 40px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+h2 {
+  font-size: 24px;
+}
+.hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.hd p {
+  color: var(--dc-mute, #5b5750);
+  font-size: 13px;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 28px 18px;
+  }
+  h2 {
+    font-size: 21px;
+  }
+}
+
+/* 1×1・横長・縦長のタイルを組み合わせ、1つを見出しに使う */
+.g {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 170px;
+  grid-auto-flow: dense;
+  gap: 12px;
+}
+.g a {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.w {
+  grid-column: span 2;
+}
+.h {
+  grid-row: span 2;
+}
+.t {
+  display: grid;
+  align-content: space-between;
+  padding: 18px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+}
+.t span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+.t b {
+  align-self: end;
+  font-size: 21px;
+  line-height: 1.3;
+}
+.t i {
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  font-size: 22px;
+  font-style: normal;
+  transition: translate 200ms;
+}
+.t:hover i {
+  translate: 6px 0;
+}
+.cp {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 12px;
+  font-weight: 700;
+}
+.pic {
+  transition: scale 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+a:hover .pic {
+  scale: 1.06;
+}
+.g a {
+  animation: pop 600ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+}
+.g a:nth-child(even) {
+  animation-delay: 120ms;
+}
+.g a:nth-child(3n) {
+  animation-delay: 240ms;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+@container (max-width: 559px) {
+  .g {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 130px;
+    gap: 8px;
+  }
+  .t b {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g a,
+  .pic,
+  .t i {
+    animation: none;
+    transition: none;
+  }
+}

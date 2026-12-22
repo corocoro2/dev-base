@@ -1,0 +1,101 @@
+.art {
+  display: block;
+  width: min(420px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.art :where([class]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sw {
+  animation: swim 11s ease-in-out infinite;
+}
+.k2 {
+  animation-duration: 14s;
+  animation-delay: -8s;
+}
+.tail {
+  transform-origin: right center;
+  animation: wag 500ms ease-in-out infinite alternate;
+}
+.weed {
+  transform-origin: bottom;
+  animation: sway 4s ease-in-out infinite alternate;
+}
+.e2 {
+  animation-delay: -2s;
+}
+.bu {
+  animation: bubble 4s ease-in infinite;
+}
+.b1 {
+  animation-delay: -1.3s;
+}
+.b2 {
+  animation-delay: -2.6s;
+}
+.b3 {
+  animation-delay: -3.2s;
+}
+@keyframes swim {
+  0%,
+  100% {
+    translate: -46px 6px;
+    scale: 1 1;
+  }
+  44% {
+    translate: 48px -10px;
+    scale: 1 1;
+  }
+  50% {
+    translate: 52px -8px;
+    scale: -1 1;
+  }
+  94% {
+    translate: -50px 8px;
+    scale: -1 1;
+  }
+}
+@keyframes wag {
+  from {
+    scale: 1 1;
+  }
+  to {
+    scale: 0.7 0.9;
+  }
+}
+@keyframes sway {
+  from {
+    rotate: -5deg;
+  }
+  to {
+    rotate: 5deg;
+  }
+}
+@keyframes bubble {
+  from {
+    translate: 0 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    translate: -6px -108px;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw,
+  .tail,
+  .weed,
+  .bu {
+    animation: none;
+    transition: none;
+  }
+}

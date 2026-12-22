@@ -1,0 +1,87 @@
+p,
+dl,
+dd {
+  margin: 0;
+}
+.w {
+  width: min(360px, 100%);
+  color: var(--dc-ink, #22252b);
+  filter: drop-shadow(0 6px 12px rgb(0 0 0 / 0.18));
+  line-height: 1.5;
+  container-type: inline-size;
+}
+.t {
+  font-size: 12px;
+  position: relative;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+}
+b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 発券機から出てくる整理番号。数字だけを思いきり大きく */
+.w {
+  width: min(230px, 100%);
+}
+.sl {
+  padding: 0 14px;
+  border-top: 12px solid var(--dc-ink, #22252b);
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+}
+.t {
+  padding: 22px 12px 20px;
+  text-align: center;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 6px),
+    92% 100%,
+    84% calc(100% - 6px),
+    76% 100%,
+    68% calc(100% - 6px),
+    60% 100%,
+    52% calc(100% - 6px),
+    44% 100%,
+    36% calc(100% - 6px),
+    28% 100%,
+    20% calc(100% - 6px),
+    12% 100%,
+    4% calc(100% - 6px),
+    0 100%
+  );
+  animation: out 1.4s steps(9) backwards;
+}
+p {
+  font-size: 13px;
+}
+b {
+  display: block;
+  font-size: 82px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.m {
+  padding: 5px 0;
+  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 12%, var(--dc-surface, #ffffff));
+  font-weight: 700;
+}
+small {
+  display: block;
+  margin-top: 8px;
+  color: var(--dc-mute, #5b5750);
+  font-size: 11px;
+}
+@keyframes out {
+  from {
+    translate: 0 -100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t {
+    animation: none;
+    transition: none;
+  }
+}

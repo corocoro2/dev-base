@@ -1,0 +1,98 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+h1,
+h2,
+dl,
+dd {
+  margin: 0;
+}
+.m {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 8cqw;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 3.4cqw;
+  line-height: 1.5;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 2段組み。点線で品名と値段をつなぎ、おすすめを下の絵にのせる */
+.m {
+  display: flex;
+  flex-direction: column;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 3cqw;
+  border-bottom: 0.8cqw solid var(--dc-ink, #22252b);
+}
+h1 {
+  font-size: 8.4cqw;
+  line-height: 1.2;
+}
+.g {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7cqw;
+  padding-top: 5cqw;
+}
+h2 {
+  margin-bottom: 1.4cqw;
+  color: var(--dc-main, #1f3a5f);
+  font-size: 4.8cqw;
+}
+dl div {
+  display: flex;
+  align-items: baseline;
+  padding: 1.35cqw 0;
+  font-size: 3.7cqw;
+}
+dl div::before {
+  content: "";
+  order: 1;
+  flex: 1;
+  margin: 0 1.4cqw;
+  border-bottom: 0.4cqw dotted var(--dc-line, #b9b0a4);
+}
+dd {
+  order: 2;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.f {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 5cqw -8cqw -8cqw;
+}
+.f p {
+  position: absolute;
+  left: 8cqw;
+  right: 8cqw;
+  bottom: 7cqw;
+  padding: 3cqw 4cqw;
+  background: var(--dc-surface, #ffffff);
+  font-size: 3.4cqw;
+}
+.f b {
+  display: block;
+  color: var(--dc-main, #1f3a5f);
+  font-size: 4.8cqw;
+}

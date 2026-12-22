@@ -1,0 +1,49 @@
+.c {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  width: min(340px, 100%);
+  aspect-ratio: 91 / 55;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.2),
+    0 10px 22px rgb(0 0 0 / 0.14);
+  line-height: 1.6;
+}
+.c > * {
+  font-size: 3.24cqw;
+}
+.p {
+  width: min(206px, 100%);
+  aspect-ratio: 55 / 91;
+}
+p {
+  margin: 0;
+}
+.in {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  padding: 7cqw;
+}
+
+/* 明朝と余白だけ。情報を左にそろえ、名前のまわりを広くあける */
+.in {
+  display: grid;
+  align-content: space-between;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+}
+.o {
+  font-size: 3.53cqw;
+  letter-spacing: 0.08em;
+}
+.t {
+  color: var(--dc-mute, #5b5750);
+}
+.n {
+  font-size: 6.76cqw;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+}

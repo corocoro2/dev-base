@@ -1,0 +1,64 @@
+.c {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  width: min(340px, 100%);
+  aspect-ratio: 91 / 55;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.2),
+    0 10px 22px rgb(0 0 0 / 0.14);
+  line-height: 1.6;
+}
+.c > * {
+  font-size: 3.24cqw;
+}
+.p {
+  width: min(206px, 100%);
+  aspect-ratio: 55 / 91;
+}
+p {
+  margin: 0;
+}
+.in {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  padding: 7cqw;
+}
+
+/* 裏面。四分円や三角を敷きつめた柄に、名前の札を1枚だけ置く */
+.c {
+  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 40%, var(--dc-surface, #ffffff));
+}
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.m {
+  fill: var(--dc-main, #1f3a5f);
+}
+.e {
+  fill: var(--dc-error, #b3261e);
+}
+.g {
+  fill: var(--dc-ok, #1e6b3a);
+}
+.s {
+  fill: var(--dc-hl, #f5d77a);
+}
+.n {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  padding: 2.65cqw 5.88cqw;
+  background: var(--dc-surface, #ffffff);
+  font-size: 5.59cqw;
+  font-weight: 700;
+  white-space: nowrap;
+}

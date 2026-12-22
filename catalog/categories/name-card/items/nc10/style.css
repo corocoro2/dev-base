@@ -1,0 +1,79 @@
+.c {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  width: min(340px, 100%);
+  aspect-ratio: 91 / 55;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.2),
+    0 10px 22px rgb(0 0 0 / 0.14);
+  line-height: 1.6;
+}
+.c > * {
+  font-size: 3.24cqw;
+}
+.p {
+  width: min(206px, 100%);
+  aspect-ratio: 55 / 91;
+}
+p {
+  margin: 0;
+}
+.in {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  padding: 7cqw;
+}
+
+/* 予約カード。書きこむ欄を大きく取り、手書きの字が読みやすいようにする */
+.c {
+  border-top: 2.65cqw solid var(--dc-main, #1f3a5f);
+  box-sizing: border-box;
+}
+.in {
+  padding: 4.5cqw 6cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.o {
+  color: var(--dc-main, #1f3a5f);
+  font-size: 4.41cqw;
+  font-weight: 700;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 2fr;
+  gap: 1.76cqw;
+  margin: 0;
+}
+dl div {
+  border: 1.5px solid var(--dc-main, #1f3a5f);
+  border-radius: 1.76cqw;
+  overflow: hidden;
+  text-align: center;
+}
+dt {
+  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 12%, var(--dc-surface, #ffffff));
+  font-size: 3.24cqw;
+}
+dd {
+  margin: 0;
+  padding: 0.88cqw 0;
+  font:
+    600 7.94cqw / 1.4 "Klee One",
+    "Hiragino Maru Gothic ProN",
+    sans-serif;
+}
+.a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.a b {
+  font-size: 4.41cqw;
+}

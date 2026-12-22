@@ -1,0 +1,12 @@
+{
+  "id": "gallery",
+  "group": "page",
+  "no": 15,
+  "name": "写真の並べ方",
+  "reading": "しゃしんのならべかた",
+  "definition": "写真や作品を並べて見せる区画",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 8,
+  "viewports": true
+}

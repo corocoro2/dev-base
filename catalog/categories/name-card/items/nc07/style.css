@@ -1,0 +1,89 @@
+.c {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  width: min(340px, 100%);
+  aspect-ratio: 91 / 55;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.2),
+    0 10px 22px rgb(0 0 0 / 0.14);
+  line-height: 1.6;
+}
+.c > * {
+  font-size: 3.24cqw;
+}
+.p {
+  width: min(206px, 100%);
+  aspect-ratio: 55 / 91;
+}
+p {
+  margin: 0;
+}
+.in {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  padding: 7cqw;
+}
+
+/* ポイントカードの裏。判を押す丸を10個。最後の1つに特典を書いておく */
+.in {
+  padding: 5.5cqw 6cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.o {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 4.71cqw;
+  font-weight: 700;
+}
+.o span {
+  font-size: 3.24cqw;
+  font-weight: 400;
+}
+ol {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2.06cqw 3.53cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1.5px dashed var(--dc-mute, #5b5750);
+  border-radius: 50%;
+  color: var(--dc-mute, #5b5750);
+  font-size: 4.12cqw;
+}
+.on {
+  border: 1.5px solid var(--dc-line, #b9b0a4);
+  color: var(--dc-error, #b3261e);
+  font-size: 3.82cqw;
+  font-weight: 700;
+}
+.on::before {
+  content: "";
+  position: absolute;
+  inset: 0.88cqw;
+  border: 2.5px solid var(--dc-error, #b3261e);
+  border-radius: 50%;
+}
+.on {
+  rotate: var(--r);
+}
+li:last-child {
+  border: 0;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
