@@ -22,9 +22,16 @@ const cat = c.categories.find((x) => x.id === Astro.params.category);
 const group = c.groups.find((g) => g.id === cat?.group);
 if (!cat || !group) throw new Error(`分類がありません: ${Astro.params.category}`);
 const items = itemsOf(c, cat.id);
-const related = cat.related
-  .map((id) => c.categories.find((x) => x.id === id))
-  .filter((x) => x !== undefined);
+// 近い分類：決めてあればそれを、無ければ同じ大分類の前後（端は反対側へ回る）
+const mates = c.categories.filter((x) => x.group === cat.group);
+const at = mates.indexOf(cat);
+const around = [1, 2, -1].map((d) => mates[(at + d + mates.length) % mates.length]);
+const related = [
+  ...new Set([...cat.related.map((id) => c.categories.find((x) => x.id === id)), ...around]),
+]
+  .filter((x) => x !== undefined)
+  .filter((x) => x !== cat)
+  .slice(0, 4);
 const MEDIA = { web: "Web", print: "紙" } as const;
 ---
 <BaseLayout title={cat.name} description={cat.definition} current={cat.id}>
@@ -69,7 +76,11 @@ const MEDIA = { web: "Web", print: "紙" } as const;
         <ul>
           {related.map((r) => (
             <li>
-              <a href={url(categoryPath(r))}>{r.name}</a>
+              <a href={url(categoryPath(r))}>
+                <span class="num">{categoryNumber(c, r)}</span>
+                <b>{r.name}</b>
+                <span>{r.definition}</span>
+              </a>
             </li>
           ))}
         </ul>
@@ -139,18 +150,32 @@ const MEDIA = { web: "Web", print: "紙" } as const;
     font-size: 15px;
   }
   .related ul {
-    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0 24px;
+    margin: 0;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    list-style: none;
   }
   .related a {
-    display: inline-block;
-    padding: 4px 12px;
-    border: 1px solid var(--site-line);
-    border-radius: 999px;
+    display: grid;
+    align-content: start;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 14px 0;
+    border-top: 3px solid var(--site-ink);
     color: inherit;
+    font-size: 13px;
+    line-height: 1.6;
     text-decoration: none;
+  }
+  .related a:hover {
+    border-color: var(--site-accent);
+  }
+  .related b {
+    font-size: 18px;
+  }
+  .related span {
+    color: var(--site-mute);
   }
 </style>

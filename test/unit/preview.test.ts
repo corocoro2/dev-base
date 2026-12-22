@@ -9,6 +9,7 @@ import {
   DEFAULT_COLORS,
   initialColorIndexes,
   onColor,
+  resolveColors,
   TEMPLATES,
 } from "../../src/lib/preview";
 
@@ -109,5 +110,37 @@ describe("区画の組み立て", () => {
       .filter((s) => s.kind === "item")
       .map((s) => s.key);
     expect(parts).toEqual(["header", "team", "button", "footer"]);
+  });
+});
+
+describe("4色の組", () => {
+  const t = TEMPLATES[0] as (typeof TEMPLATES)[number];
+  const set = { bg: "#ffffff", ink: "#111111", main: "#224488", accent: "#aa4422" };
+  const ctx = (picks: Record<string, string>, favorites: string[] = []) => ({
+    favorites,
+    picks,
+    categoryOf: (id: string) => (id.startsWith("pal") ? "scheme" : "color"),
+    firstOf: () => undefined,
+    hexOf: (id: string) => (id === "c1" ? "#663300" : undefined),
+    schemeOf: (id: string) => (id === "pal01" ? set : undefined),
+    idsOf: (c: string) => (c === "scheme" ? ["pal01"] : ["c1"]),
+  });
+  const hexes = (c: ReturnType<typeof ctx>) =>
+    Object.fromEntries(Object.entries(resolveColors(t, c)).map(([k, v]) => [k, v.hex]));
+  it("選ばなければ既定の色、選ぶと4色がまとめて入る", () => {
+    expect(hexes(ctx({}))).toEqual(DEFAULT_COLORS);
+    expect(hexes(ctx({ "web-top:scheme": "pal01" }))).toEqual(set);
+  });
+  it("役割ごとに選んだ色は、組より優先する", () => {
+    const c = ctx({ "web-top:scheme": "pal01", "web-top:main": "c1" }, ["c1"]);
+    expect(hexes(c)).toEqual({ ...set, main: "#663300" });
+  });
+  it("カタログの組はすべて、文字 7・主色 4.5・差し色 3 を満たす", () => {
+    for (const i of catalog().items.filter((x) => x.category === "scheme")) {
+      const p = i.params as typeof set;
+      expect(contrast(p.ink, p.bg), i.id).toBeGreaterThanOrEqual(7);
+      expect(contrast(p.main, p.bg), i.id).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(p.accent, p.bg), i.id).toBeGreaterThanOrEqual(3);
+    }
   });
 });

@@ -25,6 +25,7 @@ for (const id of cats) {
       css: it.css,
       html: it.html,
       hex: typeof it.params.hex === "string" ? it.params.hex : undefined,
+      scheme: id === "scheme" ? it.params : undefined,
       family: typeof it.params.family === "string" ? it.params.family : undefined,
       pkg: typeof it.params.package === "string" ? it.params.package : undefined,
       typeface: typeof it.attrs.typeface === "string" ? it.attrs.typeface : undefined,
@@ -49,6 +50,10 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
       <button type="button" data-pv-view="pc" aria-pressed="false">PC <span class="num">1024</span></button>
       <button type="button" data-pv-view="sp" aria-pressed="false">スマホ <span class="num">375</span></button>
     </div>
+    <p class="was" data-pv-was hidden>
+      リンクの組み合わせを開いています。
+      <button type="button" class="link" data-pv-back>開く前の組み立てに戻す</button>
+    </p>
     <p class="acts">
       <button type="button" class="btn" data-pv-shuffle>おまかせで入れ替える</button>
       <button type="button" class="link" data-pv-reset>はじめに戻す</button>
@@ -142,6 +147,15 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
     align-items: center;
     gap: 14px;
     margin: 0 0 0 auto;
+  }
+  .was {
+    flex-basis: 100%;
+    order: 1;
+    margin: 0;
+    font-size: 13px;
+  }
+  .was .link {
+    margin-left: 8px;
   }
   .link {
     min-height: 40px;
@@ -446,6 +460,16 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
   .pv-act:disabled {
     opacity: 0.3;
     cursor: default;
+  }
+  .pv-four {
+    display: inline-flex;
+    vertical-align: -3px;
+    margin-right: 6px;
+    border: 1px solid var(--site-line);
+  }
+  .pv-four i {
+    width: 14px;
+    height: 16px;
   }
   .pv-more {
     display: grid;

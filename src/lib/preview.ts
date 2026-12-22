@@ -4,7 +4,7 @@
 import { contrast, luminance } from "./color/wcag";
 import { DEFAULT_PICK } from "./share";
 
-export type SlotKind = "color" | "font" | "item";
+export type SlotKind = "scheme" | "color" | "font" | "item";
 export interface Slot {
   key: string;
   label: string;
@@ -39,6 +39,13 @@ const FONT_SLOTS: Slot[] = [
   { key: "headFont", label: "見出しの書体", kind: "font", categories: ["font"] },
   { key: "bodyFont", label: "本文の書体", kind: "font", categories: ["font"] },
 ];
+/** 4色をまとめて決める枠。役割ごとの色（COLOR_SLOTS）を選ぶと、その役割だけ上書きする */
+const SCHEME_SLOT: Slot = {
+  key: "scheme",
+  label: "4色の組",
+  kind: "scheme",
+  categories: ["scheme"],
+};
 
 const item = (key: string, label: string, category = key): Slot => ({
   key,
@@ -68,6 +75,7 @@ export const TEMPLATES: Template[] = [
     media: "web",
     name: "Web トップ",
     slots: [
+      SCHEME_SLOT,
       ...COLOR_SLOTS,
       ...FONT_SLOTS,
       item("header", "ヘッダー"),
@@ -89,6 +97,7 @@ export const TEMPLATES: Template[] = [
     media: "print",
     name: "A4 縦・告知",
     slots: [
+      SCHEME_SLOT,
       ...COLOR_SLOTS,
       ...FONT_SLOTS,
       { key: "heading", label: "見出し組み", kind: "item", categories: ["heading"] },
@@ -204,6 +213,8 @@ export interface PickContext {
   categoryOf: (id: string) => string | undefined;
   firstOf: (category: string) => string | undefined;
   hexOf: (id: string) => string | undefined;
+  /** 4色の組の中身 */
+  schemeOf?: (id: string) => Record<ColorRole, string> | undefined;
   /** 分類の見本すべて（番号順）。渡すと、お気に入りが無い枠でも選べる */
   idsOf?: (category: string) => string[];
 }
@@ -235,6 +246,12 @@ export function activeSlots(t: Template, picks: Record<string, string>): Slot[] 
 /** 枠の候補。色は暗い→明るいの順で、最後に「既定」を足す（お気に入りに色が無いときは候補なし） */
 export function slotCandidates(slot: Slot, ctx: PickContext): Candidates {
   const c = candidatesFor(slot, ctx.favorites, ctx.categoryOf, ctx.firstOf, ctx.idsOf);
+  // 4色の組は使わないこともできる。先頭（＝初期値）は、お気に入りにあればその組、無ければ「使わない」
+  if (slot.kind === "scheme")
+    return {
+      ids: c.fromFavorites ? [...c.ids, DEFAULT_PICK] : [DEFAULT_PICK, ...c.ids],
+      fromFavorites: c.fromFavorites,
+    };
   if (slot.kind !== "color") return c;
   if (!c.fromFavorites) return { ids: [], fromFavorites: false };
   const ids = [...c.ids].sort(
@@ -260,15 +277,25 @@ export function resolvePick(t: Template, slot: Slot, ctx: PickContext): string |
 
 export interface ResolvedColor {
   hex: string;
-  /** お気に入りの見本ID（既定の色のときは無い） */
+  /** お気に入りの見本ID（既定の色のときは無い）。4色の組から来た色は、その組のID */
   id?: string;
+  fromScheme?: boolean;
 }
 /** ひな形の4色を決める */
 export function resolveColors(t: Template, ctx: PickContext): Record<ColorRole, ResolvedColor> {
   const out = {} as Record<ColorRole, ResolvedColor>;
+  const set = t.slots.find((s) => s.kind === "scheme");
+  const setId = set ? resolvePick(t, set, ctx) : undefined;
+  const scheme = setId && setId !== DEFAULT_PICK ? ctx.schemeOf?.(setId) : undefined;
   for (const role of Object.keys(DEFAULT_COLORS) as ColorRole[]) {
     const slot = t.slots.find((s) => s.key === role);
     const id = slot ? resolvePick(t, slot, ctx) : undefined;
+    // 組を使っているときは、役割ごとにはっきり選んだ色だけが組より優先
+    const own = slot && id && id !== DEFAULT_PICK && ctx.picks[pickKey(t, slot)] === id;
+    if (scheme && setId && !own) {
+      out[role] = { hex: scheme[role], id: setId, fromScheme: true };
+      continue;
+    }
     const hex = id && id !== DEFAULT_PICK ? ctx.hexOf(id) : undefined;
     out[role] = hex && id ? { hex, id } : { hex: DEFAULT_COLORS[role] };
   }

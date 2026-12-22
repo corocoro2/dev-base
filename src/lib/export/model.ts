@@ -36,6 +36,7 @@ export interface ExportItem {
   no: string;
   category: string;
   hex?: string;
+  scheme?: Record<ColorRole, string>;
   family?: string;
   typeface?: string;
   weights?: number[];
@@ -183,6 +184,7 @@ export function buildModel(
     categoryOf: (id) => data.items[id]?.category,
     firstOf: (c) => data.firstOf[c],
     hexOf: (id) => data.items[id]?.hex,
+    schemeOf: (id) => data.items[id]?.scheme,
     idsOf: (c) => Object.keys(data.items).filter((id) => data.items[id]?.category === c),
   };
 

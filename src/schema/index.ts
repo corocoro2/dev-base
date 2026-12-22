@@ -144,6 +144,8 @@ export const paramsByCategory = {
       dark: z.object({ bg: hex, ink: hex, main: hex }).strict(),
     })
     .strict(),
+  /** 4色の組：背景・文字・主色・差し色 */
+  scheme: z.object({ bg: hex, ink: hex, main: hex, accent: hex }).strict(),
   /** グラフ配色：系列の順に並べた色 */
   "chart-colors": z.object({ colors: z.array(hex).min(2).max(12) }).strict(),
   /** 余白：Web は px、紙は mm */

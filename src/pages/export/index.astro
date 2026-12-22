@@ -13,7 +13,7 @@ const c = catalog();
 const partCats = TEMPLATES.flatMap((t) =>
   t.slots.filter((s) => s.kind === "item").flatMap((s) => s.categories),
 );
-const cats = new Set(["color", "font", ...TOKEN_CATEGORIES, ...partCats]);
+const cats = new Set(["scheme", "color", "font", ...TOKEN_CATEGORIES, ...partCats]);
 const items: Record<string, unknown> = {};
 const firstOf: Record<string, string> = {};
 const catNames: Record<string, string> = {};
@@ -30,6 +30,7 @@ for (const cat of c.categories) {
       no: itemNumber(c, it),
       category: cat.id,
       ...(typeof p.hex === "string" ? { hex: p.hex } : {}),
+      ...(cat.id === "scheme" ? { scheme: p } : {}),
       ...(typeof p.family === "string" ? { family: p.family } : {}),
       ...(typeof it.attrs.typeface === "string" ? { typeface: it.attrs.typeface } : {}),
       ...(Array.isArray(p.weights) ? { weights: p.weights } : {}),
