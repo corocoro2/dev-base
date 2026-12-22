@@ -1,0 +1,116 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul,
+ol,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+}
+.s {
+  padding: 40px;
+}
+h2 {
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 28px 18px;
+  }
+}
+.bt {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.bt2 {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--dc-ink, #22252b);
+  color: var(--dc-ink, #22252b);
+  font-weight: 700;
+}
+.s {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  min-height: 360px;
+  padding: 32px;
+  background: color-mix(in srgb, var(--dc-sub, #8c6f5a) 10%, var(--dc-surface, #ffffff));
+}
+.im {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+/* 縦書きの見出し：和の店・宿に */
+.c {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 18px;
+  height: 340px;
+  writing-mode: vertical-rl;
+}
+h1 {
+  font-size: 40px;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+}
+.x {
+  color: var(--dc-mute, #5b5750);
+  letter-spacing: 0.2em;
+}
+.bt {
+  min-height: 0;
+  min-width: 44px;
+  padding: 18px 0;
+  justify-content: center;
+  letter-spacing: 0.2em;
+}
+@container (max-width: 559px) {
+  .s {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+  .im {
+    height: 180px;
+  }
+  .c {
+    justify-self: center;
+    height: 260px;
+  }
+  h1 {
+    font-size: 30px;
+  }
+}

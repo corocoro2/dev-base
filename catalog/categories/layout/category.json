@@ -7,5 +7,5 @@
   "definition": "画面や紙面の区切り方と段組み",
   "media": ["web", "print"],
   "renderMode": "sheet",
-  "targetCount": 10
+  "targetCount": 14
 }
