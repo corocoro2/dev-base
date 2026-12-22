@@ -1,11 +1,3 @@
-@view-transition {
-  navigation: auto;
-}
-@media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
-}
 :root[data-paused]::view-transition-group(*),
 :root[data-paused]::view-transition-old(*),
 :root[data-paused]::view-transition-new(*) {
