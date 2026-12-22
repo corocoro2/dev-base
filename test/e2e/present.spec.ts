@@ -60,10 +60,10 @@ test.describe("見せるモード", () => {
 
 test("表紙の「色を着せてみる」で、表紙の見本の色が変わる", async ({ page }) => {
   await page.goto("./");
+  const main = () =>
+    page.evaluate(() => document.documentElement.style.getPropertyValue("--dc-main"));
   await page.getByRole("group", { name: "色を着せてみる" }).getByRole("button").first().click();
-  const v = await page.evaluate(() => document.documentElement.style.getPropertyValue("--dc-main"));
-  expect(v).not.toBe("");
+  await expect.poll(main).not.toBe("");
   await page.getByRole("button", { name: "既定の色" }).click();
-  const w = await page.evaluate(() => document.documentElement.style.getPropertyValue("--dc-main"));
-  expect(w).toBe("");
+  await expect.poll(main).toBe("");
 });

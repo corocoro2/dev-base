@@ -1,15 +1,17 @@
 ---
 // ヒアリング：用途を選ぶ。設計は docs/hearing.md
+import ToolHead from "../../components/look/ToolHead.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { PURPOSES } from "../../lib/hearing";
 import { url } from "../../lib/url";
 ---
 <BaseLayout title="ヒアリング" description="作るものに合わせて、決めておくことを順に聞く">
-  <h1>ヒアリング</h1>
-  <p class="lead">
+  <ToolHead id="hearing" title="ヒアリング">
+    <p class="lead">
     作るものを選ぶと、決めておくと進めやすいことを順に聞きます。どの質問も「あとで決める」「不要」で飛ばせます。
     最後に、決めたこと・未定のこと・まだ聞いていないことを一覧にします。
   </p>
+  </ToolHead>
   <ul class="ps">
     {PURPOSES.map((p) => (
       <li>
@@ -26,15 +28,6 @@ import { url } from "../../lib/url";
   </p>
 </BaseLayout>
 <style>
-  h1 {
-    margin: 0 0 8px;
-    font-size: clamp(26px, 4vw, 36px);
-  }
-  .lead {
-    max-width: 44em;
-    margin: 0 0 24px;
-    color: var(--site-mute);
-  }
   .ps {
     display: grid;
     max-width: 760px;

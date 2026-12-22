@@ -12,6 +12,7 @@ import {
   writePicks,
 } from "../lib/store";
 import { currentDress } from "./dress";
+import { hooks } from "./hooks";
 
 interface Entry {
   id: string;
@@ -106,6 +107,7 @@ export function setupFavorites(): void {
       // 付け直すたびに反応を最初から見せる
       void star.offsetWidth;
       star.dataset.anim = on ? "on" : "off";
+      if (on) hooks.fly(star);
     }
     if (rm) renderLists();
     announce(on ? "お気に入りに入れました" : "お気に入りから外しました");

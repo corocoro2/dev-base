@@ -3,6 +3,7 @@ import CopyButton from "../../components/CopyButton.astro";
 import FavButton from "../../components/FavButton.astro";
 // このサイトの作り：サイト自体の UI で使っている工夫を、実際のコード（ソースの @made 印の範囲）で見せる
 import favSrc from "../../components/FavButton.astro?raw";
+import ToolHead from "../../components/look/ToolHead.astro";
 import treeCss from "../../components/Tree.astro?raw";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { catalog, itemNumber } from "../../lib/catalog";
@@ -104,10 +105,11 @@ const parts: Part[] = [
 ];
 ---
 <BaseLayout title="このサイトの作り" description="このサイトの画面で使っている工夫を、実際のコードで見せる">
-  <h1>このサイトの作り</h1>
-  <p class="lead">
+  <ToolHead id="made" title="このサイトの作り">
+    <p class="lead">
     このサイト自体の画面で使っている工夫を、実際に動いているコードのまま載せています。気に入ったものは、そのままコピーして使えます。
   </p>
+  </ToolHead>
   <ol class="toc">
     {parts.map((p, i) => <li><a href={`#${p.id}`}><span class="num">{String(i + 1).padStart(2, "0")}</span>{p.title}</a></li>)}
   </ol>
@@ -137,15 +139,6 @@ const parts: Part[] = [
   ))}
 </BaseLayout>
 <style>
-  h1 {
-    margin: 0 0 8px;
-    font-size: clamp(26px, 4vw, 36px);
-  }
-  .lead {
-    max-width: 44em;
-    margin: 0 0 20px;
-    color: var(--site-mute);
-  }
   .toc {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));

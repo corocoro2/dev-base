@@ -72,8 +72,15 @@ const facets = Object.fromEntries(
     border: 1px solid var(--site-line);
     border-radius: var(--site-radius);
     padding: 12px 14px 14px;
+    transition:
+      border-color var(--site-motion-fast),
+      box-shadow var(--site-motion-base) var(--site-ease);
     min-width: 0;
     container: card / inline-size;
+  }
+  .card:hover {
+    border-color: var(--site-ink);
+    box-shadow: 0 6px 0 -1px var(--site-ink);
   }
   @media (max-width: 520px) {
     .card {

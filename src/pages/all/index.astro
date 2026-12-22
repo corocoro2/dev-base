@@ -1,5 +1,6 @@
 ---
 // 全分類の索引：読みの五十音順
+import ToolHead from "../../components/look/ToolHead.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { catalog, categoryNumber, categoryPath } from "../../lib/catalog";
 import { byGojuon } from "../../lib/gojuon";
@@ -10,8 +11,9 @@ const rows = byGojuon(c.categories);
 const count = (id: string) => c.items.filter((i) => i.category === id).length;
 ---
 <BaseLayout title="索引" description="全分類を五十音順に並べた索引">
-  <h1>索引</h1>
-  <p class="lead">全 {c.categories.length} 分類を読みの五十音順に並べています。</p>
+  <ToolHead id="all" title="索引">
+    <p class="lead">全 {c.categories.length} 分類を読みの五十音順に並べています。</p>
+  </ToolHead>
   <nav class="rows" aria-label="行">
     {rows.map(([r]) => <a href={`#row-${r}`}>{r}</a>)}
   </nav>
@@ -35,14 +37,6 @@ const count = (id: string) => c.items.filter((i) => i.category === id).length;
   }
 </BaseLayout>
 <style>
-  h1 {
-    margin: 0 0 6px;
-    font-size: clamp(26px, 4vw, 36px);
-  }
-  .lead {
-    margin: 0 0 16px;
-    color: var(--site-mute);
-  }
   .rows {
     position: sticky;
     top: var(--site-bar);

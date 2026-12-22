@@ -1,0 +1,165 @@
+---
+// ページの見出しの帯。大分類の色で塗り、右にその分類が何をするものかを見せる動く絵を置く。
+// 帯と絵には view-transition-name を付け、ページを移ると前のページの帯・絵がそのまま形を変えてつながる
+import GroupArt from "./GroupArt.astro";
+
+interface Props {
+  /** 色（大分類の ID） */
+  g: string;
+  title: string;
+  /** 見出しに添える番号 */
+  no?: string | undefined;
+  /** 大分類の絵を出す */
+  art?: boolean;
+  /** 道具のページ：線の絵（16×16 の path） */
+  icon?: string | undefined;
+  /** 見出しを番号の書体で出す（見本の詳細） */
+  mono?: boolean;
+  /** スクリプトから見出しへ移れるようにする */
+  focusable?: boolean;
+}
+const { g, title, no, art = false, icon, mono = false, focusable = false } = Astro.props;
+---
+<header class:list={["band", { small: mono }]} data-g={g}>
+  <div class="txt">
+    <slot name="crumb" />
+    <div class="ttl">
+      <h1 class:list={{ num: mono }} tabindex={focusable ? -1 : undefined}>{title}</h1>
+      {no && <span class="bno num">{no}</span>}
+      <slot name="beside" />
+    </div>
+    <slot />
+  </div>
+  {art && <GroupArt id={g} />}
+  {icon && (
+    <svg class="ticon" viewBox="0 0 16 16" aria-hidden="true"><path d={icon} pathLength="1" /></svg>
+  )}
+</header>
+<style>
+  .band {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 210px;
+    margin: calc(var(--site-top) * -1) calc(var(--site-pad) * -1) 28px;
+    padding: 0 var(--site-pad);
+    background: var(--g);
+    color: var(--gi);
+    view-transition-name: band;
+  }
+  .small {
+    min-height: 0;
+  }
+  .txt {
+    align-self: center;
+    padding: 26px 0;
+  }
+  .small .txt {
+    padding: 18px 0;
+  }
+  .ttl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 14px;
+  }
+  .small .ttl {
+    align-items: center;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(34px, 5.4vw, 68px);
+    font-weight: 900;
+    line-height: 1.15;
+  }
+  .small h1 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+  }
+  .band :global(p) {
+    margin: 10px 0 0;
+    max-width: 44em;
+    color: inherit;
+  }
+  .band :global(p a) {
+    color: inherit;
+  }
+  .band :global(.fav),
+  .band :global(.fav[aria-pressed]) {
+    color: inherit;
+  }
+  .band :global([data-present-start]) {
+    margin-left: 0;
+  }
+  .band :global(:focus-visible) {
+    outline-color: currentColor;
+  }
+  .bno {
+    font-size: 18px;
+  }
+  .band :global(.art) {
+    flex: none;
+    align-self: end;
+    width: clamp(180px, 26vw, 330px);
+  }
+  .ticon {
+    flex: none;
+    align-self: center;
+    width: clamp(84px, 13vw, 150px);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ticon path {
+    stroke-dasharray: 1.02;
+    animation: ticon-draw 1400ms var(--site-ease) both var(--dc-play, running);
+  }
+  @keyframes ticon-draw {
+    from {
+      stroke-dashoffset: 1.02;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticon path {
+      animation: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .band {
+      gap: 10px;
+      min-height: 150px;
+      margin-bottom: 20px;
+    }
+    .small {
+      min-height: 0;
+    }
+    .txt {
+      padding: 16px 0;
+    }
+    .band :global(.art) {
+      width: 38vw;
+    }
+    .ticon {
+      width: 64px;
+    }
+    .band :global(p) {
+      font-size: 14px;
+      line-height: 1.55;
+    }
+  }
+  @media print {
+    .band {
+      min-height: 0;
+      background: none;
+      color: #000;
+    }
+    .band :global(.art),
+    .ticon {
+      display: none;
+    }
+  }
+</style>

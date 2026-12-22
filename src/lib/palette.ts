@@ -116,7 +116,7 @@ export function checksOf(c: Record<PaletteRole, string>): Proposal["checks"] {
 }
 
 /** 見本を載せる台の色（lib/dress.ts の STAGE と同じ） */
-const STAGE = { light: "#f2ece4", dark: "#17181b" } as const;
+const STAGE = { light: "#eef1f6", dark: "#17181b" } as const;
 
 function scheme(bg: string, ink: string, mainIn: string, stage: string): Record<string, string> {
   const soft = mixOklab(mainIn, 0.16, bg);

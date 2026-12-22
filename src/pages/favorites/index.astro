@@ -1,6 +1,7 @@
 ---
 import ItemIndex from "../../components/ItemIndex.astro";
 import ItemList from "../../components/ItemList.astro";
+import ToolHead from "../../components/look/ToolHead.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { catalog, categoriesOf } from "../../lib/catalog";
 import { url } from "../../lib/url";
@@ -8,8 +9,9 @@ import { url } from "../../lib/url";
 const c = catalog();
 ---
 <BaseLayout title="お気に入り">
-  <h1 tabindex="-1">お気に入り</h1>
-  <p class="lead">見本の ☆ を押すと、ここに集まります。この端末のブラウザにだけ保存されます。</p>
+  <ToolHead id="favorites" title="お気に入り" focusable>
+    <p class="lead">見本の ☆ を押すと、ここに集まります。この端末のブラウザにだけ保存されます。</p>
+  </ToolHead>
   <section class="import" data-share-import hidden aria-labelledby="share-h">
     <h2 id="share-h">共有されたお気に入り</h2>
     <p data-share-summary></p>
@@ -73,10 +75,6 @@ const c = catalog();
   <ItemIndex />
 </BaseLayout>
 <style>
-  h1 {
-    margin: 0 0 6px;
-    font-size: clamp(26px, 4vw, 36px);
-  }
   .next {
     display: flex;
     flex-wrap: wrap;
@@ -189,9 +187,5 @@ const c = catalog();
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-  }
-  .lead {
-    margin: 0 0 12px;
-    color: var(--site-mute);
   }
 </style>

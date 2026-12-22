@@ -1,6 +1,7 @@
 ---
 // プレビュー（要件 §7）：お気に入りをひな形の枠に当てはめて見る。組み立ては src/scripts/preview.ts
 import ItemIndex from "../../components/ItemIndex.astro";
+import ToolHead from "../../components/look/ToolHead.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { catalog, categoryPath, itemNumber, itemsOf } from "../../lib/catalog";
 import { TEMPLATES } from "../../lib/preview";
@@ -32,10 +33,11 @@ for (const id of cats) {
 const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
 ---
 <BaseLayout title="プレビュー" description="お気に入りの見本を組み合わせて見る">
-  <h1>プレビュー</h1>
-  <p class="lead">
+  <ToolHead id="preview" title="プレビュー">
+    <p class="lead">
     お気に入りの見本をひな形に当てはめます。枠ごとに ‹ › でお気に入りの中から差し替えられます。お気に入りが無い枠は、その分類の最初の見本（既定）で表示します。
   </p>
+  </ToolHead>
 
   <div class="bar">
     <div class="seg" role="group" aria-label="媒体">
@@ -91,15 +93,6 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
 </script>
 
 <style>
-  h1 {
-    margin: 0 0 6px;
-    font-size: clamp(26px, 4vw, 36px);
-  }
-  .lead {
-    margin: 0 0 16px;
-    color: var(--site-mute);
-    max-width: 48em;
-  }
   .bar {
     display: flex;
     flex-wrap: wrap;

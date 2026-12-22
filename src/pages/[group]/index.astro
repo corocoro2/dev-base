@@ -1,5 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
+import Band from "../../components/look/Band.astro";
+import CatPreview from "../../components/look/CatPreview.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
   catalog,
@@ -20,87 +22,100 @@ if (!group) throw new Error(`大分類がありません: ${Astro.params.group}`
 const cats = categoriesOf(c, group.id);
 ---
 <BaseLayout title={group.name} group={group.id}>
-  <header class="head">
-    <p class="no num">{pad2(group.no)}</p>
-    <h1>{group.name}</h1>
-    <p class="sub">{cats.length} 分類</p>
-  </header>
-  <ol class="cats">
+  <Band g={group.id} title={group.name} no={pad2(group.no)} art>
+    <p>{cats.length} 分類・見本 {cats.reduce((n, cat) => n + itemsOf(c, cat.id).length, 0)} 件</p>
+  </Band>
+  <ol class="cats" data-g={group.id}>
     {
-      cats.map((cat) => {
-        const n = itemsOf(c, cat.id).length;
-        return (
-          <li data-cat={cat.id}>
-            <a href={url(categoryPath(cat))}>
-              <span class="no num">{categoryNumber(c, cat)}</span>
-              <span class="name">{cat.name}</span>
-              <span class="def">{cat.definition}</span>
-              <span class="count num">
-                {n} / {cat.targetCount}
-              </span>
-            </a>
-          </li>
-        );
-      })
+      cats.map((cat) => (
+        <li data-cat={cat.id}>
+          <CatPreview category={cat} />
+          <a href={url(categoryPath(cat))}>
+            <span class="name">{cat.name}</span>
+            <span class="no num">{categoryNumber(c, cat)}</span>
+            <span class="def">{cat.definition}</span>
+            <span class="count num">{itemsOf(c, cat.id).length} 件</span>
+          </a>
+        </li>
+      ))
     }
   </ol>
 </BaseLayout>
 <style>
-  .head {
-    margin-bottom: 24px;
-  }
-  .head .no {
-    margin: 0;
-    color: var(--site-mute);
-  }
-  h1 {
-    margin: 0;
-    font-size: clamp(28px, 4vw, 40px);
-  }
-  .sub {
-    margin: 4px 0 0;
-    color: var(--site-mute);
-  }
   .cats {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 34px 24px;
+  }
+  .cats li {
+    position: relative;
   }
   .cats a {
     display: grid;
-    grid-template-columns: auto 1fr auto;
-    grid-template-areas: "no name count" "def def def";
-    gap: 4px 10px;
-    padding: 14px 16px;
-    background: var(--site-surface);
-    border: 1px solid var(--site-line);
-    border-radius: var(--site-radius);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 12px;
+    align-items: baseline;
+    padding: 12px 0 0;
+    border-top: 6px solid var(--g);
     color: inherit;
     text-decoration: none;
-    transition: border-color var(--site-motion-fast) var(--site-ease);
   }
-  .cats a:hover {
-    border-color: var(--site-accent);
+  /* 見本の窓も含めて、どこを押しても開く */
+  .cats a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
   }
-  .no {
-    grid-area: no;
-    color: var(--site-mute);
+  .cats a:focus-visible {
+    outline: none;
+  }
+  .cats a:focus-visible::after {
+    outline: 3px solid var(--site-accent);
+    outline-offset: 3px;
   }
   .name {
-    grid-area: name;
-    font-weight: 700;
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1.4;
   }
+  .name::after {
+    content: "→";
+    display: inline-block;
+    margin-left: 8px;
+    translate: -6px 0;
+    opacity: 0;
+    transition:
+      translate var(--site-motion-base) var(--site-ease),
+      opacity var(--site-motion-base);
+  }
+  li:hover .name::after,
+  a:focus-visible .name::after {
+    translate: 0;
+    opacity: 1;
+  }
+  .no,
   .count {
-    grid-area: count;
     font-size: 13px;
     color: var(--site-mute);
   }
   .def {
-    grid-area: def;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--site-mute);
+  }
+  .cats li :global(.win) {
+    transition: clip-path var(--site-motion-base) var(--site-ease);
+    clip-path: inset(0);
+  }
+  .cats li:hover :global(.win) {
+    clip-path: inset(0 0 10px);
+  }
+  .cats li a {
+    transition: translate var(--site-motion-base) var(--site-ease);
+  }
+  .cats li:hover a {
+    translate: 0 -10px;
   }
 </style>

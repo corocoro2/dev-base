@@ -24,8 +24,8 @@ export interface DressPreset {
   packed: string;
 }
 
-/** 見本を載せる台の色（tokens.css の --site-bg と同じ） */
-export const STAGE = { light: "#f2ece4", dark: "#17181b" } as const;
+/** 見本を載せる台の色（tokens.css の --site-stage と同じ） */
+export const STAGE = { light: "#eef1f6", dark: "#17181b" } as const;
 
 /** 単色から組を作るときの地と文字（サイトの既定と同じ） */
 const BASE: { light: Omit<Scheme, "main">; dark: Omit<Scheme, "main"> } = {

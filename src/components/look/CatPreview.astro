@@ -1,0 +1,97 @@
+---
+// 分類の中身を、実際の見本で見せる小さな窓（大分類のページ）。操作はさせず、動く見本はそのまま動く
+import { catalog, itemsOf, type LoadedItem } from "../../lib/catalog";
+import { colorSetSpecs } from "../../lib/colorsets";
+import { isInfinite } from "../../lib/extract";
+import { fontFallback } from "../../lib/fonts";
+import { url } from "../../lib/url";
+import type { Category } from "../../schema";
+import ItemFrame from "../ItemFrame.astro";
+import Frame from "../render/Frame.astro";
+import TokenSample from "../render/TokenSample.astro";
+
+interface Props {
+  category: Category;
+}
+const { category } = Astro.props;
+const items = itemsOf(catalog(), category.id);
+const first = items[0];
+const chip = (i: LoadedItem) =>
+  colorSetSpecs[category.id]?.chip(i.params) ?? String(i.params.hex ?? "");
+const mode = category.renderMode;
+// 数値の見本は、値の差がわかるように離れた3件
+const spread = [0, 0.5, 1].flatMap((t) => items[Math.round(t * (items.length - 1))] ?? []);
+// 書体は、分類（ゴシック・明朝・丸など）が違うものから
+const faces = [...new Map(items.map((i) => [i.attrs.typeface, i])).values()].slice(0, 4);
+---
+<div class:list={["win", mode]} aria-hidden="true" inert>
+  {mode === "swatch" && items.slice(0, 8).map((i) => <i style={`background:${chip(i)}`} />)}
+  {mode === "token-sample" && spread.map((i) => <div><TokenSample categoryId={category.id} params={i.params} /></div>)}
+  {mode === "type-specimen" && faces.map((i) => (
+    <>
+      <link rel="stylesheet" href={url(`fonts/${String(i.params.package)}.sample.css`)} />
+      <span style={`font-family:"${String(i.params.family)}",${fontFallback(String(i.attrs.typeface ?? ""))}`}>永</span>
+    </>
+  ))}
+  {first && mode === "sheet" && spread.map((i) => (
+    <div class="sh"><Frame item={i} label="" sheet={category.media.includes("web") ? "web" : "paper"} /></div>
+  ))}
+  {first && (mode === "snippet" || mode === "motion") && (
+    <ItemFrame id={first.id} css={first.css} html={first.html} loop={isInfinite(first.css)} trigger={first.trigger} label={category.name} />
+  )}
+</div>
+<style>
+  .win {
+    display: grid;
+    height: 190px;
+    overflow: hidden;
+    background: var(--site-stage);
+    container: card / inline-size;
+  }
+  .win.snippet :global(dc-item),
+  .win.motion :global(dc-item) {
+    height: 100%;
+    overflow: hidden;
+  }
+  .swatch {
+    display: flex;
+  }
+  .swatch i {
+    flex: 1;
+    transition: flex-grow var(--site-motion-base) var(--site-ease);
+  }
+  .token-sample {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+  }
+  .token-sample :global(.vals) {
+    display: none;
+  }
+  .token-sample :global(.stage) {
+    aspect-ratio: auto;
+    height: 190px;
+    border-radius: 0;
+  }
+  .type-specimen {
+    grid-template-columns: repeat(4, 1fr);
+    place-items: center;
+    font-size: clamp(48px, 20cqw, 76px);
+    line-height: 1;
+  }
+  .sheet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 18px 18px 0;
+  }
+  .sh {
+    container-type: inline-size;
+    height: 260px;
+  }
+  .sh :global(.sheet) {
+    width: 100%;
+    max-width: none;
+  }
+  .sh:nth-child(2) {
+    margin-top: 16px;
+  }
+</style>

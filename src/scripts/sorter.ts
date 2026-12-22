@@ -1,4 +1,6 @@
 // 分類ページの並べ替え・絞り込み。DOM の順番ごと並べ替えるので、キーボードの移動順も見た目と揃う
+import { hooks } from "./hooks";
+
 export function setupSorter(): void {
   const box = document.querySelector<HTMLElement>("[data-sorter]");
   const grid = document.querySelector<HTMLElement>("ol.grid");
@@ -44,6 +46,6 @@ export function setupSorter(): void {
     const qs = q.toString();
     history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
   };
-  box.addEventListener("change", apply);
+  box.addEventListener("change", () => hooks.shuffle(cards, apply));
   if (params.size > 0) apply();
 }

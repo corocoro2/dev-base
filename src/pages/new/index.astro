@@ -2,6 +2,7 @@
 // 新着：追加日の新しい順。日付ごとにまとめ、最新の NEW_LIMIT 件まで
 import ItemCard from "../../components/ItemCard.astro";
 import ItemIndex from "../../components/ItemIndex.astro";
+import ToolHead from "../../components/look/ToolHead.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { catalog } from "../../lib/catalog";
 
@@ -20,8 +21,9 @@ const days = [...new Set(latest.map((i) => i.addedAt))];
 const catOf = (id: string) => c.categories.find((x) => x.id === id);
 ---
 <BaseLayout title="新着" description="新しく追加した見本">
-  <h1>新着</h1>
-  <p class="lead">新しく追加した見本を、追加日の新しい順に {latest.length} 件まで並べています。</p>
+  <ToolHead id="new" title="新着">
+    <p class="lead">新しく追加した見本を、追加日の新しい順に {latest.length} 件まで並べています。</p>
+  </ToolHead>
   {
     days.map((d) => (
       <section aria-labelledby={`d-${d}`}>
@@ -40,14 +42,6 @@ const catOf = (id: string) => c.categories.find((x) => x.id === id);
   <ItemIndex />
 </BaseLayout>
 <style>
-  h1 {
-    margin: 0 0 6px;
-    font-size: clamp(26px, 4vw, 36px);
-  }
-  .lead {
-    margin: 0 0 16px;
-    color: var(--site-mute);
-  }
   h2 {
     margin: 22px 0 10px;
     font-size: 16px;
