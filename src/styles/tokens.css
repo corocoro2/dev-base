@@ -2,7 +2,7 @@
 :root {
   color-scheme: light dark;
   --site-bg: light-dark(#ffffff, #0e1424);
-  /* 見本を載せる台。lib/dress.ts の STAGE と揃える */
+  /* 見本を載せる台。lib/dress.ts の STAGE より暗くしない（明るい側） */
   --site-stage: light-dark(#eef1f6, #17181b);
   --site-surface: light-dark(#ffffff, #18203a);
   --site-ink: light-dark(#14264a, #edf1fa);
