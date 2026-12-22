@@ -17,6 +17,8 @@ interface Props {
   current?: string | undefined;
   /** 大分類ページで強調する大分類の ID */
   group?: string | undefined;
+  /** 左の木を出さず、本文を画面の幅いっぱいに使う（狭い画面の「分類」は残す） */
+  wide?: boolean;
 }
 const {
   title,
@@ -24,6 +26,7 @@ const {
   noindex = false,
   current,
   group,
+  wide = false,
 } = Astro.props;
 // 外部への通信を一切しない（要件 §9）。インラインの <style> は見本と Astro の小さな CSS のため許可
 const csp = [
@@ -52,7 +55,7 @@ const csp = [
   <body>
     <a class="skip" href="#main">本文へ移動</a>
     <TopBar />
-    <div class="layout">
+    <div class:list={["layout", { wide }]}>
       <Tree current={current} group={group} />
       <main id="main">
         <aside class="scope" data-scope hidden aria-labelledby="scope-h">
