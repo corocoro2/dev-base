@@ -7,6 +7,6 @@
   "definition": "ページの最初に置く大きな見出しの区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 10,
+  "targetCount": 12,
   "viewports": true
 }

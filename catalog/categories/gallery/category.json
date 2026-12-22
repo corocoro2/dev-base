@@ -7,6 +7,6 @@
   "definition": "写真や作品を並べて見せる区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 8,
+  "targetCount": 12,
   "viewports": true
 }
