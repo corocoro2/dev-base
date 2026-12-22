@@ -4,6 +4,7 @@ svg {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
 .g {
   display: flex;
   gap: 20px;
@@ -12,26 +13,32 @@ svg {
   font-size: 11px;
   text-align: center;
 }
+
 .g div {
   display: grid;
   justify-items: center;
   gap: 6px;
   color: var(--dc-mute, #5b5750);
 }
+
 svg {
   width: 32px;
   height: 32px;
   color: var(--dc-ink, #22252b);
 }
+
 .a {
   stroke-width: 1;
 }
+
 .b {
   stroke-width: 1.6;
 }
+
 .c {
   stroke-width: 2.2;
 }
+
 .d {
   stroke-width: 3;
 }

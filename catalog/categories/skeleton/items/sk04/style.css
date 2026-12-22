@@ -2,12 +2,14 @@
   background: var(--dc-soft, #d8cfc3);
   border-radius: 6px;
 }
+
 .g {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   width: min(280px, 100%);
 }
+
 .k {
   aspect-ratio: 1;
   border-radius: 8px;

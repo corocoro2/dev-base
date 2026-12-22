@@ -2,18 +2,22 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
 :focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .s {
   width: 210px;
   color: var(--dc-ink, #22252b);
   font-size: 13px;
 }
+
 details {
   border-bottom: 1px solid var(--dc-line, #b9b0a4);
 }
+
 summary {
   display: flex;
   justify-content: space-between;
@@ -24,23 +28,28 @@ summary {
   cursor: pointer;
   list-style: none;
 }
+
 summary::after {
   content: "+";
   color: var(--dc-mute, #5b5750);
 }
+
 details[open] summary::after {
   content: "−";
 }
+
 ul {
   margin: 0 0 8px;
   padding: 0;
   list-style: none;
 }
+
 li a {
   display: block;
   padding: 6px 6px 6px 16px;
   color: var(--dc-mute, #5b5750);
 }
+
 li a[aria-current] {
   color: var(--dc-main, #1f3a5f);
   font-weight: 700;

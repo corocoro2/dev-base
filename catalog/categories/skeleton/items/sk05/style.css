@@ -1,7 +1,12 @@
+* {
+  box-sizing: border-box;
+}
+
 .k {
   background: var(--dc-soft, #d8cfc3);
   border-radius: 6px;
 }
+
 .c {
   display: grid;
   gap: 10px;
@@ -11,17 +16,21 @@
   border-radius: 12px;
   background: var(--dc-surface, #ffffff);
 }
+
 .h {
   height: 14px;
   width: 50%;
 }
+
 .n {
   height: 30px;
   width: 70%;
 }
+
 .l {
   height: 10px;
 }
+
 .s {
   width: 40%;
 }

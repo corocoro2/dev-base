@@ -3,9 +3,11 @@ ol {
   padding: 0;
   list-style: none;
 }
+
 p {
   margin: 0;
 }
+
 .sr {
   position: absolute;
   width: 1px;
@@ -14,12 +16,14 @@ p {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
 ol {
   display: flex;
   width: min(360px, 100%);
   font-size: 12px;
   font-weight: 700;
 }
+
 li {
   flex: 1;
   margin-left: -8px;
@@ -29,15 +33,18 @@ li {
   color: var(--dc-mute, #5b5750);
   clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
 }
+
 li:first-child {
   margin-left: 0;
   padding-left: 8px;
   clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
 }
+
 li.dn {
   background: color-mix(in srgb, var(--dc-main, #1f3a5f) 25%, var(--dc-surface, #ffffff));
   color: var(--dc-ink, #22252b);
 }
+
 li[aria-current] {
   background: var(--dc-ink, #22252b);
   color: var(--dc-surface, #ffffff);

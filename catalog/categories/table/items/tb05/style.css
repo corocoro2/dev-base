@@ -4,28 +4,34 @@ table {
   color: var(--dc-ink, #22252b);
   min-width: min(280px, 100%);
 }
+
 caption {
   margin-bottom: 6px;
   text-align: left;
   font-weight: 700;
 }
+
 th,
 td {
   padding: 8px 10px;
   text-align: left;
 }
+
 .n {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
 th,
 td {
   border-bottom: 1px solid var(--dc-line, #b9b0a4);
 }
+
 thead th {
   font-size: 12px;
   color: var(--dc-mute, #5b5750);
 }
+
 .s {
   display: inline-flex;
   align-items: center;
@@ -37,12 +43,15 @@ thead th {
   font-weight: 700;
   background: var(--dc-surface, #ffffff);
 }
+
 .s.ok {
   color: var(--dc-ok, #1e6b3a);
 }
+
 .s.wa {
   color: var(--dc-warn, #8a5300);
 }
+
 tfoot td,
 tfoot th {
   border: 0;

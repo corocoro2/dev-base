@@ -1,7 +1,12 @@
+* {
+  box-sizing: border-box;
+}
+
 :focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .c {
   display: grid;
   gap: 10px;
@@ -12,18 +17,22 @@
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
 }
+
 .n {
   font-weight: 700;
 }
+
 .p {
   font-size: 28px;
   font-weight: 700;
 }
+
 .p small {
   font-size: 13px;
   color: var(--dc-mute, #5b5750);
   font-weight: 400;
 }
+
 ul {
   margin: 0;
   padding: 0;
@@ -32,11 +41,13 @@ ul {
   gap: 4px;
   font-size: 13px;
 }
+
 li::before {
   content: "✓ ";
   color: var(--dc-main, #1f3a5f);
   font-weight: 700;
 }
+
 .btn {
   min-height: 40px;
   border: 0;
@@ -45,4 +56,29 @@ li::before {
   color: var(--dc-on-main, #ffffff);
   font-weight: 700;
   cursor: pointer;
+}
+
+/* 触れたとき・押したときの反応 */
+.btn {
+  transition:
+    background-color 160ms,
+    color 160ms,
+    border-color 160ms,
+    box-shadow 160ms,
+    translate 120ms;
+}
+
+.btn:hover {
+  background-color: color-mix(in srgb, var(--dc-main, #1f3a5f) 86%, var(--dc-ink, #22252b));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--dc-main, #1f3a5f) 30%, transparent);
+}
+
+.btn:active {
+  translate: 0 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
 }

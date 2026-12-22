@@ -10,48 +10,28 @@
   font-size: 3.4cqw;
   line-height: 1.45;
 }
+
 p,
 h1,
 h2,
 h3 {
   margin: 0;
 }
-.ln {
-  display: block;
-  height: 1.6cqw;
-  margin-top: 1.6cqw;
-  border-radius: 1cqw;
+
+.ph {
   background: var(--dc-soft, #d8cfc3);
 }
-.ln.s {
-  width: 60%;
-}
-.ph {
-  background:
-    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
-    linear-gradient(
-      160deg,
-      var(--dc-photo-2, #3d7a8a),
-      var(--dc-photo-3, #1f3a5f) 60%,
-      var(--dc-photo-4, #8c6f5a)
-    );
-}
-.bt {
-  display: inline-block;
-  padding: 1.4cqw 4cqw;
-  border-radius: 1.4cqw;
-  background: var(--dc-main, #1f3a5f);
-  color: var(--dc-on-main, #ffffff);
-  font-weight: 700;
-}
+
 .pg {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
+
 .cv {
   height: 26cqw;
 }
+
 .pf {
   display: grid;
   justify-items: center;
@@ -60,49 +40,80 @@ h3 {
   padding: 0 6cqw;
   text-align: center;
 }
+
 .av {
   width: 22cqw;
   aspect-ratio: 1;
   border: 1.4cqw solid var(--dc-surface, #ffffff);
   border-radius: 50%;
 }
+
 h1 {
   font-size: 5.4cqw;
 }
+
 .rl {
   font-size: 2.6cqw;
   color: var(--dc-mute, #5b5750);
 }
+
 .tg {
   display: flex;
   gap: 1.4cqw;
   flex-wrap: wrap;
   justify-content: center;
 }
+
 .tg span {
   padding: 0.6cqw 2cqw;
   border: 1px solid var(--dc-line, #b9b0a4);
   font-size: 2.4cqw;
 }
+
 .nb {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   margin: 4cqw 6cqw 0;
   border-block: 1px solid var(--dc-line, #b9b0a4);
 }
+
 .nb div {
   padding: 2.4cqw 0;
   text-align: center;
   font-size: 2.4cqw;
   color: var(--dc-mute, #5b5750);
 }
+
 .nb b {
   display: block;
-  font:
-    700 4.4cqw / 1.2 ui-monospace,
-    monospace;
+  font-size: 4.4cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
   color: var(--dc-ink, #22252b);
 }
+
 .tx {
   padding: 3cqw 6cqw;
+}
+
+.ph {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.pic {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.tt {
+  margin: 1.6cqw 0 0;
+  color: var(--dc-mute, #5b5750);
+  font-size: 2.7cqw;
+  line-height: 1.7;
 }

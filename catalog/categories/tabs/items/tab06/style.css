@@ -2,18 +2,22 @@
   display: flex;
   color: var(--dc-ink, #22252b);
 }
+
 button {
   font: inherit;
   cursor: pointer;
 }
+
 button:focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 [role="tablist"] {
   gap: 20px;
   border-bottom: 1px solid var(--dc-line, #b9b0a4);
 }
+
 button {
   display: inline-flex;
   align-items: center;
@@ -27,11 +31,13 @@ button {
   color: var(--dc-mute, #5b5750);
   font-size: 14px;
 }
+
 [aria-selected="true"] {
   border-bottom-color: var(--dc-main, #1f3a5f);
   color: var(--dc-ink, #22252b);
   font-weight: 700;
 }
+
 .n {
   min-width: 18px;
   padding: 0 6px;

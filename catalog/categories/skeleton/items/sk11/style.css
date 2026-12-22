@@ -4,39 +4,47 @@
   animation: p 1.4s ease-in-out infinite;
   animation-play-state: var(--dc-play, running);
 }
+
 @keyframes p {
   50% {
     opacity: 0.55;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .k {
     animation: none;
   }
 }
+
 .w {
   box-sizing: border-box;
   width: min(100%, 300px);
   margin: auto;
 }
+
 .w {
   display: grid;
   gap: 10px;
 }
+
 .k.b {
   height: 34px;
   border-radius: 16px;
 }
+
 .l {
   width: 70%;
   border-bottom-left-radius: 4px;
 }
+
 .r {
   width: 55%;
   justify-self: end;
   border-bottom-right-radius: 4px;
   background: color-mix(in srgb, var(--dc-main, #1f3a5f) 22%, var(--dc-surface, #ffffff));
 }
+
 .s {
   width: 40%;
 }

@@ -4,6 +4,7 @@
   gap: 8px;
   padding: 6px 0;
 }
+
 .tip {
   position: relative;
   box-sizing: border-box;
@@ -15,17 +16,7 @@
   font-size: 13px;
   line-height: 1.5;
 }
-.b {
-  display: inline-grid;
-  place-items: center;
-  min-width: 40px;
-  min-height: 40px;
-  padding: 0 10px;
-  border: 1px solid var(--dc-line, #b9b0a4);
-  border-radius: 8px;
-  background: var(--dc-surface, #ffffff);
-  color: var(--dc-ink, #22252b);
-}
+
 .tip {
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
@@ -33,6 +24,7 @@
   gap: 8px;
   align-items: center;
 }
+
 .tip .n {
   display: grid;
   place-items: center;
@@ -44,6 +36,7 @@
   font-size: 12px;
   font-weight: 700;
 }
+
 .tip button {
   margin-left: 6px;
   padding: 2px 8px;
@@ -54,4 +47,13 @@
   font: inherit;
   font-size: 12px;
   cursor: pointer;
+}
+
+.tip .n {
+  flex: none;
+}
+
+.tip button {
+  flex: none;
+  white-space: nowrap;
 }

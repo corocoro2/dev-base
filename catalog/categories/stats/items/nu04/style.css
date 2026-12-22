@@ -2,16 +2,19 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 p,
 h1,
 h2,
 h3 {
   margin: 0;
 }
+
 a {
   color: inherit;
   text-decoration: none;
 }
+
 ul,
 ol,
 dl {
@@ -19,57 +22,95 @@ dl {
   padding: 0;
   list-style: none;
 }
+
 .s {
   box-sizing: border-box;
   width: 100%;
   color: var(--dc-ink, #22252b);
   background: var(--dc-surface, #ffffff);
 }
+
 .s {
   padding: 40px;
 }
+
 h2 {
   font-size: 24px;
   margin-bottom: 24px;
 }
+
 @container (max-width: 559px) {
   .s {
     padding: 28px 18px;
   }
 }
+
 dl {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
+
 dl div {
   display: grid;
   gap: 4px;
   padding: 18px;
   border: 1px solid var(--dc-line, #b9b0a4);
 }
+
 dt {
   font-size: 12px;
   color: var(--dc-mute, #5b5750);
 }
+
 dd {
   margin: 0;
-  font:
-    800 28px / 1.1 ui-monospace,
-    monospace;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
+
 .up {
   font-size: 12px;
   font-weight: 700;
   color: var(--dc-ok, #1e6b3a);
 }
+
 .dn {
   font-size: 12px;
   font-weight: 700;
   color: var(--dc-error, #b3261e);
 }
+
 @container (max-width: 559px) {
   dl {
     grid-template-columns: 1fr;
+  }
+}
+
+/* 画面に入ったとき1回だけ動く */
+.s > * + * > * {
+  animation: pop 500ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.s > * + * > *:nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.s > * + * > *:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s > * + * > * {
+    animation: none;
   }
 }

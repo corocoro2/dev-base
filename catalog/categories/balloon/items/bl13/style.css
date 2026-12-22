@@ -1,12 +1,14 @@
 p {
   margin: 0;
 }
+
 .w {
   box-sizing: border-box;
   width: min(300px, 100%);
   color: var(--dc-ink, #22252b);
   font-size: 14px;
 }
+
 .w {
   position: relative;
   padding: 12px 14px 12px 48px;
@@ -14,6 +16,7 @@ p {
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
 }
+
 .w::before {
   content: "";
   position: absolute;
@@ -23,6 +26,7 @@ p {
   border-right-color: var(--dc-main, #1f3a5f);
   border-left: 0;
 }
+
 .ic {
   position: absolute;
   left: 12px;
@@ -37,6 +41,7 @@ p {
   font-weight: 800;
   font-size: 13px;
 }
+
 .w b {
   display: block;
   margin-bottom: 2px;

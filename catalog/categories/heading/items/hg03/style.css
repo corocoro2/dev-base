@@ -5,10 +5,12 @@
   color: var(--dc-ink, #22252b);
   text-align: center;
 }
+
 .ja {
   font-size: 22px;
   font-weight: 700;
 }
+
 .h::after {
   content: "";
   width: 32px;

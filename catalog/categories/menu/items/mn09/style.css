@@ -2,12 +2,14 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .m {
   box-sizing: border-box;
   width: min(100%, 260px);
   margin: auto;
   font-size: 14px;
 }
+
 a,
 button {
   display: flex;
@@ -26,6 +28,7 @@ button {
   cursor: pointer;
   box-sizing: border-box;
 }
+
 svg {
   width: 18px;
   height: 18px;
@@ -36,12 +39,14 @@ svg {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
 .m {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
   width: min(100%, 300px);
 }
+
 a {
   flex-direction: column;
   justify-content: center;
@@ -53,6 +58,7 @@ a {
   font-size: 12px;
   text-align: center;
 }
+
 a svg {
   width: 22px;
   height: 22px;

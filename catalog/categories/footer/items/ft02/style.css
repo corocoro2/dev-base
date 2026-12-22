@@ -8,22 +8,27 @@
   border-top: 1px solid var(--dc-line, #b9b0a4);
   font-size: 12px;
 }
+
 nav {
   display: flex;
   gap: 14px;
 }
+
 a {
   color: var(--dc-ink, #22252b);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
 small {
   color: var(--dc-mute, #5b5750);
 }
+
 nav {
   flex-wrap: wrap;
   justify-content: center;
 }
+
 /* PC：リンクを左、著作権表示を右の1行に */
 @container (min-width: 560px) {
   .f {
@@ -31,6 +36,7 @@ nav {
     align-items: center;
     padding: 14px 24px;
   }
+
   nav {
     justify-self: start;
   }

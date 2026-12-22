@@ -2,19 +2,23 @@
   display: flex;
   color: var(--dc-ink, #22252b);
 }
+
 button {
   font: inherit;
   cursor: pointer;
 }
+
 button:focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 [role="tablist"] {
   gap: 6px;
   align-items: flex-end;
   border-bottom: 1px solid var(--dc-line, #b9b0a4);
 }
+
 button {
   min-height: 38px;
   padding: 0 16px;
@@ -25,6 +29,7 @@ button {
   color: var(--dc-ink, #22252b);
   font-size: 13px;
 }
+
 [aria-selected="true"] {
   position: relative;
   top: 1px;

@@ -10,85 +10,69 @@
   font-size: 3.4cqw;
   line-height: 1.45;
 }
+
 p,
 h1,
 h2,
 h3 {
   margin: 0;
 }
-.ln {
-  display: block;
-  height: 1.6cqw;
-  margin-top: 1.6cqw;
-  border-radius: 1cqw;
-  background: var(--dc-soft, #d8cfc3);
-}
-.ln.s {
-  width: 60%;
-}
-.ph {
-  background:
-    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
-    linear-gradient(
-      160deg,
-      var(--dc-photo-2, #3d7a8a),
-      var(--dc-photo-3, #1f3a5f) 60%,
-      var(--dc-photo-4, #8c6f5a)
-    );
-}
-.bt {
-  display: inline-block;
-  padding: 1.4cqw 4cqw;
-  border-radius: 1.4cqw;
-  background: var(--dc-main, #1f3a5f);
-  color: var(--dc-on-main, #ffffff);
-  font-weight: 700;
-}
+
 .pg {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
+
 .pg {
   display: grid;
   grid-template-columns: 34cqw 1fr;
   height: 100%;
 }
+
 .ls {
   border-right: 1px solid var(--dc-soft, #d8cfc3);
   font-size: 2.5cqw;
 }
+
 .ls h1 {
   padding: 2.6cqw 3cqw;
   font-size: 3.2cqw;
   border-bottom: 1px solid var(--dc-soft, #d8cfc3);
 }
+
 .ls div {
   padding: 2cqw 3cqw;
   border-bottom: 1px solid var(--dc-soft, #d8cfc3);
 }
+
 .ls b {
   display: flex;
   justify-content: space-between;
 }
+
 .ls small {
   color: var(--dc-mute, #5b5750);
   font-weight: 400;
 }
+
 .ls p {
   color: var(--dc-mute, #5b5750);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 .ls .on {
   background: color-mix(in srgb, var(--dc-main, #1f3a5f) 10%, var(--dc-surface, #ffffff));
   box-shadow: inset 0.8cqw 0 var(--dc-main, #1f3a5f);
 }
+
 .ls .un b::before {
   content: "● ";
   color: var(--dc-main, #1f3a5f);
 }
+
 .th {
   display: flex;
   flex-direction: column;
@@ -96,22 +80,26 @@ h3 {
   padding: 3cqw;
   font-size: 2.7cqw;
 }
+
 .th h2 {
   font-size: 3.4cqw;
   padding-bottom: 2cqw;
   border-bottom: 1px solid var(--dc-soft, #d8cfc3);
 }
+
 .m {
   max-width: 80%;
   padding: 2cqw 2.6cqw;
   border-radius: 2cqw;
   background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 45%, var(--dc-surface, #ffffff));
 }
+
 .m.me {
   align-self: end;
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
 }
+
 .in {
   margin-top: auto;
   padding: 2cqw;

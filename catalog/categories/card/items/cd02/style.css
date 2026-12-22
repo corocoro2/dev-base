@@ -1,3 +1,7 @@
+* {
+  box-sizing: border-box;
+}
+
 .c {
   display: flex;
   gap: 12px;
@@ -8,6 +12,7 @@
   border-radius: 12px;
   background: var(--dc-surface, #ffffff);
 }
+
 .av {
   flex: none;
   display: grid;
@@ -19,17 +24,21 @@
   color: var(--dc-on-main, #ffffff);
   font-weight: 700;
 }
+
 .b {
   flex: 1;
   min-width: 0;
 }
+
 .t {
   font-weight: 700;
 }
+
 .x {
   font-size: 12px;
   color: var(--dc-mute, #5b5750);
 }
+
 .btn {
   min-height: 34px;
   padding: 0 12px;
@@ -41,7 +50,49 @@
   font-size: 13px;
   cursor: pointer;
 }
+
 .btn:focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
+}
+
+.c {
+  gap: 10px;
+  padding: 12px 10px;
+}
+
+.av {
+  width: 38px;
+  height: 38px;
+}
+
+.btn {
+  flex: none;
+  padding: 0 9px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 触れたとき・押したときの反応 */
+.btn {
+  transition:
+    background-color 160ms,
+    color 160ms,
+    border-color 160ms,
+    box-shadow 160ms,
+    translate 120ms;
+}
+
+.btn:hover {
+  background-color: color-mix(in srgb, var(--dc-main, #1f3a5f) 9%, var(--dc-surface, #ffffff));
+}
+
+.btn:active {
+  translate: 0 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
 }

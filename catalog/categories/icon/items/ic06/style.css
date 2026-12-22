@@ -4,11 +4,13 @@ svg {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
 .g {
   display: grid;
   grid-template-columns: repeat(3, 44px);
   gap: 12px;
 }
+
 span {
   display: grid;
   place-items: center;
@@ -19,6 +21,7 @@ span {
   border-radius: 50%;
   color: var(--dc-main, #1f3a5f);
 }
+
 svg {
   width: 20px;
   height: 20px;

@@ -7,14 +7,7 @@
   border-radius: 10px;
   overflow: hidden;
   cursor: pointer;
-  background:
-    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
-    linear-gradient(
-      160deg,
-      var(--dc-photo-2, #3d7a8a),
-      var(--dc-photo-3, #1f3a5f) 60%,
-      var(--dc-photo-4, #8c6f5a)
-    );
+  background: var(--dc-soft, #d8cfc3);
 }
 .cd::before {
   content: "";
@@ -43,4 +36,15 @@
 :host([data-demo]) .cd p {
   opacity: 1;
   transform: none;
+}
+.cd {
+  overflow: hidden;
+  isolation: isolate;
+}
+.pic {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
 }

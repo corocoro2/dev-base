@@ -4,20 +4,24 @@ svg {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
 .g {
   display: flex;
   gap: 22px;
   color: var(--dc-ink, #22252b);
 }
+
 .b {
   position: relative;
   display: inline-grid;
 }
+
 svg {
   width: 28px;
   height: 28px;
   stroke-width: 1.6;
 }
+
 .n {
   position: absolute;
   top: -6px;
@@ -35,6 +39,7 @@ svg {
   line-height: 14px;
   text-align: center;
 }
+
 .d {
   position: absolute;
   top: 0;

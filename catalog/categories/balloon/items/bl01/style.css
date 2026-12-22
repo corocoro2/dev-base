@@ -6,6 +6,7 @@
   background: var(--dc-surface, #ffffff);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
 }
+
 .b::after {
   content: "";
   position: absolute;

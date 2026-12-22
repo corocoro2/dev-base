@@ -7,16 +7,19 @@
   color: var(--dc-surface, #ffffff);
   font-size: 12px;
 }
+
 .cols {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
+
 p.t {
   margin-bottom: 6px;
   font-weight: 700;
   font-size: 13px;
 }
+
 ul {
   list-style: none;
   margin: 0;
@@ -24,11 +27,13 @@ ul {
   display: grid;
   gap: 4px;
 }
+
 a {
   color: inherit;
   opacity: 0.85;
   text-decoration: none;
 }
+
 small {
   display: block;
   margin-top: 14px;
@@ -36,16 +41,19 @@ small {
   border-top: 1px solid color-mix(in srgb, var(--dc-surface, #ffffff) 25%, transparent);
   opacity: 0.8;
 }
+
 @container (min-width: 560px) {
   .f {
     padding: 28px 32px 18px;
     font-size: 13px;
   }
+
   .cols {
     gap: 40px;
     grid-template-columns: repeat(3, max-content);
   }
 }
+
 /* スマホ：3列だと詰まるので2列に */
 @container (max-width: 359px) {
   .cols {

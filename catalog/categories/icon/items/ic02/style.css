@@ -3,6 +3,7 @@
   grid-template-columns: repeat(3, 44px);
   gap: 12px;
 }
+
 span {
   display: grid;
   place-items: center;
@@ -12,6 +13,7 @@ span {
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
 }
+
 svg {
   width: 22px;
   height: 22px;

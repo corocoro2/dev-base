@@ -10,6 +10,7 @@
   font-size: 3.4cqw;
   line-height: 1.45;
 }
+
 .pg {
   display: grid;
   gap: 2.4cqw;
@@ -17,6 +18,7 @@
   padding: 3cqw;
   box-sizing: border-box;
 }
+
 .pg > * {
   display: grid;
   place-items: center;
@@ -28,21 +30,26 @@
     monospace;
   color: var(--dc-main, #1f3a5f);
 }
+
 .pg {
   display: block;
   columns: 3;
   column-gap: 2.4cqw;
 }
+
 .pg > * {
   break-inside: avoid;
   margin-bottom: 2.4cqw;
 }
+
 .a {
   height: 22cqw;
 }
+
 .b {
   height: 14cqw;
 }
+
 .c {
   height: 30cqw;
 }

@@ -2,6 +2,7 @@
 // PC とスマホの2つの幅で同じ見本を並べる（同じ縮尺）。見本は @container で枠の幅を読み、形を変える。
 // 枠は本来の幅（1024px・375px）で組み、scripts/devices.ts がカードの幅に合わせて縮める
 import type { LoadedItem } from "../../lib/catalog";
+import { isInfinite } from "../../lib/extract";
 import ItemFrame from "../ItemFrame.astro";
 
 interface Props {
@@ -23,7 +24,7 @@ const DEVICES = [
         </figcaption>
         <div class="scr">
           <div class="vp" data-vw={d.w}>
-            <ItemFrame id={item.id} css={item.css} html={item.html} label={`${label}（${d.name}）`} />
+            <ItemFrame id={item.id} css={item.css} html={item.html} loop={isInfinite(item.css)} label={`${label}（${d.name}）`} />
           </div>
         </div>
       </figure>

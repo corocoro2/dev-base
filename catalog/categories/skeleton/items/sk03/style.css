@@ -2,23 +2,29 @@
   background: var(--dc-soft, #d8cfc3);
   border-radius: 6px;
 }
+
 table {
   border-collapse: collapse;
   width: min(280px, 100%);
 }
+
 td {
   padding: 10px 6px;
   border-bottom: 1px solid var(--dc-line, #b9b0a4);
 }
+
 .l {
   height: 10px;
 }
+
 .w1 {
   width: 70%;
 }
+
 .w2 {
   width: 40%;
 }
+
 .w3 {
   width: 55%;
 }

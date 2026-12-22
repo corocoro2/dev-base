@@ -2,6 +2,7 @@
   display: grid;
   gap: 2px;
 }
+
 .en {
   font:
     700 12px / 1 ui-monospace,
@@ -9,10 +10,12 @@
   letter-spacing: 0.2em;
   color: var(--dc-main, #1f3a5f);
 }
+
 .ja {
   font-size: 24px;
   font-weight: 700;
 }
+
 .h::after {
   content: "";
   width: 32px;

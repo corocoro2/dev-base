@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .c {
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
@@ -12,18 +13,22 @@
   width: min(100%, 280px);
   margin: auto;
 }
+
 p {
   margin: 0;
 }
+
 blockquote {
   margin: 0;
 }
+
 .q {
   position: relative;
   padding-top: 18px;
   font-size: 14px;
   line-height: 1.8;
 }
+
 .q::before {
   content: "“";
   position: absolute;
@@ -33,6 +38,7 @@ blockquote {
   line-height: 1;
   color: var(--dc-main, #1f3a5f);
 }
+
 .by {
   display: flex;
   gap: 10px;
@@ -41,9 +47,24 @@ blockquote {
   font-size: 13px;
   color: var(--dc-mute, #5b5750);
 }
+
 .av {
   width: 32px;
   height: 32px;
   border-radius: 50%;
   background: var(--dc-soft, #d8cfc3);
+}
+
+.av {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.pic {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
 }

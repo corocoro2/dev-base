@@ -3,24 +3,29 @@ table {
   font-size: 13px;
   background: var(--dc-surface, #ffffff);
 }
+
 caption {
   margin-bottom: 6px;
   font-weight: 700;
   text-align: left;
 }
+
 th,
 td {
   padding: 8px 12px;
   text-align: left;
 }
+
 td.n,
 th.n {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
 thead th {
   border-bottom: 2px solid var(--dc-ink, #22252b);
 }
+
 tbody tr:nth-child(even) {
   background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 45%, transparent);
 }

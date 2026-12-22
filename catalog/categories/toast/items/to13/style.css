@@ -11,23 +11,28 @@
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
 }
+
 p {
   margin: 0;
 }
+
 button {
   font: inherit;
   cursor: pointer;
 }
+
 button:focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .t {
   border-radius: 99px;
   padding: 8px 16px 8px 8px;
   width: auto;
   max-width: 100%;
 }
+
 .av {
   flex: none;
   display: grid;
@@ -39,4 +44,22 @@ button:focus-visible {
   color: var(--dc-on-main, #ffffff);
   font-size: 13px;
   font-weight: 700;
+}
+
+/* 画面に入ったとき1回だけ動く */
+.t {
+  animation: drop 450ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t {
+    animation: none;
+  }
 }

@@ -2,16 +2,19 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 p,
 h1,
 h2,
 h3 {
   margin: 0;
 }
+
 a {
   color: inherit;
   text-decoration: none;
 }
+
 ul,
 ol,
 dl {
@@ -19,12 +22,14 @@ dl {
   padding: 0;
   list-style: none;
 }
+
 .s {
   box-sizing: border-box;
   width: 100%;
   color: var(--dc-ink, #22252b);
   background: var(--dc-surface, #ffffff);
 }
+
 .bt {
   display: inline-flex;
   align-items: center;
@@ -34,42 +39,40 @@ dl {
   color: var(--dc-on-main, #ffffff);
   font-weight: 700;
 }
-.bt2 {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 20px;
-  border: 1px solid var(--dc-ink, #22252b);
-  color: var(--dc-ink, #22252b);
-  font-weight: 700;
-}
+
 @container (max-width: 559px) {
   .s {
     padding: 28px 18px;
   }
 }
+
 .s {
   display: grid;
   grid-template-columns: 1fr 1fr;
   padding: 0;
 }
+
 .c {
   padding: 32px 36px;
   display: grid;
   gap: 10px;
   align-content: center;
 }
+
 .c + .c {
   background: var(--dc-ink, #22252b);
   color: var(--dc-surface, #ffffff);
 }
+
 .c + .c .x {
   opacity: 0.8;
 }
+
 .c + .c .bt {
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
 }
+
 .k {
   font:
     600 12px / 1 ui-monospace,
@@ -77,34 +80,61 @@ dl {
   letter-spacing: 0.2em;
   color: var(--dc-mute, #5b5750);
 }
+
 .c + .c .k {
   color: inherit;
   opacity: 0.7;
 }
+
 h2 {
   font-size: 20px;
 }
+
 .x {
   color: var(--dc-mute, #5b5750);
   font-size: 14px;
 }
+
 .bt {
   justify-self: start;
 }
+
 .tl {
-  font:
-    800 26px / 1 ui-monospace,
-    monospace;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
+
 @container (max-width: 559px) {
   .s {
     grid-template-columns: 1fr;
   }
+
   .c {
     padding: 24px 18px;
   }
 }
+
 .c + .c .x {
   color: inherit;
   opacity: 0.85;
+}
+
+/* ボタンに触れたとき */
+.bt {
+  transition:
+    translate 160ms,
+    box-shadow 160ms;
+}
+
+.bt:hover {
+  translate: 0 -2px;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt {
+    transition: none;
+  }
 }

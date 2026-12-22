@@ -1,14 +1,17 @@
 p {
   margin: 0;
 }
+
 :focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 button {
   font: inherit;
   cursor: pointer;
 }
+
 .w {
   box-sizing: border-box;
   width: min(260px, 100%);
@@ -19,22 +22,26 @@ button {
   font-size: 12px;
   box-shadow: 0 10px 24px rgb(0 0 0 / 0.25);
 }
+
 .w b {
   display: block;
   margin-bottom: 8px;
   font-size: 13px;
 }
+
 dl {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 6px 12px;
   margin: 0;
 }
+
 dd {
   margin: 0;
   display: flex;
   gap: 3px;
 }
+
 kbd {
   display: inline-grid;
   place-items: center;

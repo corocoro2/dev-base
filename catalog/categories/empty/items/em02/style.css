@@ -5,6 +5,7 @@
   max-width: 240px;
   text-align: center;
 }
+
 .ic {
   display: grid;
   place-items: center;
@@ -14,6 +15,7 @@
   background: var(--dc-soft, #d8cfc3);
   color: var(--dc-main, #1f3a5f);
 }
+
 svg {
   width: 28px;
   height: 28px;
@@ -23,9 +25,11 @@ svg {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
 .t {
   font-weight: 700;
 }
+
 .x {
   font-size: 13px;
   color: var(--dc-mute, #5b5750);

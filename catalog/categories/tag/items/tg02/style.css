@@ -5,6 +5,7 @@
   align-items: center;
   justify-content: center;
 }
+
 .b {
   display: inline-flex;
   align-items: center;
@@ -14,6 +15,7 @@
   font-size: 13px;
   font-weight: 700;
 }
+
 .b::before {
   content: "";
   width: 8px;
@@ -21,14 +23,17 @@
   border-radius: 50%;
   background: currentColor;
 }
+
 .ok {
   background: color-mix(in srgb, var(--dc-ok, #1e6b3a) 14%, var(--dc-surface, #ffffff));
   color: var(--dc-ok, #1e6b3a);
 }
+
 .wa {
   background: color-mix(in srgb, var(--dc-warn, #8a5300) 14%, var(--dc-surface, #ffffff));
   color: var(--dc-warn, #8a5300);
 }
+
 .er {
   background: color-mix(in srgb, var(--dc-error, #b3261e) 12%, var(--dc-surface, #ffffff));
   color: var(--dc-error, #b3261e);

@@ -2,6 +2,7 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .h {
   display: flex;
   flex-wrap: wrap;
@@ -13,10 +14,12 @@
   background: var(--dc-ink, #22252b);
   color: var(--dc-surface, #ffffff);
 }
+
 .lg {
   font-weight: 700;
   margin-right: auto;
 }
+
 .s {
   display: flex;
   align-items: center;
@@ -30,6 +33,7 @@
   font-size: 13px;
   border: 1px solid currentColor;
 }
+
 .s input {
   width: 9em;
   border: 0;
@@ -37,10 +41,12 @@
   color: inherit;
   font: inherit;
 }
+
 .s input::placeholder {
   color: inherit;
   opacity: 0.75;
 }
+
 .u {
   display: grid;
   place-items: center;
@@ -52,6 +58,7 @@
   font-weight: 700;
   font-size: 13px;
 }
+
 .sb {
   display: none;
   place-items: center;
@@ -65,16 +72,19 @@
   font-size: 16px;
   cursor: pointer;
 }
+
 @container (min-width: 560px) {
   .s input {
     width: 18em;
   }
 }
+
 /* スマホ：検索欄を畳んで、虫めがねのボタンだけに */
 @container (max-width: 559px) {
   .s {
     display: none;
   }
+
   .sb {
     display: grid;
   }

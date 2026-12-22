@@ -3,9 +3,11 @@ ol {
   padding: 0;
   list-style: none;
 }
+
 p {
   margin: 0;
 }
+
 .sr {
   position: absolute;
   width: 1px;
@@ -14,12 +16,14 @@ p {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
 ol {
   display: flex;
   width: min(340px, 100%);
   color: var(--dc-ink, #22252b);
   font-size: 12px;
 }
+
 li {
   flex: 1;
   display: grid;
@@ -28,6 +32,7 @@ li {
   position: relative;
   text-align: center;
 }
+
 li + li::before {
   content: "";
   position: absolute;
@@ -38,6 +43,7 @@ li + li::before {
   background: var(--dc-soft, #d8cfc3);
   z-index: 0;
 }
+
 .d {
   position: relative;
   z-index: 1;
@@ -52,16 +58,19 @@ li + li::before {
   font-weight: 700;
   font-size: 11px;
 }
+
 .dn .d {
   background: var(--dc-ink, #22252b);
   border-color: var(--dc-ink, #22252b);
   color: var(--dc-surface, #ffffff);
 }
+
 .er .d {
   background: var(--dc-error, #b3261e);
   border-color: var(--dc-error, #b3261e);
   color: var(--dc-on-error, #ffffff);
 }
+
 .er b {
   color: var(--dc-error, #b3261e);
 }

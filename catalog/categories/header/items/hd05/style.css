@@ -2,10 +2,12 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
+
 .w {
   display: grid;
   width: 100%;
 }
+
 .n {
   padding: 6px 12px;
   background: var(--dc-main, #1f3a5f);
@@ -13,6 +15,7 @@
   font-size: 12px;
   text-align: center;
 }
+
 .h {
   display: flex;
   align-items: center;
@@ -23,9 +26,11 @@
   color: var(--dc-ink, #22252b);
   border-bottom: 1px solid var(--dc-line, #b9b0a4);
 }
+
 .lg {
   font-weight: 700;
 }
+
 .btn {
   min-height: 34px;
   padding: 0 14px;
@@ -39,10 +44,12 @@
   display: inline-flex;
   align-items: center;
 }
+
 @container (min-width: 560px) {
   .h {
     padding: 14px 24px;
   }
+
   .n {
     font-size: 13px;
   }
