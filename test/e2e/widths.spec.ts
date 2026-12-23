@@ -25,6 +25,13 @@ test.describe("見本の幅を変えて見る", () => {
     await expect(page.locator("[data-detail]")).not.toHaveAttribute("data-wide", "");
   });
 
+  test("区画の見本は広い幅で見せ、HTML は字下げして出す @desktop", async ({ page }) => {
+    await page.goto("section/news/nw01/");
+    const show = await page.locator(".show").boundingBox();
+    expect(show?.width).toBeGreaterThan(900);
+    await expect(page.locator("#html-nw01")).toContainText(/\n {2}<div class="hd">\n {4}<h2>/);
+  });
+
   test("色や動きの見本には出さない", async ({ page }) => {
     await page.goto("motion/loading/ld01/");
     await expect(page.getByRole("group", { name: "見本の幅" })).toHaveCount(0);

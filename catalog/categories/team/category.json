@@ -7,6 +7,6 @@
   "definition": "人の顔と役割を並べる区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 11,
+  "targetCount": 16,
   "viewports": true
 }

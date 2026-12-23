@@ -1,4 +1,5 @@
 // 見本のコードを「持ち帰る形」に整える。サイトの実演用の指定（:host([data-demo])）は外す
+export { formatHtml } from "./html";
 
 const DEMO = ":host([data-demo])";
 

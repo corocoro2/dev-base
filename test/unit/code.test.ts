@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { catalog } from "../../src/lib/catalog";
-import { stripDemo } from "../../src/lib/code";
+import { formatHtml, stripDemo } from "../../src/lib/code";
 
 describe("持ち帰るコード", () => {
   it("実演用のセレクタだけを外す", () => {
@@ -18,7 +18,30 @@ describe("持ち帰るコード", () => {
     expect(stripDemo(".a:has(b, c) { x: 1 }")).toBe(".a:has(b, c) { x: 1 }");
   });
 
+  it("HTML はブロック要素ごとに改行して字下げし、文の途中には空白を足さない", () => {
+    const html =
+      '<section class="s"><h2>お知らせ</h2><ul><li><a href="#sample"><time>12月20日</time><b>年末年始の営業について</b>を見る</a></li></ul></section>';
+    expect(formatHtml(html)).toBe(
+      [
+        '<section class="s">',
+        "  <h2>お知らせ</h2>",
+        "  <ul>",
+        '    <li><a href="#sample"><time>12月20日</time><b>年末年始の営業について</b>を見る</a></li>',
+        "  </ul>",
+        "</section>",
+      ].join("\n"),
+    );
+  });
+  it("短いもの・整形済みの文はそのまま", () => {
+    expect(formatHtml("<p>短い<br>文</p>")).toBe("<p>短い<br>文</p>");
+    expect(formatHtml("<div><pre>a\n  b</pre></div>")).toContain("<pre>a\n  b</pre>");
+  });
+
   const c = catalog();
+  it("どの見本も、整えて変わるのは空白だけ", () => {
+    const bare = (s: string) => s.replace(/\s+/g, "");
+    for (const i of c.items) expect(bare(formatHtml(i.html)), i.id).toBe(bare(i.html));
+  });
   it.each(c.items.filter((i) => i.css).map((i) => [i.id, i] as const))(
     "%s の持ち帰るコードに実演用の指定が残らず、かっこの数が合う",
     (_, item) => {
