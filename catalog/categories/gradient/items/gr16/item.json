@@ -1,0 +1,24 @@
+{
+  "id": "gr16",
+  "no": 16,
+  "params": {
+    "type": "linear",
+    "angle": 160,
+    "stops": [
+      {
+        "hex": "#0b3d4f",
+        "at": 0
+      },
+      {
+        "hex": "#1c8c8a",
+        "at": 55
+      },
+      {
+        "hex": "#c9f0d8",
+        "at": 100
+      }
+    ]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-23"
+}

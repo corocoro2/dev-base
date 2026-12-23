@@ -7,5 +7,5 @@
   "definition": "2色以上が連続して変化する塗り",
   "media": ["web", "print"],
   "renderMode": "swatch",
-  "targetCount": 12
+  "targetCount": 18
 }

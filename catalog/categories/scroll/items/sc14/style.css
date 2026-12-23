@@ -1,0 +1,58 @@
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+.sc {
+  position: relative;
+  width: min(260px, 100%);
+  height: 156px;
+  overflow-y: auto;
+  background: var(--dc-surface, #ffffff);
+  outline: 1px solid var(--dc-soft, #d8cfc3);
+  color: var(--dc-ink, #22252b);
+}
+.in {
+  height: 460px;
+}
+.st {
+  position: sticky;
+  top: 0;
+  height: 156px;
+  overflow: clip;
+}
+/* 送るにつれて日が沈み、空の色が夕方から夜へ変わって、窓に明かりがつく */
+.ngt {
+  animation: sc14f linear both;
+  animation-timeline: scroll(nearest block);
+}
+.sun {
+  animation: sc14s linear both;
+  animation-timeline: scroll(nearest block);
+}
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wn {
+  animation: sc14f linear both;
+  animation-timeline: scroll(nearest block);
+  animation-range: 50% 90%;
+}
+@keyframes sc14f {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sc14s {
+  to {
+    transform: translate(-18px, 110px);
+  }
+}

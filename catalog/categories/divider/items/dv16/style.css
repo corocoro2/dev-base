@@ -1,0 +1,17 @@
+.w {
+  width: min(300px, 100%);
+  margin: auto;
+  color: var(--dc-main, #1f3a5f);
+}
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* 布の縫い目。針が糸を引いて、最後のひと針を残している */
+.w {
+  color: var(--dc-error, #b3261e);
+}
+.n {
+  color: var(--dc-ink, #22252b);
+}

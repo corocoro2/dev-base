@@ -1,0 +1,14 @@
+.w {
+  width: min(300px, 100%);
+  margin: auto;
+  color: var(--dc-main, #1f3a5f);
+}
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* 五線譜。音符の高さが、短い旋律になっている */
+.w {
+  color: var(--dc-ink, #22252b);
+}

@@ -1,0 +1,28 @@
+{
+  "id": "gr15",
+  "no": 15,
+  "params": {
+    "type": "radial",
+    "at": "80% 20%",
+    "stops": [
+      {
+        "hex": "#ffe9a8",
+        "at": 0
+      },
+      {
+        "hex": "#ff9f6b",
+        "at": 35
+      },
+      {
+        "hex": "#c4426b",
+        "at": 70
+      },
+      {
+        "hex": "#4a1f5c",
+        "at": 100
+      }
+    ]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-23"
+}

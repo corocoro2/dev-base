@@ -1,0 +1,14 @@
+.w {
+  width: min(300px, 100%);
+  margin: auto;
+  color: var(--dc-main, #1f3a5f);
+}
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* 山並みの線。中央の頂に日が昇る */
+circle {
+  fill: var(--dc-error, #b3261e);
+}
