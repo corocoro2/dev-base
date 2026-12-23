@@ -1,0 +1,28 @@
+{
+  "id": "gr24",
+  "no": 24,
+  "params": {
+    "type": "linear",
+    "angle": 45,
+    "stops": [
+      {
+        "hex": "#1d1b3a",
+        "at": 0
+      },
+      {
+        "hex": "#1d1b3a",
+        "at": 50
+      },
+      {
+        "hex": "#e8542f",
+        "at": 50
+      },
+      {
+        "hex": "#e8542f",
+        "at": 100
+      }
+    ]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-23"
+}

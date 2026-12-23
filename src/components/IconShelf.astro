@@ -1,0 +1,145 @@
+---
+// アイコンを1つずつ持ち帰る棚。押すと SVG がコピーされる（コピーは scripts/site.ts の data-copy-text）
+import { ICONSET, iconSvg } from "../lib/iconset";
+
+interface Props {
+  /** 下に並ぶ、組んだ見本の件数 */
+  count: number;
+}
+const { count } = Astro.props;
+const total = ICONSET.reduce((n, g) => n + g.icons.length, 0);
+---
+<section class="shelf" aria-labelledby="shelf-h">
+  <h2 id="shelf-h">1つずつ使う<small>{total}個</small></h2>
+  <p>押すと、そのアイコンの SVG をコピーします。色は文字の色に合わせて変わります。<a href="#ic01">組んだ見本 {count} 件へ</a></p>
+  {
+    ICONSET.map((g, i) => (
+      <div class="row">
+        <h3 id={`shelf-${i}`}>{g.group}</h3>
+        <ul aria-labelledby={`shelf-${i}`}>
+          {g.icons.map((x) => (
+            <li>
+              <button type="button" data-copy-text={iconSvg(x.d)}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={x.d} /></svg>
+                <span>{x.name}</span>
+                <b aria-hidden="true">コピーしました</b>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</section>
+<style>
+  .shelf {
+    margin-bottom: 32px;
+  }
+  h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+  small {
+    margin-left: 10px;
+    color: var(--site-mute);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .shelf > p {
+    margin: 4px 0 14px;
+    color: var(--site-mute);
+    font-size: 14px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 7em 1fr;
+    gap: 0 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--site-line);
+  }
+  h3 {
+    margin: 10px 0 0;
+    font-size: 13px;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  button {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+    align-content: center;
+    width: 100%;
+    min-height: 76px;
+    padding: 8px 2px;
+    border: 0;
+    background: none;
+    color: var(--site-ink);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform var(--site-motion-base) var(--site-ease);
+  }
+  button span {
+    color: var(--site-mute);
+  }
+  button:hover {
+    background: var(--site-stage);
+  }
+  button:hover svg {
+    transform: scale(1.25);
+  }
+  button:hover span {
+    color: var(--site-ink);
+  }
+  b {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-items: center;
+    background: var(--site-accent);
+    color: var(--site-on-accent);
+    font-size: 11px;
+  }
+  button[data-done] b {
+    display: grid;
+  }
+  @media (max-width: 520px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+    h3 {
+      margin: 0 0 4px;
+    }
+    ul {
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    svg {
+      transition: none;
+    }
+  }
+  @media print {
+    .shelf > p {
+      display: none;
+    }
+    .row {
+      break-inside: avoid;
+    }
+  }
+</style>

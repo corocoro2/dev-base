@@ -119,6 +119,15 @@ const catOf = (id: string) => c.categories.find((x) => x.id === id);
     padding: 0;
   }
   @media (max-width: 520px) {
+    /* 分類が多い日は、見本まで遠くならないよう4段にまとめて横へ送る */
+    .cats {
+      grid-template: repeat(4, auto) / none;
+      grid-auto-flow: column;
+      grid-auto-columns: 46%;
+      overflow-x: auto;
+      margin-right: -16px;
+      padding-right: 16px;
+    }
     .grid {
       grid-template-columns: minmax(0, 1fr);
     }

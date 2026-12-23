@@ -1,0 +1,101 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+label {
+  cursor: pointer;
+}
+input {
+  accent-color: var(--dc-main, #1f3a5f);
+}
+/* 絵で選ぶ。選ぶと枠が太くなり、右上に印が付く */
+.g {
+  display: grid;
+  grid-template-columns: repeat(3, 76px);
+  gap: 10px;
+}
+label {
+  position: relative;
+  display: block;
+  font-size: 13px;
+  text-align: center;
+}
+.f {
+  display: block;
+  height: 76px;
+  margin-bottom: 4px;
+  overflow: hidden;
+}
+input {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+label:has(:checked) .f {
+  outline: 3px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+label:has(:checked) {
+  font-weight: 700;
+}

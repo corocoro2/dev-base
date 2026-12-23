@@ -1,0 +1,28 @@
+{
+  "id": "gr22",
+  "no": 22,
+  "params": {
+    "type": "radial",
+    "at": "50% 50%",
+    "stops": [
+      {
+        "hex": "#e9ecef",
+        "at": 0
+      },
+      {
+        "hex": "#b4bcc6",
+        "at": 40
+      },
+      {
+        "hex": "#f8f9fa",
+        "at": 50
+      },
+      {
+        "hex": "#9aa4b0",
+        "at": 100
+      }
+    ]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-23"
+}

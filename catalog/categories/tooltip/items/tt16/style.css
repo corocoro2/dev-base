@@ -1,0 +1,91 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[role="tooltip"] {
+  position: absolute;
+  box-sizing: border-box;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.w {
+  position: relative;
+}
+/* 折れ線の1点に触れたとき、縦の線と値を出す */
+.w {
+  width: min(290px, 100%);
+  padding-top: 52px;
+}
+.w svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+[role="tooltip"] {
+  left: 57%;
+  top: 0;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+[role="tooltip"] b {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.x {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--dc-mute, #5b5750);
+  font-size: 12px;
+}

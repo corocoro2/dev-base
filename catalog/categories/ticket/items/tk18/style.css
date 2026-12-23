@@ -1,0 +1,82 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* 駐車券。大きい数字は入った時刻、右の帯は精算機に通す向き */
+.w {
+  display: grid;
+  grid-template-columns: 1fr 40px;
+  width: min(270px, 100%);
+  background: var(--dc-surface, #ffffff);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+}
+.m {
+  padding: 14px 16px;
+  line-height: 1.5;
+}
+.m b {
+  display: block;
+  font-size: 46px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.m p {
+  border-top: 1px solid var(--dc-ink, #22252b);
+  margin-top: 8px;
+  padding-top: 6px;
+  font-size: 12px;
+}
+.s {
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  display: grid;
+  place-items: center;
+  align-content: space-around;
+}

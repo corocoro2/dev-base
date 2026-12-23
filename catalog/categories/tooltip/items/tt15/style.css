@@ -1,0 +1,119 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[role="tooltip"] {
+  position: absolute;
+  box-sizing: border-box;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.w {
+  position: relative;
+}
+/* 地図の印に触れると、写真つきの小さな札が出る */
+.w {
+  width: min(280px, 100%);
+  height: 200px;
+  overflow: hidden;
+}
+.m {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.p {
+  position: absolute;
+  left: calc(50% - 15px);
+  bottom: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 20px;
+  color: var(--dc-error, #b3261e);
+}
+.p .ic {
+  fill: #fff;
+}
+[role="tooltip"] {
+  left: calc(50% - 90px);
+  bottom: 54px;
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 10px;
+  width: 180px;
+  padding: 6px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+}
+[role="tooltip"]::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 6px);
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  background: var(--dc-surface, #ffffff);
+  rotate: 45deg;
+}
+.f {
+  height: 62px;
+  overflow: hidden;
+}
+b {
+  display: block;
+  font-size: 14px;
+}

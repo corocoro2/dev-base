@@ -1,4 +1,5 @@
 ---
+import ItemCard from "../../components/ItemCard.astro";
 import ItemIndex from "../../components/ItemIndex.astro";
 import ItemList from "../../components/ItemList.astro";
 import ToolHead from "../../components/look/ToolHead.astro";
@@ -7,6 +8,13 @@ import { catalog, categoriesOf } from "../../lib/catalog";
 import { url } from "../../lib/url";
 
 const c = catalog();
+// まだ1つも無い人に出す、付けはじめの見本。種類が散るように選ぶ
+const START = ["il14", "tk08", "ic13", "pc14", "gr15", "mc13", "tr15", "sh14"];
+const start = START.flatMap((id) => {
+  const item = c.items.find((i) => i.id === id);
+  const cat = c.categories.find((x) => x.id === item?.category);
+  return item && cat ? [{ item, cat }] : [];
+});
 ---
 <BaseLayout title="お気に入り">
   <ToolHead id="favorites" title="お気に入り" focusable>
@@ -39,6 +47,18 @@ const c = catalog();
     受け取った人がこの URL を開くと、選んだ見本が見本帳に実物で並びます。そこからお気に入りに取り込めます。
   </p>
   <ItemList kind="fav" empty="まだありません。見本の ☆ を押して集めてください。" />
+
+  <section class="start" data-fav-start hidden aria-labelledby="start-h">
+    <h2 id="start-h">ここから付けはじめる</h2>
+    <ol class="grid">
+      {start.map(({ item, cat }) => <ItemCard item={item} category={cat} />)}
+    </ol>
+    <ul class="to">
+      {c.groups.map((g) => (
+        <li><a href={url(`${g.id}/`)}>{g.name}</a></li>
+      ))}
+    </ul>
+  </section>
 
   <details class="scopemk">
     <summary>依頼主に送る URL を作る（見せる分類を絞る）</summary>
@@ -75,6 +95,43 @@ const c = catalog();
   <ItemIndex />
 </BaseLayout>
 <style>
+  /* 1つも無いあいだは、使えない操作を出さない */
+  :global(main:has([data-list="fav"] ol:empty)) :is(.next, .next ~ .note) {
+    display: none;
+  }
+  .start {
+    margin-top: 24px;
+  }
+  .start[hidden] {
+    display: none;
+  }
+  .start h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+  }
+  .start .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+  }
+  .to {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .to a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    color: var(--site-ink);
+    font-weight: 700;
+    text-underline-offset: 4px;
+  }
   .next {
     display: flex;
     flex-wrap: wrap;
