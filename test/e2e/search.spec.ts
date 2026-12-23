@@ -22,6 +22,28 @@ test.describe("言葉で探す", () => {
     await expect(page.locator(".card:visible")).toHaveCount(0);
   });
 
+  test("別の呼び名で探せて、名前の合う分類が先頭に来る。分類で絞ると URL に残る", async ({
+    page,
+  }) => {
+    await page.goto("search/?q=ダイアログ");
+    await expect(page.locator("#mo01")).toBeVisible();
+    await expect(page.locator("[data-all-sec]:visible h2").first()).toHaveText("モーダル");
+
+    await page.goto("search/?q=予約");
+    const cats = page.getByRole("group", { name: "分類で絞る" });
+    const cal = cats.getByRole("button", { name: /^カレンダー/ });
+    await cal.click();
+    await expect(cal).toBeFocused();
+    await expect(cal).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("[data-all-sec]:visible")).toHaveCount(1);
+    await expect(page).toHaveURL(/&c=calendar$/);
+    await page.reload();
+    await expect(page.locator("[data-all-sec]:visible")).toHaveCount(1);
+    await cats.getByRole("button", { name: /^すべて/ }).click();
+    await expect(page.locator("[data-all-sec]:visible").nth(1)).toBeVisible();
+    await expect(page).not.toHaveURL(/c=/);
+  });
+
   test("URL の言葉で開ける。例の言葉を押しても探せる", async ({ page }) => {
     await page.goto("search/?q=ループ");
     await expect(page.getByRole("searchbox", { name: "探す言葉" })).toHaveValue("ループ");

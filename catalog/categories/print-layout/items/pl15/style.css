@@ -1,0 +1,79 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3cqw;
+  line-height: 1.6;
+}
+p,
+h1,
+h2,
+ol {
+  margin: 0;
+  padding: 0;
+}
+.pg {
+  position: relative;
+  height: 100%;
+}
+.ar {
+  position: absolute;
+  inset: 7% 8% 8% 9%;
+  outline: 1px dashed var(--dc-main, #1f3a5f);
+}
+.lb {
+  position: absolute;
+  font:
+    600 2.4cqw / 1 ui-monospace,
+    monospace;
+  color: var(--dc-main, #1f3a5f);
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 手順を4段で見せる紙面。左の番号の列をそろえ、絵と文を同じ高さの帯にする */
+.ar {
+  display: grid;
+  grid-template-rows: auto repeat(4, 1fr);
+}
+h1 {
+  padding-bottom: 3cqw;
+  font-size: 7cqw;
+  line-height: 1.25;
+}
+.r {
+  display: grid;
+  grid-template-columns: 11cqw 30cqw 1fr;
+  gap: 3cqw;
+  align-items: center;
+  padding: 1.8cqw 0;
+  border-top: 1px solid var(--dc-line, #b9b0a4);
+  min-height: 0;
+}
+.r b {
+  font-size: 13cqw;
+  line-height: 1;
+  color: var(--dc-main, #1f3a5f);
+  font-variant-numeric: tabular-nums;
+}
+.r .f {
+  height: 100%;
+  min-height: 0;
+}
+h2 {
+  font-size: 3.8cqw;
+  line-height: 1.4;
+}
+.r p {
+  font-size: 2.8cqw;
+}

@@ -1,0 +1,27 @@
+.p {
+  position: relative;
+  width: min(240px, 100%);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* 2色刷り。明るさだけを残し、暗い所と明るい所に別の色を当てる */
+.p {
+  background: var(--dc-hl, #f5d77a);
+}
+.pic {
+  filter: grayscale(1) contrast(1.35);
+  mix-blend-mode: multiply;
+}
+.p::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--dc-main, #1f3a5f);
+  mix-blend-mode: lighten;
+}

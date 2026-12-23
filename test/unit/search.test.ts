@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { ALIASES } from "../../src/lib/aliases";
+import { catalog } from "../../src/lib/catalog";
 import { isWords, matches, normalizeText, visibleText } from "../../src/lib/search";
 
 describe("言葉で探す", () => {
@@ -32,5 +34,10 @@ describe("言葉で探す", () => {
     expect(isWords("7 3")).toBe(false);
     expect(isWords("ボタン")).toBe(true);
     expect(isWords("dark")).toBe(true);
+  });
+
+  it("別の呼び名は、実在する分類にだけ付いている", () => {
+    const ids = new Set(catalog().categories.map((c) => c.id));
+    expect(Object.keys(ALIASES).filter((id) => !ids.has(id))).toEqual([]);
   });
 });

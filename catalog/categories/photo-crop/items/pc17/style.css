@@ -1,0 +1,36 @@
+.p {
+  position: relative;
+  width: min(240px, 100%);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* フィルムの帯。上下の穴は模様で描き、同じ場所の3コマを続けて見せる */
+.p {
+  display: grid;
+  gap: 5px;
+  width: min(126px, 100%);
+  aspect-ratio: auto;
+  padding: 5px 24px;
+  background: #1c1c1c;
+}
+.p::before,
+.p::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 7px;
+  width: 10px;
+  background: repeating-linear-gradient(#0000 0 5px, #e8e8e8 5px 13px, #0000 13px 18px);
+}
+.p::after {
+  inset: 0 7px 0 auto;
+}
+.f {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}

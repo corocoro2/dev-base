@@ -12,7 +12,7 @@ interface Props {
 }
 const { item, label, sheet } = Astro.props;
 ---
-<div class:list={["stage", sheet && `sheet ${sheet}`]}>
+<div class:list={["stage", sheet ? "" : "fit", sheet && `sheet ${sheet}`]}>
   {sheet === "web" && <span class="chrome" aria-hidden="true"><i /><i /><i /></span>}
   <ItemFrame id={item.id} css={item.css} html={item.html} loop={isInfinite(item.css)} label={label} />
 </div>
@@ -21,6 +21,11 @@ const { item, label, sheet } = Astro.props;
     background: var(--site-stage);
     border-radius: 8px;
     overflow: hidden;
+  }
+  /* 同じ段に背の高い見本があるとき、余った高さは見本の台で埋める */
+  .fit {
+    display: grid;
+    flex: 1;
   }
   .sheet {
     display: flex;

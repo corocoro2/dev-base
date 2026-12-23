@@ -29,7 +29,7 @@ const HINTS = [
         <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="例：ボタン 丸" aria-describedby="q-help" />
       </div>
       <p id="q-help" class="help">
-        分類の名前・読み・説明、番号、きっかけなどの属性、見本の中の文字から探します。空白で区切ると、すべてを含むものだけに絞ります。
+        分類の名前、見本の中の文字、番号で探せます。空白で区切ると、すべてを含むものに絞ります。
       </p>
       <p class="hints" data-search-hints>
         <span>たとえば</span>
@@ -40,6 +40,7 @@ const HINTS = [
       <p class="count" data-search-count aria-live="polite"></p>
       <span data-search-present hidden><PresentStart label="1件ずつ見せる" /></span>
     </div>
+    <p class="cats" data-search-cats role="group" aria-label="分類で絞る" hidden></p>
     <AllItems searchable />
   </div>
   <PresentBar title="探した見本" />
@@ -97,6 +98,56 @@ const HINTS = [
     color: var(--site-ink);
     font: inherit;
     cursor: pointer;
+  }
+  .cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin: 0 0 20px;
+    padding-block: 8px;
+    border-block: 1px solid var(--site-line);
+    font-size: 14px;
+  }
+  .cats[hidden] {
+    display: none;
+  }
+  .cats :global(button) {
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: var(--site-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  .cats :global(button:hover) {
+    border-color: var(--site-line);
+  }
+  .cats :global(button[aria-pressed="true"]) {
+    border-color: var(--site-accent);
+    font-weight: 700;
+  }
+  .cats :global(i) {
+    margin-left: 4px;
+    color: var(--site-mute);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+  }
+  /* スマホでは1行にまとめて横へ送る（件数の多い順なので、端だけ見えていれば足りる） */
+  @media (max-width: 520px) {
+    .cats {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-right: -16px;
+      padding-right: 16px;
+      white-space: nowrap;
+    }
+    .cats :global(button) {
+      flex: none;
+      min-height: 40px;
+    }
   }
   .hint:hover {
     border-color: var(--site-accent);

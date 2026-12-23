@@ -1,7 +1,9 @@
 ---
+import { ALIASES } from "../lib/aliases";
 // 全部の見本を分類ごとに並べる（見本帳・言葉で探す）。どれを出すかはスクリプトが data-pick で決める。
 // 分類のまとまりは、出ている件数（--n）に応じた幅で横に詰める
 import { catalog, categoriesOf, itemsOf } from "../lib/catalog";
+import { normalizeText } from "../lib/search";
 import { searchTextOf } from "../lib/search-index";
 import ItemCard from "./ItemCard.astro";
 
@@ -18,8 +20,8 @@ const sections = c.groups.flatMap((g) =>
 <div class="secs">
   {
     sections.map(({ cat, items }) => (
-      <section class="sec" data-all-sec hidden aria-labelledby={`sec-${cat.id}`}>
-        <h2 id={`sec-${cat.id}`}>{cat.name}</h2>
+      <section class="sec" data-all-sec={cat.id} hidden aria-labelledby={`sec-${cat.id}`}>
+        <h2 id={`sec-${cat.id}`} data-reading={searchable ? normalizeText([cat.name, cat.reading, ...(ALIASES[cat.id] ?? [])].join(" ")) : undefined}>{cat.name}</h2>
         <ol class="grid" data-mode={cat.renderMode}>
           {items.map((item) => (
             <ItemCard item={item} category={cat} anyMedia q={searchable ? searchTextOf(c, item, cat) : undefined} />

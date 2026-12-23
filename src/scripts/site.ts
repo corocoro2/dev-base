@@ -7,7 +7,6 @@ import { setupJump, setupPager, setupStrips } from "./jump";
 import { replay, setupPlayback } from "./playback";
 import { setupPresent } from "./present";
 import { setupScope } from "./scope";
-import { setupSearch } from "./search-page";
 import { setupSorter } from "./sorter";
 import { setupSpecimen } from "./specimen";
 import { setupTree } from "./tree";
@@ -59,10 +58,11 @@ setupPlayback();
 setupDress();
 setupScope();
 setupBook();
-setupSearch();
 // ページ専用のものは、そのページでだけ読み込む（ほかのページの JS を軽く保つ）
 if (document.querySelector("[data-palette]"))
   void import("./palette").then((m) => m.setupPalette());
+if (document.querySelector("[data-search]"))
+  void import("./search-page").then((m) => m.setupSearch());
 if (document.querySelector("[data-hearing]"))
   void import("./hearing").then((m) => m.setupHearing());
 if (document.querySelector("[data-sheet]")) void import("./poster").then((m) => m.setupPoster());
