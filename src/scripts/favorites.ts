@@ -88,6 +88,9 @@ function renderLists(): void {
 export function setupFavorites(): void {
   syncStars(readList(FAV_KEY));
   renderLists();
+  // まだ1つも無い人には、付けはじめる見本を出す（付けている途中で消えないよう、開いたときだけ決める）
+  const start = document.querySelector<HTMLElement>("[data-fav-start]");
+  if (start) start.hidden = readList(FAV_KEY).length > 0;
 
   // 詳細ページを開いたら「最近見た」に入れる
   const current = document.querySelector<HTMLElement>("[data-item-page]")?.dataset.itemPage;
@@ -109,7 +112,7 @@ export function setupFavorites(): void {
       star.dataset.anim = on ? "on" : "off";
       if (on) hooks.fly(star);
     }
-    if (rm) renderLists();
+    renderLists();
     announce(on ? "お気に入りに入れました" : "お気に入りから外しました");
   });
 

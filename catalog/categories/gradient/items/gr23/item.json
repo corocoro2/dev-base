@@ -1,0 +1,28 @@
+{
+  "id": "gr23",
+  "no": 23,
+  "params": {
+    "type": "radial",
+    "at": "50% 100%",
+    "stops": [
+      {
+        "hex": "#ffffff",
+        "at": 0
+      },
+      {
+        "hex": "#ffe9a8",
+        "at": 18
+      },
+      {
+        "hex": "#f29f4b",
+        "at": 45
+      },
+      {
+        "hex": "#5a2a5c",
+        "at": 100
+      }
+    ]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-23"
+}

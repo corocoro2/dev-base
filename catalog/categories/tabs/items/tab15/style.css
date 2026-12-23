@@ -1,0 +1,88 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[role="tablist"] {
+  display: flex;
+}
+[role="tab"] {
+  border: 0;
+  background: none;
+  padding: 0;
+  min-height: 44px;
+}
+.w {
+  width: min(300px, 100%);
+}
+/* 書類ばさみ。見出しの耳をずらして重ね、選んだ紙だけ手前に出す */
+[role="tab"] {
+  position: relative;
+  padding: 0 18px;
+  margin-right: -8px;
+  background: color-mix(in srgb, var(--c) 70%, var(--dc-ink, #22252b));
+  color: var(--text, #22252b);
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
+}
+[aria-selected="true"] {
+  z-index: 1;
+  background: var(--c);
+  font-weight: 700;
+  min-height: 50px;
+}
+[role="tablist"] {
+  align-items: end;
+  padding-left: 8px;
+}
+[role="tabpanel"] {
+  padding: 18px;
+  background: var(--folder, #f4d99a);
+  color: var(--text, #22252b);
+  line-height: 1.8;
+}

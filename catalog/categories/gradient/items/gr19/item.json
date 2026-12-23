@@ -1,0 +1,28 @@
+{
+  "id": "gr19",
+  "no": 19,
+  "params": {
+    "type": "linear",
+    "angle": 180,
+    "stops": [
+      {
+        "hex": "#2b4c7e",
+        "at": 0
+      },
+      {
+        "hex": "#8fb8d8",
+        "at": 55
+      },
+      {
+        "hex": "#f6e3c5",
+        "at": 56
+      },
+      {
+        "hex": "#d9b382",
+        "at": 100
+      }
+    ]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-23"
+}

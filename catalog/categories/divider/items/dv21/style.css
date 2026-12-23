@@ -1,0 +1,75 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.d {
+  width: min(320px, 100%);
+}
+.d svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* 色の帯をずらして並べる。幅の違う3色で、章の色を予告する */
+.b {
+  display: grid;
+  grid-template-columns: 5fr 2fr 1fr;
+  gap: 4px;
+  height: 12px;
+}
+.b i:nth-child(1) {
+  background: var(--dc-main, #1f3a5f);
+}
+.b i:nth-child(2) {
+  background: var(--dc-error, #b3261e);
+}
+.b i:nth-child(3) {
+  background: var(--dc-hl, #f5d77a);
+}
