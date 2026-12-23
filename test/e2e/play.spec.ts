@@ -191,8 +191,11 @@ test.describe("指でつかむ・傾ける @mobile", () => {
     await expect(tilt).toHaveAttribute("aria-pressed", "true");
     await lean(20, 70);
     await expect.poll(() => mean("x")).toBeGreaterThan(0.58);
+    await settled(page);
+    const right = await mean("x");
+    // 見出しの段差に引っかかる部品があり、止まる場所は毎回ちがう。右に傾けたときとの差で見る
     await lean(20, -70);
-    await expect.poll(() => mean("x")).toBeLessThan(0.42);
+    await expect.poll(() => mean("x")).toBeLessThan(right - 0.2);
     // 逆さにすると上にたまり、舞台の外へは出ない
     await lean(-80, 0);
     await expect.poll(() => mean("y")).toBeLessThan(0.4);
