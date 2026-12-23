@@ -1,0 +1,148 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul,
+ol,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+figure,
+blockquote,
+dd {
+  margin: 0;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 40px;
+  color: var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+}
+h2 {
+  font-size: 24px;
+  margin-bottom: 22px;
+}
+.x {
+  color: var(--dc-mute, #5b5750);
+  line-height: 1.8;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 28px 18px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.s {
+  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 40%, var(--dc-surface, #ffffff));
+}
+.g {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-top: -22px;
+}
+.g li {
+  position: relative;
+  padding-top: 56px;
+  transform-origin: 50% 0;
+  transition: rotate 0.4s;
+}
+.g li:hover {
+  rotate: -3deg;
+}
+.g li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 16px;
+  height: 62px;
+  margin-left: -8px;
+  background: var(--dc-main, #1f3a5f);
+}
+.c {
+  position: relative;
+  padding: 26px 14px 16px;
+  background: var(--dc-surface, #ffffff);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.2),
+    0 10px 20px rgb(0 0 0 / 0.12);
+  text-align: center;
+}
+.c::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 40px;
+  height: 7px;
+  margin-left: -20px;
+  border-radius: 4px;
+  background: var(--dc-ink, #22252b);
+}
+.f {
+  width: 72%;
+  margin: 0 auto 12px;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+h3 {
+  font-size: 18px;
+}
+.c p {
+  font-size: 13px;
+  color: var(--dc-mute, #5b5750);
+}
+.c .k {
+  margin: 12px -14px -16px;
+  padding: 7px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.t {
+  position: relative;
+  z-index: 1;
+}
+@container (max-width: 559px) {
+  .g {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  h3 {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g li {
+    transition: none;
+  }
+}

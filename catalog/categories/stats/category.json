@@ -13,6 +13,6 @@
   "definition": "実績や規模を数字で見せる区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 12,
+  "targetCount": 16,
   "viewports": true
 }

@@ -1,0 +1,127 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul,
+ol,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+figure,
+blockquote,
+dd {
+  margin: 0;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 40px;
+  color: var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+}
+h2 {
+  font-size: 24px;
+  margin-bottom: 22px;
+}
+.x {
+  color: var(--dc-mute, #5b5750);
+  line-height: 1.8;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 28px 18px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+}
+.m {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: end;
+  gap: 4px;
+  height: 92px;
+  margin-bottom: 0;
+  border-bottom: 2px solid var(--dc-ink, #22252b);
+}
+.m a {
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  height: 100%;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.m i {
+  width: 100%;
+  height: calc(var(--n) * 8px);
+  background: var(--dc-soft, #d8cfc3);
+}
+.m a:hover i {
+  background: var(--dc-sub, #8c6f5a);
+}
+.m [aria-current] {
+  font-weight: 800;
+}
+.m [aria-current] i {
+  background: var(--dc-main, #1f3a5f);
+}
+.m span {
+  order: -1;
+  padding-bottom: 4px;
+}
+.mo {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  margin-bottom: 22px;
+  font-size: 13px;
+  text-align: center;
+}
+.g {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+}
+.g li {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.g time {
+  flex: none;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width: 559px) {
+  .g {
+    grid-template-columns: 1fr;
+  }
+  .m,
+  .mo {
+    gap: 2px;
+  }
+}

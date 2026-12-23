@@ -12,7 +12,7 @@ import TokenSample from "../../../../components/render/TokenSample.astro";
 import SpecimenInput from "../../../../components/SpecimenInput.astro";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import { catalog, categoryPath, itemNumber, itemsOf } from "../../../../lib/catalog";
-import { stripDemo } from "../../../../lib/code";
+import { formatHtml, stripDemo } from "../../../../lib/code";
 import { colorSetSpecs } from "../../../../lib/colorsets";
 import { fontFamilyCss } from "../../../../lib/fonts";
 import { tokenSpecs } from "../../../../lib/tokens";
@@ -39,7 +39,7 @@ const prev = siblings[at - 1];
 const next = siblings[at + 1];
 const href = (id: string) => url(`${categoryPath(cat)}${id}/`);
 const css = item.css ? stripDemo(item.css) : "";
-const html = item.html.trim();
+const html = formatHtml(item.html);
 // 値だけを持ち帰る見本（色・数値）
 const value =
   cat.renderMode === "swatch"
@@ -68,7 +68,7 @@ const WIDTHS: [number, string][] = [
     </Band>
   </div>
 
-  <div class="detail" data-detail>
+  <div class="detail" data-detail data-roomy={cat.viewports || undefined}>
     {cat.renderMode === "snippet" && (
       <div class="widths" role="group" aria-label="見本の幅">
         <span class="wl">幅</span>
@@ -255,8 +255,20 @@ const WIDTHS: [number, string][] = [
     resize: horizontal;
     overflow: hidden;
   }
-  .detail[data-wide] {
+  .detail[data-wide],
+  .detail[data-roomy] {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* PC とスマホで形が変わる見本は、上に画面の幅いっぱいで見せ、コードを下に2列で置く */
+  @media (min-width: 901px) {
+    .detail[data-roomy] .take {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px 24px;
+      align-items: start;
+    }
+    .detail[data-roomy] .note {
+      grid-column: 1 / -1;
+    }
   }
   .show[data-mode="motion"] :global(dc-item) {
     min-height: 280px;
