@@ -7,5 +7,5 @@
   "definition": "入力して送信するページ",
   "media": ["web"],
   "renderMode": "sheet",
-  "targetCount": 10
+  "targetCount": 15
 }

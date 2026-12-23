@@ -10,6 +10,9 @@
   --site-line: light-dark(#d3dae6, #343f5e);
   --site-accent: light-dark(#1f57ad, #ffcb2e);
   --site-on-accent: light-dark(#ffffff, #14264a);
+  /* 見本のコードの色分け（lib/code/paint.ts） */
+  --code-name: light-dark(#1b6a4c, #8fd6b4);
+  --code-value: light-dark(#a3341b, #ffb59e);
   --site-font: "Zen Kaku Gothic New", system-ui, sans-serif;
   --site-mono: "IBM Plex Mono", ui-monospace, monospace;
   --site-radius: 10px;

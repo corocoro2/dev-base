@@ -1,0 +1,105 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 黒板のお品書きのように、右端の数字を大きくそろえる。説明は1行まで */
+.pg {
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+}
+.a {
+  display: grid;
+  grid-template-columns: 1fr 36cqw;
+  align-items: end;
+}
+.a .f {
+  height: 34cqw;
+}
+h1 {
+  padding: 4cqw;
+  font-size: 8cqw;
+  line-height: 1.25;
+}
+.r {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin: 0 4cqw;
+  padding: 2.1cqw 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--dc-surface, #ffffff) 35%, transparent);
+  font-size: 4cqw;
+  font-weight: 700;
+}
+.r small {
+  display: block;
+  font-size: 2.5cqw;
+  font-weight: 400;
+}
+.r b {
+  font-size: 7.4cqw;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.s b,
+.s {
+  color: var(--dc-hl, #f5d77a);
+}
+.e {
+  margin: auto 4cqw 3cqw;
+  font-size: 2.6cqw;
+}

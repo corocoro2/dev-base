@@ -1,0 +1,102 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+/* 指でふれて入る画面。押す場所を1つだけ大きく置き、ほかの方法は下に小さく */
+.pg {
+  box-sizing: border-box;
+  align-items: center;
+  padding: 12cqw 8cqw 6cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  text-align: center;
+}
+h1 {
+  font-size: 6cqw;
+}
+.pg > p {
+  margin-top: 1.6cqw;
+  font-size: 3cqw;
+}
+.o {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46cqw;
+  height: 46cqw;
+  margin: auto;
+  border: 0.6cqw solid var(--dc-hl, #f5d77a);
+  border-radius: 50%;
+}
+.o::before,
+.o::after {
+  content: "";
+  position: absolute;
+  inset: -5cqw;
+  border: 0.4cqw solid var(--dc-hl, #f5d77a);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+.o::after {
+  inset: -10cqw;
+  opacity: 0.22;
+}
+.o svg {
+  width: 26cqw;
+}
+.b {
+  display: flex;
+  gap: 10cqw;
+  font-size: 2.8cqw;
+}
+.b span {
+  padding-bottom: 0.6cqw;
+  border-bottom: 1px solid currentColor;
+}

@@ -1,0 +1,113 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 展覧会のトップ。題の1字を画面いっぱいにし、絵の上に重ねる */
+.pg {
+  position: relative;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+}
+.k {
+  position: absolute;
+  left: 0;
+  top: 9cqw;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-size: 80cqw;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--dc-hl, #f5d77a);
+}
+.f {
+  position: absolute;
+  right: 0;
+  top: 33cqw;
+  width: 52cqw;
+  height: 58cqw;
+}
+.h {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 3cqw 4cqw;
+  font-size: 2.8cqw;
+}
+.b {
+  position: relative;
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1cqw 5cqw;
+  align-items: end;
+  padding: 3.4cqw 4cqw 4cqw;
+  background: var(--dc-ink, #22252b);
+}
+h1 {
+  font-size: 5cqw;
+  line-height: 1.4;
+}
+.b b {
+  grid-row: span 2;
+  font-size: 9.4cqw;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.b p {
+  font-size: 2.6cqw;
+}

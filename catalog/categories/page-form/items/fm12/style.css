@@ -1,0 +1,182 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2.6cqw 4cqw;
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  margin-right: auto;
+  font-weight: 700;
+}
+.lg::before {
+  content: "";
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 1cqw;
+  background: var(--dc-main, #1f3a5f);
+}
+.nv {
+  display: flex;
+  gap: 3cqw;
+  font-size: 2.8cqw;
+}
+.ft {
+  margin-top: auto;
+  padding: 3cqw 4cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 2.6cqw;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+.fd {
+  display: grid;
+  gap: 0.8cqw;
+  font-size: 2.6cqw;
+  font-weight: 700;
+}
+.in {
+  display: block;
+  padding: 1.6cqw 2cqw;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  background: var(--dc-surface, #ffffff);
+  font-size: 2.8cqw;
+  font-weight: 400;
+  color: var(--dc-ink, #22252b);
+}
+.bt {
+  border-radius: 0;
+  text-align: center;
+}
+/* 写真や書類を送る画面。置く場所を大きく取り、1つずつの進み具合を棒で見せる */
+.m {
+  display: grid;
+  gap: 3cqw;
+  padding: 4cqw;
+}
+h1 {
+  font-size: 5.2cqw;
+}
+.dz {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1.6cqw;
+  height: 38cqw;
+  border: 0.6cqw dashed var(--dc-main, #1f3a5f);
+  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 8%, var(--dc-surface, #ffffff));
+  font-size: 2.7cqw;
+  text-align: center;
+}
+.dz svg {
+  width: 11cqw;
+  color: var(--dc-main, #1f3a5f);
+}
+.dz b {
+  font-size: 4cqw;
+}
+.r {
+  display: grid;
+  grid-template-columns: 14cqw 1fr 14cqw;
+  gap: 2.6cqw;
+  align-items: center;
+  font-size: 2.8cqw;
+}
+.r .f {
+  height: 10cqw;
+}
+.r u {
+  display: block;
+  height: 1.4cqw;
+  margin-top: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+  text-decoration: none;
+}
+.r u i {
+  display: block;
+  height: 100%;
+  background: var(--dc-main, #1f3a5f);
+}
+.r em {
+  font-style: normal;
+  font-weight: 700;
+  text-align: right;
+}
+.ok em {
+  color: var(--dc-ok, #1e6b3a);
+}
+.ng em,
+.ng small {
+  color: var(--dc-error, #b3261e);
+}
+.ng u i {
+  background: var(--dc-error, #b3261e);
+}
+.r small {
+  font-size: 2.4cqw;
+}
+.m > .bt {
+  padding: 2.4cqw;
+  font-size: 3cqw;
+}

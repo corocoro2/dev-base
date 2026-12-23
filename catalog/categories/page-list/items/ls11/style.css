@@ -1,0 +1,107 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+/* 駅の発車板のように、時刻を大きく1行ずつ並べる。次に出る便だけ地を変える */
+.pg {
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+}
+.t {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding: 5cqw 4cqw 3cqw;
+}
+h1 {
+  font-size: 6.4cqw;
+  line-height: 1.2;
+}
+.t b {
+  font-size: 8cqw;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.r {
+  display: grid;
+  grid-template-columns: 17cqw 1fr 13cqw 15cqw;
+  gap: 2cqw;
+  align-items: center;
+  padding: 0 4cqw;
+  height: 12.6cqw;
+  border-top: 1px solid color-mix(in srgb, var(--dc-surface, #ffffff) 30%, transparent);
+  font-size: 3.6cqw;
+}
+.r b {
+  font-size: 6.2cqw;
+  font-variant-numeric: tabular-nums;
+}
+.r small {
+  display: block;
+  font-size: 2.4cqw;
+}
+.r em {
+  font-style: normal;
+  font-size: 2.8cqw;
+  text-align: right;
+}
+.on {
+  background: var(--dc-hl, #f5d77a);
+  color: var(--dc-ink, #22252b);
+}
+.h {
+  height: auto;
+  padding-block: 1.4cqw;
+  font-size: 2.4cqw;
+}
+.w {
+  color: var(--dc-hl, #f5d77a);
+  font-weight: 700;
+}

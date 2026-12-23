@@ -1,0 +1,154 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.fd {
+  display: grid;
+  gap: 0.8cqw;
+  font-size: 2.6cqw;
+  font-weight: 700;
+}
+.in {
+  display: block;
+  padding: 1.6cqw 2cqw;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  background: var(--dc-surface, #ffffff);
+  font-size: 2.8cqw;
+  font-weight: 400;
+  color: var(--dc-ink, #22252b);
+}
+.bt {
+  border-radius: 0;
+  text-align: center;
+}
+/* 紙の申込書をそのまま画面に。罫線の表に書きこむので、窓口で書き慣れた人が迷わない */
+.pg {
+  box-sizing: border-box;
+  padding: 4cqw;
+  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 60%, var(--dc-surface, #ffffff));
+}
+.p {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 5cqw;
+  background: var(--dc-surface, #ffffff);
+  box-shadow: 0 0.4cqw 2cqw rgb(0 0 0 / 0.18);
+}
+h1 {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-size: 5.4cqw;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+.d {
+  margin: 1cqw 0 2.4cqw;
+  font-size: 2.6cqw;
+  text-align: right;
+}
+.g {
+  display: grid;
+  grid-template-columns: 17cqw 1fr 13cqw 1fr;
+  border: 0.4cqw solid var(--dc-ink, #22252b);
+  font-size: 3cqw;
+}
+.g > * {
+  padding: 1.9cqw 2cqw;
+  border-top: 1px solid var(--dc-ink, #22252b);
+  border-left: 1px solid var(--dc-ink, #22252b);
+}
+.g > :nth-child(-n + 2) {
+  border-top: 0;
+}
+.g .k {
+  display: grid;
+  align-content: center;
+  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 40%, var(--dc-surface, #ffffff));
+  font-size: 2.6cqw;
+  border-left: 0;
+}
+.g .k + * + .k {
+  border-left: 1px solid var(--dc-ink, #22252b);
+}
+.w {
+  grid-column: 2 / -1;
+}
+.b {
+  color: var(--dc-main, #1f3a5f);
+  font-weight: 700;
+}
+.on {
+  outline: 0.6cqw solid var(--dc-main, #1f3a5f);
+  outline-offset: -0.6cqw;
+  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 10%, var(--dc-surface, #ffffff));
+}
+.c {
+  display: inline-block;
+  font-style: normal;
+  margin-right: 2cqw;
+  padding: 0 1cqw;
+}
+.c.o {
+  border: 0.4cqw solid var(--dc-main, #1f3a5f);
+  border-radius: 50%;
+}
+.h {
+  height: 14cqw;
+}
+.e {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  font-size: 2.6cqw;
+}
+.e .bt {
+  padding: 2cqw 6cqw;
+}

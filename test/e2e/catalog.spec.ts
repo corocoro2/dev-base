@@ -82,7 +82,10 @@ test.describe("見本の詳細", () => {
 
   test("前後の見本へ移れる", async ({ page }) => {
     await page.goto("color/color/c01/");
-    await page.getByRole("link", { name: /01-01-02/ }).click();
+    await page
+      .locator("[data-pager]")
+      .getByRole("link", { name: /01-01-02/ })
+      .click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("01-01-02");
   });
 });
@@ -198,7 +201,7 @@ test.describe("書体の見本", () => {
     await page.goto("type/font/fn01/");
     await page.getByRole("button", { name: "700" }).click();
     await expect(page.getByRole("button", { name: "700" })).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("[data-specimen-root]")).toHaveCSS("font-weight", "700");
+    await expect(page.locator(".show [data-specimen-root]")).toHaveCSS("font-weight", "700");
   });
 });
 
