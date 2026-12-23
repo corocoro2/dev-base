@@ -1,6 +1,6 @@
 ---
 // 数値の見本：分類ごとに見せ方を持つ。見せ方が無い分類は値の一覧だけ出す
-import { shadowValue, tokenSpecs } from "../../lib/tokens";
+import { radiusValue, shadowValue, tokenSpecs } from "../../lib/tokens";
 
 interface Props {
   categoryId: string;
@@ -12,19 +12,35 @@ const spec = tokenSpecs[categoryId];
 const values: [string, string][] = spec
   ? spec.values(params)
   : Object.entries(params).map(([k, v]) => [k, String(v)]);
+// 左上の角に添える円：半径がそのまま見える。999px のような「半円まで」には付けない
+const corner = Array.isArray(params.corners) ? Number(params.corners[0]) : num("web");
+// 文字の見本：大きさに合わせて文の長さを変え、台からはみ出さない分だけ組む
+const px = num("web");
+const TEXT: [number, string][] = [
+  [21, "朝の光が入る、小さな喫茶店です。豆は毎朝、店の奥で焼いています。"],
+  [30, "朝の光が入る、小さな喫茶店。"],
+  [44, "朝の光が入る店"],
+  [60, "朝の光が入る"],
+  [999, "朝の光に"],
+];
+const text = TEXT.find(([max]) => px < max)?.[1] ?? "";
 ---
 {
   categoryId === "radius" && (
     <div class="stage" aria-hidden="true">
-      <div class="box" style={`border-radius:${num("web")}px`} />
+      <div class="round" style={`border-radius:${radiusValue(params)}`}>
+        {corner > 0 && corner < 60 && <i style={`width:${corner * 2}px`} />}
+      </div>
     </div>
   )
 }
 {
   categoryId === "spacing" && (
-    <div class="stage" aria-hidden="true">
-      <div class="gap" style={`gap:${num("web")}px`}>
-        <span /><span /><span />
+    <div class="stage flush" aria-hidden="true">
+      <div class="gap">
+        <span />
+        <i style={`width:${num("web")}px`} />
+        <span />
       </div>
     </div>
   )
@@ -32,7 +48,7 @@ const values: [string, string][] = spec
 {
   categoryId === "border" && (
     <div class="stage" aria-hidden="true">
-      <div class="box line" style={`border:${num("web")}px ${String(params.style)} currentColor`} />
+      <div class="box line" style={`border${params.side ? `-${String(params.side)}` : ""}:${num("web")}px ${String(params.style)} currentColor`} />
     </div>
   )
 }
@@ -46,9 +62,7 @@ const values: [string, string][] = spec
 {
   categoryId === "type-scale" && (
     <div class="stage type" aria-hidden="true">
-      <p style={`font-size:${num("web")}px;line-height:${num("lineHeight")}`}>
-        永 Aa あ<br />行送り
-      </p>
+      <p style={`font-size:${px}px;line-height:${num("lineHeight")}`}>{text}</p>
     </div>
   )
 }
@@ -59,7 +73,7 @@ const values: [string, string][] = spec
 </dl>
 <style>
   .stage {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
     display: grid;
     place-items: center;
     background: var(--site-stage);
@@ -67,39 +81,79 @@ const values: [string, string][] = spec
     overflow: hidden;
   }
   .box {
-    width: 45%;
-    aspect-ratio: 3 / 2;
+    width: 62%;
+    height: 58%;
     background: var(--site-surface);
-    border: 2px solid var(--site-accent);
   }
   .box.line {
     color: var(--site-ink);
   }
   .box.lift {
-    border: 0;
     border-radius: 8px;
   }
-  .gap {
-    display: flex;
-  }
-  .gap span {
-    width: 28px;
-    height: 44px;
-    border-radius: 4px;
+  .round {
+    position: relative;
+    width: 72%;
+    height: 68%;
     background: var(--site-accent);
   }
+  .round i {
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    aspect-ratio: 1;
+    border: 1.5px solid color-mix(in srgb, var(--site-surface) 70%, transparent);
+    border-radius: 50%;
+  }
+  /* 左右の面のあいだが余白。面は台の端まで伸ばし、広い余白でも両側が見えるようにする */
+  .gap {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 56%;
+  }
+  .gap span {
+    flex: 1 0 0;
+    background: var(--site-accent);
+  }
+  .gap i {
+    position: relative;
+    flex: none;
+    background: repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--site-accent) 32%, transparent) 0 1px,
+      transparent 1px 6px
+    );
+  }
+  .gap i::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    border-top: 1px solid var(--site-ink);
+  }
   .type {
+    aspect-ratio: 1;
     place-items: center start;
-    padding: 0 12px;
+    padding: 0 8px;
   }
   .type p {
     margin: 0;
     color: var(--site-ink);
-    white-space: nowrap;
+    word-break: break-all;
+    line-break: strict;
     background: repeating-linear-gradient(
       to bottom,
       transparent 0 calc(1lh - 1px),
       color-mix(in srgb, var(--site-accent) 30%, transparent) calc(1lh - 1px) 1lh
     );
+  }
+  /* 狭いカード（スマホの2列）では中身だけを同じ割合で縮め、見本どうしの比べ方を崩さない */
+  @container card (max-width: 180px) {
+    .gap i,
+    .round,
+    .type p {
+      zoom: 0.72;
+    }
   }
 </style>

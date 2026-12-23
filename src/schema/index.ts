@@ -121,9 +121,26 @@ export const paramsByRenderMode = {
     })
     .strict(),
 } as const;
+const shadowLayer = {
+  x: z.number(),
+  y: z.number(),
+  blur: z.number().min(0),
+  spread: z.number(),
+  alpha: z.number().gt(0).max(1),
+};
 export const paramsByCategory = {
   /** 角丸：Web は px、紙は mm */
-  radius: z.object({ web: z.number().min(0), print: z.number().min(0) }).strict(),
+  radius: z
+    .object({
+      web: z.number().min(0),
+      print: z.number().min(0),
+      /** 角ごとに変えるとき：左上・右上・右下・左下の px */
+      corners: z
+        .tuple([z.number(), z.number(), z.number(), z.number()])
+        .refine((c) => c.every((v) => v >= 0), "角丸は 0 以上")
+        .optional(),
+    })
+    .strict(),
   /** グラデーション：直線は角度、円形は中心の位置。色の位置は 0〜100% */
   gradient: z
     .object({
@@ -156,17 +173,17 @@ export const paramsByCategory = {
       web: z.number().positive(),
       print: z.number().positive(),
       style: z.enum(["solid", "dashed", "dotted", "double"]),
+      /** 1辺だけに引くとき */
+      side: z.enum(["top", "right", "bottom", "left"]).optional(),
     })
     .strict(),
   /** 影：Web だけ。色は黒の濃さ（0〜1）で持つ */
   shadow: z
     .object({
-      x: z.number(),
-      y: z.number(),
-      blur: z.number().min(0),
-      spread: z.number(),
-      alpha: z.number().gt(0).max(1),
+      ...shadowLayer,
       inset: z.boolean().optional(),
+      /** 重ねる影（2枚目から） */
+      more: z.array(z.object(shadowLayer).strict()).min(1).max(4).optional(),
     })
     .strict(),
   /** 文字サイズと行間：Web は px、紙は pt。行送りは倍率 */
