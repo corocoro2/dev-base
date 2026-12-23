@@ -5,6 +5,8 @@ const n = (p: Params, k: string) => Number(p[k]);
 /** 小数の端数を消して書く（0.30000000000000004 を出さない） */
 const f = (v: number) => String(Math.round(v * 1000) / 1000);
 
+const SIDE: Record<string, string> = { top: "上", right: "右", bottom: "下", left: "左" };
+
 export interface TokenSpec {
   /** 持ち帰る CSS の宣言 */
   css: (p: Params) => string;
@@ -16,10 +18,10 @@ export interface TokenSpec {
 
 export const tokenSpecs: Record<string, TokenSpec> = {
   radius: {
-    css: (p) => `border-radius: ${f(n(p, "web"))}px;`,
+    css: (p) => `border-radius: ${radiusValue(p)};`,
     sort: { label: "大きさ", value: (p) => n(p, "web") },
     values: (p) => [
-      ["Web", `${f(n(p, "web"))}px`],
+      ["Web", radiusValue(p)],
       ["紙", `${f(n(p, "print"))}mm`],
     ],
   },
@@ -32,12 +34,14 @@ export const tokenSpecs: Record<string, TokenSpec> = {
     ],
   },
   border: {
-    css: (p) => `border: ${f(n(p, "web"))}px ${String(p.style)} currentColor;`,
+    css: (p) =>
+      `border${p.side ? `-${String(p.side)}` : ""}: ${f(n(p, "web"))}px ${String(p.style)} currentColor;`,
     sort: { label: "太さ", value: (p) => n(p, "web") },
     values: (p) => [
       ["Web", `${f(n(p, "web"))}px`],
       ["紙", `${f(n(p, "print"))}mm`],
       ["種類", String(p.style)],
+      ...(p.side ? ([["辺", SIDE[String(p.side)] ?? ""]] as [string, string][]) : []),
     ],
   },
   shadow: {
@@ -49,6 +53,9 @@ export const tokenSpecs: Record<string, TokenSpec> = {
       ["広がり", `${f(n(p, "spread"))}px`],
       ["濃さ", `${Math.round(n(p, "alpha") * 100)}%`],
       ...(p.inset === true ? ([["向き", "内側"]] as [string, string][]) : []),
+      ...(Array.isArray(p.more)
+        ? ([["重ね", `${p.more.length + 1}枚`]] as [string, string][])
+        : []),
     ],
   },
   "type-scale": {
@@ -62,8 +69,22 @@ export const tokenSpecs: Record<string, TokenSpec> = {
   },
 };
 
+/** 角丸の値。角ごとに違うときは 左上・右上・右下・左下 の順 */
+export function radiusValue(p: Params): string {
+  const c = Array.isArray(p.corners) ? (p.corners as number[]) : [n(p, "web")];
+  return c.map((v) => `${f(v)}px`).join(" ");
+}
+
+/** 影を1枚ずつに分ける（重ねた影は more に続く） */
+export function shadowLayers(p: Params): Params[] {
+  return [p, ...(Array.isArray(p.more) ? (p.more as Params[]) : [])];
+}
+
 export function shadowValue(p: Params): string {
-  const a = f(n(p, "alpha"));
-  const inset = p.inset === true ? "inset " : "";
-  return `${inset}${f(n(p, "x"))}px ${f(n(p, "y"))}px ${f(n(p, "blur"))}px ${f(n(p, "spread"))}px rgb(0 0 0 / ${a})`;
+  return shadowLayers(p)
+    .map((l) => {
+      const inset = l.inset === true ? "inset " : "";
+      return `${inset}${f(n(l, "x"))}px ${f(n(l, "y"))}px ${f(n(l, "blur"))}px ${f(n(l, "spread"))}px rgb(0 0 0 / ${f(n(l, "alpha"))})`;
+    })
+    .join(", ");
 }

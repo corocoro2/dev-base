@@ -1,0 +1,29 @@
+{
+  "id": "sh18",
+  "no": 18,
+  "params": {
+    "x": 4,
+    "y": 4,
+    "blur": 0,
+    "spread": 0,
+    "alpha": 0.55,
+    "more": [
+      {
+        "x": 8,
+        "y": 8,
+        "blur": 0,
+        "spread": 0,
+        "alpha": 0.28
+      },
+      {
+        "x": 12,
+        "y": 12,
+        "blur": 0,
+        "spread": 0,
+        "alpha": 0.12
+      }
+    ]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-23"
+}

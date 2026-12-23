@@ -1,0 +1,13 @@
+{
+  "id": "sh19",
+  "no": 19,
+  "params": {
+    "x": 0,
+    "y": 20,
+    "blur": 16,
+    "spread": -14,
+    "alpha": 0.42
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-23"
+}

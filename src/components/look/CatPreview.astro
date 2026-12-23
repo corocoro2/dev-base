@@ -72,6 +72,11 @@ const faces = [...new Map(items.map((i) => [i.attrs.typeface, i])).values()].sli
     height: 190px;
     border-radius: 0;
   }
+  /* 細い列では縦に長くなるので、頭からそろえて見せる */
+  .token-sample :global(.type) {
+    place-items: start;
+    padding-top: 10px;
+  }
   .type-specimen {
     grid-template-columns: repeat(4, 1fr);
     place-items: center;

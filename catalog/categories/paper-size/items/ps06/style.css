@@ -1,0 +1,129 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3cqw;
+  line-height: 1.45;
+}
+p {
+  margin: 0;
+}
+.pg {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 7cqw 5cqw 6cqw;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 4cqw;
+}
+.st {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6cqw;
+  min-height: 0;
+}
+.sh {
+  position: relative;
+  display: grid;
+  box-sizing: border-box;
+  outline: 1px solid var(--dc-ink, #22252b);
+}
+.sh > span {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 7cqw;
+  font-weight: 700;
+}
+.sh small {
+  display: block;
+  font-size: 3cqw;
+  font-weight: 400;
+  color: var(--dc-mute, #5b5750);
+}
+.fo {
+  border-left: 1px dashed var(--dc-main, #1f3a5f);
+}
+.cap {
+  border-top: 1px solid var(--dc-ink, #22252b);
+  padding-top: 2.4cqw;
+  font-size: 5cqw;
+  font-weight: 700;
+}
+.cap small {
+  display: block;
+  font-size: 3cqw;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--dc-mute, #5b5750);
+}
+.d {
+  display: block;
+  overflow: visible;
+}
+.d path {
+  stroke: var(--dc-ink, #22252b);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  fill: var(--dc-surface, #ffffff);
+}
+.d .t {
+  fill: color-mix(in srgb, var(--dc-soft, #d8cfc3) 60%, var(--dc-surface, #ffffff));
+}
+.d .a {
+  fill: none;
+  stroke: var(--dc-main, #1f3a5f);
+  stroke-width: 2;
+}
+.sh {
+  width: 62cqw;
+  aspect-ratio: 100 / 148;
+}
+.z {
+  position: absolute;
+  top: 5.4%;
+  right: 8%;
+  display: flex;
+  gap: 0.8cqw;
+}
+.z i {
+  width: 4.4cqw;
+  height: 6.4cqw;
+  border: 1px solid var(--dc-error, #b3261e);
+  box-sizing: border-box;
+}
+.z i:nth-child(4) {
+  margin-left: 1cqw;
+}
+.k {
+  position: absolute;
+  left: 7%;
+  top: 7%;
+  width: 18%;
+  height: 17%;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  display: grid;
+  place-items: center;
+  font-size: 2.6cqw;
+  color: var(--dc-mute, #5b5750);
+}
+.l {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed var(--dc-main, #1f3a5f);
+}
+.n {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  font-size: 2.8cqw;
+  color: var(--dc-mute, #5b5750);
+}

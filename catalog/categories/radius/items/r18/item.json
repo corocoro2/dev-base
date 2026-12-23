@@ -1,0 +1,11 @@
+{
+  "id": "r18",
+  "no": 18,
+  "params": {
+    "web": 48,
+    "print": 12,
+    "corners": [48, 48, 8, 8]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-23"
+}

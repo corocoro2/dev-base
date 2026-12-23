@@ -1,0 +1,84 @@
+---
+// 余白・文字サイズの段：全部を小さい順に、同じ縮尺（実寸）で並べる。1件ずつのカードでは分からない段の刻みを見る
+import { catalog, categoryPath, itemsOf } from "../lib/catalog";
+import { url } from "../lib/url";
+import type { Category } from "../schema";
+
+interface Props {
+  category: Category;
+}
+const { category } = Astro.props;
+const web = (p: Record<string, unknown>) => Number(p.web);
+const items = [...itemsOf(catalog(), category.id)].sort((a, b) => web(a.params) - web(b.params));
+const kind = category.id === "spacing" ? "bar" : "type";
+---
+<section class="sc" aria-labelledby="sc-h">
+  <h2 id="sc-h">実寸で並べる</h2>
+  <ol class={kind}>
+    {items.map((i) => (
+      <li>
+        <a href={url(`${categoryPath(category)}${i.id}/`)}>
+          {kind === "bar" ? (
+            <i aria-hidden="true" style={`height:${web(i.params)}px`} />
+          ) : (
+            <b aria-hidden="true" style={`font-size:${web(i.params)}px`}>あ</b>
+          )}
+          <span class="num">{web(i.params)}<span class="sr">px の見本</span></span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .sc {
+    margin-bottom: 28px;
+  }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 15px;
+  }
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 6px;
+    align-items: end;
+    margin: 0;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--site-line);
+    list-style: none;
+  }
+  .bar li {
+    flex: 1 0 30px;
+    max-width: 64px;
+  }
+  .type {
+    gap: 10px 12px;
+  }
+  a {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+    min-width: 24px;
+    color: var(--site-ink);
+    text-decoration: none;
+  }
+  i {
+    width: 100%;
+    background: var(--site-accent);
+  }
+  b {
+    font-weight: 700;
+    line-height: 1;
+  }
+  .num {
+    font-size: 12px;
+    color: var(--site-mute);
+  }
+  a:hover .num {
+    color: var(--site-ink);
+    text-decoration: underline;
+  }
+  a:hover i {
+    background: var(--site-ink);
+  }
+</style>

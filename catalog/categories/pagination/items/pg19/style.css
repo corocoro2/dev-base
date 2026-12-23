@@ -1,0 +1,76 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+}
+p,
+ol,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+nav {
+  width: 100%;
+  max-width: 340px;
+  color: var(--dc-ink, #22252b);
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* 1枚の長いページの中の区切りへ飛ぶ。縦の線に点を打ち、今いる所だけ名前を太くする */
+nav {
+  max-width: 200px;
+}
+ol {
+  border-left: 2px solid var(--dc-line, #b9b0a4);
+  margin-left: 8px;
+}
+a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding-left: 20px;
+  color: var(--dc-mute, #5b5750);
+}
+a::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--dc-surface, #ffffff);
+  border: 2px solid var(--dc-line, #b9b0a4);
+}
+[aria-current] {
+  color: var(--dc-ink, #22252b);
+  font-weight: 700;
+  font-size: 16px;
+}
+[aria-current]::before {
+  left: -9px;
+  width: 16px;
+  height: 16px;
+  border: 0;
+  background: var(--dc-main, #1f3a5f);
+}

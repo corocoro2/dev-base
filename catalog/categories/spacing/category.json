@@ -7,7 +7,7 @@
   "definition": "要素の内側と間の空き",
   "media": ["web", "print"],
   "renderMode": "token-sample",
-  "targetCount": 12,
+  "targetCount": 18,
   "attributes": [
     {
       "key": "value",

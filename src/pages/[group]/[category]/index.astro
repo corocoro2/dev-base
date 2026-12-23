@@ -5,6 +5,7 @@ import Band from "../../../components/look/Band.astro";
 import PaperCompare from "../../../components/PaperCompare.astro";
 import PresentBar from "../../../components/PresentBar.astro";
 import PresentStart from "../../../components/PresentStart.astro";
+import ScaleCompare from "../../../components/ScaleCompare.astro";
 import Sorter from "../../../components/Sorter.astro";
 import SpecimenInput from "../../../components/SpecimenInput.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
@@ -52,6 +53,7 @@ const MEDIA = { web: "Web", print: "紙" } as const;
       </p>
     ))}
   {cat.id === "paper-size" && <PaperCompare />}
+  {(cat.id === "spacing" || cat.id === "type-scale") && <ScaleCompare category={cat} />}
   {cat.id === "color" && (
     <p class="to-pal"><a href={url("palette/")}>1色から7色の配色案をつくる →</a> 見本の色を押して開くと、その色をメインにした案が出ます。</p>
   )}

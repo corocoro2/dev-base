@@ -7,7 +7,7 @@
   "definition": "角の丸みの大きさ",
   "media": ["web", "print"],
   "renderMode": "token-sample",
-  "targetCount": 12,
+  "targetCount": 18,
   "attributes": [
     {
       "key": "value",

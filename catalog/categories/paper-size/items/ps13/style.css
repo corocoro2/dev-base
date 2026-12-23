@@ -1,0 +1,120 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3cqw;
+  line-height: 1.45;
+}
+p {
+  margin: 0;
+}
+.pg {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 7cqw 5cqw 6cqw;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 4cqw;
+}
+.st {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6cqw;
+  min-height: 0;
+}
+.sh {
+  position: relative;
+  display: grid;
+  box-sizing: border-box;
+  outline: 1px solid var(--dc-ink, #22252b);
+}
+.sh > span {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 7cqw;
+  font-weight: 700;
+}
+.sh small {
+  display: block;
+  font-size: 3cqw;
+  font-weight: 400;
+  color: var(--dc-mute, #5b5750);
+}
+.fo {
+  border-left: 1px dashed var(--dc-main, #1f3a5f);
+}
+.cap {
+  border-top: 1px solid var(--dc-ink, #22252b);
+  padding-top: 2.4cqw;
+  font-size: 5cqw;
+  font-weight: 700;
+}
+.cap small {
+  display: block;
+  font-size: 3cqw;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--dc-mute, #5b5750);
+}
+.d {
+  display: block;
+  overflow: visible;
+}
+.d path {
+  stroke: var(--dc-ink, #22252b);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  fill: var(--dc-surface, #ffffff);
+}
+.d .t {
+  fill: color-mix(in srgb, var(--dc-soft, #d8cfc3) 60%, var(--dc-surface, #ffffff));
+}
+.d .a {
+  fill: none;
+  stroke: var(--dc-main, #1f3a5f);
+  stroke-width: 2;
+}
+.w {
+  position: relative;
+  width: 46cqw;
+  aspect-ratio: 515 / 728;
+  outline: 1px solid var(--dc-ink, #22252b);
+  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 35%, var(--dc-surface, #ffffff));
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 6cqw;
+  font-weight: 700;
+}
+.w small {
+  font-size: 3cqw;
+  font-weight: 400;
+}
+.rw {
+  display: flex;
+  align-items: end;
+  gap: 3cqw;
+}
+.a4 {
+  width: 18.75cqw;
+  aspect-ratio: 210 / 297;
+  outline: 1px solid var(--dc-main, #1f3a5f);
+  display: grid;
+  place-items: center;
+  font-size: 3.4cqw;
+  font-weight: 700;
+}
+.m {
+  height: 51.8cqw;
+}
+.m path {
+  fill: var(--dc-ink, #22252b);
+  stroke: none;
+}

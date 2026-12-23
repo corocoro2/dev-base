@@ -7,7 +7,7 @@
   "definition": "面の浮き上がりを示す影",
   "media": ["web"],
   "renderMode": "token-sample",
-  "targetCount": 12,
+  "targetCount": 20,
   "attributes": [
     {
       "key": "value",

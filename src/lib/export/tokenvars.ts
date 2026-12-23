@@ -1,5 +1,6 @@
 // 数値の見本を「書き出す値」にする：CSS 変数、W3C Design Tokens（DTCG 2025.10）、紙の値
 // 値の形は src/lib/tokens.ts と同じ params を読む
+import { radiusValue, shadowLayers, shadowValue } from "../tokens";
 
 type Params = Record<string, unknown>;
 const n = (p: Params, k: string) => Number(p[k]);
@@ -29,8 +30,14 @@ export function tokenOut(category: string, p: Params): TokenOut | undefined {
       return {
         prefix: category === "radius" ? "radius" : "space",
         sort: n(p, "web"),
-        css: [["", `${f(n(p, "web"))}px`]],
-        dtcg: [["", { $type: "dimension", $value: px(n(p, "web")) }]],
+        css: [["", category === "radius" ? radiusValue(p) : `${f(n(p, "web"))}px`]],
+        // DTCG の寸法は1つの値だけなので、角ごとに違うときは4つに分ける
+        dtcg: Array.isArray(p.corners)
+          ? ["-tl", "-tr", "-br", "-bl"].map((k, i) => [
+              k,
+              { $type: "dimension", $value: px(Number((p.corners as number[])[i])) },
+            ])
+          : [["", { $type: "dimension", $value: px(n(p, "web")) }]],
         print: [["", f(n(p, "print")), "mm"]],
       };
     case "border":
@@ -50,33 +57,19 @@ export function tokenOut(category: string, p: Params): TokenOut | undefined {
         print: [["", f(n(p, "print")), "mm"]],
       };
     case "shadow": {
-      const a = f(n(p, "alpha"));
-      const inset = p.inset === true;
+      const layers = shadowLayers(p).map((l) => ({
+        color: { colorSpace: "srgb", components: [0, 0, 0], alpha: f(n(l, "alpha")) },
+        offsetX: px(n(l, "x")),
+        offsetY: px(n(l, "y")),
+        blur: px(n(l, "blur")),
+        spread: px(n(l, "spread")),
+        inset: l.inset === true,
+      }));
       return {
         prefix: "shadow",
         sort: n(p, "blur"),
-        css: [
-          [
-            "",
-            `${inset ? "inset " : ""}${f(n(p, "x"))}px ${f(n(p, "y"))}px ${f(n(p, "blur"))}px ${f(n(p, "spread"))}px rgb(0 0 0 / ${a})`,
-          ],
-        ],
-        dtcg: [
-          [
-            "",
-            {
-              $type: "shadow",
-              $value: {
-                color: { colorSpace: "srgb", components: [0, 0, 0], alpha: a },
-                offsetX: px(n(p, "x")),
-                offsetY: px(n(p, "y")),
-                blur: px(n(p, "blur")),
-                spread: px(n(p, "spread")),
-                inset,
-              },
-            },
-          ],
-        ],
+        css: [["", shadowValue(p)]],
+        dtcg: [["", { $type: "shadow", $value: layers.length > 1 ? layers : layers[0] }]],
         print: [],
       };
     }
