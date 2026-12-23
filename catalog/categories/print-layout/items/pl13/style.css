@@ -1,0 +1,83 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3cqw;
+  line-height: 1.6;
+}
+p,
+h1,
+h2,
+ol {
+  margin: 0;
+  padding: 0;
+}
+.pg {
+  position: relative;
+  height: 100%;
+}
+.ar {
+  position: absolute;
+  inset: 7% 8% 8% 9%;
+  outline: 1px dashed var(--dc-main, #1f3a5f);
+}
+.lb {
+  position: absolute;
+  font:
+    600 2.4cqw / 1 ui-monospace,
+    monospace;
+  color: var(--dc-main, #1f3a5f);
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 表紙。題字・主役の絵・見出し3本の順に、上から大きさを落とす */
+.bg {
+  position: absolute;
+  inset: 0;
+}
+.ar {
+  display: grid;
+  grid-template: auto 1fr auto / minmax(0, 1fr);
+  color: #1c1c1c;
+}
+h1 {
+  font-size: 20cqw;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+.t {
+  display: flex;
+  justify-content: space-between;
+  font-size: 2.8cqw;
+}
+ol {
+  display: grid;
+  gap: 1.6cqw;
+  padding: 3cqw;
+  list-style: none;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.6cqw;
+  font-weight: 700;
+  line-height: 1.4;
+}
+ol li:first-child {
+  font-size: 6.4cqw;
+  line-height: 1.3;
+}
+.lb {
+  padding: 0.2cqw 1cqw;
+  background: var(--dc-surface, #ffffff);
+  line-height: 1.7;
+}

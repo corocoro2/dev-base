@@ -1,5 +1,6 @@
 // ビルド時だけ使う：見本ごとの検索用の文字列を作る（pages/search）
 import type { Category } from "../schema";
+import { ALIASES } from "./aliases";
 import { type Catalog, itemNumber, type LoadedItem } from "./catalog";
 import { facetsOf } from "./facets";
 import { normalizeText, visibleText } from "./search";
@@ -25,6 +26,7 @@ export function searchTextOf(c: Catalog, item: LoadedItem, cat: Category): strin
     cat.name,
     cat.reading,
     cat.definition,
+    ...(ALIASES[cat.id] ?? []),
     cat.id,
     itemNumber(c, item),
     item.id,

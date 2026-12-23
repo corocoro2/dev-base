@@ -1,0 +1,132 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul,
+ol,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+figure,
+blockquote,
+dd {
+  margin: 0;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 40px;
+  color: var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+}
+h2 {
+  font-size: 24px;
+  margin-bottom: 22px;
+}
+.x {
+  color: var(--dc-mute, #5b5750);
+  line-height: 1.8;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 28px 18px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 使いはじめてからの7日を、日ごとの一言で追う。気持ちの上がり下がりを線の高さで示す */
+.w {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0 14px;
+}
+.g {
+  grid-column: 1 / -1;
+  height: 110px;
+  color: var(--dc-main, #1f3a5f);
+}
+.g svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.g path {
+  vector-effect: non-scaling-stroke;
+}
+.d {
+  padding-top: 14px;
+  border-top: 3px solid var(--dc-ink, #22252b);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.d b {
+  display: block;
+  font-size: 20px;
+}
+.w p {
+  margin: 0;
+}
+.wh {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-top: 24px;
+  font-size: 14px;
+}
+.wh .f {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+.wh b {
+  display: block;
+  font-size: 16px;
+}
+@container (max-width: 559px) {
+  .w {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .g {
+    height: 70px;
+    margin-bottom: 12px;
+  }
+  .d {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    align-items: baseline;
+    padding: 10px 0;
+    border-top: 1px solid var(--dc-line, #b9b0a4);
+  }
+}

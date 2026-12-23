@@ -1,0 +1,99 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3cqw;
+  line-height: 1.6;
+}
+p,
+h1,
+h2,
+ol {
+  margin: 0;
+  padding: 0;
+}
+.pg {
+  position: relative;
+  height: 100%;
+}
+.ar {
+  position: absolute;
+  inset: 7% 8% 8% 9%;
+  outline: 1px dashed var(--dc-main, #1f3a5f);
+}
+.lb {
+  position: absolute;
+  font:
+    600 2.4cqw / 1 ui-monospace,
+    monospace;
+  color: var(--dc-main, #1f3a5f);
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 見開き。左右の2ページをまたぐ写真と、とじ目を避けた文字の置き方 */
+.sp {
+  position: absolute;
+  inset: 20% 4%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--dc-surface, #ffffff);
+  box-shadow: 0 0.6cqw 3cqw rgb(0 0 0 / 0.28);
+}
+.pg {
+  background: var(--dc-soft, #d8cfc3);
+}
+.im {
+  position: absolute;
+  inset: 0 0 44%;
+}
+.sp > div:not(.im) {
+  position: relative;
+  padding: 56% 7% 0 8%;
+  padding-top: 80cqw;
+  box-sizing: border-box;
+}
+.sp .l {
+  border-right: 1px solid var(--dc-line, #b9b0a4);
+}
+.sp > div:not(.im) {
+  padding-top: 50cqw;
+}
+h1 {
+  font-size: 5.6cqw;
+  line-height: 1.35;
+}
+.x {
+  font-size: 2.5cqw;
+  line-height: 1.8;
+  padding-left: 4%;
+}
+.no {
+  position: absolute;
+  bottom: 3%;
+  font-size: 2.4cqw;
+}
+.l .no {
+  left: 8%;
+}
+.r .no {
+  right: 7%;
+}
+.gt {
+  position: absolute;
+  inset: -5% 46%;
+  border-inline: 1px dashed var(--dc-main, #1f3a5f);
+}
+.lb {
+  line-height: 1.5;
+}

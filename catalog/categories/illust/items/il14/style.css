@@ -1,0 +1,84 @@
+.art {
+  display: block;
+  width: min(420px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.art :where([class]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ln {
+  transform-origin: top;
+  animation: sw 3s ease-in-out infinite alternate;
+}
+.gw {
+  animation: gw 1.8s ease-in-out infinite alternate;
+}
+.n1 {
+  animation-delay: -1s;
+}
+.n2 {
+  animation-delay: -2s;
+}
+.nr {
+  transform-origin: top;
+  animation: nr 2.6s ease-in-out infinite alternate;
+}
+.k1 {
+  animation-delay: -0.5s;
+}
+.k2 {
+  animation-delay: -1s;
+}
+.k3 {
+  animation-delay: -1.5s;
+}
+.k4 {
+  animation-delay: -2s;
+}
+.sm {
+  animation: sm 3.6s ease-out infinite;
+}
+.m1 {
+  animation-delay: -1.2s;
+}
+.m2 {
+  animation-delay: -2.4s;
+}
+@keyframes sw {
+  from {
+    rotate: -5deg;
+  }
+  to {
+    rotate: 5deg;
+  }
+}
+@keyframes gw {
+  to {
+    opacity: 0.4;
+  }
+}
+@keyframes nr {
+  from {
+    transform: skewX(-3deg);
+  }
+  to {
+    transform: skewX(4deg);
+  }
+}
+@keyframes sm {
+  0% {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    translate: 8px -34px;
+    scale: 1.4;
+  }
+}

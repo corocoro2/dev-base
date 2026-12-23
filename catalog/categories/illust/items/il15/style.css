@@ -1,0 +1,118 @@
+.art {
+  display: block;
+  width: min(420px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.art :where([class]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pt {
+  animation: pt 9s linear infinite;
+}
+.p1 {
+  animation-delay: -0.7s;
+}
+.p2 {
+  animation-delay: -1.3s;
+}
+.p3 {
+  animation-delay: -2s;
+}
+.p4 {
+  animation-delay: -2.6s;
+}
+.p5 {
+  animation-delay: -3.2s;
+}
+.p6 {
+  animation-delay: -3.9s;
+}
+.p7 {
+  animation-delay: -4.5s;
+}
+.p8 {
+  animation-delay: -5.2s;
+}
+.p9 {
+  animation-delay: -5.9s;
+}
+.p10 {
+  animation-delay: -6.5s;
+}
+.p11 {
+  animation-delay: -7.2s;
+}
+.p12 {
+  animation-delay: -7.8s;
+}
+.p13 {
+  animation-delay: -8.5s;
+}
+.bt {
+  animation: bt 4s ease-in-out infinite alternate;
+}
+.wv {
+  animation: wv 5s ease-in-out infinite alternate;
+}
+.w2 {
+  animation-delay: -2.5s;
+}
+.br {
+  transform-origin: right top;
+  animation: br 5s ease-in-out infinite alternate;
+}
+.ol {
+  transform-origin: top right;
+  animation: ol 2.4s ease-in-out infinite alternate;
+}
+@keyframes pt {
+  0% {
+    translate: 0 -60px;
+    rotate: 0deg;
+  }
+  50% {
+    translate: -34px 120px;
+    rotate: 200deg;
+  }
+  100% {
+    translate: -20px 300px;
+    rotate: 420deg;
+  }
+}
+@keyframes bt {
+  from {
+    translate: -8px 0;
+    rotate: -1.5deg;
+  }
+  to {
+    translate: 14px 3px;
+    rotate: 1.5deg;
+  }
+}
+@keyframes wv {
+  from {
+    translate: -10px 0;
+  }
+  to {
+    translate: 12px 0;
+  }
+}
+@keyframes br {
+  from {
+    rotate: -1deg;
+  }
+  to {
+    rotate: 1.6deg;
+  }
+}
+@keyframes ol {
+  from {
+    rotate: -8deg;
+  }
+  to {
+    rotate: 14deg;
+  }
+}

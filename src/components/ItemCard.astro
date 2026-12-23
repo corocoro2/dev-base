@@ -78,6 +78,10 @@ const facets = Object.fromEntries(
     min-width: 0;
     container: card / inline-size;
   }
+  .card:has(> :global(.fit)) {
+    display: flex;
+    flex-direction: column;
+  }
   .card:hover {
     border-color: var(--site-ink);
     box-shadow: 0 6px 0 -1px var(--site-ink);

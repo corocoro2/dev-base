@@ -1,0 +1,72 @@
+.art {
+  display: block;
+  width: min(420px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.art :where([class]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.fw {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: fw 4.8s cubic-bezier(0.1, 0.7, 0.3, 1) infinite;
+}
+.k1 {
+  animation-delay: -1.2s;
+}
+.k2 {
+  animation-delay: -2.4s;
+}
+.k3 {
+  animation-delay: -3.6s;
+}
+.rf {
+  animation: rf 4.8s ease-out infinite;
+}
+.sh {
+  animation: sh 3s ease-in-out infinite alternate;
+}
+@keyframes fw {
+  0% {
+    scale: 0.02;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  35% {
+    scale: 1;
+    opacity: 1;
+  }
+  72% {
+    scale: 1.05;
+    opacity: 1;
+  }
+  100% {
+    scale: 1.08;
+    opacity: 0;
+  }
+}
+@keyframes rf {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.6;
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sh {
+  from {
+    translate: -6px 0;
+  }
+  to {
+    translate: 8px 0;
+  }
+}
