@@ -1,0 +1,104 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+h1,
+h2,
+dl,
+dd {
+  margin: 0;
+}
+.m {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 8cqw;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 3.6cqw;
+  line-height: 1.5;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* すし屋の木札。値段の高い順に右から掛け、売り切れは裏返す */
+.m {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 6cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+}
+h1 {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-size: 11cqw;
+  line-height: 1.1;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+.k {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 5cqw 2.4cqw;
+  direction: rtl;
+  min-height: 0;
+}
+.k p {
+  position: relative;
+  display: grid;
+  align-content: center;
+  box-sizing: border-box;
+  min-height: 0;
+  writing-mode: vertical-rl;
+  direction: ltr;
+  white-space: nowrap;
+  padding: 6cqw 0 3cqw;
+  background: var(--dc-hl, #f5d77a);
+  color: var(--dc-ink, #22252b);
+  font-size: 6cqw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  box-shadow: 0 1cqw 1.6cqw rgb(0 0 0 / 0.5);
+}
+.k p::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 2cqw;
+  width: 2cqw;
+  height: 2cqw;
+  margin-left: -1cqw;
+  border-radius: 50%;
+  background: var(--dc-ink, #22252b);
+}
+.k small {
+  position: absolute;
+  left: 50%;
+  bottom: 2.4cqw;
+  translate: -50% 0;
+  font-size: 3.4cqw;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.k .x {
+  background: var(--dc-sub, #8c6f5a);
+}
+.n {
+  display: flex;
+  justify-content: space-between;
+  font-size: 3.4cqw;
+}

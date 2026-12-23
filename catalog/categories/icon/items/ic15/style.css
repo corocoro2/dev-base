@@ -1,0 +1,38 @@
+/* 押す前と押した後。形はそのままに、塗りと1本の線だけで状態を分ける */
+.g {
+  display: grid;
+  gap: 10px;
+  color: var(--dc-ink, #22252b);
+  font-size: 13px;
+  font-weight: 700;
+}
+p {
+  display: grid;
+  grid-template-columns: 6.5em 38px 28px 38px;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+}
+svg {
+  width: 38px;
+  height: 38px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+i {
+  height: 2px;
+  background: var(--dc-soft, #d8cfc3);
+}
+.f1 {
+  color: var(--dc-main, #1f3a5f);
+  fill: currentColor;
+}
+.f1 .o {
+  fill: none;
+}
+.f1 .w {
+  stroke: var(--dc-surface, #ffffff);
+}

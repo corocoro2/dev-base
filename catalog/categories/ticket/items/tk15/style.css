@@ -1,0 +1,67 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+p,
+h3 {
+  margin: 0;
+}
+.t {
+  box-sizing: border-box;
+  width: min(340px, 100%);
+  margin: auto;
+  color: var(--dc-ink, #22252b);
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 荷物の預かり札。同じ番号を2枚に分け、片方を荷物に、片方を手元に */
+.t {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: min(300px, 100%);
+}
+.k {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 2px;
+  height: 190px;
+  padding: 14px 10px;
+  border-radius: 70px 70px 8px 8px;
+  background: var(--dc-error, #b3261e);
+  color: var(--dc-on-error, #ffffff);
+  text-align: center;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+.k + .k {
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: inset 0 0 0 3px var(--dc-error, #b3261e);
+}
+.k::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--dc-soft, #d8cfc3);
+}
+.k b {
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.k strong {
+  font-size: 14px;
+}

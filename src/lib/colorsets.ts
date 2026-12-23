@@ -51,7 +51,7 @@ export const colorSetSpecs: Record<string, ColorSetSpec> = {
     sort: { label: "端の明るさの差", value: (p) => gradientEndsGap(p) },
     values: (p) => [
       ["種類", p.type === "radial" ? "円形" : `直線 ${Number(p.angle)}°`],
-      ["色数", String((p.stops as Stop[]).length)],
+      ["色数", String(new Set(stops(p).map((s) => s.hex)).size)],
       ["明るさの差", r2(gradientEndsGap(p))],
     ],
   },

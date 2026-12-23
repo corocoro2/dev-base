@@ -1,0 +1,55 @@
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+.sw {
+  position: relative;
+  width: min(240px, 100%);
+  height: 150px;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+.a,
+.b {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+}
+p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+/* 本のページを左のとじ目からめくる。めくる途中で紙の裏が暗くなる */
+.sw {
+  background: none;
+  overflow: visible;
+  perspective: 900px;
+}
+.b {
+  background: var(--dc-surface, #ffffff);
+}
+.a {
+  transform-origin: left;
+  background: var(--dc-surface, #ffffff);
+  backface-visibility: hidden;
+  transition:
+    transform 720ms cubic-bezier(0.5, 0, 0.2, 1),
+    filter 720ms ease;
+}
+.f {
+  height: 104px;
+}
+.sw p {
+  padding: 12px;
+}
+.sw.is-next .a,
+:host([data-demo]) .sw .a {
+  transform: rotateY(-118deg);
+  filter: brightness(0.55);
+}

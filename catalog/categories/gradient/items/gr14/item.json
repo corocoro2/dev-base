@@ -1,0 +1,36 @@
+{
+  "id": "gr14",
+  "no": 14,
+  "params": {
+    "type": "linear",
+    "angle": 90,
+    "stops": [
+      {
+        "hex": "#d1452f",
+        "at": 0
+      },
+      {
+        "hex": "#d1452f",
+        "at": 33
+      },
+      {
+        "hex": "#f2b134",
+        "at": 33
+      },
+      {
+        "hex": "#f2b134",
+        "at": 66
+      },
+      {
+        "hex": "#2f7f8c",
+        "at": 66
+      },
+      {
+        "hex": "#2f7f8c",
+        "at": 100
+      }
+    ]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-23"
+}

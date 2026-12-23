@@ -1,0 +1,17 @@
+.w {
+  width: min(300px, 100%);
+  margin: auto;
+  color: var(--dc-main, #1f3a5f);
+}
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* 葉が左右から中央の実へ向かって並ぶ */
+.w {
+  color: var(--dc-ok, #1e6b3a);
+}
+circle {
+  fill: var(--dc-error, #b3261e);
+}

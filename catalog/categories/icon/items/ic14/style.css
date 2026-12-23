@@ -1,0 +1,19 @@
+/* 食べもの。線を使わず、2〜3色の面だけで形を出す */
+.g {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 16px 26px;
+  justify-content: center;
+  color: var(--dc-ink, #22252b);
+  font-size: 12px;
+  text-align: center;
+}
+.g div {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+}
+svg {
+  width: 44px;
+  height: 44px;
+}

@@ -1,0 +1,59 @@
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+.sw {
+  position: relative;
+  width: min(240px, 100%);
+  height: 150px;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+.a,
+.b {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+}
+p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+/* 引き戸のように真ん中から左右へ開き、奥の画面が手前へ寄ってくる */
+.f {
+  height: 100%;
+}
+.b {
+  transform: scale(0.86);
+  transition: transform 620ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.a {
+  transition: transform 620ms cubic-bezier(0.6, 0, 0.2, 1);
+}
+.l {
+  clip-path: inset(0 50% 0 0);
+}
+.r {
+  clip-path: inset(0 0 0 50%);
+}
+.sw {
+  background: var(--dc-ink, #22252b);
+}
+.sw.is-next .l,
+:host([data-demo]) .sw .l {
+  transform: translateX(-50%);
+}
+.sw.is-next .r,
+:host([data-demo]) .sw .r {
+  transform: translateX(50%);
+}
+.sw.is-next .b,
+:host([data-demo]) .sw .b {
+  transform: none;
+}

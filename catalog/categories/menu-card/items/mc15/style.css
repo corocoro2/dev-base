@@ -1,0 +1,100 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+h1,
+h2,
+dl,
+dd {
+  margin: 0;
+}
+.m {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 8cqw;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 3.6cqw;
+  line-height: 1.5;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 丸い焼きものを8つに切り、1切れずつ味を変えて見せる。数字は値段の表と対応する */
+.m {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 4cqw;
+  background: var(--dc-hl, #f5d77a);
+  color: var(--dc-ink, #22252b);
+}
+.h {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+h1 {
+  font-size: 13cqw;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.h p {
+  font-size: 3.4cqw;
+  text-align: right;
+}
+.c {
+  position: relative;
+  justify-self: center;
+  width: 60cqw;
+  height: 60cqw;
+}
+.c svg {
+  width: 100%;
+  height: 100%;
+}
+.c b {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 6cqw;
+  height: 6cqw;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 4cqw;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 6cqw;
+  align-content: end;
+}
+dl div {
+  display: grid;
+  grid-template-columns: 6cqw 1fr auto;
+  align-items: baseline;
+  padding: 1.2cqw 0;
+  border-top: 0.4cqw solid var(--dc-ink, #22252b);
+  font-size: 3.7cqw;
+  font-weight: 700;
+}
+dt {
+  display: contents;
+}
+dd {
+  font-variant-numeric: tabular-nums;
+}

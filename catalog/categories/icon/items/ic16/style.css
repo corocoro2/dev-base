@@ -1,0 +1,17 @@
+/* 手描きの矢印と丸。写真や図に書き足して、目を向けてほしい所を指す */
+.g {
+  display: grid;
+  grid-template-columns: repeat(3, 72px);
+  gap: 14px;
+  justify-content: center;
+  color: var(--dc-error, #b3261e);
+}
+svg {
+  width: 72px;
+  height: 56px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
