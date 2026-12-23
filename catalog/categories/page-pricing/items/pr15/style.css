@@ -1,0 +1,161 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2.6cqw 4cqw;
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  margin-right: auto;
+  font-weight: 700;
+}
+.lg::before {
+  content: "";
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 1cqw;
+  background: var(--dc-main, #1f3a5f);
+}
+.nv {
+  display: flex;
+  gap: 3cqw;
+  font-size: 2.8cqw;
+}
+.ft {
+  margin-top: auto;
+  padding: 3cqw 4cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 2.6cqw;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 3種類の入場券をそのまま並べる。切り取り線の右に値段、左に入れる場所 */
+.pg {
+  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 50%, var(--dc-surface, #ffffff));
+}
+.hd {
+  background: var(--dc-surface, #ffffff);
+}
+h1 {
+  padding: 4cqw 5cqw 2cqw;
+  font-size: 5.4cqw;
+}
+.k {
+  display: grid;
+  grid-template-columns: 22cqw 1fr 27cqw;
+  height: 26cqw;
+  margin: 1.3cqw 5cqw;
+  background: var(--b);
+  color: var(--c);
+  -webkit-mask:
+    radial-gradient(circle 2.4cqw at calc(100% - 27cqw) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 2.4cqw at calc(100% - 27cqw) 100%, #0000 98%, #000) bottom / 100% 51%
+    no-repeat;
+  mask:
+    radial-gradient(circle 2.4cqw at calc(100% - 27cqw) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 2.4cqw at calc(100% - 27cqw) 100%, #0000 98%, #000) bottom / 100% 51%
+    no-repeat;
+}
+.k:nth-of-type(2) {
+  --b: var(--dc-surface, #ffffff);
+  --c: var(--dc-ink, #22252b);
+}
+.k:nth-of-type(3) {
+  --b: var(--dc-hl, #f5d77a);
+  --c: var(--dc-ink, #22252b);
+}
+.k:nth-of-type(4) {
+  --b: var(--dc-main, #1f3a5f);
+  --c: var(--dc-on-main, #ffffff);
+}
+.k .f {
+  height: 100%;
+}
+.k > div:nth-child(2) {
+  display: grid;
+  align-content: center;
+  padding: 0 3cqw;
+  font-size: 2.6cqw;
+  line-height: 1.7;
+}
+.k h2 {
+  font-size: 4.4cqw;
+  line-height: 1.4;
+}
+.k > p {
+  display: grid;
+  place-content: center;
+  border-left: 0.5cqw dashed currentColor;
+  font-size: 2.5cqw;
+  text-align: center;
+}
+.k b {
+  font-size: 7cqw;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.e {
+  margin: auto 5cqw 3cqw;
+  font-size: 2.7cqw;
+}

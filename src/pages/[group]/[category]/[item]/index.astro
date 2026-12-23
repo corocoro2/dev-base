@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from "astro";
 import CopyButton from "../../../../components/CopyButton.astro";
 import FavButton from "../../../../components/FavButton.astro";
+import ItemCard from "../../../../components/ItemCard.astro";
 import Band from "../../../../components/look/Band.astro";
 import ColorSet from "../../../../components/render/ColorSet.astro";
 import Frame from "../../../../components/render/Frame.astro";
@@ -12,7 +13,7 @@ import TokenSample from "../../../../components/render/TokenSample.astro";
 import SpecimenInput from "../../../../components/SpecimenInput.astro";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import { catalog, categoryPath, itemNumber, itemsOf } from "../../../../lib/catalog";
-import { formatHtml, stripDemo } from "../../../../lib/code";
+import { formatHtml, paint, stripDemo } from "../../../../lib/code";
 import { colorSetSpecs } from "../../../../lib/colorsets";
 import { fontFamilyCss } from "../../../../lib/fonts";
 import { tokenSpecs } from "../../../../lib/tokens";
@@ -37,6 +38,8 @@ const siblings = itemsOf(c, cat.id);
 const at = siblings.findIndex((x) => x.id === item.id);
 const prev = siblings[at - 1];
 const next = siblings[at + 1];
+// 続けて見る：この見本の次から4件（PC とスマホを並べる大きな見本は2件）。最後まで来たら先頭へ回る
+const more = [...siblings.slice(at + 1), ...siblings.slice(0, at)].slice(0, cat.viewports ? 2 : 4);
 const href = (id: string) => url(`${categoryPath(cat)}${id}/`);
 const css = item.css ? stripDemo(item.css) : "";
 const html = formatHtml(item.html);
@@ -124,7 +127,7 @@ const WIDTHS: [number, string][] = [
               <h2>HTML</h2>
               <CopyButton from={`html-${item.id}`} />
             </div>
-            <pre class="code" tabindex="0"><code id={`html-${item.id}`}>{html}</code></pre>
+            <pre class="code" tabindex="0"><code id={`html-${item.id}`} set:html={paint(html, "html")} /></pre>
           </section>
         )
       }
@@ -135,7 +138,7 @@ const WIDTHS: [number, string][] = [
               <h2>CSS</h2>
               <CopyButton from={`css-${item.id}`} />
             </div>
-            <pre class="code" tabindex="0"><code id={`css-${item.id}`}>{css}</code></pre>
+            <pre class="code" tabindex="0"><code id={`css-${item.id}`} set:html={paint(css, "css")} /></pre>
           </section>
         )
       }
@@ -151,10 +154,18 @@ const WIDTHS: [number, string][] = [
 
   <nav class="pager" aria-label="同じ分類の見本" data-pager>
     {prev ? <a href={href(prev.id)} rel="prev">← <span class="num">{itemNumber(c, prev)}</span></a> : <span />}
-    <a href={url(categoryPath(cat))}>{cat.name}の一覧</a>
+    <a href={url(categoryPath(cat))}>{siblings.length} 件をすべて見る</a>
     {next ? <a href={href(next.id)} rel="next"><span class="num">{itemNumber(c, next)}</span> →</a> : <span />}
   </nav>
   <p class="keys"><kbd>←</kbd><kbd>→</kbd> キーでも前後の見本へ移れます</p>
+  {more.length > 0 && (
+    <section class="more">
+      <h2>{cat.name}のほかの見本</h2>
+      <ol data-mode={cat.renderMode}>
+        {more.map((x) => <ItemCard item={x} category={cat} anyMedia />)}
+      </ol>
+    </section>
+  )}
 </BaseLayout>
 <style>
   .keys {
@@ -302,6 +313,53 @@ const WIDTHS: [number, string][] = [
     tab-size: 2;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+  .code :global(i) {
+    font-style: normal;
+  }
+  .code :global(.t) {
+    color: var(--site-accent);
+  }
+  .code :global(.a) {
+    color: var(--code-name);
+  }
+  .code :global(.s) {
+    color: var(--code-value);
+  }
+  .code :global(.c) {
+    color: var(--site-mute);
+  }
+  .more {
+    margin-top: 40px;
+  }
+  .more h2 {
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+  .more ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+  }
+  @media (max-width: 1200px) {
+    .more ol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .more ol {
+      gap: 8px;
+    }
+    .more ol:is([data-mode="swatch"], [data-mode="sheet"], [data-mode="snippet"]) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media print {
+    .more {
+      display: none;
+    }
   }
   .note {
     margin: 0;

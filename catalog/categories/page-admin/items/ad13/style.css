@@ -1,0 +1,146 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+h1 {
+  font-size: 4.6cqw;
+}
+h2 {
+  font-size: 2.8cqw;
+}
+.tb {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2.4cqw 3cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 2.6cqw;
+}
+.tb b {
+  margin-right: auto;
+  font-size: 3.2cqw;
+}
+.tb .on {
+  padding-bottom: 0.4cqw;
+  border-bottom: 0.5cqw solid var(--dc-hl, #f5d77a);
+  font-weight: 700;
+}
+/* 写真の整理。選んだ枚数を下の帯に出し、まとめて動かせるようにする */
+.t {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding: 3cqw;
+}
+.t span {
+  font-size: 2.7cqw;
+}
+.g {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1cqw;
+  padding: 0 3cqw;
+}
+.g div {
+  position: relative;
+}
+.g .f {
+  height: 20cqw;
+}
+.g .o .f {
+  outline: 1cqw solid var(--dc-main, #1f3a5f);
+  outline-offset: -1cqw;
+}
+.g i {
+  position: absolute;
+  right: 1.6cqw;
+  top: 1.6cqw;
+  display: grid;
+  place-items: center;
+  width: 4cqw;
+  height: 4cqw;
+  box-sizing: border-box;
+  border: 0.4cqw solid var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+}
+.g .o i {
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  border-color: var(--dc-main, #1f3a5f);
+}
+.g i svg {
+  width: 2.8cqw;
+}
+h2 {
+  padding: 2cqw 3cqw 1.2cqw;
+}
+.b {
+  display: flex;
+  align-items: center;
+  gap: 4cqw;
+  margin-top: auto;
+  padding: 3cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-size: 2.8cqw;
+}
+.b b {
+  margin-right: auto;
+  font-size: 3.6cqw;
+}

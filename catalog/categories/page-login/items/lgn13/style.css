@@ -1,0 +1,141 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.fd {
+  display: grid;
+  gap: 0.8cqw;
+  font-size: 2.6cqw;
+  font-weight: 700;
+}
+.in {
+  display: block;
+  padding: 1.6cqw 2cqw;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  background: var(--dc-surface, #ffffff);
+  font-size: 2.8cqw;
+  font-weight: 400;
+  color: var(--dc-ink, #22252b);
+}
+.bt {
+  border-radius: 0;
+  text-align: center;
+}
+/* 間違えたときの画面。何が違うか・あと何回か・ほかの入り方を、入力欄のすぐそばに出す */
+.pg {
+  box-sizing: border-box;
+  padding: 4.6cqw 12cqw;
+  gap: 2.7cqw;
+}
+.lg {
+  margin: 0;
+}
+h1 {
+  font-size: 6cqw;
+}
+.er {
+  display: grid;
+  grid-template-columns: 7cqw 1fr;
+  gap: 2.4cqw;
+  align-items: center;
+  padding: 3cqw;
+  border-left: 1.2cqw solid var(--dc-error, #b3261e);
+  background: color-mix(in srgb, var(--dc-error, #b3261e) 10%, var(--dc-surface, #ffffff));
+  font-size: 2.8cqw;
+}
+.er b {
+  display: block;
+  font-size: 3.3cqw;
+}
+.er svg {
+  width: 7cqw;
+  color: var(--dc-error, #b3261e);
+}
+.in {
+  padding: 2.4cqw;
+  font-size: 3.2cqw;
+}
+.ng .in {
+  border: 0.6cqw solid var(--dc-error, #b3261e);
+}
+.fd small {
+  font-size: 2.6cqw;
+  font-weight: 400;
+}
+.t {
+  display: flex;
+  gap: 1.4cqw;
+  align-items: center;
+  font-size: 2.7cqw;
+}
+.t i {
+  width: 5cqw;
+  height: 1.4cqw;
+  background: var(--dc-error, #b3261e);
+}
+.t i.y {
+  background: var(--dc-soft, #d8cfc3);
+}
+.bt {
+  padding: 2.6cqw;
+  font-size: 3.2cqw;
+}
+.x {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--dc-line, #b9b0a4);
+  font-size: 2.8cqw;
+}
+.x span {
+  display: flex;
+  justify-content: space-between;
+  padding: 2.2cqw 0;
+  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+}

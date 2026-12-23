@@ -1,0 +1,142 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2.6cqw 4cqw;
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  margin-right: auto;
+  font-weight: 700;
+}
+.lg::before {
+  content: "";
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 1cqw;
+  background: var(--dc-main, #1f3a5f);
+}
+.nv {
+  display: flex;
+  gap: 3cqw;
+  font-size: 2.8cqw;
+}
+.ft {
+  margin-top: auto;
+  padding: 3cqw 4cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 2.6cqw;
+}
+/* 五十音の索引。右の帯で頭の文字へ飛び、言葉と意味を2段で読む */
+.w {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 9cqw;
+}
+.m {
+  padding: 4cqw 4cqw 0;
+}
+h1 {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-size: 6.4cqw;
+}
+.m > p {
+  margin-top: 1cqw;
+  font-size: 2.6cqw;
+  color: var(--dc-mute, #5b5750);
+}
+.s {
+  display: grid;
+  grid-template-columns: 14cqw 1fr;
+  margin-top: 2.6cqw;
+  border-top: 0.4cqw solid var(--dc-ink, #22252b);
+}
+.s h2 {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-size: 10cqw;
+  line-height: 1.2;
+  color: var(--dc-main, #1f3a5f);
+}
+.s div {
+  padding: 1.4cqw 0;
+}
+.s span {
+  display: block;
+  padding: 1cqw 0;
+  font-size: 3cqw;
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+}
+.s span:last-child {
+  border: 0;
+}
+.i {
+  display: grid;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-size: 3.4cqw;
+  font-weight: 700;
+  text-align: center;
+}
+.i span {
+  display: grid;
+  place-items: center;
+}
+.i .on {
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-main, #1f3a5f);
+}

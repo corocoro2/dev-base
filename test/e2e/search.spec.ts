@@ -14,8 +14,8 @@ test.describe("言葉で探す", () => {
 
     // 空白で区切ると、すべてを含むものだけ
     await input.fill("パスワード 表示");
-    await expect(page.locator(".card:visible")).toHaveCount(1);
     await expect(page.locator("#in07")).toBeVisible();
+    await expect(page.locator("#lgn01")).toBeHidden(); // 「パスワード」だけを含む
 
     await input.fill("該当しない言葉ぬぬぬ");
     await expect(page.locator("[data-search-count]")).toContainText("見つかりませんでした");

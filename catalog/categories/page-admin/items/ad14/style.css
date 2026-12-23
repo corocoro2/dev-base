@@ -1,0 +1,122 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+h1 {
+  font-size: 4.6cqw;
+}
+h2 {
+  font-size: 2.8cqw;
+}
+.tb {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2.4cqw 3cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 2.6cqw;
+}
+.tb b {
+  margin-right: auto;
+  font-size: 3.2cqw;
+}
+.tb .on {
+  padding-bottom: 0.4cqw;
+  border-bottom: 0.5cqw solid var(--dc-hl, #f5d77a);
+  font-weight: 700;
+}
+/* 冷蔵庫の温度を見張る暗い画面。正しい範囲を帯で敷き、外れた1台だけ色が変わる */
+.pg {
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+}
+.tb {
+  border-bottom: 1px solid color-mix(in srgb, var(--dc-surface, #ffffff) 30%, transparent);
+}
+.g {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 2cqw;
+  padding: 3cqw;
+}
+.g div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.6cqw;
+  border: 1px solid color-mix(in srgb, var(--dc-surface, #ffffff) 40%, transparent);
+}
+.g p {
+  display: flex;
+  justify-content: space-between;
+  font-size: 2.7cqw;
+}
+.g b {
+  font-size: 10cqw;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.g b small {
+  font-size: 3.6cqw;
+}
+.g svg {
+  display: block;
+  width: 100%;
+  height: 9cqw;
+}
+.g .ng {
+  background: var(--dc-hl, #f5d77a);
+  color: var(--dc-ink, #22252b);
+  border-color: var(--dc-hl, #f5d77a);
+}

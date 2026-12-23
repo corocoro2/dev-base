@@ -1,0 +1,165 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-size: 3.4cqw;
+  line-height: 1.45;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.ln {
+  display: block;
+  height: 1.6cqw;
+  margin-top: 1.6cqw;
+  border-radius: 1cqw;
+  background: var(--dc-soft, #d8cfc3);
+}
+.ln.s {
+  width: 60%;
+}
+.ph {
+  background:
+    radial-gradient(circle at 30% 30%, var(--dc-photo-1, #f5d77a), transparent 45%),
+    linear-gradient(
+      160deg,
+      var(--dc-photo-2, #3d7a8a),
+      var(--dc-photo-3, #1f3a5f) 60%,
+      var(--dc-photo-4, #8c6f5a)
+    );
+}
+.bt {
+  display: inline-block;
+  padding: 1.4cqw 4cqw;
+  border-radius: 1.4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 2.6cqw 4cqw;
+  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
+}
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  margin-right: auto;
+  font-weight: 700;
+}
+.lg::before {
+  content: "";
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 1cqw;
+  background: var(--dc-main, #1f3a5f);
+}
+.nv {
+  display: flex;
+  gap: 3cqw;
+  font-size: 2.8cqw;
+}
+.ft {
+  margin-top: auto;
+  padding: 3cqw 4cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 2.6cqw;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.f {
+  overflow: hidden;
+}
+/* 山道の案内。高さの断面図を幅いっぱいに置き、休む場所を同じ横位置にそろえる */
+.p {
+  position: relative;
+  height: 27cqw;
+}
+.p .f {
+  height: 100%;
+}
+.p h1 {
+  position: absolute;
+  left: 4cqw;
+  bottom: 3cqw;
+  padding: 1.4cqw 2.6cqw;
+  background: var(--dc-surface, #ffffff);
+  font-size: 5.6cqw;
+}
+.n {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.2fr;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+}
+.n div {
+  padding: 2.2cqw 0 2.2cqw 4cqw;
+  font-size: 2.4cqw;
+}
+.n b {
+  display: block;
+  font-size: 4.4cqw;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.e {
+  position: relative;
+  margin: 4cqw 4cqw 0;
+}
+.e svg {
+  display: block;
+  width: 100%;
+  height: 26cqw;
+  color: var(--dc-ok, #1e6b3a);
+}
+.e ol {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 2.6cqw;
+  text-align: center;
+}
+.e li {
+  padding-top: 1cqw;
+  border-top: 0.5cqw solid var(--dc-ink, #22252b);
+}
+.e li b {
+  display: block;
+  font-size: 2.8cqw;
+}
+.c {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3cqw;
+  align-items: center;
+  margin: 2.4cqw 4cqw;
+  padding: 2.2cqw 3cqw;
+  border: 0.5cqw solid var(--dc-warn, #8a5300);
+  font-size: 2.7cqw;
+}
+.c b {
+  color: var(--dc-warn, #8a5300);
+  font-size: 3.2cqw;
+}

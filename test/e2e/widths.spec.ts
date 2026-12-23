@@ -37,3 +37,16 @@ test.describe("見本の幅を変えて見る", () => {
     await expect(page.getByRole("group", { name: "見本の幅" })).toHaveCount(0);
   });
 });
+
+test("詳細ページ：色分けしたコードは見たままの文字でコピーでき、下に同じ分類の次の見本が並ぶ", async ({
+  page,
+}) => {
+  await page.goto("page/page-list/ls14/");
+  const html = page.locator("#html-ls14");
+  await expect(html.locator("i.t").first()).toHaveText("<div");
+  expect((await html.textContent())?.startsWith('<div class="pg">\n  <div class="hd">')).toBe(true);
+  const more = page.locator(".more .card");
+  await expect(more).toHaveCount(4);
+  await more.first().locator(".no a").click();
+  await expect(page).toHaveURL(/page-list\/ls15\/$/);
+});

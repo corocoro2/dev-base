@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { catalog } from "../../src/lib/catalog";
-import { formatHtml, stripDemo } from "../../src/lib/code";
+import { formatHtml, pieces, stripDemo } from "../../src/lib/code";
 
 describe("持ち帰るコード", () => {
   it("実演用のセレクタだけを外す", () => {
@@ -37,7 +37,45 @@ describe("持ち帰るコード", () => {
     expect(formatHtml("<div><pre>a\n  b</pre></div>")).toContain("<pre>a\n  b</pre>");
   });
 
+  it("色分け：HTML は要素名・属性名・値に、CSS はセレクタ・プロパティ・値に分ける", () => {
+    expect(pieces('<a href="#x">a > b</a>', "html")).toEqual([
+      ["t", "<a"],
+      ["", " "],
+      ["a", "href"],
+      ["", "="],
+      ["s", '"#x"'],
+      ["t", ">"],
+      ["", "a > b"],
+      ["t", "</a>"],
+    ]);
+    expect(pieces('.a:hover{content:"{;";color:red}/*x*/', "css")).toEqual([
+      ["t", ".a:hover"],
+      ["", "{"],
+      ["a", "content"],
+      ["", ":"],
+      ["s", '"{;"'],
+      ["", ";"],
+      ["a", "color"],
+      ["", ":"],
+      ["s", "red"],
+      ["", "}"],
+      ["c", "/*x*/"],
+    ]);
+  });
+
   const c = catalog();
+  it("色を付けても、どの見本のコードも1文字も変わらない", () => {
+    for (const i of c.items) {
+      const h = formatHtml(i.html);
+      const s = stripDemo(i.css);
+      const join = (x: string, l: "html" | "css") =>
+        pieces(x, l)
+          .map((p) => p[1])
+          .join("");
+      expect(join(h, "html"), i.id).toBe(h);
+      expect(join(s, "css"), i.id).toBe(s);
+    }
+  });
   it("どの見本も、整えて変わるのは空白だけ", () => {
     const bare = (s: string) => s.replace(/\s+/g, "");
     for (const i of c.items) expect(bare(formatHtml(i.html)), i.id).toBe(bare(i.html));
