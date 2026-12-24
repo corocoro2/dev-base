@@ -2,6 +2,7 @@
   "id": "tx13",
   "no": 13,
   "name": "波打つ題",
+  "aliases": ["ウェーブ", "wave"],
   "use": "催しの題を波打たせる",
   "trigger": "ループ",
   "posterAt": 0.5,

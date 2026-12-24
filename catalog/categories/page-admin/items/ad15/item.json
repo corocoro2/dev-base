@@ -2,6 +2,7 @@
   "id": "ad15",
   "no": 15,
   "name": "記事を書く",
+  "aliases": ["CMS", "エディター", "WYSIWYG", "記事投稿"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "記事の編集"

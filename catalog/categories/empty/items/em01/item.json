@@ -2,6 +2,7 @@
   "id": "em01",
   "no": 1,
   "name": "空の箱",
+  "aliases": ["注文なし", "空のかご", "カート"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "注文がまだ無い"

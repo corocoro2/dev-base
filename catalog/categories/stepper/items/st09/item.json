@@ -2,6 +2,7 @@
   "id": "st09",
   "no": 9,
   "name": "緑の3本線",
+  "aliases": ["プログレスバー", "セグメント"],
   "createdBy": "human",
   "addedAt": "2026-12-14",
   "use": "会員登録"

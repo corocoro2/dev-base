@@ -2,6 +2,7 @@
   "id": "tl01",
   "no": 1,
   "name": "縦の点",
+  "aliases": ["会社沿革", "年表", "history"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "会社の歩み"

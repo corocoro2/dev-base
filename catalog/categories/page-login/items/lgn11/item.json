@@ -2,6 +2,7 @@
   "id": "lgn11",
   "no": 11,
   "name": "利用カード",
+  "aliases": ["会員証", "バーコード"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "会員カードで入る"

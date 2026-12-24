@@ -2,6 +2,7 @@
   "id": "tx04",
   "no": 4,
   "name": "弾む文字",
+  "aliases": ["バウンス", "弾む", "bounce"],
   "use": "祝いの言葉を弾ませる",
   "trigger": "出現",
   "posterAt": 0.5,

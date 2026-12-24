@@ -4,6 +4,7 @@
   "no": 2,
   "name": "角丸",
   "reading": "かどまる",
+  "aliases": ["丸み", "ラウンド", "border-radius", "角の丸み"],
   "definition": "角の丸みの大きさ",
   "media": ["web", "print"],
   "renderMode": "token-sample",

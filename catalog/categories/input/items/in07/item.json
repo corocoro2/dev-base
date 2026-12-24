@@ -2,6 +2,7 @@
   "id": "in07",
   "no": 7,
   "name": "伏せた文字",
+  "aliases": ["パスワード表示", "目のアイコン", "show password"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "伏せた文字を見せる切り替え"

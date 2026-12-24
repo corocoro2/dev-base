@@ -2,6 +2,7 @@
   "id": "tm16",
   "no": 16,
   "name": "名札",
+  "aliases": ["社員証", "ネームプレート"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "受付での案内"

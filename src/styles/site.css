@@ -292,16 +292,11 @@ html[data-media="print"] .media-note[data-when="print"] {
   zoom: 1.5;
 }
 :root[data-present] .grid[data-mode="sheet"] > .card[data-on] > :not(.top) {
-  /* 紙面・ページは中の文字を枠の幅（cqw）で決めている。zoom だと文字の大きさが崩れるので、
-     一覧と同じ幅のまま絵として拡大する */
-  width: 300px;
+  /* 紙面・ページは中の文字を枠の幅（cqw）で決めている。zoom だと文字の大きさが崩れるので、枠の幅そのものを広げる。
+     高さは画面に収まる分まで（用途の1行と余白を引いた残りを、縦横比 1:√2 で幅に直す） */
+  width: min(560px, 90vw, calc((100dvh - var(--site-bar) - 150px) * 0.7));
+  max-width: none;
   zoom: 1;
-  transform: scale(1.6);
-}
-@media (max-height: 760px) {
-  :root[data-present] .grid[data-mode="sheet"] > .card[data-on] > :not(.top) {
-    transform: scale(1.2);
-  }
 }
 @media (max-width: 640px) {
   :root[data-present] .grid > .card[data-on] > :not(.top) {
@@ -309,10 +304,8 @@ html[data-media="print"] .media-note[data-when="print"] {
     zoom: 1.25;
   }
   :root[data-present] .grid[data-mode="sheet"] > .card[data-on] > :not(.top) {
-    width: calc(100vw - 32px);
-    max-width: 300px;
+    width: min(100vw - 32px, 360px);
     zoom: 1;
-    transform: none;
   }
 }
 @keyframes present-in {

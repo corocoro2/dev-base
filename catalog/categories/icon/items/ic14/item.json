@@ -2,6 +2,7 @@
   "id": "ic14",
   "no": 14,
   "name": "食べもの",
+  "aliases": ["アレルギー", "食材"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "品書きや原材料"

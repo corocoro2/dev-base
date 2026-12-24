@@ -2,6 +2,7 @@
   "id": "hg12",
   "no": 12,
   "name": "斜めの札",
+  "aliases": ["リボン", "斜め帯"],
   "createdBy": "human",
   "addedAt": "2026-12-17",
   "use": "帯で目立たせる題"

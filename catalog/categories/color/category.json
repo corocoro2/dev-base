@@ -4,6 +4,7 @@
   "no": 1,
   "name": "カラー",
   "reading": "からー",
+  "aliases": ["色", "配色", "color", "カラーコード", "HEX"],
   "definition": "単色の見本。HEX・RGB・OKLCH とコントラスト比",
   "media": ["web", "print"],
   "renderMode": "swatch",

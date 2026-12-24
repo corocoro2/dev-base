@@ -14,11 +14,11 @@ import TokenSample from "../../../../components/render/TokenSample.astro";
 import SpecimenInput from "../../../../components/SpecimenInput.astro";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import { catalog, categoryPath, itemNumber, itemsOf } from "../../../../lib/catalog";
-import { formatHtml, paint, stripDemo } from "../../../../lib/code";
+import { paint } from "../../../../lib/code";
+import { aiPrompt, takeHome } from "../../../../lib/code/take";
+import { itemValue } from "../../../../lib/code/value";
 import { colorSetSpecs } from "../../../../lib/colorsets";
-import { fontFamilyCss } from "../../../../lib/fonts";
 import { svgFile } from "../../../../lib/svgfile";
-import { tokenSpecs } from "../../../../lib/tokens";
 import { url } from "../../../../lib/url";
 
 export const getStaticPaths = (() => {
@@ -43,17 +43,18 @@ const next = siblings[at + 1];
 // 続けて見る：この見本の次から4件（PC とスマホを並べる大きな見本は2件）。最後まで来たら先頭へ回る
 const more = [...siblings.slice(at + 1), ...siblings.slice(0, at)].slice(0, cat.viewports ? 2 : 4);
 const href = (id: string) => url(`${categoryPath(cat)}${id}/`);
-const css = item.css ? stripDemo(item.css) : "";
-const html = formatHtml(item.html);
+// 持ち帰るコード：外枠（.dc-ID）に収めて、貼り先を壊さない形にしたもの
+const code = takeHome(item, cat);
+const { html, css, js } = code;
+const wrapAll = [
+  "<style>",
+  "{2}",
+  "</style>",
+  "{1}",
+  ...(js ? ["<script>", "{3}", "</" + "script>"] : []),
+].join("\n");
 // 値だけを持ち帰る見本（色・数値）
-const value =
-  cat.renderMode === "swatch"
-    ? (colorSetSpecs[cat.id]?.css(item.params) ?? String(item.params.hex))
-    : cat.renderMode === "token-sample"
-      ? tokenSpecs[cat.id]?.css(item.params)
-      : cat.renderMode === "type-specimen"
-        ? fontFamilyCss(String(item.params.family), String(item.attrs.typeface ?? ""))
-        : undefined;
+const value = itemValue(item, cat);
 // 幅を変えて見る（snippet だけ）。0 は枠いっぱい
 const WIDTHS: [number, string][] = [
   [0, "いっぱい"],
@@ -71,6 +72,7 @@ const WIDTHS: [number, string][] = [
       </p>
       <FavButton id={item.id} label={`${no} ${item.name}`} slot="beside" />
       {item.use && <p>{item.use}</p>}
+      {item.aliases.length > 0 && <p class="aka"><span>ほかの呼び名</span> {item.aliases.join("、")}</p>}
     </Band>
   </div>
 
@@ -129,6 +131,22 @@ const WIDTHS: [number, string][] = [
         )
       }
       {
+        css && (
+          <p class="all">
+            <CopyButton
+              label={js ? "HTML・CSS・JS をまとめてコピー" : "HTML と CSS をまとめてコピー"}
+              from={`html-${item.id} css-${item.id}${js ? ` js-${item.id}` : ""}`}
+              wrap={wrapAll}
+            />
+            <CopyButton
+              label="AI への指示文をコピー"
+              from={`html-${item.id} css-${item.id}${js ? ` js-${item.id}` : ""}`}
+              wrap={aiPrompt(item, cat, no, Astro.site ? new URL(url(`n/${no}/`), Astro.site).href : "")}
+            />
+          </p>
+        )
+      }
+      {
         html && (
           <section>
             <div class="code-head">
@@ -151,9 +169,21 @@ const WIDTHS: [number, string][] = [
         )
       }
       {
+        js && (
+          <section>
+            <div class="code-head">
+              <h2>JavaScript</h2>
+              <CopyButton from={`js-${item.id}`} />
+            </div>
+            <pre class="code" tabindex="0"><code id={`js-${item.id}`}>{js}</code></pre>
+          </section>
+        )
+      }
+      {
         css && (
           <p class="note">
-            色は <code>var(--dc-main, 既定の色)</code> の形です。変数を決めなければ既定の色で動きます。
+            指定はすべて <code>.dc-{item.id}</code> の中だけに効くので、貼り先のほかの部分は変わりません。色は{" "}
+            <code>var(--dc-main, 既定の色)</code> の形で、変数を決めなければ既定の色で動きます。
           </p>
         )
       }
@@ -298,6 +328,12 @@ const WIDTHS: [number, string][] = [
     display: grid;
     gap: 16px;
     min-width: 0;
+  }
+  .all {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
   }
   .code-head {
     display: flex;

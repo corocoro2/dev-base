@@ -2,6 +2,7 @@
   "id": "sb04",
   "no": 4,
   "name": "開く目次",
+  "aliases": ["目次", "ドキュメント", "docs"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "説明書の目次"

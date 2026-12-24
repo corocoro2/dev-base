@@ -2,6 +2,7 @@
   "id": "em05",
   "no": 5,
   "name": "開いた封筒",
+  "aliases": ["未読なし", "受信箱"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "未読が無い"

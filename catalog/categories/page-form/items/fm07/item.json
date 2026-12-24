@@ -2,6 +2,7 @@
   "id": "fm07",
   "no": 7,
   "name": "アンケート",
+  "aliases": ["survey", "満足度"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "使った後の感想"

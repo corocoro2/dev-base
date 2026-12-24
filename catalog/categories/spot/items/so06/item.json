@@ -2,6 +2,7 @@
   "id": "so06",
   "no": 6,
   "name": "コーヒー",
+  "aliases": ["カフェ", "珈琲", "coffee"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "喫茶や休憩"

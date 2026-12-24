@@ -2,6 +2,7 @@
   "id": "ls11",
   "no": 11,
   "name": "船の時刻",
+  "aliases": ["発車標", "時刻表", "ダイヤ"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "出発の案内"

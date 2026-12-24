@@ -2,6 +2,7 @@
   "id": "tr07",
   "no": 7,
   "name": "幕引き",
+  "aliases": ["カーテン", "ワイプ", "curtain"],
   "use": "幕を引くように替える",
   "trigger": "画面切替",
   "posterAt": 0.5,

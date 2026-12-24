@@ -2,6 +2,7 @@
   "id": "tt02",
   "no": 2,
   "name": "チェック3つ",
+  "aliases": ["パスワード条件", "入力ルール"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "入力の決まり"

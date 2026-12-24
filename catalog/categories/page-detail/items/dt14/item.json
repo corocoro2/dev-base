@@ -2,6 +2,7 @@
   "id": "dt14",
   "no": 14,
   "name": "山道",
+  "aliases": ["登山", "ハイキング", "標高"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "歩く道の高低"

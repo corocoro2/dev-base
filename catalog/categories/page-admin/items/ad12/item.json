@@ -2,6 +2,7 @@
   "id": "ad12",
   "no": 12,
   "name": "持ち場表",
+  "aliases": ["シフト表", "勤怠", "シフト"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "勤務の割り当て"

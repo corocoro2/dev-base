@@ -541,16 +541,7 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
       size: A4;
       margin: 0;
     }
-    body * {
-      visibility: hidden;
-    }
-    .pv-sheet,
-    .pv-sheet * {
-      visibility: visible;
-    }
     .pv-paper {
-      position: fixed;
-      inset: 0;
       max-width: none;
       width: 210mm;
       padding: 0;
@@ -558,13 +549,31 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
     }
     .pv-sheet {
       width: 210mm;
-      height: 297mm;
+      height: 296.9mm;
+      overflow: hidden;
       box-shadow: none;
       outline: 0 !important;
       print-color-adjust: exact;
     }
     .pv-safe {
       display: none !important;
+    }
+  }
+</style>
+<style is:global>
+  /* 印刷：紙面だけを残す。見えなくするだけだと場所が残り、白紙のページが続いてしまう */
+  @media print {
+    body:has(.pv-sheet, .pv-web) *:not(:has(.pv-sheet, .pv-web), .pv-sheet, .pv-sheet *, .pv-web, .pv-web *) {
+      display: none !important;
+    }
+    body:has(.pv-sheet, .pv-web) *:has(.pv-sheet, .pv-web) {
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow: visible !important;
     }
   }
 </style>

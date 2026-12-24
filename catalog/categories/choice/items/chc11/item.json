@@ -2,6 +2,7 @@
   "id": "chc11",
   "no": 11,
   "name": "星5つ",
+  "aliases": ["星評価", "レーティング", "rating", "満足度"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "満足度を星で答える"

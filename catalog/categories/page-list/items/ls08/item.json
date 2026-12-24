@@ -2,6 +2,7 @@
   "id": "ls08",
   "no": 8,
   "name": "地図と店",
+  "aliases": ["店舗検索", "store locator", "地図"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "近い店を探す"

@@ -4,6 +4,7 @@
   "no": 5,
   "name": "タブ",
   "reading": "たぶ",
+  "aliases": ["タブメニュー", "tabs", "切り替え"],
   "definition": "同じ場所で表示を切り替える見出し",
   "media": ["web"],
   "renderMode": "snippet",

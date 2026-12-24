@@ -2,6 +2,7 @@
   "id": "nu02",
   "no": 2,
   "name": "黒地に3つ",
+  "aliases": ["カウンター", "実績"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "規模を伝える"

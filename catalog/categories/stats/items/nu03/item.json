@@ -2,6 +2,7 @@
   "id": "nu03",
   "no": 3,
   "name": "横棒",
+  "aliases": ["横棒グラフ", "棒グラフ", "bar chart"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "きっかけの内訳"

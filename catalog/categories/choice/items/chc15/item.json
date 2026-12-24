@@ -2,6 +2,7 @@
   "id": "chc15",
   "no": 15,
   "name": "贈るもの",
+  "aliases": ["ギフト選択"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "写真を見て贈り物を選ぶ"

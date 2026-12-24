@@ -2,6 +2,7 @@
   "id": "lgs06",
   "no": 6,
   "name": "連携先",
+  "aliases": ["インテグレーション", "外部連携", "integration"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "つながる道具"

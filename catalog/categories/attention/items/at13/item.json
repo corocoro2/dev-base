@@ -2,6 +2,7 @@
   "id": "at13",
   "no": 13,
   "name": "蛍光ペン",
+  "aliases": ["マーカー", "ハイライト", "highlight"],
   "use": "文中の大事な所",
   "trigger": "出現",
   "posterAt": 0.5,

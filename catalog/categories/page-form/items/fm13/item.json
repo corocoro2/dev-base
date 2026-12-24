@@ -2,6 +2,7 @@
   "id": "fm13",
   "no": 13,
   "name": "申込書",
+  "aliases": ["紙の書式"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "紙に近い書式"

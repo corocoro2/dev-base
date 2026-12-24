@@ -2,6 +2,7 @@
   "id": "gl09",
   "no": 9,
   "name": "すき間なし",
+  "aliases": ["タイル", "隙間なし"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "現場の写真"

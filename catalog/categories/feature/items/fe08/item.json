@@ -2,6 +2,7 @@
   "id": "fe08",
   "no": 8,
   "name": "絵とチェック",
+  "aliases": ["チェックリスト"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "できることを挙げる"

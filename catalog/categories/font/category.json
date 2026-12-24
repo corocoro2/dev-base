@@ -4,6 +4,7 @@
   "no": 1,
   "name": "フォント",
   "reading": "ふぉんと",
+  "aliases": ["書体", "font"],
   "definition": "書体の見本と利用条件",
   "media": ["web", "print"],
   "renderMode": "type-specimen",

@@ -2,6 +2,7 @@
   "id": "dt03",
   "no": 3,
   "name": "事例",
+  "aliases": ["導入事例", "実績紹介", "case study"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "制作の事例"

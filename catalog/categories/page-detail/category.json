@@ -4,6 +4,7 @@
   "no": 4,
   "name": "詳細",
   "reading": "しょうさい",
+  "aliases": ["商品詳細", "詳細ページ", "記事ページ"],
   "definition": "1件の情報を見るページ",
   "media": ["web"],
   "renderMode": "sheet",

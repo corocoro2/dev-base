@@ -2,6 +2,7 @@
   "id": "sc13",
   "no": 13,
   "name": "縦で横に進む",
+  "aliases": ["横スクロール", "horizontal scroll", "ピン留め"],
   "use": "縦の送りで写真を横に進める",
   "trigger": "スクロール",
   "posterAt": 0.5,

@@ -1,6 +1,7 @@
 // 言葉で探す（pages/search）：入れた言葉に合う見本だけを出す。
 // 言葉は URL の ?q=、絞った分類は ?c= に残す
 import { matches } from "../lib/search";
+import { nearWords, scoreOf, withoutTail } from "../lib/search-rank";
 import { pickItems } from "./all-items";
 
 export function setupSearch(): void {
@@ -17,12 +18,49 @@ export function setupSearch(): void {
   let cat = params.get("c") ?? "";
   let order = secs;
 
-  /** 名前や呼び名が言葉に合う分類を先頭へ。並びが同じなら DOM は動かさない */
+  const cards = new Map(secs.map((s) => [s, [...s.querySelectorAll<HTMLElement>(".card")]]));
+  const nameOf = (s: HTMLElement) => s.querySelector("h2")?.dataset.reading ?? "";
+  /** 同じ親の中を並べ替える。並びが同じなら DOM は動かさない（見本の動きが最初に戻らないように） */
+  const put = (next: HTMLElement[]) => {
+    const parent = next[0]?.parentElement;
+    if (parent && next.some((el, i) => el !== parent.children[i])) parent.append(...next);
+  };
+  /** 名前や呼び名が言葉に合うものを先頭へ。分類どうしも、分類の中の見本どうしも */
   const arrange = (q: string) => {
-    const hit = (s: HTMLElement) => matches(s.querySelector("h2")?.dataset.reading ?? "", q);
-    const next = [...secs.filter(hit), ...secs.filter((s) => !hit(s))];
-    if (next.some((s, i) => s !== order[i])) secs[0]?.parentElement?.append(...next);
-    order = next;
+    const rank = new Map<HTMLElement, number>();
+    for (const [s, list] of cards) {
+      const score = new Map(
+        list.map((c) => [c, c.hasAttribute("data-pick") ? scoreOf(c.dataset.names ?? "", q) : 0]),
+      );
+      put([...list].sort((a, b) => (score.get(b) ?? 0) - (score.get(a) ?? 0)));
+      // 分類の名前と同じ言葉なら、その分類が先（見本の名前よりわずかに強い）
+      rank.set(s, Math.max(0, ...score.values(), scoreOf(nameOf(s), q) + 0.5));
+    }
+    order = [...secs].sort((a, b) => (rank.get(b) ?? 0) - (rank.get(a) ?? 0));
+    put(order);
+  };
+  /** 0件のときに出す、近い言葉（分類の名前・見本の名前と呼び名から） */
+  let words: string[] | undefined;
+  const near = root.querySelector<HTMLElement>("[data-search-near]");
+  const suggest = (q: string) => {
+    if (!near) return;
+    words ??= secs.flatMap((s) => [
+      s.querySelector("h2")?.textContent ?? "",
+      ...(cards.get(s) ?? []).flatMap((c) => (c.dataset.alias ?? "").split("|")),
+    ]);
+    const list = q ? nearWords(words.filter(Boolean), q) : [];
+    near.hidden = list.length === 0;
+    near.replaceChildren(
+      "近い言葉",
+      ...list.map((w) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "hint";
+        b.dataset.searchHint = w;
+        b.textContent = w;
+        return b;
+      }),
+    );
   };
 
   const catButton = (id: string, name: string, n: number) => {
@@ -38,8 +76,17 @@ export function setupSearch(): void {
 
   const run = () => {
     const q = input.value.trim();
-    const all = pickItems(root, (card) => q !== "" && matches(card.dataset.q ?? "", q));
-    arrange(q);
+    const find = (words: string) =>
+      pickItems(root, (card) => words !== "" && matches(card.dataset.q ?? "", words));
+    let words = q;
+    let all = find(words);
+    // 見つからなければ、語尾（リスト・ウィンドウなど）を外してもう一度探す
+    if (all === 0 && q && withoutTail(q) !== q) {
+      words = withoutTail(q);
+      all = find(words);
+    }
+    arrange(words);
+    suggest(all === 0 ? q : "");
     const found = order.filter((s) => !s.hidden);
     if (!found.some((s) => s.dataset.allSec === cat)) cat = "";
     if (cats) {

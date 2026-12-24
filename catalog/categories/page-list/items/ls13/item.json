@@ -2,6 +2,7 @@
   "id": "ls13",
   "no": 13,
   "name": "あいうえお",
+  "aliases": ["用語集", "辞書", "五十音", "glossary"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "言葉を引く"

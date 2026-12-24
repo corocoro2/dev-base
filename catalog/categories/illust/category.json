@@ -4,6 +4,7 @@
   "no": 5,
   "name": "動く挿絵",
   "reading": "うごくさしえ",
+  "aliases": ["イラスト", "アニメーション", "動くイラスト", "svgアニメーション", "illustration"],
   "definition": "場面を1枚に描き、一部だけを動かし続ける絵",
   "media": ["web"],
   "renderMode": "snippet",

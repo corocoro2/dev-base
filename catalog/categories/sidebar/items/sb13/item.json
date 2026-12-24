@@ -2,6 +2,7 @@
   "id": "sb13",
   "no": 13,
   "name": "絞り込み",
+  "aliases": ["フィルター", "ファセット", "絞り込み検索", "filter"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "商品の絞り込み"

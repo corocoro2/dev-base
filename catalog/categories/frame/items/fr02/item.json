@@ -2,6 +2,7 @@
   "id": "fr02",
   "no": 2,
   "name": "リボン付きの枠",
+  "aliases": ["リボン", "ribbon"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "売り出しの題"

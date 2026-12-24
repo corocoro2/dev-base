@@ -2,6 +2,7 @@
   "id": "lo09",
   "no": 9,
   "name": "左右の入れ替え",
+  "aliases": ["ジグザグ", "zigzag", "交互"],
   "createdBy": "human",
   "addedAt": "2026-12-17",
   "use": "絵と文を交互に"

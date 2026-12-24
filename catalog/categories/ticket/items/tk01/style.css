@@ -52,9 +52,9 @@ b {
   background: linear-gradient(transparent, rgb(0 0 0 / 0.78));
   color: #fff;
   font:
-    700 6.4cqw / 1.4 "Hiragino Mincho ProN",
+    700 6.4cqw / 1.4 "Shippori Mincho",
+    "Hiragino Mincho ProN",
     "Yu Mincho",
-    "Noto Serif JP",
     serif;
 }
 .a small {

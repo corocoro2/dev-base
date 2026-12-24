@@ -2,6 +2,7 @@
   "id": "ad13",
   "no": 13,
   "name": "写真の棚",
+  "aliases": ["メディアライブラリ", "画像管理"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "写真の整理"

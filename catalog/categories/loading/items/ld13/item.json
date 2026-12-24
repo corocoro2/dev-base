@@ -2,6 +2,7 @@
   "id": "ld13",
   "no": 13,
   "name": "四角が丸に",
+  "aliases": ["モーフ", "morph"],
   "use": "作っている間",
   "trigger": "ループ",
   "posterAt": 0.5,

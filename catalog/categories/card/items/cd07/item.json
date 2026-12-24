@@ -1,7 +1,8 @@
 {
   "id": "cd07",
   "no": 7,
-  "name": "まな板",
+  "name": "商品と在庫",
+  "aliases": ["商品カード", "product card", "EC", "通販", "まな板"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "商品の値段と在庫"

@@ -2,6 +2,7 @@
   "id": "tt12",
   "no": 12,
   "name": "人の名刺",
+  "aliases": ["ホバーカード", "プロフィール", "hover card"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "人の紹介"

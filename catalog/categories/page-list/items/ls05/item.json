@@ -2,6 +2,7 @@
   "id": "ls05",
   "no": 5,
   "name": "催しの日付",
+  "aliases": ["イベント一覧"],
   "createdBy": "human",
   "addedAt": "2026-12-17",
   "use": "催しの一覧"

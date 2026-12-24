@@ -4,6 +4,7 @@
   "no": 2,
   "name": "紙面レイアウト",
   "reading": "しめんれいあうと",
+  "aliases": ["版面", "組版", "紙面", "グリッドシステム", "DTP"],
   "definition": "版面と段組み",
   "media": ["print"],
   "renderMode": "sheet",

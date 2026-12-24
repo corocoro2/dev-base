@@ -2,6 +2,7 @@
   "id": "hr16",
   "no": 16,
   "name": "大きな年数",
+  "aliases": ["老舗", "創業"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "老舗の紹介"

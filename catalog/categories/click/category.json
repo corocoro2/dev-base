@@ -4,6 +4,7 @@
   "no": 2,
   "name": "クリック",
   "reading": "くりっく",
+  "aliases": ["タップ", "プレス", "マイクロインタラクション", "tap", "click"],
   "definition": "押したときの反応",
   "media": ["web"],
   "renderMode": "motion",

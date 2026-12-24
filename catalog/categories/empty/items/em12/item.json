@@ -2,6 +2,7 @@
   "id": "em12",
   "no": 12,
   "name": "3つの手順",
+  "aliases": ["オンボーディング", "はじめに", "onboarding"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "使い始めの手順"

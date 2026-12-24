@@ -2,6 +2,7 @@
   "id": "ad14",
   "no": 14,
   "name": "温度の見張り",
+  "aliases": ["監視", "モニタリング", "IoT"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "機器の状態"

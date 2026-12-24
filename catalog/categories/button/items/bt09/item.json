@@ -1,7 +1,8 @@
 {
   "id": "bt09",
   "no": 9,
-  "name": "右に開く印",
+  "name": "分割ボタン",
+  "aliases": ["スプリットボタン", "split button", "右に開く印"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "主な操作と、別の保存先を選ぶ"

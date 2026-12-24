@@ -2,6 +2,7 @@
   "id": "fm10",
   "no": 10,
   "name": "見学の日",
+  "aliases": ["見学予約", "内見"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "空いた日を選ぶ"

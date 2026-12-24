@@ -2,6 +2,7 @@
   "id": "fq05",
   "no": 5,
   "name": "会話",
+  "aliases": ["チャットボット", "チャット"],
   "createdBy": "human",
   "addedAt": "2026-12-17",
   "use": "話しながら答える"

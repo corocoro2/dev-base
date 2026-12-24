@@ -2,6 +2,7 @@
   "id": "tp08",
   "no": 8,
   "name": "3つの扉",
+  "aliases": ["百貨店", "EC"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "売り場へ分ける"

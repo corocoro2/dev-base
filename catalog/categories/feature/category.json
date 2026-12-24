@@ -10,6 +10,7 @@
   ],
   "name": "特長",
   "reading": "とくちょう",
+  "aliases": ["特徴", "強み", "メリット", "features", "サービス紹介", "機能紹介"],
   "definition": "できること・強みを並べる区画",
   "media": ["web"],
   "renderMode": "snippet",

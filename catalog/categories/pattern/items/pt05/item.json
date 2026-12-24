@@ -2,6 +2,7 @@
   "id": "pt05",
   "no": 5,
   "name": "斜め格子",
+  "aliases": ["チェック", "ダイヤ", "格子"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "布に見せる地"

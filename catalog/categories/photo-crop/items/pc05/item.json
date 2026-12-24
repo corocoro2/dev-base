@@ -2,6 +2,7 @@
   "id": "pc05",
   "no": 5,
   "name": "斜めの下辺",
+  "aliases": ["斜め切り", "clip-path"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "区画の境"

@@ -2,6 +2,7 @@
   "id": "nu05",
   "no": 5,
   "name": "輪3つ",
+  "aliases": ["ドーナツグラフ", "円グラフ", "donut chart"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "満足度"

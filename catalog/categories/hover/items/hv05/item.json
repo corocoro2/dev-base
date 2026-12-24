@@ -2,6 +2,7 @@
   "id": "hv05",
   "no": 5,
   "name": "左から塗る",
+  "aliases": ["スライド塗り", "fill"],
   "use": "枠だけのボタンを塗る",
   "trigger": "ホバー",
   "posterAt": 0.5,

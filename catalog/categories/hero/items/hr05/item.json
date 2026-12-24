@@ -2,6 +2,7 @@
   "id": "hr05",
   "no": 5,
   "name": "メール登録",
+  "aliases": ["サインアップ"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "無料で試す入口"

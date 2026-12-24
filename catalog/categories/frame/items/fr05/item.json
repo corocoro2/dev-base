@@ -2,6 +2,7 @@
   "id": "fr05",
   "no": 5,
   "name": "手描きの二重線",
+  "aliases": ["手書き", "手描き"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "店長のひとこと"

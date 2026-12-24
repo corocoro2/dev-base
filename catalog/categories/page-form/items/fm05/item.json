@@ -2,6 +2,7 @@
   "id": "fm05",
   "no": 5,
   "name": "内容の確認",
+  "aliases": ["確認画面", "入力内容の確認"],
   "createdBy": "human",
   "addedAt": "2026-12-17",
   "use": "送る前の確認"

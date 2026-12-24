@@ -2,6 +2,7 @@
   "id": "tg01",
   "no": 1,
   "name": "下線の話題",
+  "aliases": ["ハッシュタグ", "キーワード", "hashtag"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "記事に付ける話題の名前"

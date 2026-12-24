@@ -2,6 +2,7 @@
   "id": "lgs10",
   "no": 10,
   "name": "協賛の大中小",
+  "aliases": ["スポンサー", "協賛", "sponsor"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "催しの協賛"

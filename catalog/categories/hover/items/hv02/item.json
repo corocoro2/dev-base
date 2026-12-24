@@ -2,6 +2,7 @@
   "id": "hv02",
   "no": 2,
   "name": "左から下線",
+  "aliases": ["アンダーライン", "underline", "下線アニメーション"],
   "use": "文中のリンク",
   "trigger": "ホバー",
   "posterAt": 0.5,

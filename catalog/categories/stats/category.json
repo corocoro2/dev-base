@@ -10,6 +10,7 @@
   ],
   "name": "数字",
   "reading": "すうじ",
+  "aliases": ["実績", "数値", "カウント", "カウンター", "KPI", "統計", "stats"],
   "definition": "実績や規模を数字で見せる区画",
   "media": ["web"],
   "renderMode": "snippet",

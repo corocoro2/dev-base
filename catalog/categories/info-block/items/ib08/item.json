@@ -2,6 +2,7 @@
   "id": "ib08",
   "no": 8,
   "name": "見積もり",
+  "aliases": ["見積書", "請求書"],
   "createdBy": "human",
   "addedAt": "2026-12-14",
   "use": "見積もりの内訳"

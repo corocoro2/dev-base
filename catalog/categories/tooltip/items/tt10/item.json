@@ -2,6 +2,7 @@
   "id": "tt10",
   "no": 10,
   "name": "色の値",
+  "aliases": ["コントラスト比", "HEX"],
   "createdBy": "human",
   "addedAt": "2026-12-14",
   "use": "色の値と文字の読みやすさ"

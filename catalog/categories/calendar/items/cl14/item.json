@@ -2,6 +2,7 @@
   "id": "cl14",
   "no": 15,
   "name": "ごみの日",
+  "aliases": ["ごみカレンダー"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "ごみの収集日"

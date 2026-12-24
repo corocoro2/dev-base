@@ -2,6 +2,7 @@
   "id": "lo03",
   "no": 3,
   "name": "12列",
+  "aliases": ["12カラムグリッド", "グリッドシステム", "bootstrap"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "大小を組み合わせる"

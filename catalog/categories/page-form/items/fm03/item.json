@@ -2,6 +2,7 @@
   "id": "fm03",
   "no": 3,
   "name": "来店予約",
+  "aliases": ["予約フォーム", "booking"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "日と人数を選ぶ"

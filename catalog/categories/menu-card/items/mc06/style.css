@@ -52,7 +52,7 @@ dd {
   background: linear-gradient(transparent 30%, var(--dc-night, #14161c));
 }
 h1 {
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
   font-size: 12cqw;
   font-weight: 500;
   line-height: 1.2;

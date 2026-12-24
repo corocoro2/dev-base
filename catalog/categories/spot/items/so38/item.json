@@ -2,6 +2,7 @@
   "id": "so38",
   "no": 38,
   "name": "こいのぼり",
+  "aliases": ["端午の節句", "子どもの日"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "こどもの日"

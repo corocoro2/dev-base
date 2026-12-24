@@ -2,6 +2,7 @@
   "id": "tg16",
   "no": 16,
   "name": "辛さの印",
+  "aliases": ["激辛", "辛口"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "辛さの目盛り"

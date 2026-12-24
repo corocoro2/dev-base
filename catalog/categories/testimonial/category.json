@@ -10,6 +10,16 @@
   ],
   "name": "お客さまの声",
   "reading": "おきゃくさまのこえ",
+  "aliases": [
+    "口コミ",
+    "レビュー",
+    "評判",
+    "感想",
+    "導入事例",
+    "testimonials",
+    "お客様の声",
+    "review"
+  ],
   "definition": "利用者の言葉と名前を見せる区画",
   "media": ["web"],
   "renderMode": "snippet",

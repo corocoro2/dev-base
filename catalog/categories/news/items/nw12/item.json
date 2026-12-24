@@ -2,6 +2,7 @@
   "id": "nw12",
   "no": 12,
   "name": "横送りの写真",
+  "aliases": ["カルーセル", "スライダー", "carousel", "横スクロール", "slider"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "店のできごと"

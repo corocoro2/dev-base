@@ -2,6 +2,7 @@
   "id": "tp14",
   "no": 14,
   "name": "スマホの中",
+  "aliases": ["アプリLP", "アプリ紹介"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "アプリの紹介"

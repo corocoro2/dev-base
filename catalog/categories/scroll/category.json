@@ -4,6 +4,7 @@
   "no": 6,
   "name": "スクロール連動",
   "reading": "すくろーるれんどう",
+  "aliases": ["スクロールアニメーション", "scroll", "スクロールエフェクト"],
   "definition": "スクロール量に合わせた動き",
   "media": ["web"],
   "renderMode": "motion",

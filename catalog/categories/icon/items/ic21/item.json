@@ -2,6 +2,7 @@
   "id": "ic21",
   "no": 21,
   "name": "ハートの4種",
+  "aliases": ["いいね", "お気に入り", "heart"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "塗り方を比べる"

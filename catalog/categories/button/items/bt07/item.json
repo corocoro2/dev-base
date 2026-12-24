@@ -1,7 +1,8 @@
 {
   "id": "bt07",
   "no": 7,
-  "name": "花の上の丸",
+  "name": "写真の上の丸ボタン",
+  "aliases": ["アイコンボタン", "icon button", "花の上の丸"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "文字を置けない狭い所の操作"

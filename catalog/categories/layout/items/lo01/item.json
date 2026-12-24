@@ -2,6 +2,7 @@
   "id": "lo01",
   "no": 1,
   "name": "本文と右脇",
+  "aliases": ["2カラム", "サイドバー付き", "two column"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "記事と案内"

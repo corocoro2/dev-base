@@ -2,6 +2,7 @@
   "id": "vo01",
   "no": 1,
   "name": "引用1つ",
+  "aliases": ["引用", "quote", "blockquote"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "短い声を1つ"

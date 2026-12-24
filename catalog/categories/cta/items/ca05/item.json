@@ -2,6 +2,7 @@
   "id": "ca05",
   "no": 5,
   "name": "写真の見学会",
+  "aliases": ["見学会", "イベント告知"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "催しへの誘い"

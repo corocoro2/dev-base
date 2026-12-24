@@ -2,6 +2,7 @@
   "id": "cd15",
   "no": 15,
   "name": "土鍋の作り方",
+  "aliases": ["レシピ", "レシピカード"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "料理の作り方"

@@ -2,6 +2,7 @@
   "id": "cd14",
   "no": 14,
   "name": "割引の券",
+  "aliases": ["クーポン", "クーポン券", "割引券"],
   "createdBy": "human",
   "addedAt": "2026-12-17",
   "use": "割引券"

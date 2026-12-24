@@ -2,6 +2,7 @@
   "id": "lo05",
   "no": 5,
   "name": "左右半分",
+  "aliases": ["スプリットスクリーン", "split screen", "2カラム"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "絵と文を並べる"

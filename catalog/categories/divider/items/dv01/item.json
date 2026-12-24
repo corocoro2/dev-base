@@ -2,6 +2,7 @@
   "id": "dv01",
   "no": 1,
   "name": "またはの線",
+  "aliases": ["または", "or"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "2つの選択肢の間"

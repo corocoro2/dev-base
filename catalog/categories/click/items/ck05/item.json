@@ -2,6 +2,7 @@
   "id": "ck05",
   "no": 5,
   "name": "チェックを描く",
+  "aliases": ["チェックマーク", "check"],
   "use": "申し込み前の同意",
   "trigger": "クリック",
   "posterAt": 0.5,

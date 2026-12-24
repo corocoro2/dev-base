@@ -2,6 +2,7 @@
   "id": "fq15",
   "no": 15,
   "name": "送料の地図",
+  "aliases": ["送料", "配送料"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "地域ごとの送料"

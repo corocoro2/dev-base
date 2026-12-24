@@ -4,6 +4,7 @@
   "no": 6,
   "name": "管理画面",
   "reading": "かんりがめん",
+  "aliases": ["ダッシュボード", "ダッシュボード画面", "admin", "dashboard", "管理者"],
   "definition": "データを管理する画面",
   "media": ["web"],
   "renderMode": "sheet",

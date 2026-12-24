@@ -2,6 +2,7 @@
   "id": "mc16",
   "no": 16,
   "name": "朝昼夜",
+  "aliases": ["ランチ", "ディナー"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "時間で変わる品"

@@ -2,6 +2,7 @@
   "id": "mo11",
   "no": 11,
   "name": "並び順",
+  "aliases": ["ソート", "並び替え"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "並び順を選ぶ"

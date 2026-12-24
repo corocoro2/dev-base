@@ -2,6 +2,7 @@
   "id": "ck08",
   "no": 8,
   "name": "丸くなって完了",
+  "aliases": ["送信完了", "成功", "success"],
   "use": "送信の完了を伝える",
   "trigger": "クリック",
   "posterAt": 0.5,

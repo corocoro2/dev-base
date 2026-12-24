@@ -2,6 +2,7 @@
   "id": "fr16",
   "no": 16,
   "name": "旗の飾り",
+  "aliases": ["ガーランド", "フラッグ", "garland", "卒業", "入学"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "入学などの祝い"

@@ -2,6 +2,7 @@
   "id": "pt03",
   "no": 3,
   "name": "方眼",
+  "aliases": ["グリッド", "方眼紙", "grid"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "図や設計の地"

@@ -2,6 +2,7 @@
   "id": "lo14",
   "no": 14,
   "name": "一覧と詳細",
+  "aliases": ["マスターディテール", "master detail", "2ペイン"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "受信箱や名簿"

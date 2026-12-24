@@ -2,6 +2,7 @@
   "id": "lgn09",
   "no": 9,
   "name": "顔を選ぶ",
+  "aliases": ["プロフィール選択", "ユーザー切替"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "店の端末を使う"

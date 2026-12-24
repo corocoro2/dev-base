@@ -2,6 +2,7 @@
   "id": "hd03",
   "no": 3,
   "name": "中央の店名",
+  "aliases": ["センターロゴ", "中央ロゴ"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "店のサイト"

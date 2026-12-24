@@ -2,6 +2,7 @@
   "id": "ft14",
   "no": 14,
   "name": "言語の欄",
+  "aliases": ["言語切替", "多言語", "language"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "言葉を選ぶ"

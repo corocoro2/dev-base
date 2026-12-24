@@ -2,6 +2,7 @@
   "id": "tr15",
   "no": 15,
   "name": "ページめくり",
+  "aliases": ["本をめくる", "page flip"],
   "use": "ページをめくる",
   "trigger": "画面切替",
   "posterAt": 0.5,

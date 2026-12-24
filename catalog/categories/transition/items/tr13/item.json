@@ -2,6 +2,7 @@
   "id": "tr13",
   "no": 13,
   "name": "1枚が開く",
+  "aliases": ["共有要素", "shared element", "モーフ", "morph", "ヒーローアニメーション"],
   "use": "選んだ1枚を大きく開く",
   "trigger": "画面切替",
   "posterAt": 0.5,

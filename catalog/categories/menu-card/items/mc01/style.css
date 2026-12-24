@@ -34,7 +34,7 @@ dd {
 /* 縦書きの品書き。右から左へ読み、値段の頭を下でそろえる */
 .m {
   background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 28%, var(--dc-surface, #ffffff));
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
   width: 100%;
   writing-mode: vertical-rl;
 }

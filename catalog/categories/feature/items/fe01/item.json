@@ -2,6 +2,7 @@
   "id": "fe01",
   "no": 1,
   "name": "印と3つ",
+  "aliases": ["3カラム", "選ばれる理由"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "選ばれる理由"

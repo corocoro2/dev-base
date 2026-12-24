@@ -2,6 +2,7 @@
   "id": "dt13",
   "no": 13,
   "name": "間取り",
+  "aliases": ["間取り図", "不動産", "物件"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "部屋の形を見せる"

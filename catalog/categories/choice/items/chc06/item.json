@@ -2,6 +2,7 @@
   "id": "chc06",
   "no": 6,
   "name": "文字の大きさ",
+  "aliases": ["スライダー", "レンジスライダー", "range"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "文字の大きさなど、連続した値"

@@ -2,6 +2,7 @@
   "id": "tm13",
   "no": 13,
   "name": "選ぶ担当",
+  "aliases": ["指名", "美容師", "予約"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "担当者の指名"

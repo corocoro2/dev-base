@@ -2,6 +2,7 @@
   "id": "hv10",
   "no": 10,
   "name": "写真が寄る",
+  "aliases": ["ズーム", "zoom", "拡大"],
   "use": "写真の一覧",
   "trigger": "ホバー",
   "posterAt": 0.5,

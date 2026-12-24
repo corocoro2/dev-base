@@ -2,6 +2,7 @@
   "id": "fe06",
   "no": 6,
   "name": "大小のます",
+  "aliases": ["ベントグリッド", "bento", "ベントー", "bento grid"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "機能をまとめて見せる"

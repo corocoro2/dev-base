@@ -2,6 +2,7 @@
   "id": "gl05",
   "no": 5,
   "name": "大小のます",
+  "aliases": ["ベントグリッド", "bento", "モザイク"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "作ったものの一覧"

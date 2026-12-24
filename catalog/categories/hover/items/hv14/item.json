@@ -2,6 +2,7 @@
   "id": "hv14",
   "no": 14,
   "name": "説明がせり出す",
+  "aliases": ["キャプション", "オーバーレイ", "caption"],
   "use": "写真に説明を出す",
   "trigger": "ホバー",
   "posterAt": 0.5,

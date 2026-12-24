@@ -4,6 +4,7 @@
   "no": 4,
   "name": "カード",
   "reading": "かーど",
+  "aliases": ["card", "カード型", "タイル"],
   "definition": "情報をまとまりで区切る面",
   "media": ["web"],
   "renderMode": "snippet",

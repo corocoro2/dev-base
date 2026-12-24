@@ -2,6 +2,7 @@
   "id": "dt11",
   "no": 11,
   "name": "聞き取り",
+  "aliases": ["インタビュー", "interview"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "人への取材"

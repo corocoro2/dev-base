@@ -2,6 +2,7 @@
   "id": "ck02",
   "no": 2,
   "name": "波が広がる",
+  "aliases": ["リップル", "ripple", "波紋"],
   "use": "押した所を波で返す",
   "trigger": "クリック",
   "posterAt": 0.5,

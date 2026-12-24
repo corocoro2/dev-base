@@ -1,7 +1,8 @@
 {
   "id": "tab01",
   "no": 1,
-  "name": "湖の下線",
+  "name": "下線のタブ",
+  "aliases": ["アンダーラインタブ", "underline tabs", "湖の下線"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "内容を下線で切り替える"

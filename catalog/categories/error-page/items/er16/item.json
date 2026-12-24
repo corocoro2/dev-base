@@ -2,6 +2,7 @@
   "id": "er16",
   "no": 16,
   "name": "ブラウザの4つ",
+  "aliases": ["非対応ブラウザ", "IE"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "古いブラウザの案内"

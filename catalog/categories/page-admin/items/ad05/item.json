@@ -2,6 +2,7 @@
   "id": "ad05",
   "no": 5,
   "name": "大きな棒",
+  "aliases": ["レポート", "グラフ"],
   "createdBy": "human",
   "addedAt": "2026-12-17",
   "use": "月ごとの確認"

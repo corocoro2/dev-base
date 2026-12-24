@@ -2,6 +2,7 @@
   "id": "chc09",
   "no": 9,
   "name": "緑の切り替え",
+  "aliases": ["トグルスイッチ", "スイッチ", "switch", "オンオフ"],
   "createdBy": "human",
   "addedAt": "2026-12-14",
   "use": "通知の入・切"

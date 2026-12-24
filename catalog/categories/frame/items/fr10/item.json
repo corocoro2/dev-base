@@ -2,6 +2,7 @@
   "id": "fr10",
   "no": 10,
   "name": "電球の看板",
+  "aliases": ["電球", "ネオン", "マーキー", "marquee"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "催しの開幕"

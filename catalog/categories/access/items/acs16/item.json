@@ -2,6 +2,7 @@
   "id": "acs16",
   "no": 16,
   "name": "歩ける範囲",
+  "aliases": ["徒歩圏", "周辺案内"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "周りの場所までの時間"

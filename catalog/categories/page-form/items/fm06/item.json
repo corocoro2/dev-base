@@ -2,6 +2,7 @@
   "id": "fm06",
   "no": 6,
   "name": "お届け先",
+  "aliases": ["配送先", "住所", "チェックアウト"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "注文の住所"

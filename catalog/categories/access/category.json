@@ -4,6 +4,7 @@
   "no": 11,
   "name": "アクセス",
   "reading": "あくせす",
+  "aliases": ["地図", "道順", "所在地", "map", "access", "アクセスマップ"],
   "definition": "所在地・地図・行き方を見せる区画",
   "media": ["web"],
   "renderMode": "snippet",

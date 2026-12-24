@@ -2,6 +2,7 @@
   "id": "pr02",
   "no": 2,
   "name": "比べる表",
+  "aliases": ["比較表", "機能比較"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "機能の違い"

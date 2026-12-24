@@ -2,6 +2,7 @@
   "id": "tp13",
   "no": 13,
   "name": "色のます",
+  "aliases": ["保育園", "幼稚園", "学校"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "園や学校"

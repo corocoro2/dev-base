@@ -2,6 +2,7 @@
   "id": "em02",
   "no": 2,
   "name": "近い候補2つ",
+  "aliases": ["検索結果なし", "該当なし", "no results"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "検索の結果が無い"

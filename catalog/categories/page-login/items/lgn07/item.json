@@ -2,6 +2,7 @@
   "id": "lgn07",
   "no": 7,
   "name": "読み取り",
+  "aliases": ["QRコードログイン", "QRコード"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "スマホで入る"

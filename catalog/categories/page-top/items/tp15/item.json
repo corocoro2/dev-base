@@ -2,6 +2,7 @@
   "id": "tp15",
   "no": 15,
   "name": "藍の1文字",
+  "aliases": ["美術館", "ギャラリー", "イベント"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "展覧会"

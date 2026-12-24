@@ -2,6 +2,7 @@
   "id": "fl12",
   "no": 12,
   "name": "雪見の宿",
+  "aliases": ["旅館", "宿", "温泉", "観光"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "宿の案内"

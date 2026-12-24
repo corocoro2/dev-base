@@ -4,6 +4,7 @@
   "no": 1,
   "name": "ボタン",
   "reading": "ぼたん",
+  "aliases": ["CTA", "button", "btn"],
   "definition": "押して操作を実行する部品",
   "media": ["web"],
   "renderMode": "snippet",

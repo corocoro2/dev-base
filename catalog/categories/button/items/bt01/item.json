@@ -2,6 +2,7 @@
   "id": "bt01",
   "no": 1,
   "name": "基本の四角",
+  "aliases": ["プライマリー", "セカンダリー", "primary", "secondary", "無効", "disabled"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "保存・送信などの主な操作。右は押せない時"

@@ -35,7 +35,7 @@ p {
   justify-content: space-between;
   writing-mode: vertical-rl;
   flex-direction: column;
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
 }
 .o {
   font-size: 4.12cqw;
@@ -69,8 +69,8 @@ i {
   background: var(--dc-error, #b3261e);
   color: var(--dc-on-error, #ffffff);
   font:
-    700 5cqw / 1 "Hiragino Mincho ProN",
+    700 5cqw / 1 "Shippori Mincho",
+    "Hiragino Mincho ProN",
     "Yu Mincho",
-    "Noto Serif JP",
     serif;
 }

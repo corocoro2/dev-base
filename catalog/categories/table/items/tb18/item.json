@@ -2,6 +2,7 @@
   "id": "tb18",
   "no": 18,
   "name": "混み具合",
+  "aliases": ["ヒートマップ", "混雑状況", "heatmap"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "曜日と時間帯の混み具合"

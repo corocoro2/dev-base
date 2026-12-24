@@ -2,6 +2,7 @@
   "id": "at08",
   "no": 8,
   "name": "鼓動",
+  "aliases": ["ハートビート", "heartbeat", "いいね", "ハート"],
   "use": "気に入った人の数",
   "trigger": "ループ",
   "posterAt": 0.5,

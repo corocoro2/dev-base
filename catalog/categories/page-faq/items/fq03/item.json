@@ -2,6 +2,7 @@
   "id": "fq03",
   "no": 3,
   "name": "探す窓",
+  "aliases": ["検索付き", "ヘルプセンター"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "答えを探す"

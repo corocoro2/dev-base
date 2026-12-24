@@ -2,6 +2,7 @@
   "id": "pc18",
   "no": 18,
   "name": "丸い中だけ色",
+  "aliases": ["スポットカラー"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "一部を目立たせる"

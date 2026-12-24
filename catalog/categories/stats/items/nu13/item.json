@@ -2,6 +2,7 @@
   "id": "nu13",
   "no": 13,
   "name": "100の点",
+  "aliases": ["ワッフルチャート", "ピクトグラム", "waffle chart"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "100人のうちの割合"

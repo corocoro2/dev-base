@@ -2,6 +2,7 @@
   "id": "tm07",
   "no": 7,
   "name": "左右の2人",
+  "aliases": ["対談", "インタビュー"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "2人への質問"

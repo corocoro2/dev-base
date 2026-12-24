@@ -4,6 +4,7 @@
   "no": 10,
   "name": "お知らせの並び",
   "reading": "おしらせのならび",
+  "aliases": ["ニュース", "新着情報", "ブログ", "news", "新着", "トピックス"],
   "definition": "日付つきのお知らせを並べる区画",
   "media": ["web"],
   "renderMode": "snippet",

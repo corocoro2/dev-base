@@ -4,6 +4,7 @@
   "no": 7,
   "name": "注意を引く",
   "reading": "ちゅういをひく",
+  "aliases": ["アテンション", "強調", "目を引く", "attention"],
   "definition": "状態の変化を知らせる動き（点滅なし）",
   "media": ["web"],
   "renderMode": "motion",

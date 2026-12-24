@@ -4,6 +4,7 @@
   "no": 2,
   "name": "メニュー",
   "reading": "めにゅー",
+  "aliases": ["ナビ", "ナビゲーション", "ドロップダウン", "ナビゲーションメニュー", "menu", "nav"],
   "definition": "移動先の一覧",
   "media": ["web"],
   "renderMode": "snippet",

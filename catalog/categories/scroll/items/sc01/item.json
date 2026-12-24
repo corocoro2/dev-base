@@ -2,6 +2,7 @@
   "id": "sc01",
   "no": 1,
   "name": "上の線",
+  "aliases": ["読了バー", "プログレスバー", "progress bar", "読書進捗"],
   "use": "読んだ量を上の線で示す",
   "trigger": "スクロール",
   "posterAt": 0.5,

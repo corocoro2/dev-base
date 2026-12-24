@@ -2,6 +2,7 @@
   "id": "lgs03",
   "no": 3,
   "name": "黒い細帯",
+  "aliases": ["メディア掲載", "掲載実績", "as seen on"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "掲載された媒体"

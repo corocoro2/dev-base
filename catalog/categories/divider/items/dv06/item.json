@@ -2,6 +2,7 @@
   "id": "dv06",
   "no": 6,
   "name": "薄れる線",
+  "aliases": ["グラデーション線", "フェード"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "淡い区切り"

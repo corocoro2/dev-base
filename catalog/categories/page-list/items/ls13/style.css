@@ -92,7 +92,7 @@ h3 {
   padding: 4cqw 4cqw 0;
 }
 h1 {
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
   font-size: 6.4cqw;
 }
 .m > p {
@@ -107,7 +107,7 @@ h1 {
   border-top: 0.4cqw solid var(--dc-ink, #22252b);
 }
 .s h2 {
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
   font-size: 10cqw;
   line-height: 1.2;
   color: var(--dc-main, #1f3a5f);

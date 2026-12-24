@@ -2,6 +2,7 @@
   "id": "so30",
   "no": 30,
   "name": "黒猫",
+  "aliases": ["猫", "ハロウィン", "cat"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "猫や秋の催し"

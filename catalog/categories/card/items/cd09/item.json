@@ -2,6 +2,7 @@
   "id": "cd09",
   "no": 9,
   "name": "日付と教室",
+  "aliases": ["イベントカード"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "催しの日付と定員"

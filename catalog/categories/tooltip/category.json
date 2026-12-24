@@ -4,6 +4,7 @@
   "no": 3,
   "name": "ツールチップ",
   "reading": "つーるちっぷ",
+  "aliases": ["ヒント", "補足", "tooltip", "ポップオーバー"],
   "definition": "要素に添えて出る短い説明",
   "media": ["web"],
   "renderMode": "snippet",

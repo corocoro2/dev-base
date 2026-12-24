@@ -2,6 +2,7 @@
   "id": "ap15",
   "no": 15,
   "name": "横からぬぐう",
+  "aliases": ["ワイプ", "wipe", "リビール", "reveal"],
   "use": "写真を横から見せる",
   "trigger": "出現",
   "posterAt": 0.5,

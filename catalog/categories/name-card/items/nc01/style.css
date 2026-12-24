@@ -33,7 +33,7 @@ p {
 .in {
   display: grid;
   align-content: space-between;
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
 }
 .o {
   font-size: 3.53cqw;

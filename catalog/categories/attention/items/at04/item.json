@@ -2,6 +2,7 @@
   "id": "at04",
   "no": 4,
   "name": "波紋の点",
+  "aliases": ["パルス", "pulse", "リップル", "ピン"],
   "use": "いま開いている印",
   "trigger": "ループ",
   "posterAt": 0.5,

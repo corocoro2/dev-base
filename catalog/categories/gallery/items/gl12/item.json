@@ -2,6 +2,7 @@
   "id": "gl12",
   "no": 12,
   "name": "余白のある3列",
+  "aliases": ["ポートフォリオ", "作品集"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "作品の一覧"

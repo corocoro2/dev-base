@@ -2,6 +2,7 @@
   "id": "to01",
   "no": 1,
   "name": "黒い保存",
+  "aliases": ["保存しました", "完了通知", "success"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "保存が済んだ知らせ"

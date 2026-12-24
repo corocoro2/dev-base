@@ -2,6 +2,7 @@
   "id": "hr01",
   "no": 1,
   "name": "左文字右絵",
+  "aliases": ["2カラム", "左右分割", "split"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "店や会社の入口"

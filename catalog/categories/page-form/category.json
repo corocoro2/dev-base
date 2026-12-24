@@ -4,6 +4,7 @@
   "no": 5,
   "name": "フォーム",
   "reading": "ふぉーむ",
+  "aliases": ["問い合わせ", "コンタクト", "申し込み", "予約フォーム", "form", "入力フォーム"],
   "definition": "入力して送信するページ",
   "media": ["web"],
   "renderMode": "sheet",

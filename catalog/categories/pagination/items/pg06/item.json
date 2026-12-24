@@ -2,6 +2,7 @@
   "id": "pg06",
   "no": 6,
   "name": "写真の前後",
+  "aliases": ["前の記事", "次の記事", "prev next"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "前後の記事の題を見せる"

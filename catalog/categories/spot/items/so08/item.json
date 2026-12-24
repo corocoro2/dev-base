@@ -2,6 +2,7 @@
   "id": "so08",
   "no": 8,
   "name": "柴犬",
+  "aliases": ["犬", "ペット", "dog"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "犬や散歩"

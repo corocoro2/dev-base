@@ -2,6 +2,7 @@
   "id": "er10",
   "no": 10,
   "name": "道具と再開時刻",
+  "aliases": ["メンテナンス", "maintenance"],
   "createdBy": "human",
   "addedAt": "2026-12-17",
   "use": "止まっている範囲と終わる時刻"

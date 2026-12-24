@@ -2,6 +2,7 @@
   "id": "bc03",
   "no": 3,
   "name": "家の印から",
+  "aliases": ["ホームアイコン"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "家の絵から始める"

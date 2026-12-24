@@ -2,6 +2,7 @@
   "id": "tt13",
   "no": 13,
   "name": "点線のボタン",
+  "aliases": ["無効", "disabled", "押せないボタン"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "押せない理由"

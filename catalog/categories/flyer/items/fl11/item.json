@@ -2,6 +2,7 @@
   "id": "fl11",
   "no": 11,
   "name": "黄色い大日付",
+  "aliases": ["マラソン", "スポーツ", "大会"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "走る催し"

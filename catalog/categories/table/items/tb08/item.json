@@ -2,6 +2,7 @@
   "id": "tb08",
   "no": 8,
   "name": "件数の横棒",
+  "aliases": ["ミニ棒グラフ"],
   "createdBy": "human",
   "addedAt": "2026-12-14",
   "use": "件数を棒で見比べる"

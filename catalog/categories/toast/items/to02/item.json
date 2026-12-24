@@ -2,6 +2,7 @@
   "id": "to02",
   "no": 2,
   "name": "赤い再送",
+  "aliases": ["再送", "再試行", "エラー通知", "retry"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "送信の失敗とやり直し"

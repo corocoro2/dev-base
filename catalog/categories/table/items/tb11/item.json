@@ -2,6 +2,7 @@
   "id": "tb11",
   "no": 11,
   "name": "店の順位",
+  "aliases": ["ランキング", "売上"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "店舗ごとの売上"

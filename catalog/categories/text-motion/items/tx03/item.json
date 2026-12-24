@@ -2,6 +2,7 @@
   "id": "tx03",
   "no": 3,
   "name": "ぼけた1文字ずつ",
+  "aliases": ["ブラー", "blur"],
   "use": "見出しをぼかして1文字ずつ",
   "trigger": "出現",
   "posterAt": 0.5,

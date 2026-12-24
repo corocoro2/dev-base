@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { ALIASES } from "../../src/lib/aliases";
 import { catalog } from "../../src/lib/catalog";
 import { isWords, matches, normalizeText, visibleText } from "../../src/lib/search";
+import { nearWords, scoreOf, withoutTail } from "../../src/lib/search-rank";
 
 describe("言葉で探す", () => {
   it("全角半角・大文字小文字・カタカナとひらがなをそろえる", () => {
     expect(normalizeText("ボタン　ＡＢＣ")).toBe("ぼたん abc");
-    expect(normalizeText("  ダーク\nモード ")).toBe("だーく もーど");
+    expect(normalizeText("  ダーク\nモード ")).toBe("だく もど");
   });
 
   it("画面の文字と読み上げの名前を取り出す", () => {
@@ -36,8 +36,27 @@ describe("言葉で探す", () => {
     expect(isWords("dark")).toBe(true);
   });
 
-  it("別の呼び名は、実在する分類にだけ付いている", () => {
-    const ids = new Set(catalog().categories.map((c) => c.id));
-    expect(Object.keys(ALIASES).filter((id) => !ids.has(id))).toEqual([]);
+  it("のばす音の有無と語尾の違いを吸収する", () => {
+    expect(normalizeText("スライダー")).toBe(normalizeText("スライダ"));
+    expect(withoutTail("モーダルウィンドウ")).toBe(normalizeText("モーダル"));
+    expect(withoutTail("パンくずリスト")).toBe(normalizeText("パンくず"));
+  });
+
+  it("名前とぴったり同じものを、一部が同じものより上にする", () => {
+    expect(scoreOf("ぱん|べかり", "パン")).toBe(3);
+    expect(scoreOf("ぱんくず", "パン")).toBe(2);
+    expect(scoreOf("すし", "パン")).toBe(1);
+  });
+
+  it("近い言葉を出す", () => {
+    expect(nearWords(["トースト", "モーダル", "タブ"], "トーストー通知")[0]).toBe("トースト");
+    expect(nearWords(["トースト"], "ぬぬぬ")).toEqual([]);
+  });
+
+  it("名前や呼び名が、同じ見本の中で重なっていない", () => {
+    for (const i of catalog().items) {
+      const all = [i.name, ...i.aliases];
+      expect(new Set(all).size, i.id).toBe(all.length);
+    }
   });
 });

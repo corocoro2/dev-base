@@ -1,7 +1,8 @@
 {
   "id": "cd01",
   "no": 1,
-  "name": "雪の家",
+  "name": "上に写真の記事",
+  "aliases": ["記事カード", "ブログカード", "サムネイル", "thumbnail", "雪の家"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "お知らせの記事"

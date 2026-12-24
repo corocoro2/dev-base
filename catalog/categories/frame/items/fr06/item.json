@@ -2,6 +2,7 @@
   "id": "fr06",
   "no": 6,
   "name": "黒板",
+  "aliases": ["チョーク", "カフェ"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "日替わりの品"

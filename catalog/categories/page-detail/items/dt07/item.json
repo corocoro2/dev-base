@@ -2,6 +2,7 @@
   "id": "dt07",
   "no": 7,
   "name": "部屋",
+  "aliases": ["不動産", "物件", "賃貸"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "賃貸の部屋"

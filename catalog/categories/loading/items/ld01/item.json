@@ -2,6 +2,7 @@
   "id": "ld01",
   "no": 1,
   "name": "回る輪",
+  "aliases": ["スピナー", "spinner", "くるくる"],
   "use": "保存や送信の待ち",
   "trigger": "ループ",
   "posterAt": 0.5,

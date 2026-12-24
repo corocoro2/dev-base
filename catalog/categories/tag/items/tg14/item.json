@@ -2,6 +2,7 @@
   "id": "tg14",
   "no": 14,
   "name": "在席の点",
+  "aliases": ["オンライン", "プレゼンス", "在席確認", "online"],
   "createdBy": "human",
   "addedAt": "2026-12-17",
   "use": "在席の状態"

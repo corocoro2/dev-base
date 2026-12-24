@@ -52,6 +52,7 @@ const csp = [
     <title>{title === "dev-base カタログ" ? title : `${title}｜dev-base カタログ`}</title>
     <meta name="description" content={description} />
     <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
+    <link rel="stylesheet" href={url("fonts/sample-mincho.css")} />
     {noindex && <meta name="robots" content="noindex" />}
     <script is:inline src={url("boot.js")}></script>
   </head>

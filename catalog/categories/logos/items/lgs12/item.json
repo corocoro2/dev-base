@@ -2,6 +2,7 @@
   "id": "lgs12",
   "no": 12,
   "name": "流れる2段",
+  "aliases": ["マーキー", "無限スクロール", "marquee"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "多い取引先"

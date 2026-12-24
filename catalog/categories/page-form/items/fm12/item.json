@@ -2,6 +2,7 @@
   "id": "fm12",
   "no": 12,
   "name": "写真を送る",
+  "aliases": ["画像アップロード", "ファイル添付", "アップロード", "upload"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "写真の受付"

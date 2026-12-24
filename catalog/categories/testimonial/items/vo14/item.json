@@ -2,6 +2,7 @@
   "id": "vo14",
   "no": 14,
   "name": "はがき",
+  "aliases": ["手紙", "葉書"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "届いたはがき"

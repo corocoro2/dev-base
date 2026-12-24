@@ -2,6 +2,7 @@
   "id": "vo03",
   "no": 3,
   "name": "写真と成果",
+  "aliases": ["導入事例", "case study"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "事例と数字"

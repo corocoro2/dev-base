@@ -2,6 +2,7 @@
   "id": "tl07",
   "no": 7,
   "name": "横の年表",
+  "aliases": ["年表", "横タイムライン"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "短い歩み"

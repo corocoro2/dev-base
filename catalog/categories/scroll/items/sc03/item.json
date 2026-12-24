@@ -2,6 +2,7 @@
   "id": "sc03",
   "no": 3,
   "name": "写真が遅れる",
+  "aliases": ["パララックス", "parallax", "視差効果"],
   "use": "写真を遅れて動かす",
   "trigger": "スクロール",
   "posterAt": 0.5,

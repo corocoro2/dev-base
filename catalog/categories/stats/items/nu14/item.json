@@ -2,6 +2,7 @@
   "id": "nu14",
   "no": 14,
   "name": "育つ丸",
+  "aliases": ["バブルチャート", "成長率"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "数の伸び"

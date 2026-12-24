@@ -2,6 +2,7 @@
   "id": "in14",
   "no": 14,
   "name": "枠の中の項目名",
+  "aliases": ["フローティングラベル", "floating label", "枠内ラベル"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "項目名を枠の中に収める"

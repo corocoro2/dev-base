@@ -2,6 +2,7 @@
   "id": "er04",
   "no": 4,
   "name": "脈の線の500",
+  "aliases": ["500", "サーバーエラー", "internal server error"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "サーバーの不調"

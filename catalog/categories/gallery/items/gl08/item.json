@@ -2,6 +2,7 @@
   "id": "gl08",
   "no": 8,
   "name": "端までの1枚",
+  "aliases": ["全幅画像", "フルブリード", "full bleed"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "景色を大きく見せる"

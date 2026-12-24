@@ -2,6 +2,7 @@
   "id": "cl01",
   "no": 1,
   "name": "月の暦",
+  "aliases": ["月間カレンダー", "予定表", "month"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "予定と締め切りの入る月の暦"

@@ -2,6 +2,7 @@
   "id": "pt30",
   "no": 30,
   "name": "輪切りの果物",
+  "aliases": ["フルーツ", "レモン"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "飲み物や菓子"

@@ -2,6 +2,7 @@
   "id": "tg06",
   "no": 6,
   "name": "商品の角札",
+  "aliases": ["SALE", "NEW", "新着ラベル", "リボン", "商品ラベル"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "商品の目印"

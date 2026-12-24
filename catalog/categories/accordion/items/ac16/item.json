@@ -2,6 +2,7 @@
   "id": "ac16",
   "no": 16,
   "name": "時刻表",
+  "aliases": ["タイムテーブル"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "時刻表を1時間ごとに開く"

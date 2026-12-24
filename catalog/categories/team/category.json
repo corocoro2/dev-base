@@ -4,6 +4,7 @@
   "no": 8,
   "name": "チーム紹介",
   "reading": "ちーむしょうかい",
+  "aliases": ["スタッフ", "メンバー", "社員", "team", "メンバー紹介", "プロフィール"],
   "definition": "人の顔と役割を並べる区画",
   "media": ["web"],
   "renderMode": "snippet",

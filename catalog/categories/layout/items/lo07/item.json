@@ -2,6 +2,7 @@
   "id": "lo07",
   "no": 7,
   "name": "左の柱",
+  "aliases": ["サイドナビ", "ダッシュボード"],
   "createdBy": "human",
   "addedAt": "2026-12-17",
   "use": "管理画面"

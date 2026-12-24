@@ -2,6 +2,7 @@
   "id": "fq07",
   "no": 7,
   "name": "黒い検索",
+  "aliases": ["ヘルプセンター", "サポート"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "困りごとから探す"

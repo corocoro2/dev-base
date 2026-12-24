@@ -2,6 +2,7 @@
   "id": "chc13",
   "no": 13,
   "name": "通知の3行",
+  "aliases": ["通知設定", "設定"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "説明の付いた通知の設定"

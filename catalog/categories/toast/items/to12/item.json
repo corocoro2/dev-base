@@ -2,6 +2,7 @@
   "id": "to12",
   "no": 12,
   "name": "黒い取り消し",
+  "aliases": ["アンドゥ", "undo", "元に戻す"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "時間内だけ取り消せる"

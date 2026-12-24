@@ -2,6 +2,7 @@
   "id": "ck11",
   "no": 11,
   "name": "印がすべる",
+  "aliases": ["セグメント", "segmented control", "タブの切り替え"],
   "use": "表示の単位を選ぶ",
   "trigger": "クリック",
   "posterAt": 0.5,

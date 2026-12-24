@@ -4,6 +4,16 @@
   "no": 1,
   "name": "モーダル",
   "reading": "もーだる",
+  "aliases": [
+    "ダイアログ",
+    "ポップアップ",
+    "確認画面",
+    "モーダルウィンドウ",
+    "modal",
+    "dialog",
+    "ポップアップウィンドウ",
+    "オーバーレイ"
+  ],
   "definition": "画面に重ねて操作を求める窓",
   "media": ["web"],
   "renderMode": "snippet",

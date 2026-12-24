@@ -2,6 +2,7 @@
   "id": "mo01",
   "no": 1,
   "name": "保存の確認",
+  "aliases": ["確認ダイアログ", "未保存", "dialog"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "保存するか確かめる"

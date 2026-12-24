@@ -2,6 +2,7 @@
   "id": "pt01",
   "no": 1,
   "name": "黒い水玉",
+  "aliases": ["ドット", "水玉", "polka dot"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "地にうすく敷く"

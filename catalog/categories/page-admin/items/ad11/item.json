@@ -2,6 +2,7 @@
   "id": "ad11",
   "no": 11,
   "name": "席の図",
+  "aliases": ["席予約", "座席表", "テーブル管理"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "飲食店の席"

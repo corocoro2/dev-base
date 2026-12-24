@@ -4,6 +4,7 @@
   "no": 6,
   "name": "飾り枠",
   "reading": "かざりわく",
+  "aliases": ["フレーム", "枠", "囲み", "frame", "オーナメント", "装飾枠"],
   "definition": "題や文を囲む枠",
   "media": ["web", "print"],
   "renderMode": "snippet",

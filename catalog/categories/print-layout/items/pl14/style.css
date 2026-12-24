@@ -23,7 +23,7 @@ ol {
 }
 .ar {
   position: absolute;
-  inset: 7% 8% 8% 9%;
+  inset: 6.734% 7.619% 7.407% 8.571%;
   outline: 1px dashed var(--dc-main, #1f3a5f);
 }
 .lb {
@@ -44,7 +44,8 @@ ol {
 /* 見開き。左右の2ページをまたぐ写真と、とじ目を避けた文字の置き方 */
 .sp {
   position: absolute;
-  inset: 20% 4%;
+  /* A4 の見開き（420 × 297mm）と同じ縦横比 */
+  inset: 27% 4%;
   display: grid;
   grid-template-columns: 1fr 1fr;
   background: var(--dc-surface, #ffffff);
@@ -67,15 +68,15 @@ ol {
   border-right: 1px solid var(--dc-line, #b9b0a4);
 }
 .sp > div:not(.im) {
-  padding-top: 50cqw;
+  padding-top: 39cqw;
 }
 h1 {
-  font-size: 5.6cqw;
+  font-size: 5cqw;
   line-height: 1.35;
 }
 .x {
-  font-size: 2.5cqw;
-  line-height: 1.8;
+  font-size: 2.1cqw;
+  line-height: 1.7;
   padding-left: 4%;
 }
 .no {
@@ -91,7 +92,8 @@ h1 {
 }
 .gt {
   position: absolute;
-  inset: -5% 46%;
+  /* とじ目の左右 10mm ずつ（420mm の 4.76%） */
+  inset: -5% 47.62%;
   border-inline: 1px dashed var(--dc-main, #1f3a5f);
 }
 .lb {

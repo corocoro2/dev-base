@@ -2,6 +2,7 @@
   "id": "hr11",
   "no": 11,
   "name": "画面の見本",
+  "aliases": ["アプリ紹介", "モックアップ", "mockup", "スクリーンショット"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "アプリの紹介"

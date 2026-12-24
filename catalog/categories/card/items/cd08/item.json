@@ -2,6 +2,7 @@
   "id": "cd08",
   "no": 8,
   "name": "声の引用",
+  "aliases": ["口コミカード", "レビューカード"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "お客さまの声"

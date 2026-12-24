@@ -2,6 +2,7 @@
   "id": "ad03",
   "no": 3,
   "name": "設定",
+  "aliases": ["設定画面", "settings"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "通知などの設定"

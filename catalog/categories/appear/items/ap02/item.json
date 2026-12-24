@@ -2,6 +2,7 @@
   "id": "ap02",
   "no": 2,
   "name": "下から上へ",
+  "aliases": ["フェードアップ", "fade up", "スライドイン", "slide in"],
   "use": "下から出すカード",
   "trigger": "出現",
   "posterAt": 0.5,

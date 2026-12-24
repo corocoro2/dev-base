@@ -2,6 +2,7 @@
   "id": "ps04",
   "no": 4,
   "name": "B4",
+  "aliases": ["折込チラシ", "新聞折込"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "新聞の折り込み"

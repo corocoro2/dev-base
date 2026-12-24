@@ -2,6 +2,7 @@
   "id": "pc03",
   "no": 3,
   "name": "色・白黒・茶",
+  "aliases": ["モノクロ", "セピア", "白黒", "grayscale"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "色みをそろえる"

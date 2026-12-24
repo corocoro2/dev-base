@@ -2,6 +2,7 @@
   "id": "bt04",
   "no": 4,
   "name": "丸い矢印",
+  "aliases": ["矢印ボタン", "circle button", "CTA"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "次の画面へ進む入口"

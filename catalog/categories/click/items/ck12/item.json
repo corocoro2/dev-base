@@ -2,6 +2,7 @@
   "id": "ck12",
   "no": 12,
   "name": "下に開く",
+  "aliases": ["アコーディオン", "開閉", "accordion"],
   "use": "よくある質問を開く",
   "trigger": "クリック",
   "posterAt": 0.5,

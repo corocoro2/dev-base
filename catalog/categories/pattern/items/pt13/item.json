@@ -2,6 +2,7 @@
   "id": "pt13",
   "no": 13,
   "name": "輪の並び",
+  "aliases": ["リング", "サークル"],
   "createdBy": "human",
   "addedAt": "2026-12-17",
   "use": "区画の地"
