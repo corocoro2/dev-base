@@ -82,10 +82,7 @@ test.describe("見本の詳細", () => {
 
   test("前後の見本へ移れる", async ({ page }) => {
     await page.goto("color/color/c01/");
-    await page
-      .locator("[data-pager]")
-      .getByRole("link", { name: /01-01-02/ })
-      .click();
+    await page.locator("[data-pager]").getByRole("link", { name: /小麦/ }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("小麦");
   });
 });
@@ -152,20 +149,23 @@ test.describe("並べ替え・絞り込み・番号で移動", () => {
     await expect(page.getByRole("alert")).toHaveText("07-99-01 はありません。");
     await input.fill("070305");
     await input.press("Enter");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("07-03-05");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("左から塗る");
+    await expect(page.locator(".bno")).toHaveText("07-03-05");
   });
 
   test("番号の固定リンクは見本・分類へ転送する", async ({ page }) => {
     await page.goto("n/01-01-02/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("01-01-02");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("小麦");
+    await expect(page.locator(".bno")).toHaveText("01-01-02");
     await page.goto("n/07-01/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("ローディング");
   });
 
   test("大分類を移った分類は、古い URL と古い番号からも開ける", async ({ page }) => {
     await page.goto("page/hero/hr01/?x=1#k=v");
-    // 見本そのものにも見出しがあるので、番号の見出しを名前で探す
-    await expect(page.getByRole("heading", { level: 1, name: "11-01-01" })).toBeVisible();
+    // 見本そのものにも見出しがあるので、ページの見出しは名前で探す
+    await expect(page.getByRole("heading", { level: 1, name: "左文字右絵" })).toBeVisible();
+    await expect(page.locator(".bno")).toHaveText("11-01-01");
     await expect(page).toHaveURL(/\/section\/hero\/hr01\/\?x=1#k=v$/);
     await page.goto("page/gallery/");
     await expect(page).toHaveURL(/\/section\/gallery\/$/);
