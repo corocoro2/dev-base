@@ -2,6 +2,7 @@
   "id": "tm01",
   "no": 1,
   "name": "丸い顔4つ",
+  "aliases": ["アバター", "スタッフ紹介", "avatar"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "担当者の紹介"

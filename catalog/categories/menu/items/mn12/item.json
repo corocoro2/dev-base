@@ -2,6 +2,7 @@
   "id": "mn12",
   "no": 12,
   "name": "黒い浮かぶ帯",
+  "aliases": ["フローティングナビ", "ドック", "dock"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "画面下に浮かせて置く"

@@ -43,6 +43,7 @@ const HINTS = [
       <p class="count" data-search-count aria-live="polite"></p>
       <span data-search-present hidden><PresentStart label="1件ずつ見せる" /></span>
     </div>
+    <p class="hints near" data-search-near hidden></p>
     <p class="cats" data-search-cats role="group" aria-label="分類で絞る" hidden></p>
     <nav class="browse" data-search-browse aria-label="分類から選ぶ">
       {c.groups.map((g) => (
@@ -155,7 +156,8 @@ const HINTS = [
   .hints[hidden] {
     display: none;
   }
-  .hint {
+  .hint,
+  .near :global(.hint) {
     min-height: 32px;
     padding: 0;
     border: 0;

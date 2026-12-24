@@ -2,6 +2,7 @@
   "id": "dv15",
   "no": 15,
   "name": "五線譜",
+  "aliases": ["音符", "音楽"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "音楽の催し"

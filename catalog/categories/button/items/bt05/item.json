@@ -2,6 +2,7 @@
   "id": "bt05",
   "no": 5,
   "name": "赤い削除",
+  "aliases": ["削除ボタン", "危険な操作", "danger", "destructive"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "取り消しや削除など、戻せない操作"

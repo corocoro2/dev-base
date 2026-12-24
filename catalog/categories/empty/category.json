@@ -4,6 +4,7 @@
   "no": 5,
   "name": "空の画面",
   "reading": "からのがめん",
+  "aliases": ["エンプティ", "0件", "empty state", "データなし", "ゼロ件"],
   "definition": "表示する内容が無いときの画面",
   "media": ["web"],
   "renderMode": "snippet",

@@ -2,6 +2,7 @@
   "id": "pl05",
   "no": 5,
   "name": "縦組2段",
+  "aliases": ["縦書き", "小説", "段組"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "和風の冊子"

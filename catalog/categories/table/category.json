@@ -4,6 +4,7 @@
   "no": 5,
   "name": "表",
   "reading": "ひょう",
+  "aliases": ["テーブル", "比較表", "table", "一覧表", "データ表"],
   "definition": "行と列で値を並べる部品",
   "media": ["web", "print"],
   "renderMode": "snippet",

@@ -2,6 +2,7 @@
   "id": "hd05",
   "no": 5,
   "name": "黄色の知らせ",
+  "aliases": ["お知らせバー", "アナウンスバー", "告知バー", "announcement bar"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "知らせと予約"

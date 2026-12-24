@@ -2,6 +2,7 @@
   "id": "er01",
   "no": 1,
   "name": "方位磁針の404",
+  "aliases": ["404", "not found", "ページが見つかりません"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "ページが無い"

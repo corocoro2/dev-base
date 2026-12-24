@@ -2,6 +2,7 @@
   "id": "mn10",
   "no": 10,
   "name": "開く行",
+  "aliases": ["アコーディオンメニュー"],
   "createdBy": "human",
   "addedAt": "2026-12-14",
   "use": "下の項目を開く案内"

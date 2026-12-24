@@ -2,6 +2,7 @@
   "id": "in15",
   "no": 15,
   "name": "問いかけ",
+  "aliases": ["対話型フォーム", "1問1答"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "1問ずつ聞く画面"

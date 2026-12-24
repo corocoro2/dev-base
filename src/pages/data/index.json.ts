@@ -16,7 +16,13 @@ export const GET: APIRoute = ({ site }) => {
         definition: x.definition,
         items: c.items
           .filter((i) => i.category === x.id)
-          .map((i) => ({ no: itemNumber(c, i), id: i.id, name: i.name, use: i.use })),
+          .map((i) => ({
+            no: itemNumber(c, i),
+            id: i.id,
+            name: i.name,
+            aliases: i.aliases,
+            use: i.use,
+          })),
       })),
     }),
     { headers: { "Content-Type": "application/json; charset=utf-8" } },

@@ -2,6 +2,7 @@
   "id": "st16",
   "no": 16,
   "name": "淹れ方の縦線",
+  "aliases": ["手順", "レシピ"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "淹れ方の手順"

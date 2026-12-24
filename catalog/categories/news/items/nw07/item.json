@@ -2,6 +2,7 @@
   "id": "nw07",
   "no": 7,
   "name": "年で選ぶ",
+  "aliases": ["アーカイブ", "年別", "archive"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "過去のお知らせ"

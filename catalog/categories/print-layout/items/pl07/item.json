@@ -2,6 +2,7 @@
   "id": "pl07",
   "no": 7,
   "name": "本文と傍注",
+  "aliases": ["サイドノート", "注釈", "欄外"],
   "createdBy": "human",
   "addedAt": "2026-12-15",
   "use": "解説の本"

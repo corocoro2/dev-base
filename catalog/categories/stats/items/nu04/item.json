@@ -2,6 +2,7 @@
   "id": "nu04",
   "no": 4,
   "name": "先月との差",
+  "aliases": ["前月比", "KPI"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "増減を伝える"

@@ -2,6 +2,7 @@
   "id": "ad01",
   "no": 1,
   "name": "概要と棒",
+  "aliases": ["ダッシュボード", "KPI", "売上"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "売上の確認"

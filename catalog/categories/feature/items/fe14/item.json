@@ -2,6 +2,7 @@
   "id": "fe14",
   "no": 14,
   "name": "家の断面",
+  "aliases": ["断面図", "住宅", "工務店"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "見えない所の説明"

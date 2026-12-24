@@ -2,6 +2,7 @@
   "id": "mo15",
   "no": 15,
   "name": "写真の拡大",
+  "aliases": ["ライトボックス", "lightbox", "画像拡大"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "写真を大きく見る"

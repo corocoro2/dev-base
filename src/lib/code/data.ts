@@ -17,6 +17,7 @@ export function itemData(item: LoadedItem, site?: URL | undefined): Record<strin
     no,
     id: item.id,
     name: item.name,
+    ...(item.aliases.length > 0 ? { aliases: item.aliases } : {}),
     use: item.use,
     category: { id: cat.id, name: cat.name, definition: cat.definition },
     page: site ? new URL(page, site).href : page,

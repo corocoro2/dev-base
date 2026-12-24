@@ -2,6 +2,7 @@
   "id": "fl07",
   "no": 7,
   "name": "店の絵の開店",
+  "aliases": ["オープン", "開店", "割引"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "開店と割引"

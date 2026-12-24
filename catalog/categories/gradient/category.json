@@ -4,6 +4,7 @@
   "no": 2,
   "name": "グラデーション",
   "reading": "ぐらでーしょん",
+  "aliases": ["ぼかし", "色の変化", "gradient", "グラデ"],
   "definition": "2色以上が連続して変化する塗り",
   "media": ["web", "print"],
   "renderMode": "swatch",

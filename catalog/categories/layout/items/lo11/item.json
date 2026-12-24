@@ -2,6 +2,7 @@
   "id": "lo11",
   "no": 11,
   "name": "数字とグラフ",
+  "aliases": ["ダッシュボード", "dashboard"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "売上などの確認"

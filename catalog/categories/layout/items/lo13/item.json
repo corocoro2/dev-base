@@ -2,6 +2,7 @@
   "id": "lo13",
   "no": 13,
   "name": "ついてくる目次",
+  "aliases": ["スティッキー", "追従目次", "sticky", "toc"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "説明書や長い記事"

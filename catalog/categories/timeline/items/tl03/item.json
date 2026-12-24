@@ -2,6 +2,7 @@
   "id": "tl03",
   "no": 3,
   "name": "左右交互",
+  "aliases": ["交互タイムライン", "年表"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "店の歴史"

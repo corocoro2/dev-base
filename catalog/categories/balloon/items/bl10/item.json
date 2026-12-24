@@ -2,6 +2,7 @@
   "id": "bl10",
   "no": 10,
   "name": "緑の写真付き",
+  "aliases": ["LINE", "既読", "メッセージ"],
   "createdBy": "human",
   "addedAt": "2026-12-14",
   "use": "送った文と既読"

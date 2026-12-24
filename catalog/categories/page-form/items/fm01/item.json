@@ -2,6 +2,7 @@
   "id": "fm01",
   "no": 1,
   "name": "問い合わせ",
+  "aliases": ["お問い合わせ", "コンタクト", "contact"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "基本の問い合わせ"

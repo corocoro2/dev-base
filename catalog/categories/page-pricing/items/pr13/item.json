@@ -2,6 +2,7 @@
   "id": "pr13",
   "no": 13,
   "name": "使った分",
+  "aliases": ["従量課金", "計算"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "使った量で払う"

@@ -2,6 +2,7 @@
   "id": "at09",
   "no": 9,
   "name": "矢印の催促",
+  "aliases": ["スクロールを促す", "スクロールダウン", "scroll down"],
   "use": "次へ進む案内",
   "trigger": "ループ",
   "posterAt": 0.5,

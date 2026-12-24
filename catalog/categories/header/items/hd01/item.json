@@ -2,6 +2,7 @@
   "id": "hd01",
   "no": 1,
   "name": "右端に問い合わせ",
+  "aliases": ["グローバルナビ", "global navigation", "お問い合わせボタン"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "会社のサイト"

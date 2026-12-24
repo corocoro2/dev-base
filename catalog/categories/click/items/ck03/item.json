@@ -2,6 +2,7 @@
   "id": "ck03",
   "no": 3,
   "name": "つぶれて弾む",
+  "aliases": ["バウンス", "ジェリー", "bounce"],
   "use": "弾む押し心地",
   "trigger": "クリック",
   "posterAt": 0.5,

@@ -2,6 +2,7 @@
   "id": "ps06",
   "no": 6,
   "name": "はがき",
+  "aliases": ["ハガキ", "DM", "ダイレクトメール", "postcard"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "知らせの郵送"

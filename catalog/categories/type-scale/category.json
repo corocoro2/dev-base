@@ -4,6 +4,16 @@
   "no": 2,
   "name": "文字サイズと行間",
   "reading": "もじさいずとぎょうかん",
+  "aliases": [
+    "フォントサイズ",
+    "行の高さ",
+    "ジャンプ率",
+    "行間",
+    "行送り",
+    "文字サイズ",
+    "type scale",
+    "line-height"
+  ],
   "definition": "文字の大きさと行送りの段階",
   "media": ["web", "print"],
   "renderMode": "token-sample",

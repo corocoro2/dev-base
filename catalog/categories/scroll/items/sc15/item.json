@@ -2,6 +2,7 @@
   "id": "sc15",
   "no": 15,
   "name": "重なる札",
+  "aliases": ["スタッキング", "重なるカード", "stacking cards", "スティッキー", "sticky"],
   "use": "札を順に重ねる",
   "trigger": "スクロール",
   "posterAt": 0.5,

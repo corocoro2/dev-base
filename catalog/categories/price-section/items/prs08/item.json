@@ -2,6 +2,7 @@
   "id": "prs08",
   "no": 8,
   "name": "箱の大きさ",
+  "aliases": ["送料", "配送料", "サイズ別"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "送料の案内"

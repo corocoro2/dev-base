@@ -72,6 +72,7 @@ const WIDTHS: [number, string][] = [
       </p>
       <FavButton id={item.id} label={`${no} ${item.name}`} slot="beside" />
       {item.use && <p>{item.use}</p>}
+      {item.aliases.length > 0 && <p class="aka"><span>ほかの呼び名</span> {item.aliases.join("、")}</p>}
     </Band>
   </div>
 

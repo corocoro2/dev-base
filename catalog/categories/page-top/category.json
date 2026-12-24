@@ -4,6 +4,15 @@
   "no": 1,
   "name": "トップ",
   "reading": "とっぷ",
+  "aliases": [
+    "ホームページ",
+    "ランディングページ",
+    "LP",
+    "トップページ",
+    "homepage",
+    "landing page",
+    "サイト全体"
+  ],
   "definition": "サイトの入口のページ",
   "media": ["web"],
   "renderMode": "sheet",

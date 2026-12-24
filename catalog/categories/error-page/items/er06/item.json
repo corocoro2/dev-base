@@ -2,6 +2,7 @@
   "id": "er06",
   "no": 6,
   "name": "錠前",
+  "aliases": ["403", "権限なし", "アクセス拒否", "forbidden"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "見る権限が無い"

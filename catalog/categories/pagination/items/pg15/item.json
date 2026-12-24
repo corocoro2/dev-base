@@ -2,6 +2,7 @@
   "id": "pg15",
   "no": 15,
   "name": "小さな写真",
+  "aliases": ["サムネイル", "カルーセル", "carousel", "スライダー"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "小さな写真で選ぶ"

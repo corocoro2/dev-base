@@ -2,6 +2,7 @@
   "id": "hd13",
   "no": 13,
   "name": "大きな検索",
+  "aliases": ["検索窓", "検索ボックス", "EC", "通販"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "通販の店"

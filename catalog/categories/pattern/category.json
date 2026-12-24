@@ -4,6 +4,7 @@
   "no": 2,
   "name": "背景模様",
   "reading": "はいけいもよう",
+  "aliases": ["パターン", "柄", "テクスチャ", "background pattern", "テキスタイル", "地紋"],
   "definition": "繰り返しの模様",
   "media": ["web", "print"],
   "renderMode": "snippet",

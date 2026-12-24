@@ -4,6 +4,7 @@
   "no": 4,
   "name": "出現",
   "reading": "しゅつげん",
+  "aliases": ["フェードイン", "登場", "エントランス", "entrance", "reveal", "登場アニメーション"],
   "definition": "要素が現れるときの動き",
   "media": ["web"],
   "renderMode": "motion",

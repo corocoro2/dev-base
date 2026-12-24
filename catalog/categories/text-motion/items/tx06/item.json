@@ -2,6 +2,7 @@
   "id": "tx06",
   "no": 6,
   "name": "打ち込む文字",
+  "aliases": ["タイプライター", "typewriter", "タイピング", "typing", "カーソル"],
   "use": "入力の見本を見せる",
   "trigger": "出現",
   "posterAt": 0.5,

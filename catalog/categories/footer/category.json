@@ -4,6 +4,7 @@
   "no": 4,
   "name": "フッター",
   "reading": "ふったー",
+  "aliases": ["footer", "フッタ"],
   "definition": "画面下部の共通の帯",
   "media": ["web"],
   "renderMode": "snippet",

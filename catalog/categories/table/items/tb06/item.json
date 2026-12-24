@@ -2,6 +2,7 @@
   "id": "tb06",
   "no": 6,
   "name": "会社の2列",
+  "aliases": ["会社概要", "概要表"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "会社概要"

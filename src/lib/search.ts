@@ -3,12 +3,16 @@
 
 /** 比べやすい形にそろえる：全角半角・大文字小文字・カタカナとひらがなの違いを無くす */
 export function normalizeText(s: string): string {
-  return s
-    .normalize("NFKC")
-    .toLowerCase()
-    .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
-    .replace(/\s+/g, " ")
-    .trim();
+  return (
+    s
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+      // のばす音の有無（ユーザ・ユーザー）と、語の間の「・」は区別しない
+      .replace(/(?<=[ぁ-ん])ー/g, "")
+      .replace(/[\s・]+/g, " ")
+      .trim()
+  );
 }
 
 /** 見本の HTML から、画面に出る文字と読み上げの名前（aria-label・alt・placeholder）を取り出す */

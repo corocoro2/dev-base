@@ -2,6 +2,7 @@
   "id": "nw05",
   "no": 5,
   "name": "切り替え付き",
+  "aliases": ["カテゴリー絞り込み", "フィルター", "filter"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "種類で絞る"

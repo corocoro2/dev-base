@@ -2,6 +2,7 @@
   "id": "mc15",
   "no": 15,
   "name": "8つのピザ",
+  "aliases": ["ピザ", "イタリアン"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "味を選ぶ"

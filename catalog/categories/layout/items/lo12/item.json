@@ -2,6 +2,7 @@
   "id": "lo12",
   "no": 12,
   "name": "細い1列",
+  "aliases": ["1カラム", "シングルカラム", "single column"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "長い文章"

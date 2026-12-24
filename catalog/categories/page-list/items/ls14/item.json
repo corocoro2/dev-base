@@ -2,6 +2,7 @@
   "id": "ls14",
   "no": 14,
   "name": "小屋の表",
+  "aliases": ["不動産", "物件一覧", "比較"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "条件で比べる"

@@ -2,6 +2,7 @@
   "id": "hv03",
   "no": 3,
   "name": "中央から下線",
+  "aliases": ["アンダーライン", "underline"],
   "use": "上に並ぶメニュー",
   "trigger": "ホバー",
   "posterAt": 0.5,

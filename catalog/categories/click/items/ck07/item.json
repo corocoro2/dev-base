@@ -2,6 +2,7 @@
   "id": "ck07",
   "no": 7,
   "name": "横すべりのつまみ",
+  "aliases": ["トグルスイッチ", "スイッチ", "switch"],
   "use": "設定の入と切",
   "trigger": "クリック",
   "posterAt": 0.5,

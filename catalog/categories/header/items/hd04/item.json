@@ -2,6 +2,7 @@
   "id": "hd04",
   "no": 4,
   "name": "黒と検索",
+  "aliases": ["ダッシュボード", "検索バー"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "管理画面"

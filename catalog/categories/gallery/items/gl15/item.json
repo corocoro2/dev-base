@@ -2,6 +2,7 @@
   "id": "gl15",
   "no": 15,
   "name": "フィルム",
+  "aliases": ["フィルムストリップ", "ネガ"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "順番のある写真"

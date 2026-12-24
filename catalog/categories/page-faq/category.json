@@ -4,6 +4,7 @@
   "no": 8,
   "name": "FAQ",
   "reading": "えふえーきゅー",
+  "aliases": ["よくある質問", "Q&A", "ヘルプ", "サポート", "help"],
   "definition": "よくある質問のページ",
   "media": ["web"],
   "renderMode": "sheet",

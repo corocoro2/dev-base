@@ -2,6 +2,7 @@
   "id": "ap11",
   "no": 11,
   "name": "傾きから戻る",
+  "aliases": ["回転", "rotate"],
   "use": "紙を置くように出す",
   "trigger": "出現",
   "posterAt": 0.5,

@@ -2,6 +2,7 @@
   "id": "bc01",
   "no": 1,
   "name": "斜線つなぎ",
+  "aliases": ["スラッシュ区切り", "breadcrumb"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "今いる場所までの道のり"

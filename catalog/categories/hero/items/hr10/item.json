@@ -2,6 +2,7 @@
   "id": "hr10",
   "no": 10,
   "name": "縦書き",
+  "aliases": ["旅館", "和風"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "和の宿の入口"

@@ -22,12 +22,14 @@ interface Props {
   anyMedia?: boolean;
   /** 言葉で探すときに照らし合わせる文字列（pages/search） */
   q?: string | undefined;
+  /** 名前と呼び名（| 区切り）。ここに合うものを先に出す */
+  names?: string | undefined;
   /** 「これにする」で選ばせる（ヒアリング） */
   pick?: boolean;
   /** 一覧の先頭で大きく出す */
   lead?: boolean;
 }
-const { item, category, anyMedia = false, q, pick = false, lead = false } = Astro.props;
+const { item, category, anyMedia = false, q, names, pick = false, lead = false } = Astro.props;
 const c = catalog();
 const no = itemNumber(c, item);
 // いちばん新しい追加日と、その前日に入ったものに「新着」の印を付ける
@@ -43,7 +45,7 @@ const facets = Object.fromEntries(
   Object.entries(facetsOf(item, category)).map(([k, v]) => [`data-${k}`, v]),
 );
 ---
-<li class:list={["card", { lead }]} id={item.id} data-for-media={anyMedia ? undefined : media.join(" ")} data-q={q} {...facets}>
+<li class:list={["card", { lead }]} id={item.id} data-for-media={anyMedia ? undefined : media.join(" ")} data-q={q} data-names={names} data-alias={names === undefined ? undefined : [item.name, ...item.aliases].join("|")} {...facets}>
   <div class="top">
     <p class="no"><a href={url(`${categoryPath(category)}${item.id}/`)}><b>{item.name}</b> <span class="num">{no}</span></a>{fresh && <span class="new">新着</span>}</p>
     {pick && (

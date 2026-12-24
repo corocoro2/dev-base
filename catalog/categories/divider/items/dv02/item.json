@@ -2,6 +2,7 @@
   "id": "dv02",
   "no": 2,
   "name": "波線",
+  "aliases": ["ウェーブ", "wave", "なみなみ"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "話の切り替わり"

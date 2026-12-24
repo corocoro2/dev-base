@@ -2,6 +2,7 @@
   "id": "tp11",
   "no": 11,
   "name": "きょうの湖",
+  "aliases": ["ライブ情報", "観光", "天気"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "その日の状況"

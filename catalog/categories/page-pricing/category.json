@@ -4,6 +4,7 @@
   "no": 7,
   "name": "料金表",
   "reading": "りょうきんひょう",
+  "aliases": ["値段", "価格", "プラン", "pricing", "料金ページ"],
   "definition": "料金の比較ページ",
   "media": ["web"],
   "renderMode": "sheet",

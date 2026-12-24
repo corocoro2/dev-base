@@ -2,6 +2,7 @@
   "id": "ps07",
   "no": 7,
   "name": "名刺",
+  "aliases": ["ビジネスカード", "91×55"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "名前と連絡先"

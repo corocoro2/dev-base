@@ -2,6 +2,7 @@
   "id": "ca10",
   "no": 10,
   "name": "値段と試用",
+  "aliases": ["無料トライアル", "お試し"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "無料で試す案内"

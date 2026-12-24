@@ -2,6 +2,7 @@
   "id": "pg04",
   "no": 4,
   "name": "もっと見る",
+  "aliases": ["load more", "さらに読み込む", "無限スクロール", "infinite scroll"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "続きを下に足す"

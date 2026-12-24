@@ -2,6 +2,7 @@
   "id": "in02",
   "no": 2,
   "name": "赤い知らせ",
+  "aliases": ["バリデーション", "エラー表示", "validation", "入力エラー"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "入力の誤りを知らせる"

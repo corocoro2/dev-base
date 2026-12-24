@@ -2,6 +2,7 @@
   "id": "ic10",
   "no": 10,
   "name": "ファイルの種類",
+  "aliases": ["PDF", "拡張子", "ファイル形式"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "保存する形式"

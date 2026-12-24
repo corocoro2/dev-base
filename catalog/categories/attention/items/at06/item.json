@@ -2,6 +2,7 @@
   "id": "at06",
   "no": 6,
   "name": "とび跳ねる数",
+  "aliases": ["バウンス", "bounce", "未読"],
   "use": "未読の数",
   "trigger": "ループ",
   "posterAt": 0.5,

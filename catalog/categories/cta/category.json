@@ -10,6 +10,7 @@
   ],
   "name": "誘導の帯",
   "reading": "ゆうどうのおび",
+  "aliases": ["CTA", "コンバージョン", "行動喚起", "call to action", "誘導", "バナー"],
   "definition": "申し込み・問い合わせへ促す区画",
   "media": ["web"],
   "renderMode": "snippet",

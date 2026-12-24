@@ -2,6 +2,7 @@
   "id": "tr11",
   "no": 11,
   "name": "順番に出る",
+  "aliases": ["スタッガー", "stagger"],
   "use": "中身を順に出す",
   "trigger": "画面切替",
   "posterAt": 0.5,

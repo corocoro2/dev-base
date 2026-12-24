@@ -10,6 +10,7 @@
   ],
   "name": "沿革・流れ",
   "reading": "えんかく",
+  "aliases": ["タイムライン", "歴史", "手順", "timeline", "年表", "会社沿革", "フロー"],
   "definition": "年表や手順を時間の順に並べる区画",
   "media": ["web"],
   "renderMode": "snippet",

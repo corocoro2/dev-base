@@ -2,6 +2,7 @@
   "id": "ic03",
   "no": 3,
   "name": "黒塗り",
+  "aliases": ["塗りアイコン", "ソリッド", "solid"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "小さく置く印"

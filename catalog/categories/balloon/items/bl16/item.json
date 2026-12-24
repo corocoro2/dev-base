@@ -2,6 +2,7 @@
   "id": "bl16",
   "no": 16,
   "name": "指し示す線",
+  "aliases": ["引き出し線", "注釈", "callout"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "写真の一部の説明"

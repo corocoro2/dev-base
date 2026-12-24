@@ -2,6 +2,7 @@
   "id": "tr04",
   "no": 4,
   "name": "拡大で替わる",
+  "aliases": ["ズーム", "zoom", "拡大"],
   "use": "少し拡大して替える",
   "trigger": "画面切替",
   "posterAt": 0.5,

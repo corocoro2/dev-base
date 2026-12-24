@@ -2,6 +2,7 @@
   "id": "dt02",
   "no": 2,
   "name": "読みもの",
+  "aliases": ["記事ページ", "ブログ", "コラム"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "記事"

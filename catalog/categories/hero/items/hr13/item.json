@@ -2,6 +2,7 @@
   "id": "hr13",
   "no": 13,
   "name": "顔3つ",
+  "aliases": ["美容室", "サロン", "ヘアサロン"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "美容室の入口"

@@ -2,6 +2,7 @@
   "id": "er09",
   "no": 9,
   "name": "砂時計",
+  "aliases": ["タイムアウト", "セッション切れ", "timeout"],
   "createdBy": "human",
   "addedAt": "2026-12-17",
   "use": "時間切れで外れた"

@@ -2,6 +2,7 @@
   "id": "ap12",
   "no": 12,
   "name": "起き上がり",
+  "aliases": ["フリップ", "flip"],
   "use": "倒した札を起こす",
   "trigger": "出現",
   "posterAt": 0.5,

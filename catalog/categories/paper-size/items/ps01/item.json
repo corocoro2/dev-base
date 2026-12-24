@@ -2,6 +2,7 @@
   "id": "ps01",
   "no": 1,
   "name": "A4",
+  "aliases": ["チラシ", "フライヤー", "210×297"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "一般のチラシ"

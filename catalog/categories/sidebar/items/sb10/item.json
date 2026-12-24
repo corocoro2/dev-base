@@ -2,6 +2,7 @@
   "id": "sb10",
   "no": 10,
   "name": "大きな順位",
+  "aliases": ["ランキング", "人気記事"],
   "createdBy": "human",
   "addedAt": "2026-12-17",
   "use": "人気の記事と話題"

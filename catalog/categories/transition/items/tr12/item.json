@@ -2,6 +2,7 @@
   "id": "tr12",
   "no": 12,
   "name": "ぼかし替え",
+  "aliases": ["ブラー", "blur"],
   "use": "ぼかして入れ替える",
   "trigger": "画面切替",
   "posterAt": 0.5,

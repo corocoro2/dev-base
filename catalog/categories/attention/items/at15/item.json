@@ -2,6 +2,7 @@
   "id": "at15",
   "no": 15,
   "name": "枠の広がり",
+  "aliases": ["パルス", "pulse", "リング", "ring"],
   "use": "次に押す所を示す",
   "trigger": "出現",
   "posterAt": 0.5,

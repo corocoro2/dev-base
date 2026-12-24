@@ -2,6 +2,7 @@
   "id": "er03",
   "no": 3,
   "name": "抜けたコード",
+  "aliases": ["オフライン", "圏外", "offline"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "通信が切れた"

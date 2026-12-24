@@ -2,6 +2,7 @@
   "id": "pr15",
   "no": 15,
   "name": "券の3種",
+  "aliases": ["チケット料金", "入場料"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "催しの券"

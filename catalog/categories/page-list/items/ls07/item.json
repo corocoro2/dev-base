@@ -2,6 +2,7 @@
   "id": "ls07",
   "no": 7,
   "name": "実績の6枚",
+  "aliases": ["ポートフォリオ", "制作実績", "works"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "制作の実績"

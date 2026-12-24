@@ -2,6 +2,7 @@
   "id": "dt04",
   "no": 4,
   "name": "人",
+  "aliases": ["プロフィール", "スタッフ紹介"],
   "createdBy": "human",
   "addedAt": "2026-12-17",
   "use": "人の紹介"

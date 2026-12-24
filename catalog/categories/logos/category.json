@@ -4,6 +4,7 @@
   "no": 9,
   "name": "取引先の並び",
   "reading": "とりひきさきのならび",
+  "aliases": ["ロゴ", "導入企業", "実績", "ロゴ一覧", "パートナー", "クライアント", "logo"],
   "definition": "取引先や掲載先の名前・印を並べる区画",
   "media": ["web"],
   "renderMode": "snippet",

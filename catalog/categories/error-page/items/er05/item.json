@@ -2,6 +2,7 @@
   "id": "er05",
   "no": 5,
   "name": "工事の縞",
+  "aliases": ["メンテナンス", "maintenance", "工事中"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "工事の予定"

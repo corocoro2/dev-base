@@ -2,6 +2,7 @@
   "id": "pr07",
   "no": 7,
   "name": "黒の中央",
+  "aliases": ["おすすめプラン", "人気"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "おすすめを目立たせる"

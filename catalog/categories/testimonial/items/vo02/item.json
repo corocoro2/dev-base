@@ -2,6 +2,7 @@
   "id": "vo02",
   "no": 2,
   "name": "星付き3枚",
+  "aliases": ["レビュー", "星評価", "口コミ"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "評価付きの声"

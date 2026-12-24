@@ -2,6 +2,7 @@
   "id": "fe05",
   "no": 5,
   "name": "項目と画面",
+  "aliases": ["機能紹介", "タブ"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "機能を切り替えて見せる"

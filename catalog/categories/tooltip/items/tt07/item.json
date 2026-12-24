@@ -2,6 +2,7 @@
   "id": "tt07",
   "no": 7,
   "name": "大きな絵の解説",
+  "aliases": ["ポップオーバー", "popover", "ホバーカード"],
   "createdBy": "human",
   "addedAt": "2026-12-14",
   "use": "くわしい説明への入口"

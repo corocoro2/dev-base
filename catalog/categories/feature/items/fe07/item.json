@@ -2,6 +2,7 @@
   "id": "fe07",
   "no": 7,
   "name": "比べる表",
+  "aliases": ["比較表", "他社比較"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "ほかの方法との違い"

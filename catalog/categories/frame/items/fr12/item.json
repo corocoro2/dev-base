@@ -2,6 +2,7 @@
   "id": "fr12",
   "no": 12,
   "name": "集中線",
+  "aliases": ["漫画", "コミック"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "最終日の知らせ"

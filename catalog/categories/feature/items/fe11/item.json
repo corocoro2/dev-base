@@ -2,6 +2,7 @@
   "id": "fe11",
   "no": 11,
   "name": "大きな数字3つ",
+  "aliases": ["数字で見る", "実績"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "数字で見せる特長"

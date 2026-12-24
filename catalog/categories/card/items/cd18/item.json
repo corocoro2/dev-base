@@ -2,6 +2,7 @@
   "id": "cd18",
   "no": 18,
   "name": "海と山の宿",
+  "aliases": ["宿カード", "ホテル"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "2つの宿の見比べ"

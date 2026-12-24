@@ -2,6 +2,7 @@
   "id": "fm14",
   "no": 14,
   "name": "受付完了",
+  "aliases": ["サンクスページ", "完了画面", "thank you"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "送った後の画面"

@@ -2,6 +2,7 @@
   "id": "to09",
   "no": 9,
   "name": "重なる3枚",
+  "aliases": ["スタック", "通知の重なり"],
   "createdBy": "human",
   "addedAt": "2026-12-14",
   "use": "続けて出る知らせ"

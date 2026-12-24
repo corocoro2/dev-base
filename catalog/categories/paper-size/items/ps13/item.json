@@ -2,6 +2,7 @@
   "id": "ps13",
   "no": 13,
   "name": "B2 ポスター",
+  "aliases": ["ポスター", "B2"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "店内や駅の掲示"

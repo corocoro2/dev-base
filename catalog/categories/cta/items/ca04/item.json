@@ -2,6 +2,7 @@
   "id": "ca04",
   "no": 4,
   "name": "メール登録",
+  "aliases": ["メルマガ", "ニュースレター", "newsletter"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "新着の知らせを受け取る"

@@ -4,6 +4,7 @@
   "no": 1,
   "name": "余白",
   "reading": "よはく",
+  "aliases": ["マージン", "パディング", "間隔", "margin", "padding", "spacing", "ホワイトスペース"],
   "definition": "要素の内側と間の空き",
   "media": ["web", "print"],
   "renderMode": "token-sample",

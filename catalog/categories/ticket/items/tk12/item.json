@@ -2,6 +2,7 @@
   "id": "tk12",
   "no": 12,
   "name": "読み取りの券",
+  "aliases": ["QRコード", "電子チケット", "QR"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "入口で読み取る電子券"

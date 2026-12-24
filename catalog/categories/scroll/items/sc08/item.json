@@ -2,6 +2,15 @@
   "id": "sc08",
   "no": 8,
   "name": "札の横送り",
+  "aliases": [
+    "カルーセル",
+    "スライダー",
+    "carousel",
+    "横スクロール",
+    "スクロールスナップ",
+    "scroll snap",
+    "slider"
+  ],
   "use": "横に並ぶ札を送る",
   "trigger": "スクロール",
   "posterAt": 0.5,

@@ -2,6 +2,7 @@
   "id": "ad06",
   "no": 6,
   "name": "週の予約",
+  "aliases": ["予約管理", "スケジューラー"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "予約の管理"

@@ -2,6 +2,7 @@
   "id": "tg08",
   "no": 8,
   "name": "色の点と帯",
+  "aliases": ["ステータス", "ドット"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "色の点で示す対応の状態"

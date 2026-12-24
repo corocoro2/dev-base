@@ -2,6 +2,7 @@
   "id": "tr03",
   "no": 3,
   "name": "縦に進む",
+  "aliases": ["スライド", "slide", "縦スライド"],
   "use": "次の画面へ縦に進む",
   "trigger": "画面切替",
   "posterAt": 0.5,

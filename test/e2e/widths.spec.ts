@@ -44,9 +44,11 @@ test("詳細ページ：色分けしたコードは見たままの文字でコ�
   await page.goto("page/page-list/ls14/");
   const html = page.locator("#html-ls14");
   await expect(html.locator("i.t").first()).toHaveText("<div");
-  expect((await html.textContent())?.startsWith(
+  expect(
+    (await html.textContent())?.startsWith(
       '<div class="dc-ls14">\n  <div class="dc-in">\n    <div class="pg">\n      <div class="hd">',
-    )).toBe(true);
+    ),
+  ).toBe(true);
   const more = page.locator(".more .card");
   await expect(more).toHaveCount(4);
   await more.first().locator(".no a").click();

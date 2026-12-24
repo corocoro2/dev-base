@@ -2,6 +2,7 @@
   "id": "tp03",
   "no": 3,
   "name": "工房の写真",
+  "aliases": ["工務店", "リフォーム", "職人"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "工務店や工房"

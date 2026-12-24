@@ -4,6 +4,7 @@
   "no": 3,
   "name": "区切り装飾",
   "reading": "くぎりそうしょく",
+  "aliases": ["区切り線", "仕切り", "波", "ディバイダー", "セパレーター", "divider", "罫線"],
   "definition": "内容の区切りを示す線や図形",
   "media": ["web", "print"],
   "renderMode": "snippet",

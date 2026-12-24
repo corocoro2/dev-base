@@ -2,6 +2,7 @@
   "id": "tl02",
   "no": 2,
   "name": "横の番号",
+  "aliases": ["ご利用の流れ", "手順", "フロー"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "依頼の流れ"

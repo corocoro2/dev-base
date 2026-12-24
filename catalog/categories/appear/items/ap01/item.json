@@ -2,6 +2,7 @@
   "id": "ap01",
   "no": 1,
   "name": "じわっと",
+  "aliases": ["フェードイン", "fade in", "フェード"],
   "use": "その場で静かに出す",
   "trigger": "出現",
   "posterAt": 0.5,

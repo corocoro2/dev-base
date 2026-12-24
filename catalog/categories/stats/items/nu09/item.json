@@ -2,6 +2,7 @@
   "id": "nu09",
   "no": 9,
   "name": "小さな折れ線",
+  "aliases": ["スパークライン", "折れ線グラフ", "sparkline", "line chart"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "今月のようす"

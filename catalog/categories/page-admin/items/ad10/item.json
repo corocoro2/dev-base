@@ -2,6 +2,7 @@
   "id": "ad10",
   "no": 10,
   "name": "客の記録",
+  "aliases": ["カルテ", "顧客詳細"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "1人の客の履歴"

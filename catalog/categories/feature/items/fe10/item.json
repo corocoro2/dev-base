@@ -2,6 +2,7 @@
   "id": "fe10",
   "no": 10,
   "name": "前と後",
+  "aliases": ["ビフォーアフター", "before after", "使用前使用後"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "頼む前と後の違い"

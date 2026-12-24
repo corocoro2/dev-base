@@ -2,6 +2,7 @@
   "id": "hg01",
   "no": 1,
   "name": "英字と短い線",
+  "aliases": ["英語の小見出し", "アイブロウ", "eyebrow"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "英字を添えた区画の題"

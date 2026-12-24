@@ -4,6 +4,15 @@
   "no": 4,
   "name": "写真の切り抜き・加工",
   "reading": "しゃしんのきりぬき",
+  "aliases": [
+    "トリミング",
+    "マスク",
+    "フィルター",
+    "写真加工",
+    "画像加工",
+    "フィルター効果",
+    "crop"
+  ],
   "definition": "写真の形の切り抜きや処理",
   "media": ["web", "print"],
   "renderMode": "snippet",

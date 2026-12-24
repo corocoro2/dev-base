@@ -4,6 +4,7 @@
   "no": 6,
   "name": "エラー画面",
   "reading": "えらーがめん",
+  "aliases": ["404", "500", "メンテナンス", "エラーページ", "error page"],
   "definition": "失敗や見つからないことを伝える画面",
   "media": ["web"],
   "renderMode": "snippet",

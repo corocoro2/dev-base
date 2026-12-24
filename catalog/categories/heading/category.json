@@ -4,6 +4,7 @@
   "no": 3,
   "name": "見出し組み",
   "reading": "みだしぐみ",
+  "aliases": ["見出しデザイン", "タイトル", "heading", "h2"],
   "definition": "見出しの文字・線・余白の組み合わせ",
   "media": ["web", "print"],
   "renderMode": "snippet",

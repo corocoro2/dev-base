@@ -2,6 +2,7 @@
   "id": "ap05",
   "no": 5,
   "name": "右から",
+  "aliases": ["スライドイン", "slide in"],
   "use": "右から出すカード",
   "trigger": "出現",
   "posterAt": 0.5,

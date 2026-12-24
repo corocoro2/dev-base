@@ -2,6 +2,7 @@
   "id": "lgs07",
   "no": 7,
   "name": "印と名前",
+  "aliases": ["ロゴ一覧", "ロゴウォール", "logo wall"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "利用会社の一覧"

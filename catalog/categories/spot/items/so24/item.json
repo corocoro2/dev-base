@@ -2,6 +2,7 @@
   "id": "so24",
   "no": 24,
   "name": "鏡もち",
+  "aliases": ["お正月", "年賀状", "正月飾り"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "正月"

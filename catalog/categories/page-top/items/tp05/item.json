@@ -2,6 +2,7 @@
   "id": "tp05",
   "no": 5,
   "name": "黒い商品",
+  "aliases": ["商品LP", "プロダクト"],
   "createdBy": "human",
   "addedAt": "2026-12-17",
   "use": "1つの商品"

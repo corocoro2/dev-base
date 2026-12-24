@@ -2,6 +2,7 @@
   "id": "pl09",
   "no": 9,
   "name": "章の扉",
+  "aliases": ["扉ページ", "章扉"],
   "createdBy": "human",
   "addedAt": "2026-12-15",
   "use": "章の始まり"

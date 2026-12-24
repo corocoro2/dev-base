@@ -2,6 +2,7 @@
   "id": "lgn15",
   "no": 15,
   "name": "指紋",
+  "aliases": ["生体認証", "パスキー", "passkey", "指紋認証"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "指で入る"

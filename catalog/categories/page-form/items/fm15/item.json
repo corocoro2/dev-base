@@ -2,6 +2,7 @@
   "id": "fm15",
   "no": 15,
   "name": "体の図",
+  "aliases": ["問診票", "医院", "整体"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "痛む場所を示す"

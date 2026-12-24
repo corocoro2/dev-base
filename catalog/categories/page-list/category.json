@@ -4,6 +4,7 @@
   "no": 3,
   "name": "一覧",
   "reading": "いちらん",
+  "aliases": ["商品一覧", "検索結果", "一覧ページ", "アーカイブ"],
   "definition": "項目を並べて探すページ",
   "media": ["web"],
   "renderMode": "sheet",

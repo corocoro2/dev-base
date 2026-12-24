@@ -2,6 +2,7 @@
   "id": "tb10",
   "no": 10,
   "name": "注文と写真",
+  "aliases": ["注文履歴"],
   "createdBy": "human",
   "addedAt": "2026-12-14",
   "use": "注文の一覧と状態"

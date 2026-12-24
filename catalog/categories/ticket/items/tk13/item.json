@@ -2,6 +2,7 @@
   "id": "tk13",
   "no": 14,
   "name": "スキーの1日券",
+  "aliases": ["リフト券"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "スキー場の1日券"

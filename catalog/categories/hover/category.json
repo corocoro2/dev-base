@@ -4,6 +4,7 @@
   "no": 3,
   "name": "ホバー",
   "reading": "ほばー",
+  "aliases": ["マウスオーバー", "ホバーエフェクト", "hover"],
   "definition": "ポインターを重ねたときの反応",
   "media": ["web"],
   "renderMode": "motion",

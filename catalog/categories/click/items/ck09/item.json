@@ -2,6 +2,7 @@
   "id": "ck09",
   "no": 9,
   "name": "長押しで満ちる",
+  "aliases": ["長押し", "long press", "hold"],
   "use": "うっかり消すのを防ぐ",
   "trigger": "クリック",
   "posterAt": 0.5,

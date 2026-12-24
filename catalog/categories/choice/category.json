@@ -4,6 +4,17 @@
   "no": 3,
   "name": "チェック・スイッチ・プルダウン",
   "reading": "ちぇっく",
+  "aliases": [
+    "チェックボックス",
+    "ラジオボタン",
+    "トグル",
+    "セレクト",
+    "checkbox",
+    "radio",
+    "select",
+    "switch",
+    "セレクトボックス"
+  ],
   "definition": "選択肢から選ぶ部品",
   "media": ["web"],
   "renderMode": "snippet",

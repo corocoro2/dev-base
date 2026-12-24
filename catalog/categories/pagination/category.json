@@ -4,6 +4,7 @@
   "no": 7,
   "name": "ページ送り",
   "reading": "ぺーじおくり",
+  "aliases": ["ページネーション", "ページャー", "pagination", "次へ", "前へ"],
   "definition": "複数ページの移動",
   "media": ["web"],
   "renderMode": "snippet",

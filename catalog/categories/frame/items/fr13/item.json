@@ -2,6 +2,7 @@
   "id": "fr13",
   "no": 13,
   "name": "金の額縁",
+  "aliases": ["額縁", "フォトフレーム"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "受賞作品"

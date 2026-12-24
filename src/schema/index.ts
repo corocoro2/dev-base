@@ -51,6 +51,8 @@ export const categorySchema = z.object({
   name: z.string().min(1),
   /** 名前の読み（ひらがな）。索引の五十音順に使う */
   reading: z.string().regex(/^[ぁ-ゖー]+$/, "読みはひらがなで書く"),
+  /** 同じ部品を指す一般的な呼び名（英語も）。言葉で探すときに使う。印象の言葉は入れない */
+  aliases: z.array(z.string().min(1).max(30)).default([]),
   definition: z.string().min(1).max(80),
   related: z.array(id).default([]),
   media,
@@ -96,6 +98,8 @@ export const itemSchema = z
     no: z.number().int().positive(),
     /** 打ち合わせで呼ぶための名前。見えているものを短い言葉で（分類の中で重ねない。感想は書かない） */
     name: z.string().min(1).max(19),
+    /** この見本を指す一般的な呼び名・英語名と、前の名前。言葉で探すときに使い、詳細ページにも出す */
+    aliases: z.array(z.string().min(1).max(30)).default([]),
     media: media.optional(),
     params: z.record(z.string(), z.unknown()).default({}),
     attrs: z.record(z.string(), z.unknown()).default({}),

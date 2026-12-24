@@ -2,6 +2,7 @@
   "id": "pl13",
   "no": 13,
   "name": "雑誌の表紙",
+  "aliases": ["表紙", "カバー", "マガジン"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "雑誌や広報"

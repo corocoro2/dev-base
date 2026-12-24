@@ -44,6 +44,23 @@ test.describe("言葉で探す", () => {
     await expect(page).not.toHaveURL(/c=/);
   });
 
+  test("名前や呼び名が同じ見本が先頭に来る。語尾が違っても探せて、無い言葉には近い言葉を出す", async ({
+    page,
+  }) => {
+    await page.goto("search/?q=パン");
+    await expect(page.locator(".card:visible").first()).toHaveAttribute("data-names", /ぱん\|/);
+    await page.goto("search/?q=モーダルウィンドウ");
+    await expect(page.locator("#mo01")).toBeVisible();
+    await page.goto("search/?q=ハンバーガー");
+    await expect(page.locator(".card:visible").first()).toHaveId(/^(mn02|ck14)$/);
+    await page.goto("search/?q=トーストー通知ぬ");
+    const near = page.locator("[data-search-near]");
+    await expect(near).toBeVisible();
+    await near.getByRole("button").first().click();
+    await expect(page.locator(".card:visible").first()).toBeVisible();
+    await expect(near).toBeHidden();
+  });
+
   test("URL の言葉で開ける。例の言葉を押しても探せる", async ({ page }) => {
     await page.goto("search/?q=ループ");
     await expect(page.getByRole("searchbox", { name: "探す言葉" })).toHaveValue("ループ");

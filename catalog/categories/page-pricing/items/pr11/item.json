@@ -2,6 +2,7 @@
   "id": "pr11",
   "no": 11,
   "name": "黒い値段表",
+  "aliases": ["美容室", "サロン", "メニュー表"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "美容室"

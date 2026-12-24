@@ -2,6 +2,7 @@
   "id": "hd07",
   "no": 7,
   "name": "2段",
+  "aliases": ["グローバルナビ", "2段ナビ"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "案内の多い会社"

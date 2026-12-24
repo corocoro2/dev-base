@@ -4,6 +4,16 @@
   "no": 7,
   "name": "小さな絵",
   "reading": "ちいさなえ",
+  "aliases": [
+    "イラスト",
+    "カット",
+    "SVG",
+    "素材",
+    "ワンポイント",
+    "挿絵",
+    "clip art",
+    "フリー素材"
+  ],
   "definition": "物を1つだけ描いた、色つきの絵",
   "media": ["web", "print"],
   "renderMode": "snippet",

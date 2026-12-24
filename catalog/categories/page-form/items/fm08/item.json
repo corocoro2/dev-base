@@ -2,6 +2,7 @@
   "id": "fm08",
   "no": 8,
   "name": "絵で選ぶ",
+  "aliases": ["診断", "ステップフォーム"],
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "1問ずつ聞く"

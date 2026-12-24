@@ -2,6 +2,7 @@
   "id": "ls06",
   "no": 6,
   "name": "仕事の札",
+  "aliases": ["求人一覧", "採用", "仕事"],
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "求人"

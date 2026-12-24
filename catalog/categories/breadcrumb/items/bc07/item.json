@@ -1,7 +1,8 @@
 {
   "id": "bc07",
   "no": 7,
-  "name": "看板の縦線",
+  "name": "縦線つなぎ",
+  "aliases": ["看板の縦線"],
   "createdBy": "human",
   "addedAt": "2026-12-14",
   "use": "線だけで軽く見せる"

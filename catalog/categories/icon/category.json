@@ -4,6 +4,7 @@
   "no": 1,
   "name": "アイコン",
   "reading": "あいこん",
+  "aliases": ["ピクトグラム", "icon", "アイコンセット"],
   "definition": "意味を表す小さな図形",
   "media": ["web", "print"],
   "renderMode": "snippet",

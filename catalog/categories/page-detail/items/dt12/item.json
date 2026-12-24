@@ -2,6 +2,7 @@
   "id": "dt12",
   "no": 12,
   "name": "酒",
+  "aliases": ["日本酒", "レーダーチャート"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "味の違いを示す商品"

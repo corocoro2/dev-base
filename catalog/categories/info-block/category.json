@@ -4,6 +4,7 @@
   "no": 3,
   "name": "情報ブロック",
   "reading": "じょうほうぶろっく",
+  "aliases": ["お知らせ欄", "案内", "information"],
   "definition": "日時・場所・地図・QR・問い合わせ先",
   "media": ["print"],
   "renderMode": "snippet",

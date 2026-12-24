@@ -2,6 +2,7 @@
   "id": "pl03",
   "no": 3,
   "name": "3段組と写真",
+  "aliases": ["3カラム", "段組", "新聞"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "新聞や会報"

@@ -2,6 +2,7 @@
   "id": "hd10",
   "no": 10,
   "name": "写真に重ねる",
+  "aliases": ["透過ヘッダー", "透明ヘッダー", "transparent"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "トップの一番上"

@@ -4,6 +4,7 @@
   "no": 2,
   "name": "ログイン",
   "reading": "ろぐいん",
+  "aliases": ["サインイン", "会員登録", "login", "サインアップ", "ログイン画面"],
   "definition": "本人確認の入力ページ",
   "media": ["web"],
   "renderMode": "sheet",

@@ -2,6 +2,7 @@
   "id": "ib10",
   "no": 10,
   "name": "持ち物の四角",
+  "aliases": ["持ち物リスト", "チェックリスト"],
   "createdBy": "human",
   "addedAt": "2026-12-14",
   "use": "持ち物"

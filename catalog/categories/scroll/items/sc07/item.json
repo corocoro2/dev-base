@@ -2,6 +2,7 @@
   "id": "sc07",
   "no": 7,
   "name": "近づいて大きく",
+  "aliases": ["ズーム", "zoom"],
   "use": "近づくほど大きく見せる",
   "trigger": "スクロール",
   "posterAt": 0.5,

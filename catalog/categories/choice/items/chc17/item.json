@@ -2,6 +2,7 @@
   "id": "chc17",
   "no": 17,
   "name": "持ち物の表",
+  "aliases": ["チェックリスト", "to do", "持ち物リスト"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "持ち物の確認"

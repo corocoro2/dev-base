@@ -2,6 +2,7 @@
   "id": "nu07",
   "no": 7,
   "name": "輪と出典",
+  "aliases": ["円グラフ", "ドーナツグラフ", "アンケート結果", "pie chart"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "調査の結果"

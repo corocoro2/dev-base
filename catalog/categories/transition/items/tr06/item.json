@@ -2,6 +2,7 @@
   "id": "tr06",
   "no": 6,
   "name": "円く広がる",
+  "aliases": ["サークルワイプ", "circle", "円形"],
   "use": "押した所から円く開く",
   "trigger": "画面切替",
   "posterAt": 0.5,

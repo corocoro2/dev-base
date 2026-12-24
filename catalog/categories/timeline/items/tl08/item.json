@@ -2,6 +2,7 @@
   "id": "tl08",
   "no": 8,
   "name": "お届けの線",
+  "aliases": ["配送状況", "追跡"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "配達の状況"

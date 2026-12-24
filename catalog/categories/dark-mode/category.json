@@ -4,6 +4,7 @@
   "no": 3,
   "name": "ダークモード",
   "reading": "だーくもーど",
+  "aliases": ["ナイトモード", "夜間", "dark mode", "ダークテーマ"],
   "definition": "暗い背景用に意味の色を差し替えた組",
   "media": ["web"],
   "renderMode": "swatch",

@@ -2,6 +2,7 @@
   "id": "pg01",
   "no": 1,
   "name": "黒い番号",
+  "aliases": ["ページ番号", "page numbers", "数字のページ送り"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "件数の多い一覧"

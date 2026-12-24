@@ -2,6 +2,7 @@
   "id": "ic11",
   "no": 11,
   "name": "知らせの4色",
+  "aliases": ["情報", "警告", "エラー", "成功", "info", "warning"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "結果や注意"

@@ -2,6 +2,7 @@
   "id": "chc01",
   "no": 1,
   "name": "四角と丸",
+  "aliases": ["チェックボックス", "ラジオボタン", "checkbox", "radio"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "複数を選ぶ・1つを選ぶ"

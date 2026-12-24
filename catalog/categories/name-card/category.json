@@ -4,6 +4,7 @@
   "no": 5,
   "name": "名刺",
   "reading": "めいし",
+  "aliases": ["ショップカード", "business card", "カード"],
   "definition": "名刺や店のカードなど、手のひら大の紙のひな形",
   "media": ["print"],
   "renderMode": "snippet",

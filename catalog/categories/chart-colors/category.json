@@ -4,6 +4,7 @@
   "no": 4,
   "name": "グラフ配色",
   "reading": "ぐらふはいしょく",
+  "aliases": ["グラフ", "チャート", "棒グラフ", "円グラフ", "折れ線グラフ", "chart"],
   "definition": "系列を見分けるための色の並び",
   "media": ["web", "print"],
   "renderMode": "swatch",

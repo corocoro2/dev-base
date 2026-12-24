@@ -2,6 +2,7 @@
   "id": "tg02",
   "no": 2,
   "name": "色の状態",
+  "aliases": ["ステータス", "ステータスバッジ", "status"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "公開・停止などの状態"

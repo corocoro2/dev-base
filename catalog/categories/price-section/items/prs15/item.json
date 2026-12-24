@@ -2,6 +2,7 @@
   "id": "prs15",
   "no": 15,
   "name": "内訳の帯",
+  "aliases": ["円グラフ", "内訳", "帯グラフ"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "代金の使い道"

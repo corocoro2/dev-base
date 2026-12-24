@@ -4,6 +4,14 @@
   "no": 1,
   "name": "ヘッダー",
   "reading": "へっだー",
+  "aliases": [
+    "グローバルナビゲーション",
+    "グローバルナビ",
+    "ナビバー",
+    "header",
+    "navbar",
+    "ヘッダ"
+  ],
   "definition": "画面上部の共通の帯",
   "media": ["web"],
   "renderMode": "snippet",

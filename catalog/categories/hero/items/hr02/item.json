@@ -2,6 +2,7 @@
   "id": "hr02",
   "no": 2,
   "name": "夜景に文字",
+  "aliases": ["背景写真", "オーバーレイ"],
   "createdBy": "human",
   "addedAt": "2026-12-19",
   "use": "宿の入口"

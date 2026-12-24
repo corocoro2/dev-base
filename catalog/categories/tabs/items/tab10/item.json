@@ -2,6 +2,7 @@
   "id": "tab10",
   "no": 10,
   "name": "丸い写真",
+  "aliases": ["横スクロールタブ", "scrollable tabs", "カテゴリー"],
   "createdBy": "human",
   "addedAt": "2026-12-14",
   "use": "多い項目を横に送る"

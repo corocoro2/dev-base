@@ -1,7 +1,8 @@
 {
   "id": "tb02",
   "no": 2,
-  "name": "黄色の料金",
+  "name": "1行を強調した料金",
+  "aliases": ["黄色の料金"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "短い料金表"

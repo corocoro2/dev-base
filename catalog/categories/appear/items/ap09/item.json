@@ -2,6 +2,7 @@
   "id": "ap09",
   "no": 9,
   "name": "下から巻き上げ",
+  "aliases": ["ワイプ", "wipe", "リビール", "reveal", "マスク"],
   "use": "写真を下から見せる",
   "trigger": "出現",
   "posterAt": 0.5,

@@ -2,6 +2,7 @@
   "id": "bt02",
   "no": 2,
   "name": "確認の2択",
+  "aliases": ["OK キャンセル", "確認ボタン"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "主と副の2択を並べる"

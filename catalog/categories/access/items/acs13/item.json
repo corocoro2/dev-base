@@ -2,6 +2,7 @@
   "id": "acs13",
   "no": 13,
   "name": "路線図",
+  "aliases": ["最寄り駅"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "降りる駅を示す"

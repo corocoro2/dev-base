@@ -4,6 +4,7 @@
   "no": 4,
   "name": "影",
   "reading": "かげ",
+  "aliases": ["シャドウ", "ドロップシャドウ", "box-shadow", "drop shadow", "影の付け方"],
   "definition": "面の浮き上がりを示す影",
   "media": ["web"],
   "renderMode": "token-sample",

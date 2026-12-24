@@ -4,6 +4,7 @@
   "no": 2,
   "name": "トースト",
   "reading": "とーすと",
+  "aliases": ["通知", "スナックバー", "toast", "snackbar", "フラッシュメッセージ", "お知らせ"],
   "definition": "画面の端に一時的に出て自動で消える通知",
   "media": ["web"],
   "renderMode": "snippet",

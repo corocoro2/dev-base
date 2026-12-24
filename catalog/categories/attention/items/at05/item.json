@@ -2,6 +2,7 @@
   "id": "at05",
   "no": 5,
   "name": "写真の波紋",
+  "aliases": ["ホットスポット", "hotspot", "パルス", "pulse"],
   "use": "写真の中の押せる場所",
   "trigger": "ループ",
   "posterAt": 0.5,

@@ -4,6 +4,14 @@
   "no": 8,
   "name": "開閉",
   "reading": "かいへい",
+  "aliases": [
+    "アコーディオン",
+    "折りたたみ",
+    "ディスクロージャー",
+    "accordion",
+    "details",
+    "disclosure"
+  ],
   "definition": "見出しを押すと中身が開く部品",
   "media": ["web"],
   "renderMode": "snippet",

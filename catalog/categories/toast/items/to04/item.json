@@ -2,6 +2,7 @@
   "id": "to04",
   "no": 4,
   "name": "電波の注意",
+  "aliases": ["オフライン", "圏外", "警告"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "通信の不調"

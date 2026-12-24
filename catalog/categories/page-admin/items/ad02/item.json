@@ -2,6 +2,7 @@
   "id": "ad02",
   "no": 2,
   "name": "顧客の表",
+  "aliases": ["顧客管理", "CRM", "データテーブル"],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "客の管理"

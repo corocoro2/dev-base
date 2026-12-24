@@ -2,6 +2,7 @@
   "id": "so26",
   "no": 26,
   "name": "食パン",
+  "aliases": ["パン", "パン屋", "ベーカリー"],
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "朝ごはん"

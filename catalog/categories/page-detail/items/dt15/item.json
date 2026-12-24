@@ -2,6 +2,7 @@
   "id": "dt15",
   "no": 15,
   "name": "寸法",
+  "aliases": ["寸法図", "サイズ", "家具"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "家具の大きさ"

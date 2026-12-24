@@ -4,6 +4,7 @@
   "no": 6,
   "name": "パンくず",
   "reading": "ぱんくず",
+  "aliases": ["ブレッドクラム", "breadcrumb", "パンくずリスト", "ナビ"],
   "definition": "現在地までの階層の道筋",
   "media": ["web"],
   "renderMode": "snippet",

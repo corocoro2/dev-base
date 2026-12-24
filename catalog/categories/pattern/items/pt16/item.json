@@ -2,6 +2,7 @@
   "id": "pt16",
   "no": 16,
   "name": "れんが",
+  "aliases": ["レンガ", "ブリック", "brick"],
   "createdBy": "human",
   "addedAt": "2026-12-17",
   "use": "壁に見せる地"

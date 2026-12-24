@@ -2,6 +2,7 @@
   "id": "ls15",
   "no": 15,
   "name": "本の棚",
+  "aliases": ["バックナンバー", "雑誌"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "雑誌の号を選ぶ"

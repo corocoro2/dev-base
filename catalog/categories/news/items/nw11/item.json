@@ -2,6 +2,7 @@
   "id": "nw11",
   "no": 11,
   "name": "新聞",
+  "aliases": ["かわら版", "広報誌"],
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "会報や便り"

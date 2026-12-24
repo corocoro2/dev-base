@@ -2,6 +2,7 @@
   "id": "hg14",
   "no": 14,
   "name": "右にすべて見る",
+  "aliases": ["もっと見る", "view all"],
   "createdBy": "human",
   "addedAt": "2026-12-17",
   "use": "一覧へのリンクを添える題"

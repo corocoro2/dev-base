@@ -4,6 +4,7 @@
   "no": 7,
   "name": "カレンダー",
   "reading": "かれんだー",
+  "aliases": ["日付", "予約日", "calendar", "スケジュール"],
   "definition": "日付を並べて、予定や空きを見せる・選ばせる部品",
   "media": ["web"],
   "renderMode": "snippet",

@@ -2,6 +2,14 @@
   "id": "in04",
   "no": 4,
   "name": "候補が出る検索",
+  "aliases": [
+    "オートコンプリート",
+    "サジェスト",
+    "検索窓",
+    "検索ボックス",
+    "autocomplete",
+    "combobox"
+  ],
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "言葉で探す"

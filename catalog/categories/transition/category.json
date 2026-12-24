@@ -4,6 +4,14 @@
   "no": 5,
   "name": "画面切替",
   "reading": "がめんきりかえ",
+  "aliases": [
+    "トランジション",
+    "ページ遷移",
+    "画面遷移",
+    "ページトランジション",
+    "transition",
+    "切り替え"
+  ],
   "definition": "画面や表示が切り替わるときの動き",
   "media": ["web"],
   "renderMode": "motion",
