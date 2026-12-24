@@ -96,3 +96,6 @@ li span {
   padding-left: 10px;
   border-left: 4px solid var(--c);
 }
+[role="tabpanel"][hidden] {
+  display: none;
+}

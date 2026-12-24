@@ -1,0 +1,122 @@
+:host {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  padding: 14px 16px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w {
+  width: min(100%, 460px);
+}
+.w > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 0 14px;
+  align-items: center;
+  min-height: 58px;
+  padding: 7px 0;
+  box-sizing: border-box;
+  border-top: 1px solid var(--dc-line, #b9b0a4);
+}
+.w > li:first-child {
+  border-top: 0;
+}
+.n b {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.n small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--dc-mute, #5b5750);
+  word-break: auto-phrase;
+}
+.v {
+  min-width: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+.b {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 168px;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 2px solid transparent;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    translate 0.06s;
+}
+.b {
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+}
+.b:is(:hover) {
+  background: color-mix(in srgb, var(--dc-main, #1f3a5f), var(--dc-ink, #22252b) 18%);
+}
+.b:focus-visible {
+  outline: 3px solid var(--dc-ink, #22252b);
+  outline-offset: 2px;
+}
+.is-busy {
+  background: color-mix(in srgb, var(--dc-main, #1f3a5f), var(--dc-ink, #22252b) 32%);
+  cursor: progress;
+}
+.ok {
+  background: var(--dc-ok, #1e6b3a);
+  color: var(--dc-surface, #ffffff);
+  cursor: default;
+}
+.ng {
+  border-color: var(--dc-error, #b3261e);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-error, #b3261e);
+}
+.ng:hover {
+  background: color-mix(in srgb, var(--dc-error, #b3261e) 12%, var(--dc-surface, #ffffff));
+}
+.er {
+  margin-bottom: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--dc-error, #b3261e);
+}
+.sp {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: r 0.8s linear infinite;
+}
+@keyframes r {
+  to {
+    transform: rotate(360deg);
+  }
+}

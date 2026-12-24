@@ -30,6 +30,8 @@ button {
 }
 
 .sc {
+  box-sizing: border-box;
+  width: 100%;
   place-items: end stretch;
   padding: 16px 0 0;
   min-height: 200px;

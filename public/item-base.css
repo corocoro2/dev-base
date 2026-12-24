@@ -42,3 +42,33 @@ h2 {
 button {
   font: inherit;
 }
+/* 窓の見本を閉じたあとに出す、開き直すボタン（scripts/behave.ts） */
+.dc-reopen {
+  position: absolute;
+  inset: 0;
+  width: max-content;
+  height: 44px;
+  margin: auto;
+  padding: 0 20px;
+  border: 2px solid currentColor;
+  border-radius: 0;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-weight: 700;
+  cursor: pointer;
+}
+.dc-reopen:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+/* ツールチップ：見本1件のページ（--dc-tip: 0）では、印に重ねた時だけ出す。一覧では出したまま */
+@media (hover: hover) {
+  [role="tooltip"] {
+    transition: opacity 0.12s;
+  }
+  :host(:hover)
+    .w:has([aria-describedby]):not(:has([aria-describedby]:is(:hover, :focus-visible)))
+    [role="tooltip"] {
+    opacity: var(--dc-tip, 1);
+  }
+}

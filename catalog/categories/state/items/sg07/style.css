@@ -1,0 +1,113 @@
+:host {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  padding: 14px 16px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w {
+  width: min(100%, 460px);
+}
+.w > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 0 14px;
+  align-items: center;
+  min-height: 58px;
+  padding: 7px 0;
+  box-sizing: border-box;
+  border-top: 1px solid var(--dc-line, #b9b0a4);
+}
+.w > li:first-child {
+  border-top: 0;
+}
+.n b {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.n small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--dc-mute, #5b5750);
+  word-break: auto-phrase;
+}
+.v {
+  min-width: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-size: 14px;
+  cursor: pointer;
+}
+input {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid var(--dc-mute, #5b5750);
+  background: var(--dc-surface, #ffffff);
+  cursor: pointer;
+}
+input:is(:hover, .is-hover) {
+  border-color: var(--dc-main, #1f3a5f);
+  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 12%, var(--dc-surface, #ffffff));
+}
+input:is(:focus-visible, .is-focus) {
+  outline: 3px solid var(--dc-ink, #22252b);
+  outline-offset: 2px;
+}
+label:has(:disabled) {
+  color: var(--dc-mute, #5b5750);
+  cursor: not-allowed;
+}
+input:is(:checked, :indeterminate, .is-part) {
+  border-color: var(--dc-main, #1f3a5f);
+  background: var(--dc-main, #1f3a5f);
+}
+input:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0;
+  width: 5px;
+  height: 11px;
+  border: solid var(--dc-on-main, #ffffff);
+  border-width: 0 3px 3px 0;
+  rotate: 42deg;
+}
+input:is(:indeterminate, .is-part:not(:checked))::after {
+  content: "";
+  position: absolute;
+  inset: 7px 3px;
+  background: var(--dc-on-main, #ffffff);
+}
+input:disabled {
+  border-color: var(--dc-mute, #5b5750);
+  background: var(--dc-mute, #5b5750);
+  cursor: not-allowed;
+}

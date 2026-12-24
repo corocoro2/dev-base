@@ -103,3 +103,44 @@ button:hover {
 .f {
   height: 58px;
 }
+[role="tabpanel"][hidden] {
+  display: none;
+}
+.li {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.li li {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+  font-size: 13px;
+}
+.li .f {
+  height: 32px;
+}
+.li small {
+  color: var(--dc-mute, #5b5750);
+  font-variant-numeric: tabular-nums;
+}
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 6px;
+  font-size: 12px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.cal i {
+  font-style: normal;
+  line-height: 22px;
+}
+.cal .on {
+  background: var(--dc-hl, #f5d77a);
+  color: var(--dc-ink, #22252b);
+  font-weight: 700;
+}

@@ -102,3 +102,13 @@ dl {
 dt {
   color: var(--dc-mute, #5b5750);
 }
+[role="tabpanel"][hidden] {
+  display: none;
+}
+.dr {
+  display: block;
+  height: 56px;
+}
+.nm {
+  font-size: 12px;
+}

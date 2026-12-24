@@ -104,3 +104,37 @@ fieldset {
   font-size: 13px;
   line-height: 1.7;
 }
+[role="tabpanel"][hidden] {
+  display: none;
+}
+.l {
+  box-sizing: border-box;
+  min-height: 199px;
+}
+.l dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin: 0 0 10px;
+}
+.l dt,
+.l dd {
+  margin: 0;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+  font-size: 14px;
+}
+.l dd {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.l .q {
+  padding-left: 12px;
+  border-left: 3px solid var(--dc-main, #1f3a5f);
+  font-size: 14px;
+}
+.l small {
+  display: block;
+  margin: 4px 0 14px 15px;
+  font-size: 12px;
+  color: var(--dc-mute, #5b5750);
+}

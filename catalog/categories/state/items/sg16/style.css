@@ -1,0 +1,117 @@
+:host {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  padding: 14px 16px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w {
+  width: min(100%, 460px);
+}
+.w > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 0 14px;
+  align-items: center;
+  min-height: 58px;
+  padding: 7px 0;
+  box-sizing: border-box;
+  border-top: 1px solid var(--dc-line, #b9b0a4);
+}
+.w > li:first-child {
+  border-top: 0;
+}
+.n b {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.n small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--dc-mute, #5b5750);
+  word-break: auto-phrase;
+}
+.v {
+  min-width: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+.r {
+  display: grid;
+  grid-template-columns: 1fr 2em;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+input {
+  --c: var(--dc-main, #1f3a5f);
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  background:
+    linear-gradient(90deg, var(--c) var(--v), var(--dc-soft, #d8cfc3) 0) center / 100% 4px no-repeat;
+  cursor: pointer;
+}
+input::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 var(--q, 0) var(--k, transparent);
+}
+input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 var(--q, 0) var(--k, transparent);
+}
+:is(.r:hover, .is-hover) input {
+  --q: 8px;
+  --k: color-mix(in srgb, var(--dc-main, #1f3a5f) 12%, var(--dc-surface, #ffffff));
+}
+input:focus-visible {
+  outline: 0;
+}
+.is-focus input,
+input:focus-visible {
+  --q: 3px;
+  --k: var(--dc-ink, #22252b);
+}
+.is-active input,
+.r input:active {
+  --q: 10px;
+  --k: color-mix(in srgb, var(--dc-main, #1f3a5f) 28%, var(--dc-surface, #ffffff));
+}
+.is-active output {
+  font-weight: 700;
+}
+.r input:disabled {
+  --c: var(--dc-mute, #5b5750);
+  --q: 0;
+  cursor: not-allowed;
+}

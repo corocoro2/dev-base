@@ -86,3 +86,6 @@ button {
   color: var(--text, #22252b);
   line-height: 1.8;
 }
+[role="tabpanel"][hidden] {
+  display: none;
+}

@@ -1,0 +1,9 @@
+{
+  "id": "sg09",
+  "no": 9,
+  "name": "入切の7つ",
+  "aliases": ["スイッチ", "トグル", "toggle", "switch", "オンオフ"],
+  "createdBy": "human",
+  "addedAt": "2026-12-24",
+  "use": "押すとすぐ効く切り替え"
+}

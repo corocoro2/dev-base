@@ -1,0 +1,9 @@
+{
+  "id": "sg05",
+  "no": 5,
+  "name": "入力欄の7つ",
+  "aliases": ["エラー", "バリデーション", "フォームの状態", "invalid", "placeholder"],
+  "createdBy": "human",
+  "addedAt": "2026-12-24",
+  "use": "文字を入れる欄"
+}

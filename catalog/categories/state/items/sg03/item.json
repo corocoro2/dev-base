@@ -1,0 +1,9 @@
+{
+  "id": "sg03",
+  "no": 3,
+  "name": "消すボタン",
+  "aliases": ["削除", "危険", "デンジャー", "destructive", "赤いボタン"],
+  "createdBy": "human",
+  "addedAt": "2026-12-24",
+  "use": "元に戻せない操作"
+}

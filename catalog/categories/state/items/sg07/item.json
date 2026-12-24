@@ -1,0 +1,9 @@
+{
+  "id": "sg07",
+  "no": 7,
+  "name": "チェックの6つ",
+  "aliases": ["チェックボックス", "checkbox", "一部選択", "indeterminate"],
+  "createdBy": "human",
+  "addedAt": "2026-12-24",
+  "use": "いくつでも選べる印"
+}

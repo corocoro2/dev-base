@@ -120,3 +120,9 @@ i {
   background: radial-gradient(circle at 25px 50%, var(--dc-surface, #ffffff) 6px, transparent 7px)
     var(--dc-ok, #1e6b3a);
 }
+[role="tabpanel"][hidden] {
+  display: none;
+}
+li span {
+  font-weight: 700;
+}

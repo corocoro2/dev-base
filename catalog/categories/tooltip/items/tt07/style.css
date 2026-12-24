@@ -104,6 +104,11 @@ fieldset {
   text-underline-offset: 4px;
 }
 .on {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: help;
   display: inline-flex;
   align-items: center;
   gap: 6px;

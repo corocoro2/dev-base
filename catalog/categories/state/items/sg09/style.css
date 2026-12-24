@@ -1,0 +1,123 @@
+:host {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  padding: 14px 16px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w {
+  width: min(100%, 460px);
+}
+.w > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 0 14px;
+  align-items: center;
+  min-height: 58px;
+  padding: 7px 0;
+  box-sizing: border-box;
+  border-top: 1px solid var(--dc-line, #b9b0a4);
+}
+.w > li:first-child {
+  border-top: 0;
+}
+.n b {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.n small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--dc-mute, #5b5750);
+  word-break: auto-phrase;
+}
+.v {
+  min-width: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+input {
+  appearance: none;
+  position: relative;
+  width: 52px;
+  height: 30px;
+  margin: 0;
+  border-radius: 15px;
+  background: var(--dc-mute, #5b5750);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+input::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+  transition: translate 0.15s;
+}
+input:checked {
+  background: var(--dc-ok, #1e6b3a);
+}
+input:checked::after {
+  translate: 22px 0;
+}
+input:is(:hover, .is-hover) {
+  background: color-mix(in srgb, var(--dc-mute, #5b5750), var(--dc-ink, #22252b) 18%);
+}
+input:checked:is(:hover, .is-hover) {
+  background: color-mix(in srgb, var(--dc-ok, #1e6b3a), var(--dc-ink, #22252b) 18%);
+}
+input:is(:focus-visible, .is-focus) {
+  outline: 3px solid var(--dc-ink, #22252b);
+  outline-offset: 2px;
+}
+input.is-busy::after {
+  translate: 11px 0;
+}
+input:disabled {
+  background: var(--dc-soft, #d8cfc3);
+  cursor: not-allowed;
+}
+input:disabled::after {
+  box-shadow: none;
+}
+span::after {
+  content: "切";
+}
+:checked + span::after {
+  content: "入";
+}
+.is-busy + span::after {
+  content: "保存中";
+}
