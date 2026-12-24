@@ -6,7 +6,10 @@ import ToolHead from "../../components/look/ToolHead.astro";
 import PresentBar from "../../components/PresentBar.astro";
 import PresentStart from "../../components/PresentStart.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { catalog, categoriesOf, categoryPath, itemsOf } from "../../lib/catalog";
+import { url } from "../../lib/url";
 
+const c = catalog();
 const HINTS = [
   "ボタン",
   "ダーク",
@@ -41,11 +44,74 @@ const HINTS = [
       <span data-search-present hidden><PresentStart label="1件ずつ見せる" /></span>
     </div>
     <p class="cats" data-search-cats role="group" aria-label="分類で絞る" hidden></p>
+    <nav class="browse" data-search-browse aria-label="分類から選ぶ">
+      {c.groups.map((g) => (
+        <section>
+          <h2 data-g={g.id}>{g.name}</h2>
+          <ul>
+            {categoriesOf(c, g.id).map((x) => (
+              <li><a href={url(categoryPath(x))}>{x.name}<span class="num">{itemsOf(c, x.id).length}</span></a></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </nav>
     <AllItems searchable />
   </div>
   <PresentBar title="探した見本" />
 </BaseLayout>
 <style>
+  .browse {
+    columns: 220px;
+    column-gap: 28px;
+  }
+  .browse[hidden] {
+    display: none;
+  }
+  .browse section {
+    break-inside: avoid;
+    margin-bottom: 24px;
+  }
+  .browse h2 {
+    margin: 0;
+    padding: 6px 0;
+    border-bottom: 4px solid var(--g, var(--site-ink));
+    font-size: 16px;
+  }
+  .browse ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .browse a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 36px;
+    border-bottom: 1px solid var(--site-line);
+    color: var(--site-ink);
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .browse a:hover {
+    border-color: var(--site-ink);
+  }
+  .browse a span {
+    color: var(--site-mute);
+    font-size: 12px;
+  }
+  @media (max-width: 520px) {
+    .browse {
+      columns: 2;
+      column-gap: 18px;
+    }
+    .browse a {
+      min-height: 44px;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+  }
   .box {
     display: grid;
     gap: 6px;

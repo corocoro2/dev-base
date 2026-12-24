@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { catalog } from "../../src/lib/catalog";
+import { oklch } from "../../src/lib/color";
 import {
   dressPresets,
   dressVars,
@@ -7,6 +8,7 @@ import {
   STAGE,
   schemeChecks,
   schemesFromMain,
+  spreadPresets,
 } from "../../src/lib/dress";
 
 const all = dressPresets(catalog());
@@ -65,5 +67,19 @@ describe("着せ替えの短い形", () => {
     const { unpackDress } = await import("../../src/lib/dress");
     expect(unpackDress("zz")).toBeNull();
     expect(unpackDress("red;x:1")).toBeNull();
+  });
+});
+
+describe("別の色で見る組", () => {
+  it("色相の離れた組を、重ならずに選ぶ", () => {
+    const { pairs } = dressPresets(catalog());
+    const got = spreadPresets(pairs, 5);
+    expect(new Set(got.map((p) => p.id)).size).toBe(5);
+    const hues = got.map((p) => oklch(p.chips[2]).h);
+    for (const [i, a] of hues.entries())
+      for (const b of hues.slice(i + 1)) {
+        const d = Math.abs(a - b);
+        expect(Math.min(d, 360 - d)).toBeGreaterThan(20);
+      }
   });
 });

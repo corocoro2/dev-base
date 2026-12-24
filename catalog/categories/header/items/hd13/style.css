@@ -86,11 +86,18 @@ p {
 .c {
   display: flex;
   gap: 18px;
-  padding: 8px 14px;
+  padding: 0 14px;
   border-top: 1px solid var(--dc-soft, #d8cfc3);
   font-size: 13px;
   overflow-x: auto;
   white-space: nowrap;
+}
+
+.ic a,
+.c a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
 }
 
 @container (max-width: 559px) {

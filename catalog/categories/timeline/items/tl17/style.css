@@ -1,0 +1,151 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul,
+ol,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+figure,
+blockquote,
+dd {
+  margin: 0;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 40px;
+  color: var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+}
+h2 {
+  font-size: 24px;
+  margin-bottom: 22px;
+}
+.x {
+  color: var(--dc-mute, #5b5750);
+  line-height: 1.8;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 28px 18px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* 蛇行する道すじ。左右に折り返しながら下り、最後の旗で終わる */
+.g {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  row-gap: 44px;
+}
+li {
+  position: relative;
+  padding: 34px 12px 0 0;
+}
+li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  border-top: 6px solid var(--dc-main, #1f3a5f);
+}
+li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 6px solid var(--dc-main, #1f3a5f);
+  background: var(--dc-surface, #ffffff);
+}
+li:nth-child(4) {
+  order: 3;
+}
+li:nth-child(5) {
+  order: 2;
+}
+li:nth-child(6) {
+  order: 1;
+}
+li:nth-child(3)::before {
+  right: 0;
+  height: calc(100% + 44px);
+  border-right: 6px solid var(--dc-main, #1f3a5f);
+  box-sizing: border-box;
+}
+li:nth-child(6)::after {
+  background: var(--dc-error, #b3261e);
+}
+li b {
+  display: block;
+  font-size: 17px;
+}
+li:nth-child(3) {
+  padding-right: 20px;
+}
+@container (max-width: 559px) {
+  .g {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+  li,
+  li:nth-child(n) {
+    order: 0;
+    padding: 0 0 22px 42px;
+  }
+  li::before,
+  li:nth-child(n)::before {
+    left: 10px;
+    right: auto;
+    top: 0;
+    width: 0;
+    height: 100%;
+    border: 0;
+    border-left: 6px solid var(--dc-main, #1f3a5f);
+  }
+  li:nth-child(6)::before {
+    height: 10px;
+  }
+}

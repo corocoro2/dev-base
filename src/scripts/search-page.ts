@@ -10,6 +10,7 @@ export function setupSearch(): void {
   const count = root.querySelector<HTMLElement>("[data-search-count]");
   const hints = root.querySelector<HTMLElement>("[data-search-hints]");
   const present = root.querySelector<HTMLElement>("[data-search-present]");
+  const browse = root.querySelector<HTMLElement>("[data-search-browse]");
   const cats = root.querySelector<HTMLElement>("[data-search-cats]");
   const secs = [...root.querySelectorAll<HTMLElement>("[data-all-sec]")];
   const params = new URLSearchParams(location.search);
@@ -65,6 +66,7 @@ export function setupSearch(): void {
         : n > 0
           ? `${n}件`
           : "見つかりませんでした。言葉を減らすか、別の言い方で探してください";
+    if (browse) browse.hidden = q !== "";
     if (hints) hints.hidden = n > 0;
     if (present) present.hidden = n === 0;
     const url = new URL(location.href);

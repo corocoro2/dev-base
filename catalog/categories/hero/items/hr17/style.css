@@ -1,0 +1,156 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul,
+ol,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+figure,
+blockquote,
+dd {
+  margin: 0;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 40px;
+  color: var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+}
+h2 {
+  font-size: 24px;
+  margin-bottom: 22px;
+}
+.x {
+  color: var(--dc-mute, #5b5750);
+  line-height: 1.8;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 28px 18px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* 4枚の絵を階段に置く。視線を左下から右上へ運び、最後に題を読ませる */
+.s {
+  position: relative;
+  min-height: 400px;
+  background: var(--dc-soft, #d8cfc3);
+}
+.f {
+  position: absolute;
+  width: 23%;
+  height: 170px;
+  overflow: hidden;
+}
+.f:nth-child(1) {
+  left: 4%;
+  bottom: 24px;
+}
+.f:nth-child(2) {
+  left: 28%;
+  bottom: 88px;
+}
+.f:nth-child(3) {
+  left: 52%;
+  bottom: 152px;
+}
+.f:nth-child(4) {
+  left: 76%;
+  bottom: 216px;
+  width: 20%;
+}
+.t {
+  position: absolute;
+  left: 40px;
+  top: 34px;
+}
+h1 {
+  font-size: 40px;
+  line-height: 1.35;
+}
+.x {
+  position: absolute;
+  right: 40px;
+  bottom: 34px;
+  width: 270px;
+  color: var(--dc-ink, #22252b);
+}
+@container (max-width: 559px) {
+  .s {
+    min-height: 430px;
+  }
+  .f {
+    width: 44%;
+    height: 104px;
+  }
+  .f:nth-child(1) {
+    left: 4%;
+    bottom: 112px;
+  }
+  .f:nth-child(2) {
+    left: 52%;
+    bottom: 148px;
+  }
+  .f:nth-child(3) {
+    left: 4%;
+    bottom: 224px;
+  }
+  .f:nth-child(4) {
+    left: 52%;
+    bottom: 260px;
+    width: 44%;
+  }
+  .t {
+    left: 16px;
+    top: 20px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+  .x {
+    left: 16px;
+    right: 16px;
+    bottom: 18px;
+    width: auto;
+  }
+}

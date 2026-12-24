@@ -1,7 +1,7 @@
 // 見本の着せ替え：全部の見本が読む --dc-* を、選んだ色の組に差し替える（サイト自体の色は変えない）。
 // 値はビルド時に計算し、ボタンの data 属性に入れて配る（ブラウザでは代入するだけ）
 import type { Catalog } from "./catalog";
-import { adjustForContrast, contrast, normalizeHex, WCAG } from "./color";
+import { adjustForContrast, contrast, normalizeHex, oklch, WCAG } from "./color";
 import { mixOklab } from "./color/wcag";
 import { DRESS_ROLES } from "./dress-pack";
 import { onColor } from "./preview";
@@ -96,6 +96,23 @@ export function dressPresets(c: Catalog): { pairs: DressPreset[]; singles: Dress
       return make(i.id, s.light, s.dark);
     });
   return { pairs, singles };
+}
+
+/** メインの色の色相が互いに離れたものから順に n 組えらぶ（並べて違いが見えるように） */
+export function spreadPresets(all: DressPreset[], n: number): DressPreset[] {
+  const hue = (p: DressPreset) => oklch(p.chips[2]).h ?? 0;
+  const gap = (a: number, b: number) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
+  // 色みの薄い組は色相が当てにならないので後回しにする
+  const rest = all.filter((p) => oklch(p.chips[2]).c > 0.05);
+  const out: DressPreset[] = [];
+  while (out.length < n && rest.length > 0) {
+    const score = (p: DressPreset) => Math.min(...out.map((o) => gap(hue(o), hue(p))));
+    const best = out.length === 0 ? rest[0] : rest.reduce((a, b) => (score(b) > score(a) ? b : a));
+    if (!best) break;
+    out.push(best);
+    rest.splice(rest.indexOf(best), 1);
+  }
+  return out;
 }
 
 /** 着せ替えた色が読めるかの点検（単体テスト用） */
