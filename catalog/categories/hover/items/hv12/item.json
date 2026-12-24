@@ -1,6 +1,7 @@
 {
   "id": "hv12",
   "no": 12,
+  "use": "押し込めるボタン",
   "trigger": "ホバー",
   "posterAt": 0.5,
   "createdBy": "human",

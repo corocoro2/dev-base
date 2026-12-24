@@ -1,6 +1,7 @@
 {
   "id": "tr07",
   "no": 7,
+  "use": "幕を引くように替える",
   "trigger": "画面切替",
   "posterAt": 0.5,
   "createdBy": "human",

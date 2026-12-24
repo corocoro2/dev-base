@@ -1,6 +1,7 @@
 {
   "id": "ap06",
   "no": 6,
+  "use": "少し拡大しながら出す",
   "trigger": "出現",
   "posterAt": 0.5,
   "createdBy": "human",

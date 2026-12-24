@@ -1,6 +1,7 @@
 {
   "id": "ap07",
   "no": 7,
+  "use": "弾ませて目に留める",
   "trigger": "出現",
   "posterAt": 0.5,
   "createdBy": "human",

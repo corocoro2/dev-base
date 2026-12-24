@@ -1,6 +1,7 @@
 {
   "id": "hv07",
   "no": 7,
+  "use": "斜めに塗るボタン",
   "trigger": "ホバー",
   "posterAt": 0.5,
   "createdBy": "human",

@@ -1,6 +1,7 @@
 {
   "id": "ap11",
   "no": 11,
+  "use": "紙を置くように出す",
   "trigger": "出現",
   "posterAt": 0.5,
   "createdBy": "human",

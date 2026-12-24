@@ -1,6 +1,7 @@
 {
   "id": "hv15",
   "no": 15,
+  "use": "写真に色と文を重ねる",
   "trigger": "ホバー",
   "posterAt": 0.5,
   "createdBy": "human",

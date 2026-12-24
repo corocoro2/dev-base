@@ -1,6 +1,7 @@
 {
   "id": "hv06",
   "no": 6,
+  "use": "中央から塗るボタン",
   "trigger": "ホバー",
   "posterAt": 0.5,
   "createdBy": "human",

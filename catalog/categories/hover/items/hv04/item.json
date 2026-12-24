@@ -1,6 +1,7 @@
 {
   "id": "hv04",
   "no": 4,
+  "use": "記事の題のリンク",
   "trigger": "ホバー",
   "posterAt": 0.5,
   "createdBy": "human",

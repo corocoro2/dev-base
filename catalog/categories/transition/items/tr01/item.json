@@ -1,6 +1,7 @@
 {
   "id": "tr01",
   "no": 1,
+  "use": "静かに入れ替える",
   "trigger": "画面切替",
   "posterAt": 0.5,
   "createdBy": "human",

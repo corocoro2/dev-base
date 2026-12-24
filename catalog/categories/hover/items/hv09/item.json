@@ -1,6 +1,7 @@
 {
   "id": "hv09",
   "no": 9,
+  "use": "次のページへの案内",
   "trigger": "ホバー",
   "posterAt": 0.5,
   "createdBy": "human",

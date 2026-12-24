@@ -1,6 +1,7 @@
 {
   "id": "hv11",
   "no": 11,
+  "use": "枠が現れるリンク",
   "trigger": "ホバー",
   "posterAt": 0.5,
   "createdBy": "human",

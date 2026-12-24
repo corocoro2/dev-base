@@ -1,6 +1,7 @@
 {
   "id": "sc10",
   "no": 10,
+  "use": "文章を行ごとに濃くする",
   "trigger": "スクロール",
   "posterAt": 0.5,
   "createdBy": "human",

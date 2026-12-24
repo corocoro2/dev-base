@@ -1,6 +1,7 @@
 .bx {
   position: relative;
-  padding: 12px 22px;
+  padding: 18px 34px;
+  font-size: 20px;
   font-weight: 700;
 }
 .bx::before,
@@ -11,14 +12,14 @@
   pointer-events: none;
 }
 .bx::before {
-  border-top: 2px solid var(--dc-main, #1f3a5f);
-  border-bottom: 2px solid var(--dc-main, #1f3a5f);
+  border-top: 3px solid var(--dc-main, #1f3a5f);
+  border-bottom: 3px solid var(--dc-main, #1f3a5f);
   transform: scaleX(0);
   transition: transform 300ms;
 }
 .bx::after {
-  border-left: 2px solid var(--dc-main, #1f3a5f);
-  border-right: 2px solid var(--dc-main, #1f3a5f);
+  border-left: 3px solid var(--dc-main, #1f3a5f);
+  border-right: 3px solid var(--dc-main, #1f3a5f);
   transform: scaleY(0);
   transition: transform 300ms 100ms;
 }

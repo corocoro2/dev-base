@@ -1,6 +1,7 @@
 {
   "id": "tr03",
   "no": 3,
+  "use": "次の画面へ縦に進む",
   "trigger": "画面切替",
   "posterAt": 0.5,
   "createdBy": "human",
