@@ -30,21 +30,11 @@ ul {
   border: 2px solid var(--dc-ink, #22252b);
 }
 
+/* 読み取れる実物のコード。まわりの空き（4セル）を含む大きさ */
 .qr {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  display: block;
   width: 84px;
   aspect-ratio: 1;
-  padding: 4px;
-  box-sizing: border-box;
-  background: var(--dc-surface, #ffffff);
-  outline: 1px solid var(--dc-line, #b9b0a4);
-}
-
-.qr i:nth-child(3n),
-.qr i:nth-child(7n + 1),
-.qr i:nth-child(5n + 2) {
-  background: var(--dc-ink, #22252b);
 }
 
 .x {

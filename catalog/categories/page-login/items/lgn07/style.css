@@ -42,20 +42,11 @@ h3 {
   box-shadow: 0 2cqw 5cqw rgb(0 0 0 / 0.1);
 }
 
+/* 読み取れる実物のコード。まわりの空き（4セル）を含む大きさ */
 .qr {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  display: block;
   width: 26cqw;
   aspect-ratio: 1;
-  padding: 1.4cqw;
-  box-sizing: border-box;
-  border: 1px solid var(--dc-line, #b9b0a4);
-}
-
-.qr i:nth-child(3n),
-.qr i:nth-child(7n + 1),
-.qr i:nth-child(5n + 2) {
-  background: var(--dc-ink, #22252b);
 }
 
 h1 {

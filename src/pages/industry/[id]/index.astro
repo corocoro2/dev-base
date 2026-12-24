@@ -1,0 +1,113 @@
+---
+// 1つの業種：種類ごとに3件。用途は名前のすぐ下に出し、その場で☆を付けられる（ItemCard）
+import type { GetStaticPaths } from "astro";
+import ExampleCard from "../../../components/ExampleCard.astro";
+import ItemCard from "../../../components/ItemCard.astro";
+import ToolHead from "../../../components/look/ToolHead.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { catalog, categoryPath } from "../../../lib/catalog";
+import { EXAMPLES, loadExample } from "../../../lib/examples";
+import { INDUSTRIES, loadIndustry } from "../../../lib/industries";
+import { url } from "../../../lib/url";
+
+export const getStaticPaths = (() =>
+  INDUSTRIES.map((x) => ({ params: { id: x.id } }))) satisfies GetStaticPaths;
+
+const c = catalog();
+const base = INDUSTRIES.find((x) => x.id === Astro.params.id);
+if (!base) throw new Error(`業種がありません: ${Astro.params.id}`);
+const x = loadIndustry(c, base);
+const example = EXAMPLES.find((e) => e.id === x.example);
+const ex = example ? loadExample(c, example) : undefined;
+const catOf = (id: string) => c.categories.find((k) => k.id === id);
+/** その種類で使った分類（続きを見るリンク） */
+const from = (items: (typeof x.rows)[number]["items"]) =>
+  [...new Set(items.map((i) => i.category))].map(catOf).filter((k) => k !== undefined);
+---
+<BaseLayout title={x.name} description={`${x.name}で最初に見比べる見本`}>
+  <ToolHead id="industry" title={x.name}>
+    <p>先に聞いておくこと：{x.ask}</p>
+  </ToolHead>
+  {x.rows.map((r, n) => (
+    <section aria-labelledby={`r-${n}`}>
+      <div class="hd">
+        <h2 id={`r-${n}`}>{r.label}</h2>
+        <p>{from(r.items).map((k) => <a href={url(categoryPath(k))}>{k.name}をすべて見る</a>)}</p>
+      </div>
+      <ol>
+        {r.items.map((i) => {
+          const k = catOf(i.category);
+          return k && <ItemCard item={i} category={k} anyMedia useFirst />;
+        })}
+      </ol>
+    </section>
+  ))}
+  {ex && (
+    <section aria-labelledby="ex">
+      <div class="hd"><h2 id="ex">組み合わせた1ページ</h2></div>
+      <div class="ex"><ExampleCard ex={ex} /></div>
+    </section>
+  )}
+  <nav aria-label="ほかの業種">
+    <h2>ほかの業種</h2>
+    <p>{INDUSTRIES.filter((o) => o.id !== x.id).map((o) => <a href={url(`industry/${o.id}/`)}>{o.name}</a>)}</p>
+  </nav>
+</BaseLayout>
+<style>
+  section {
+    margin-bottom: 40px;
+  }
+  .hd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 24px;
+    margin-bottom: 12px;
+    padding-top: 10px;
+    border-top: 3px solid var(--site-ink);
+  }
+  h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+  .hd p,
+  nav p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 0;
+    font-size: 14px;
+  }
+  a {
+    text-underline-offset: 4px;
+  }
+  .hd p a,
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+  }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+  }
+  .ex {
+    max-width: 640px;
+  }
+  nav h2 {
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+  @media print {
+    section {
+      break-inside: avoid;
+    }
+    nav {
+      display: none;
+    }
+  }
+</style>

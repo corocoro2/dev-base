@@ -1,0 +1,99 @@
+/* 台の上に実物の縦横比で紙を置く。紙の中の大きさは、紙の幅を100として決める */
+:host {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  min-height: 230px;
+  padding: 16px;
+  overflow: hidden;
+}
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 400;
+}
+b {
+  font-weight: 700;
+}
+small {
+  font-size: 0.7em;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.s {
+  container-type: inline-size;
+  position: relative;
+  width: min(58cqw, 220px);
+  aspect-ratio: 210 / 297;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.22);
+  font-family: system-ui, sans-serif;
+}
+.i {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--k1, #22252b);
+  font-size: 4cqw;
+  line-height: 1.6;
+}
+.i > * {
+  position: absolute;
+}
+.i {
+  background: var(--k2, #f7d03c);
+}
+h3 {
+  left: 7cqw;
+  top: 7cqw;
+  font:
+    400 21cqw / 1.15 "Dela Gothic One",
+    system-ui,
+    sans-serif;
+}
+.j {
+  left: 7cqw;
+  top: 59cqw;
+  padding: 1cqw 3cqw;
+  background: var(--k1, #22252b);
+  color: #ffffff;
+  font-size: 6cqw;
+  font-weight: 700;
+}
+dl {
+  inset: 74cqw 7cqw auto;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.6cqw 4cqw;
+  align-items: baseline;
+  font-size: 5.2cqw;
+}
+dt {
+  font-weight: 700;
+}
+dd b {
+  font:
+    400 14cqw / 1 "Dela Gothic One",
+    system-ui,
+    sans-serif;
+}
+.f {
+  inset: auto 0 0;
+  padding: 3.4cqw 7cqw;
+  background: #ffffff;
+  font-size: 4.6cqw;
+  line-height: 1.5;
+}
+.f b {
+  font-size: 8cqw;
+}

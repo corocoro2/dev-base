@@ -1,0 +1,106 @@
+/* 台の上に実物の縦横比で紙を置く。紙の中の大きさは、紙の幅を100として決める */
+:host {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  min-height: 230px;
+  padding: 16px;
+  overflow: hidden;
+}
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 400;
+}
+b {
+  font-weight: 700;
+}
+small {
+  font-size: 0.7em;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.s {
+  container-type: inline-size;
+  position: relative;
+  width: min(88cqw, 330px);
+  aspect-ratio: 210 / 210;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.22);
+  font-family: system-ui, sans-serif;
+}
+.i {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--k1, #22252b);
+  font-size: 4cqw;
+  line-height: 1.6;
+}
+.i > * {
+  position: absolute;
+}
+.bg {
+  width: 100%;
+  height: 100%;
+}
+h3 {
+  left: 7cqw;
+  top: 5cqw;
+  font:
+    400 10cqw / 1.2 "Reggae One",
+    system-ui,
+    sans-serif;
+  color: var(--k2, #ffd766);
+}
+.d {
+  left: 7cqw;
+  top: 19cqw;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 4cqw;
+}
+.l {
+  padding: 0 1.6cqw;
+  background: #ffffff;
+  font-size: 3.6cqw;
+  font-weight: 700;
+}
+.a {
+  left: 8cqw;
+  top: 47cqw;
+}
+.b {
+  left: 55cqw;
+  top: 47cqw;
+}
+.c {
+  left: 8cqw;
+  top: 83cqw;
+}
+.e {
+  left: 55cqw;
+  top: 83cqw;
+}
+.v {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  border-left: 0.4cqw dashed rgb(255 255 255 / 0.7);
+}
+.h {
+  top: 50%;
+  left: 0;
+  right: 0;
+  border-top: 0.4cqw dashed rgb(255 255 255 / 0.7);
+}

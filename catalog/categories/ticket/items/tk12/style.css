@@ -36,20 +36,12 @@ h3 {
 h3 {
   font-size: 18px;
 }
+/* 読み取れる実物のコード。まわりの空き（4セル）を含む大きさ */
 .qr {
-  display: grid;
-  grid-template-columns: repeat(9, 1fr);
+  display: block;
   width: 120px;
   aspect-ratio: 1;
-  padding: 6px;
-  box-sizing: border-box;
-  background: #fff;
   justify-self: center;
-}
-.qr i:nth-child(3n),
-.qr i:nth-child(7n + 1),
-.qr i:nth-child(5n + 2) {
-  background: #1c1c1c;
 }
 .ft {
   display: flex;
