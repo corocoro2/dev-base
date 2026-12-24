@@ -1,6 +1,8 @@
 {
   "id": "prs10",
   "no": 10,
+  "name": "割引の期間",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "期間中の値引き"
 }

@@ -1,6 +1,7 @@
 {
   "id": "sh20",
   "no": 20,
+  "name": "深いくぼみ",
   "params": {
     "x": 0,
     "y": 3,
@@ -10,5 +11,6 @@
     "inset": true
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "押し込まれた面"
 }

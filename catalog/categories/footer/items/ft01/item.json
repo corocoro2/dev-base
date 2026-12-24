@@ -1,6 +1,8 @@
 {
   "id": "ft01",
   "no": 1,
+  "name": "紺の3列",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "案内が少ないサイト"
 }

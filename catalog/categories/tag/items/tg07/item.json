@@ -1,6 +1,7 @@
 {
   "id": "tg07",
   "no": 7,
+  "name": "大きな件数",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "件数付きの絞り込み"

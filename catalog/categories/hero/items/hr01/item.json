@@ -1,6 +1,8 @@
 {
   "id": "hr01",
   "no": 1,
+  "name": "左文字右絵",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "店や会社の入口"
 }

@@ -1,6 +1,7 @@
 {
   "id": "fn03",
   "no": 3,
+  "name": "BIZ UDPGothic",
   "params": {
     "family": "BIZ UDPGothic",
     "package": "biz-udpgothic",
@@ -26,5 +27,6 @@
     "redistribute": "conditional"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "読み取りやすさが要る画面"
 }

@@ -3,7 +3,7 @@
 import ItemIndex from "../../components/ItemIndex.astro";
 import ToolHead from "../../components/look/ToolHead.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { catalog, categoryPath, itemNumber, itemsOf } from "../../lib/catalog";
+import { catalog, categoryPath, itemLabel, itemsOf } from "../../lib/catalog";
 import { TEMPLATES } from "../../lib/preview";
 import { url } from "../../lib/url";
 
@@ -20,7 +20,7 @@ for (const id of cats) {
   if (list[0]) firstOf[id] = list[0].id;
   for (const it of list)
     items[it.id] = {
-      no: itemNumber(c, it),
+      no: itemLabel(c, it),
       category: id,
       css: it.css,
       html: it.html,
@@ -500,6 +500,9 @@ const data = { base: url(""), items, firstOf, catHref, templates: TEMPLATES };
     grid-template-columns: auto 1fr;
     align-items: center;
     font-size: 13px;
+  }
+  .pv-no {
+    white-space: nowrap;
   }
   .pv-now small {
     grid-column: 1 / -1;

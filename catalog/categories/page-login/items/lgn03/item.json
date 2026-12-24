@@ -1,6 +1,8 @@
 {
   "id": "lgn03",
   "no": 3,
+  "name": "6けたの番号",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "確認コード"
 }

@@ -1,6 +1,8 @@
 {
   "id": "ad04",
   "no": 4,
+  "name": "作業の板",
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "制作の進み"
 }

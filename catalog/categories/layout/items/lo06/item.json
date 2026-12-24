@@ -1,6 +1,8 @@
 {
   "id": "lo06",
   "no": 6,
+  "name": "全幅の帯入り",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "長い紹介ページ"
 }

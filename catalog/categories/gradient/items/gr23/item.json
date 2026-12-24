@@ -1,6 +1,7 @@
 {
   "id": "gr23",
   "no": 23,
+  "name": "朝日",
   "params": {
     "type": "radial",
     "at": "50% 100%",
@@ -24,5 +25,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "下から光る背景"
 }

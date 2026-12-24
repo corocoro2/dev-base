@@ -1,6 +1,8 @@
 {
   "id": "acs10",
   "no": 10,
+  "name": "曜日の帯",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "曜日ごとの営業時間"
 }

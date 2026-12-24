@@ -1,6 +1,7 @@
 {
   "id": "pal06",
   "no": 6,
+  "name": "茶と青緑",
   "params": {
     "bg": "#fbf3d9",
     "ink": "#2b2612",
@@ -8,5 +9,6 @@
     "accent": "#2f7f6b"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "喫茶や雑貨"
 }

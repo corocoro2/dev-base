@@ -33,6 +33,7 @@ export interface FontInfo {
 
 /** ページに埋め込む見本の情報（書き出しに要る分だけ） */
 export interface ExportItem {
+  /** 名前と番号（例：波線 08-03-02） */
   no: string;
   category: string;
   hex?: string;
@@ -54,6 +55,7 @@ export interface ExportData {
 /** お気に入り全部の一覧（サイトの索引から） */
 export interface IndexEntry {
   no: string;
+  name: string;
   cat: string;
   href: string;
 }

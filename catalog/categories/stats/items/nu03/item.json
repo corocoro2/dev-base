@@ -1,6 +1,8 @@
 {
   "id": "nu03",
   "no": 3,
+  "name": "横棒",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "きっかけの内訳"
 }

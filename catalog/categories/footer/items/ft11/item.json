@@ -1,6 +1,8 @@
 {
   "id": "ft11",
   "no": 11,
+  "name": "送料と支払い",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "通販の案内"
 }

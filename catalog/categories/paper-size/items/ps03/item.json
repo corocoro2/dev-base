@@ -1,6 +1,8 @@
 {
   "id": "ps03",
   "no": 3,
+  "name": "A5",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "手渡しの案内"
 }

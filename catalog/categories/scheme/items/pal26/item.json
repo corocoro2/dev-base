@@ -1,6 +1,7 @@
 {
   "id": "pal26",
   "no": 26,
+  "name": "黒に黄と朱",
   "params": {
     "bg": "#1a1a1a",
     "ink": "#ffffff",
@@ -8,5 +9,6 @@
     "accent": "#ff7a5c"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "工事や運動"
 }

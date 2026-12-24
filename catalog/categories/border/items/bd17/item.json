@@ -1,6 +1,7 @@
 {
   "id": "bd17",
   "no": 17,
+  "name": "下の点線",
   "params": {
     "web": 2,
     "print": 0.25,
@@ -8,5 +9,6 @@
     "side": "bottom"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "品書きの行"
 }

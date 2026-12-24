@@ -1,6 +1,8 @@
 {
   "id": "pc02",
   "no": 2,
+  "name": "下を暗く",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "写真に文字を載せる"
 }

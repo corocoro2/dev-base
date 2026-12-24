@@ -1,6 +1,7 @@
 {
   "id": "dm03",
   "no": 3,
+  "name": "薄緑と深緑",
   "params": {
     "light": {
       "bg": "#f3f7f4",
@@ -14,5 +15,6 @@
     }
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "健康や自然のサイト"
 }

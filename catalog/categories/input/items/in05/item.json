@@ -1,6 +1,7 @@
 {
   "id": "in05",
   "no": 5,
+  "name": "大きな金額",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "単位の付いた数字"

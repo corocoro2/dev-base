@@ -1,6 +1,7 @@
 {
   "id": "pal21",
   "no": 21,
+  "name": "黒に黄と青緑",
   "params": {
     "bg": "#16181d",
     "ink": "#f0ede6",
@@ -8,5 +9,6 @@
     "accent": "#6fb3a8"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "夜の店や音楽"
 }

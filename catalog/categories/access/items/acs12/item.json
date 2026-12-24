@@ -1,6 +1,8 @@
 {
   "id": "acs12",
   "no": 12,
+  "name": "診療時間表",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "医院の診療時間"
 }

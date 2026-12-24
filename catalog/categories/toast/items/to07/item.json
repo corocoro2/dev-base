@@ -1,6 +1,7 @@
 {
   "id": "to07",
   "no": 7,
+  "name": "予約の日付",
   "createdBy": "human",
   "addedAt": "2026-12-14",
   "use": "予約の受け付け"

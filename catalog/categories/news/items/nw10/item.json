@@ -1,6 +1,8 @@
 {
   "id": "nw10",
   "no": 10,
+  "name": "2列の記事",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "読みものの一覧"
 }

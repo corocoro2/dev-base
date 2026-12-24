@@ -1,6 +1,8 @@
 {
   "id": "ls15",
   "no": 15,
+  "name": "本の棚",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "雑誌の号を選ぶ"
 }

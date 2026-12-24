@@ -1,6 +1,8 @@
 {
   "id": "vo02",
   "no": 2,
+  "name": "星付き3枚",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "評価付きの声"
 }

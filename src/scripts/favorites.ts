@@ -17,6 +17,7 @@ import { hooks } from "./hooks";
 interface Entry {
   id: string;
   no: string;
+  name: string;
   cat: string;
   href: string;
   bg?: string;
@@ -62,12 +63,14 @@ function renderLists(): void {
         const no = document.createElement("span");
         no.className = "num";
         no.textContent = e.no;
+        const name = document.createElement("b");
+        name.textContent = e.name;
         const cat = document.createElement("span");
         cat.className = "cat";
         cat.textContent = e.cat;
         const txt = document.createElement("span");
         txt.className = "txt";
-        txt.append(no, cat);
+        txt.append(name, no, cat);
         a.append(chip, txt);
         li.append(a);
         if (kind === "fav") {
@@ -76,7 +79,7 @@ function renderLists(): void {
           rm.className = "rm";
           rm.dataset.unfav = id;
           rm.textContent = "外す";
-          rm.setAttribute("aria-label", `${e.no} をお気に入りから外す`);
+          rm.setAttribute("aria-label", `${e.no} ${e.name} をお気に入りから外す`);
           li.append(rm);
         }
         return [li];
@@ -172,7 +175,8 @@ function setupShare(): void {
   list?.replaceChildren(
     ...known.map((id) => {
       const li = document.createElement("li");
-      li.textContent = index.get(id)?.no ?? id;
+      const e = index.get(id);
+      li.textContent = e ? `${e.name} ${e.no}` : id;
       return li;
     }),
   );

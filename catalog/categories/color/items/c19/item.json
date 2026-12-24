@@ -1,9 +1,11 @@
 {
   "id": "c19",
   "no": 19,
+  "name": "鉛",
   "params": {
     "hex": "#3a3f47"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "文字やボタン"
 }

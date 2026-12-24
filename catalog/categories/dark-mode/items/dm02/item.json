@@ -1,6 +1,7 @@
 {
   "id": "dm02",
   "no": 2,
+  "name": "生成りと茶",
   "params": {
     "light": {
       "bg": "#faf6ef",
@@ -14,5 +15,6 @@
     }
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "読みもの"
 }

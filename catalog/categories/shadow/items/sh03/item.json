@@ -1,6 +1,7 @@
 {
   "id": "sh03",
   "no": 3,
+  "name": "標準の影",
   "params": {
     "x": 0,
     "y": 4,
@@ -9,5 +10,6 @@
     "alpha": 0.14
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "浮かせた札"
 }

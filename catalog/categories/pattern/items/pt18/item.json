@@ -1,6 +1,8 @@
 {
   "id": "pt18",
   "no": 18,
+  "name": "麻の葉",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "和風の包み"
 }

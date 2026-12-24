@@ -1,6 +1,8 @@
 {
   "id": "hd17",
   "no": 17,
+  "name": "左の柱",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "縦に並べる移動"
 }

@@ -1,6 +1,7 @@
 {
   "id": "pal24",
   "no": 24,
+  "name": "暗い赤に桃と金",
   "params": {
     "bg": "#2a1820",
     "ink": "#fbeef0",
@@ -8,5 +9,6 @@
     "accent": "#e0b96a"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "酒や夜の催し"
 }

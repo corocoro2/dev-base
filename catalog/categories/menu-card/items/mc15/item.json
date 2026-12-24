@@ -1,6 +1,8 @@
 {
   "id": "mc15",
   "no": 15,
+  "name": "8つのピザ",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "味を選ぶ"
 }

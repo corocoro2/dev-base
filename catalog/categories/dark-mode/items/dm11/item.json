@@ -1,6 +1,7 @@
 {
   "id": "dm11",
   "no": 11,
+  "name": "灰と黒",
   "params": {
     "light": {
       "bg": "#f5f5f4",
@@ -14,5 +15,6 @@
     }
   },
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "写真を見せる画面"
 }

@@ -1,6 +1,8 @@
 {
   "id": "fm03",
   "no": 3,
+  "name": "来店予約",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "日と人数を選ぶ"
 }

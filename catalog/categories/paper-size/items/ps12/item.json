@@ -1,6 +1,8 @@
 {
   "id": "ps12",
   "no": 12,
+  "name": "8ページの冊子",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "小さな冊子"
 }

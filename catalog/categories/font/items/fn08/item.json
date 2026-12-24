@@ -1,6 +1,7 @@
 {
   "id": "fn08",
   "no": 8,
+  "name": "Klee One",
   "params": {
     "family": "Klee One",
     "package": "klee-one",
@@ -26,5 +27,6 @@
     "redistribute": "conditional"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "手紙や学習の文"
 }

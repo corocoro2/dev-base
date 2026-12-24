@@ -1,6 +1,7 @@
 {
   "id": "fn01",
   "no": 1,
+  "name": "Noto Sans JP",
   "params": {
     "family": "Noto Sans JP",
     "package": "noto-sans-jp",
@@ -26,5 +27,6 @@
     "redistribute": "conditional"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "本文や画面の文字"
 }

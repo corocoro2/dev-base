@@ -1,6 +1,8 @@
 {
   "id": "prs04",
   "no": 4,
+  "name": "月と年",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "月払いと年払い"
 }

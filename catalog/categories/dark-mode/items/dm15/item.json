@@ -1,6 +1,7 @@
 {
   "id": "dm15",
   "no": 15,
+  "name": "黄みと金茶",
   "params": {
     "light": {
       "bg": "#fbf5e6",
@@ -14,5 +15,6 @@
     }
   },
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "宿や工芸"
 }

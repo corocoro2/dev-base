@@ -1,9 +1,11 @@
 {
   "id": "c24",
   "no": 24,
+  "name": "桜",
   "params": {
     "hex": "#f0c9c0"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "文字の下の地"
 }

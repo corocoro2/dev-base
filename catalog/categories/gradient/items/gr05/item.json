@@ -1,6 +1,7 @@
 {
   "id": "gr05",
   "no": 5,
+  "name": "夜空",
   "params": {
     "type": "linear",
     "angle": 0,
@@ -20,5 +21,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "暗い地"
 }

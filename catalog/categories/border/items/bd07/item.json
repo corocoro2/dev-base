@@ -1,11 +1,13 @@
 {
   "id": "bd07",
   "no": 7,
+  "name": "丸い点線",
   "params": {
     "web": 4,
     "print": 0.5,
     "style": "dotted"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "飾りの囲み"
 }

@@ -1,10 +1,12 @@
 {
   "id": "sp18",
   "no": 18,
+  "name": "112px",
   "params": {
     "web": 112,
     "print": 28
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "PCの大きな区画"
 }

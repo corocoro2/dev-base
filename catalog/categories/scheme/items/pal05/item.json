@@ -1,6 +1,7 @@
 {
   "id": "pal05",
   "no": 5,
+  "name": "青緑と橙",
   "params": {
     "bg": "#eef4f7",
     "ink": "#16303d",
@@ -8,5 +9,6 @@
     "accent": "#d1703c"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "設備や水まわり"
 }

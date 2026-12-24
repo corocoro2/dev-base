@@ -1,6 +1,8 @@
 {
   "id": "so15",
   "no": 15,
+  "name": "傘",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "雨の日"
 }

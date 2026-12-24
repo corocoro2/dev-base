@@ -1,9 +1,11 @@
 {
   "id": "cc08",
   "no": 8,
+  "name": "緑から赤",
   "params": {
     "colors": ["#1d6b45", "#8fbf9f", "#e0e0e0", "#e8a07a", "#b3261e"]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "賛成と反対"
 }

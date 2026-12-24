@@ -1,6 +1,8 @@
 {
   "id": "vo11",
   "no": 11,
+  "name": "会話",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "届いた文のまま"
 }

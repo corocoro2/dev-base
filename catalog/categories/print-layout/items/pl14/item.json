@@ -1,6 +1,8 @@
 {
   "id": "pl14",
   "no": 14,
+  "name": "見開き",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "2ページに渡る写真"
 }

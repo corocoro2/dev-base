@@ -1,6 +1,8 @@
 {
   "id": "lgn02",
   "no": 2,
+  "name": "湖の絵",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "左に絵を置く"
 }

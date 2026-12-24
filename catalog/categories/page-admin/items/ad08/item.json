@@ -1,6 +1,8 @@
 {
   "id": "ad08",
   "no": 8,
+  "name": "きょうの売上",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "店の1日の確認"
 }

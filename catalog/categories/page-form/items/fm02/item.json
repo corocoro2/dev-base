@@ -1,6 +1,8 @@
 {
   "id": "fm02",
   "no": 2,
+  "name": "会員の変更",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "登録内容の変更"
 }

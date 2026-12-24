@@ -1,6 +1,7 @@
 {
   "id": "dm07",
   "no": 7,
+  "name": "白緑と緑",
   "params": {
     "light": {
       "bg": "#f4f8f5",
@@ -14,5 +15,6 @@
     }
   },
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "記録や家計"
 }

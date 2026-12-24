@@ -1,10 +1,12 @@
 {
   "id": "sp15",
   "no": 15,
+  "name": "20px",
   "params": {
     "web": 20,
     "print": 5
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "スマホの左右"
 }

@@ -1,6 +1,7 @@
 {
   "id": "fn12",
   "no": 12,
+  "name": "Zen Old Mincho",
   "params": {
     "family": "Zen Old Mincho",
     "package": "zen-old-mincho",
@@ -26,5 +27,6 @@
     "redistribute": "conditional"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "和風の本文"
 }

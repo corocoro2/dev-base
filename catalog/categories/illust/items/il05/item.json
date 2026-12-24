@@ -1,6 +1,8 @@
 {
   "id": "il05",
   "no": 5,
+  "name": "観覧車",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "遊園地や祭り"
 }

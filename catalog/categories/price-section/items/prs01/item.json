@@ -1,6 +1,8 @@
 {
   "id": "prs01",
   "no": 1,
+  "name": "3つの札",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "プランを選ぶ"
 }

@@ -1,6 +1,7 @@
 {
   "id": "sh02",
   "no": 2,
+  "name": "薄い影",
   "params": {
     "x": 0,
     "y": 2,
@@ -9,5 +10,6 @@
     "alpha": 0.14
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "押せる札"
 }

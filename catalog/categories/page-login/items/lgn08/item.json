@@ -1,6 +1,8 @@
 {
   "id": "lgn08",
   "no": 8,
+  "name": "雪の宿",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "予約の確認"
 }

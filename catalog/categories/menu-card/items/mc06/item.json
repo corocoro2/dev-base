@@ -1,6 +1,8 @@
 {
   "id": "mc06",
   "no": 6,
+  "name": "暗いバー",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "酒の品書き"
 }

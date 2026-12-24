@@ -217,7 +217,7 @@ export function toDoc(m: ExportModel): Doc {
       blocks: [
         {
           table: {
-            head: ["役割", "書体", "太さ", "番号", "ライセンス", "出典"],
+            head: ["役割", "書体", "太さ", "名前・番号", "ライセンス", "出典"],
             rows: m.fonts.map((f) => [
               f.label,
               f.family,
@@ -273,7 +273,7 @@ export function toDoc(m: ExportModel): Doc {
       blocks: [
         {
           table: {
-            head: ["分類", "CSS 変数", "値", ...(m.print ? ["紙"] : []), "番号"],
+            head: ["分類", "CSS 変数", "値", ...(m.print ? ["紙"] : []), "名前・番号"],
             rows: m.tokens.flatMap((t) =>
               t.css.map(([name, v], i) => [
                 t.categoryName,
@@ -293,7 +293,7 @@ export function toDoc(m: ExportModel): Doc {
       blocks: [
         {
           table: {
-            head: ["枠", "番号", "分類", "選び方"],
+            head: ["枠", "名前・番号", "分類", "選び方"],
             rows: m.parts.map((p) => [
               p.label,
               p.no,
@@ -338,7 +338,7 @@ export function toDoc(m: ExportModel): Doc {
   if (m.refs.length)
     sections.push({
       h: "参考にした見本",
-      blocks: [{ list: m.refs.map((r) => `${r.no} ${r.cat}`) }],
+      blocks: [{ list: m.refs.map((r) => `${r.cat}：${r.name} ${r.no}`) }],
     });
   return {
     title: "デザイン定義書",

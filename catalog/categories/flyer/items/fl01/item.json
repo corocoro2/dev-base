@@ -1,6 +1,8 @@
 {
   "id": "fl01",
   "no": 1,
+  "name": "手しごと市",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "催しの案内"
 }

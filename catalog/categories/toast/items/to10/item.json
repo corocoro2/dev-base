@@ -1,6 +1,7 @@
 {
   "id": "to10",
   "no": 10,
+  "name": "かごに入れた品",
   "createdBy": "human",
   "addedAt": "2026-12-14",
   "use": "かごに入れた後の案内"

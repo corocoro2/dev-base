@@ -1,6 +1,8 @@
 {
   "id": "so17",
   "no": 17,
+  "name": "飛行機",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "旅の案内"
 }

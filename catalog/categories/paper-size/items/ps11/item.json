@@ -1,6 +1,8 @@
 {
   "id": "ps11",
   "no": 11,
+  "name": "長形3号",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "A4の三つ折りを送る"
 }

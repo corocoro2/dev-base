@@ -1,10 +1,12 @@
 {
   "id": "sp07",
   "no": 7,
+  "name": "48px",
   "params": {
     "web": 48,
     "print": 12
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "見出しの上"
 }

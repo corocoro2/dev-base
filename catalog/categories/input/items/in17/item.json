@@ -1,6 +1,7 @@
 {
   "id": "in17",
   "no": 17,
+  "name": "出発と到着",
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "出発と到着の入れ替え"

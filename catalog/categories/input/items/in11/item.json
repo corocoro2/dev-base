@@ -1,6 +1,7 @@
 {
   "id": "in11",
   "no": 11,
+  "name": "パンの個数",
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "買う個数を増やす・減らす"

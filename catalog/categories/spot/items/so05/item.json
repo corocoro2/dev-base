@@ -1,6 +1,8 @@
 {
   "id": "so05",
   "no": 5,
+  "name": "ラーメン",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "飲食の店"
 }

@@ -1,11 +1,13 @@
 {
   "id": "bd09",
   "no": 9,
+  "name": "淡い点線",
   "params": {
     "web": 1,
     "print": 0.1,
     "style": "dotted"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "控えめな囲み"
 }

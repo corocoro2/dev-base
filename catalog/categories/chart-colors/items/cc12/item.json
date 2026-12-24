@@ -1,9 +1,11 @@
 {
   "id": "cc12",
   "no": 12,
+  "name": "灰に赤",
   "params": {
     "colors": ["#b7b7b7", "#d06a4f"]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "1つだけ目立たせる"
 }

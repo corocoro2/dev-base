@@ -1,6 +1,7 @@
 {
   "id": "gr22",
   "no": 22,
+  "name": "銀",
   "params": {
     "type": "radial",
     "at": "50% 50%",
@@ -24,5 +25,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "金属の丸や面"
 }

@@ -1,11 +1,13 @@
 {
   "id": "bd06",
   "no": 6,
+  "name": "細かい点線",
   "params": {
     "web": 2,
     "print": 0.25,
     "style": "dotted"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "項目の囲み"
 }

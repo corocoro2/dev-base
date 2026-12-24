@@ -299,7 +299,7 @@ export function setupHearing(): void {
             sec
               .querySelector(`[data-hear-pick="${k}"]`)
               ?.closest(".card")
-              ?.querySelector(".no")
+              ?.querySelector(".no a")
               ?.textContent?.trim() ||
             (k as string),
         );

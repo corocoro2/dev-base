@@ -1,6 +1,8 @@
 {
   "id": "so01",
   "no": 1,
+  "name": "レモン",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "飲み物や菓子"
 }

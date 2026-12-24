@@ -1,6 +1,8 @@
 {
   "id": "ft06",
   "no": 6,
+  "name": "黒い3列",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "商品の多い店"
 }

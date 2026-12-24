@@ -1,6 +1,8 @@
 {
   "id": "ic06",
   "no": 6,
+  "name": "丸囲み",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "項目の並び"
 }

@@ -1,6 +1,8 @@
 {
   "id": "pl06",
   "no": 6,
+  "name": "上に大きな写真",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "作品や商品の紹介"
 }

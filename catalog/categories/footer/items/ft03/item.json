@@ -1,6 +1,8 @@
 {
   "id": "ft03",
   "no": 3,
+  "name": "住所と印",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "店の場所と投稿"
 }

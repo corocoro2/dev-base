@@ -1,6 +1,8 @@
 {
   "id": "tp04",
   "no": 4,
+  "name": "雑誌",
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "読みものの多い店"
 }

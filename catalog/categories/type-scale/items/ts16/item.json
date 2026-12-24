@@ -1,11 +1,13 @@
 {
   "id": "ts16",
   "no": 16,
+  "name": "22px",
   "params": {
     "web": 22,
     "lineHeight": 1.6,
     "print": 13
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "札の題"
 }

@@ -1,10 +1,12 @@
 {
   "id": "r10",
   "no": 10,
+  "name": "標準より少し丸い",
   "params": {
     "web": 10,
     "print": 2.5
   },
   "createdBy": "human",
-  "addedAt": "2026-12-18"
+  "addedAt": "2026-12-18",
+  "use": "札や知らせ"
 }

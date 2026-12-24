@@ -1,6 +1,8 @@
 {
   "id": "ic01",
   "no": 1,
+  "name": "線の12個",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "画面の操作"
 }

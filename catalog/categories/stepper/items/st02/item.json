@@ -1,6 +1,7 @@
 {
   "id": "st02",
   "no": 2,
+  "name": "荷物の縦並び",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "荷物の配送状況"

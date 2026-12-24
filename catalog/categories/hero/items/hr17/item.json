@@ -1,6 +1,8 @@
 {
   "id": "hr17",
   "no": 17,
+  "name": "階段の写真",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "1日の流れ"
 }

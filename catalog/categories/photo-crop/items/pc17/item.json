@@ -1,6 +1,8 @@
 {
   "id": "pc17",
   "no": 17,
+  "name": "縦のフィルム",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "順番のある写真"
 }

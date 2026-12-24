@@ -1,6 +1,8 @@
 {
   "id": "gl01",
   "no": 1,
+  "name": "3列の札",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "実績の一覧"
 }

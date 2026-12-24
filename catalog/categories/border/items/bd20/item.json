@@ -1,11 +1,13 @@
 {
   "id": "bd20",
   "no": 20,
+  "name": "極太の枠",
   "params": {
     "web": 8,
     "print": 1,
     "style": "solid"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "値段や日付の囲み"
 }

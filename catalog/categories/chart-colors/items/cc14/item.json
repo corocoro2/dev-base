@@ -1,9 +1,11 @@
 {
   "id": "cc14",
   "no": 14,
+  "name": "強い4色",
   "params": {
     "colors": ["#0b4f6c", "#e4572e", "#8fbf4d", "#76428a"]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "4つの種類を分ける"
 }

@@ -1,6 +1,8 @@
 {
   "id": "hd04",
   "no": 4,
+  "name": "黒と検索",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "管理画面"
 }

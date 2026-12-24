@@ -1,6 +1,8 @@
 {
   "id": "tl08",
   "no": 8,
+  "name": "お届けの線",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "配達の状況"
 }

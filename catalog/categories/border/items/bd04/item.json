@@ -1,11 +1,13 @@
 {
   "id": "bd04",
   "no": 4,
+  "name": "細い破線",
   "params": {
     "web": 1,
     "print": 0.1,
     "style": "dashed"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "切り取り線"
 }

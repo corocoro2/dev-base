@@ -1,7 +1,7 @@
 ---
 // 見本を別の色で並べる（詳細ページ）。明暗を逆にした1枚と、色の離れた組をいくつか。
 // 「この色にする」は上の「色」の着せ替えと同じ操作（scripts/dress.ts）
-import { catalog, itemNumber, type LoadedItem } from "../lib/catalog";
+import { catalog, itemLabel, type LoadedItem } from "../lib/catalog";
 import { DRESS_ROLES, dressPresets, spreadPresets } from "../lib/dress";
 import { isInfinite } from "../lib/extract";
 import ItemFrame from "./ItemFrame.astro";
@@ -18,7 +18,7 @@ const c = catalog();
 const list = used < 2 ? [] : spreadPresets(dressPresets(c).pairs, sets);
 const no = (id: string) => {
   const i = c.items.find((x) => x.id === id);
-  return i ? itemNumber(c, i) : id;
+  return i ? itemLabel(c, i) : id;
 };
 const vars = (v: Record<string, string>) =>
   Object.entries(v)

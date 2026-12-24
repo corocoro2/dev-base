@@ -1,6 +1,7 @@
 {
   "id": "to14",
   "no": 14,
+  "name": "保存か破棄か",
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "保存していない変更"

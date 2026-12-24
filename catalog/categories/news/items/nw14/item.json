@@ -1,6 +1,8 @@
 {
   "id": "nw14",
   "no": 14,
+  "name": "障害の経過",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "不具合の経過"
 }

@@ -1,6 +1,8 @@
 {
   "id": "nw11",
   "no": 11,
+  "name": "新聞",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "会報や便り"
 }

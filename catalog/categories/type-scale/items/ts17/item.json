@@ -1,11 +1,13 @@
 {
   "id": "ts17",
   "no": 17,
+  "name": "28px",
   "params": {
     "web": 28,
     "lineHeight": 1.45,
     "print": 16
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "記事の題"
 }

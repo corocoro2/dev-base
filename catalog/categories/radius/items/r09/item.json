@@ -1,10 +1,12 @@
 {
   "id": "r09",
   "no": 9,
+  "name": "控えめな丸み",
   "params": {
     "web": 6,
     "print": 1.5
   },
   "createdBy": "human",
-  "addedAt": "2026-12-18"
+  "addedAt": "2026-12-18",
+  "use": "ボタンや入力欄"
 }

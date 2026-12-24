@@ -1,6 +1,7 @@
 {
   "id": "ld04",
   "no": 4,
+  "name": "線の輪",
   "use": "写真を開く間",
   "trigger": "ループ",
   "posterAt": 0.5,

@@ -1,10 +1,12 @@
 {
   "id": "r08",
   "no": 8,
+  "name": "楕円の端",
   "params": {
     "web": 999,
     "print": 10
   },
   "createdBy": "human",
-  "addedAt": "2026-12-11"
+  "addedAt": "2026-12-11",
+  "use": "横長のボタン"
 }

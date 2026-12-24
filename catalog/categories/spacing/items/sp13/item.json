@@ -1,10 +1,12 @@
 {
   "id": "sp13",
   "no": 13,
+  "name": "2px",
   "params": {
     "web": 2,
     "print": 0.5
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "細かなずれの調整"
 }

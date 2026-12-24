@@ -1,10 +1,12 @@
 {
   "id": "sp09",
   "no": 9,
+  "name": "80px",
   "params": {
     "web": 80,
     "print": 20
   },
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "区画の間"
 }

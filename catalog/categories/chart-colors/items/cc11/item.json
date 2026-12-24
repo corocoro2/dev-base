@@ -1,9 +1,11 @@
 {
   "id": "cc11",
   "no": 11,
+  "name": "緑の濃淡",
   "params": {
     "colors": ["#e5f2e9", "#b2d8bd", "#73b48a", "#3d8a5a", "#1e5a36"]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "量の少ない順"
 }

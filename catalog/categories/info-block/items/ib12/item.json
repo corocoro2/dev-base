@@ -1,6 +1,7 @@
 {
   "id": "ib12",
   "no": 12,
+  "name": "読み取りの枠",
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "予約ページへの読み取り"

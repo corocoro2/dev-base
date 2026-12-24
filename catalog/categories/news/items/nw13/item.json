@@ -1,6 +1,8 @@
 {
   "id": "nw13",
   "no": 13,
+  "name": "時刻の変更",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "営業時間の変更"
 }

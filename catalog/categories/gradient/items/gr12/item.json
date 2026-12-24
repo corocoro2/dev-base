@@ -1,6 +1,7 @@
 {
   "id": "gr12",
   "no": 12,
+  "name": "若葉",
   "params": {
     "type": "linear",
     "angle": 135,
@@ -20,5 +21,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "文字を載せる地"
 }

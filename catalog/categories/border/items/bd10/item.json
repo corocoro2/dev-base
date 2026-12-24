@@ -1,11 +1,13 @@
 {
   "id": "bd10",
   "no": 10,
+  "name": "やや太い実線",
   "params": {
     "web": 3,
     "print": 0.35,
     "style": "solid"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "選んだ物の枠"
 }

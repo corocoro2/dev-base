@@ -1,6 +1,8 @@
 {
   "id": "nu11",
   "no": 11,
+  "name": "10目盛り",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "10人のうちの人数"
 }

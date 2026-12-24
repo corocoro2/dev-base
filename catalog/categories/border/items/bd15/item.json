@@ -1,6 +1,7 @@
 {
   "id": "bd15",
   "no": 15,
+  "name": "上の太線",
   "params": {
     "web": 4,
     "print": 0.5,
@@ -8,5 +9,6 @@
     "side": "top"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "区画の始まり"
 }

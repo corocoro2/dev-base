@@ -1,6 +1,8 @@
 {
   "id": "pc13",
   "no": 13,
+  "name": "5枚の短冊",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "景色を分けて見せる"
 }

@@ -1,9 +1,11 @@
 {
   "id": "c20",
   "no": 20,
+  "name": "水",
   "params": {
     "hex": "#7fb8c9"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "面や帯"
 }

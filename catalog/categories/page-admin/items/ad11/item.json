@@ -1,6 +1,8 @@
 {
   "id": "ad11",
   "no": 11,
+  "name": "席の図",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "飲食店の席"
 }

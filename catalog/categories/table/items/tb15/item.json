@@ -1,6 +1,7 @@
 {
   "id": "tb15",
   "no": 15,
+  "name": "電車の時刻",
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "電車・バスの時刻表"

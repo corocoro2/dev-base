@@ -35,7 +35,7 @@ const cat = c.categories.find((x) => x.id === item?.category);
 const group = c.groups.find((g) => g.id === cat?.group);
 if (!item || !cat || !group) throw new Error(`見本がありません: ${Astro.params.item}`);
 const no = itemNumber(c, item);
-const label = `${cat.name} ${no}`;
+const label = `${cat.name} ${item.name} ${no}`;
 const siblings = itemsOf(c, cat.id);
 const at = siblings.findIndex((x) => x.id === item.id);
 const prev = siblings[at - 1];
@@ -63,13 +63,13 @@ const WIDTHS: [number, string][] = [
 ---
 <BaseLayout title={label} current={cat.id}>
   <div data-item-page={item.id}>
-    <Band g={group.id} title={no} mono>
+    <Band g={group.id} title={item.name} no={no} mono>
       <p class="crumb" slot="crumb">
         <a href={url(`${group.id}/`)}>{group.name}</a>
         <span aria-hidden="true">/</span>
         <a href={url(categoryPath(cat))}>{cat.name}</a>
       </p>
-      <FavButton id={item.id} label={no} slot="beside" />
+      <FavButton id={item.id} label={`${no} ${item.name}`} slot="beside" />
       {item.use && <p>{item.use}</p>}
     </Band>
   </div>
@@ -163,9 +163,9 @@ const WIDTHS: [number, string][] = [
   {cat.renderMode === "snippet" && <ColorTry item={item} sets={cat.viewports ? 2 : 5} />}
 
   <nav class="pager" aria-label="同じ分類の見本" data-pager>
-    {prev ? <a href={href(prev.id)} rel="prev">← <span class="num">{itemNumber(c, prev)}</span></a> : <span />}
+    {prev ? <a href={href(prev.id)} rel="prev">← {prev.name} <span class="num">{itemNumber(c, prev)}</span></a> : <span />}
     <a href={url(categoryPath(cat))}>{siblings.length} 件をすべて見る</a>
-    {next ? <a href={href(next.id)} rel="next"><span class="num">{itemNumber(c, next)}</span> →</a> : <span />}
+    {next ? <a href={href(next.id)} rel="next">{next.name} <span class="num">{itemNumber(c, next)}</span> →</a> : <span />}
   </nav>
   <p class="keys"><kbd>←</kbd><kbd>→</kbd> キーでも前後の見本へ移れます</p>
   {more.length > 0 && (
@@ -394,6 +394,23 @@ const WIDTHS: [number, string][] = [
   }
   .pager a[rel="next"] {
     justify-self: end;
+    text-align: right;
+  }
+  .pager .num {
+    white-space: nowrap;
+  }
+  @media (max-width: 640px) {
+    .pager {
+      grid-template-columns: 1fr 1fr;
+    }
+    .pager > :nth-child(2) {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      justify-self: center;
+    }
+    .pager .num {
+      display: none;
+    }
   }
   @media (max-width: 900px) {
     .detail {

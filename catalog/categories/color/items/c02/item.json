@@ -1,9 +1,11 @@
 {
   "id": "c02",
   "no": 2,
+  "name": "小麦",
   "params": {
     "hex": "#d7bca1"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-11"
+  "addedAt": "2026-12-11",
+  "use": "面や帯"
 }

@@ -1,6 +1,8 @@
 {
   "id": "il14",
   "no": 14,
+  "name": "屋台",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "夜の飲食"
 }

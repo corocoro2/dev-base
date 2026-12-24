@@ -1,6 +1,7 @@
 {
   "id": "fn06",
   "no": 6,
+  "name": "Noto Serif JP",
   "params": {
     "family": "Noto Serif JP",
     "package": "noto-serif-jp",
@@ -26,5 +27,6 @@
     "redistribute": "conditional"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "長い文章と見出し"
 }

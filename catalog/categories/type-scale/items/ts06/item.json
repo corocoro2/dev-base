@@ -1,11 +1,13 @@
 {
   "id": "ts06",
   "no": 6,
+  "name": "24px",
   "params": {
     "web": 24,
     "lineHeight": 1.5,
     "print": 14
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "小見出し"
 }

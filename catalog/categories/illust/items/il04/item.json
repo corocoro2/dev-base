@@ -1,6 +1,8 @@
 {
   "id": "il04",
   "no": 4,
+  "name": "金魚鉢",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "夏や水槽"
 }

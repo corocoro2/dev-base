@@ -1,6 +1,8 @@
 {
   "id": "tl07",
   "no": 7,
+  "name": "横の年表",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "短い歩み"
 }

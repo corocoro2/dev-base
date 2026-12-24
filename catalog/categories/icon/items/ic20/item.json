@@ -1,6 +1,8 @@
 {
   "id": "ic20",
   "no": 20,
+  "name": "駅の案内板",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "行き先の表示"
 }

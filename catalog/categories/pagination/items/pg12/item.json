@@ -1,6 +1,7 @@
 {
   "id": "pg12",
   "no": 12,
+  "name": "番号の入力",
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "番号を打ち込んで移る"

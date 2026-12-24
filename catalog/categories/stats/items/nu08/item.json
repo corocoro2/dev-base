@@ -1,6 +1,8 @@
 {
   "id": "nu08",
   "no": 8,
+  "name": "2本の棒",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "前の年との比較"
 }

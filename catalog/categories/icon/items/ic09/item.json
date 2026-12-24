@@ -1,6 +1,8 @@
 {
   "id": "ic09",
   "no": 9,
+  "name": "大きさ5段",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "印の大きさを選ぶ"
 }

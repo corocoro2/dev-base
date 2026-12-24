@@ -1,6 +1,8 @@
 {
   "id": "fr15",
   "no": 15,
+  "name": "切手",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "あいさつの札"
 }

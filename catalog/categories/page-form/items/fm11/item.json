@@ -1,6 +1,8 @@
 {
   "id": "fm11",
   "no": 11,
+  "name": "見積もり",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "数で変わる金額"
 }

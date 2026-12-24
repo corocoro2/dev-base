@@ -1,6 +1,8 @@
 {
   "id": "so04",
   "no": 4,
+  "name": "おにぎり",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "弁当や持ち帰り"
 }

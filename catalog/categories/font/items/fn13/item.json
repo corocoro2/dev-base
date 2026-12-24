@@ -1,6 +1,7 @@
 {
   "id": "fn13",
   "no": 13,
+  "name": "BIZ UDPMincho",
   "params": {
     "family": "BIZ UDPMincho",
     "package": "biz-udpmincho",
@@ -26,5 +27,6 @@
     "redistribute": "conditional"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "読み取りやすさが要る紙面"
 }

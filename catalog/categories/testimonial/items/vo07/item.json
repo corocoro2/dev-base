@@ -1,6 +1,8 @@
 {
   "id": "vo07",
   "no": 7,
+  "name": "引用3枚",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "使っている人の声"
 }

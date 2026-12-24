@@ -1,6 +1,8 @@
 {
   "id": "pc11",
   "no": 11,
+  "name": "1枚と2色",
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "大小を組み合わせる"
 }

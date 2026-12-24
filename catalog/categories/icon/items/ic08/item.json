@@ -1,6 +1,8 @@
 {
   "id": "ic08",
   "no": 8,
+  "name": "太さ4段",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "線の太さを選ぶ"
 }

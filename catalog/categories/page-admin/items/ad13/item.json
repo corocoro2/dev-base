@@ -1,6 +1,8 @@
 {
   "id": "ad13",
   "no": 13,
+  "name": "写真の棚",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "写真の整理"
 }

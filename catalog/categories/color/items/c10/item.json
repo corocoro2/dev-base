@@ -1,9 +1,11 @@
 {
   "id": "c10",
   "no": 10,
+  "name": "たまご黄",
   "params": {
     "hex": "#e8b04b"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-11"
+  "addedAt": "2026-12-11",
+  "use": "面や帯"
 }

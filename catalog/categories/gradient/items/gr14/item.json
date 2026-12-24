@@ -1,6 +1,7 @@
 {
   "id": "gr14",
   "no": 14,
+  "name": "3色の旗",
   "params": {
     "type": "linear",
     "angle": 90,
@@ -32,5 +33,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "はっきり分ける帯"
 }

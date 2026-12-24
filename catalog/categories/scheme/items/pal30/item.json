@@ -1,6 +1,7 @@
 {
   "id": "pal30",
   "no": 30,
+  "name": "水色に青緑とれんが",
   "params": {
     "bg": "#bfe0e2",
     "ink": "#12313a",
@@ -8,5 +9,6 @@
     "accent": "#a8421f"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "海や旅"
 }

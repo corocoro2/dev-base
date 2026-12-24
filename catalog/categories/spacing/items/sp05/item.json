@@ -1,10 +1,12 @@
 {
   "id": "sp05",
   "no": 5,
+  "name": "24px",
   "params": {
     "web": 24,
     "print": 6
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "札と札の間"
 }

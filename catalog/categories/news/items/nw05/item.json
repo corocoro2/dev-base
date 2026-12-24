@@ -1,6 +1,8 @@
 {
   "id": "nw05",
   "no": 5,
+  "name": "切り替え付き",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "種類で絞る"
 }

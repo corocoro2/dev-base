@@ -1,6 +1,8 @@
 {
   "id": "ad05",
   "no": 5,
+  "name": "大きな棒",
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "月ごとの確認"
 }

@@ -1,6 +1,7 @@
 {
   "id": "pg05",
   "no": 5,
+  "name": "番号の選択",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "番号を選んで移る"

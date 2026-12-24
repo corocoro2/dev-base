@@ -1,6 +1,8 @@
 {
   "id": "ls01",
   "no": 1,
+  "name": "絵付きの行",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "お知らせを探す"
 }

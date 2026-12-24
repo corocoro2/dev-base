@@ -1,6 +1,7 @@
 {
   "id": "fn11",
   "no": 11,
+  "name": "Reggae One",
   "params": {
     "family": "Reggae One",
     "package": "reggae-one",
@@ -26,5 +27,6 @@
     "redistribute": "conditional"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "漫画や催しの題"
 }

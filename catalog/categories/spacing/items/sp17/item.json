@@ -1,10 +1,12 @@
 {
   "id": "sp17",
   "no": 17,
+  "name": "56px",
   "params": {
     "web": 56,
     "print": 14
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "まとまりと区画の中間"
 }

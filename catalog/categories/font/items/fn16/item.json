@@ -1,6 +1,7 @@
 {
   "id": "fn16",
   "no": 16,
+  "name": "Yuji Syuku",
   "params": {
     "family": "Yuji Syuku",
     "package": "yuji-syuku",
@@ -26,5 +27,6 @@
     "redistribute": "conditional"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "のれんや品書き"
 }

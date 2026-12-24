@@ -1,6 +1,7 @@
 {
   "id": "in16",
   "no": 16,
+  "name": "箱の寸法",
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "箱の寸法など、3つの数字"

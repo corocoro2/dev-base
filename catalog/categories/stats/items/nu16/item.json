@@ -1,6 +1,8 @@
 {
   "id": "nu16",
   "no": 16,
+  "name": "文の中の数字",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "数字を文で伝える"
 }

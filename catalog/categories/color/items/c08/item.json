@@ -1,9 +1,11 @@
 {
   "id": "c08",
   "no": 8,
+  "name": "墨",
   "params": {
     "hex": "#22252b"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-11"
+  "addedAt": "2026-12-11",
+  "use": "文字やボタン"
 }

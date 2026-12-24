@@ -37,7 +37,7 @@ const latest =
     .sort()
     .at(-1) ?? "";
 const fresh = Date.parse(latest) - Date.parse(item.addedAt) <= 86400000;
-const label = `${category.name} ${no}`;
+const label = `${category.name} ${item.name} ${no}`;
 const media = item.media ?? category.media;
 const facets = Object.fromEntries(
   Object.entries(facetsOf(item, category)).map(([k, v]) => [`data-${k}`, v]),
@@ -45,16 +45,16 @@ const facets = Object.fromEntries(
 ---
 <li class:list={["card", { lead }]} id={item.id} data-for-media={anyMedia ? undefined : media.join(" ")} data-q={q} {...facets}>
   <div class="top">
-    <p class="no num"><a href={url(`${categoryPath(category)}${item.id}/`)}>{no}</a>{fresh && <span class="new">新着</span>}</p>
+    <p class="no"><a href={url(`${categoryPath(category)}${item.id}/`)}><b>{item.name}</b> <span class="num">{no}</span></a>{fresh && <span class="new">新着</span>}</p>
     {pick && (
-      <button type="button" class="pick" data-hear-pick={item.id} aria-pressed="false" aria-label={`${no} にする`}>
+      <button type="button" class="pick" data-hear-pick={item.id} aria-pressed="false" aria-label={`${no} ${item.name} にする`}>
         <span aria-hidden="true" class="box"></span>選ぶ
       </button>
     )}
     {!pick && svgFile(item) && (
       <a class="dl" href={url(`svg/${no}.svg`)} download={`${no}.svg`} aria-label={`SVG を保存 ${no}`}>SVG<span aria-hidden="true"> ↓</span></a>
     )}
-    <FavButton id={item.id} label={no} />
+    <FavButton id={item.id} label={`${no} ${item.name}`} />
   </div>
   {category.renderMode === "swatch" &&
     (colorSetSpecs[category.id] ? <ColorSet categoryId={category.id} params={item.params} /> : <Swatch params={item.params} />)}
@@ -102,11 +102,25 @@ const facets = Object.fromEntries(
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: -4px -6px 4px 0;
+    gap: 4px;
+    margin: -4px -6px 6px 0;
   }
   .no {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    min-width: 0;
     margin: 0;
-    font-size: 13px;
+    font-size: 12px;
+  }
+  .no b {
+    color: var(--site-ink);
+    font-size: 15px;
+    line-height: 1.35;
+    word-break: auto-phrase;
+    overflow-wrap: anywhere;
+  }
+  .no .num {
     white-space: nowrap;
   }
   .new {
@@ -120,9 +134,25 @@ const facets = Object.fromEntries(
   }
   .no a {
     display: inline-flex;
-    align-items: center;
-    min-height: 28px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+    padding: 4px 0;
     color: var(--site-mute);
+    text-decoration: none;
+  }
+  /* 狭いカードでは番号を名前の下に置き、隣どうしの高さをそろえる */
+  @container card (max-width: 260px) {
+    .top {
+      align-items: flex-start;
+    }
+    .no a {
+      flex-direction: column;
+    }
+  }
+  .no a:hover b {
+    color: var(--site-accent);
+    text-decoration: underline;
     text-underline-offset: 3px;
   }
   .no a:hover {

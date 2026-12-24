@@ -1,6 +1,8 @@
 {
   "id": "ad10",
   "no": 10,
+  "name": "客の記録",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "1人の客の履歴"
 }

@@ -1,6 +1,7 @@
 {
   "id": "fn19",
   "no": 19,
+  "name": "Hachi Maru Pop",
   "params": {
     "family": "Hachi Maru Pop",
     "package": "hachi-maru-pop",
@@ -26,5 +27,6 @@
     "redistribute": "conditional"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "手紙やかわいい題"
 }

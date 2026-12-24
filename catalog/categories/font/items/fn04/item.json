@@ -1,6 +1,7 @@
 {
   "id": "fn04",
   "no": 4,
+  "name": "Zen Maru Gothic",
   "params": {
     "family": "Zen Maru Gothic",
     "package": "zen-maru-gothic",
@@ -26,5 +27,6 @@
     "redistribute": "conditional"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "やわらかな案内の見出し"
 }

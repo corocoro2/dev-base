@@ -1,6 +1,7 @@
 {
   "id": "bd16",
   "no": 16,
+  "name": "下の二重線",
   "params": {
     "web": 3,
     "print": 0.35,
@@ -8,5 +9,6 @@
     "side": "bottom"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "合計の下"
 }

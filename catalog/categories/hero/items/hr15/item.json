@@ -1,6 +1,8 @@
 {
   "id": "hr15",
   "no": 15,
+  "name": "横長の絵と大文字",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "1つの商品"
 }

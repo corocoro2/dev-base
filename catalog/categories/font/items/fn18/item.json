@@ -1,6 +1,7 @@
 {
   "id": "fn18",
   "no": 18,
+  "name": "Yusei Magic",
   "params": {
     "family": "Yusei Magic",
     "package": "yusei-magic",
@@ -26,5 +27,6 @@
     "redistribute": "conditional"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "値札や店の手描き札"
 }

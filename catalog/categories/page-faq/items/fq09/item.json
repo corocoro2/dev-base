@@ -1,6 +1,8 @@
 {
   "id": "fq09",
   "no": 9,
+  "name": "はいといいえ",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "ひと言で答える"
 }

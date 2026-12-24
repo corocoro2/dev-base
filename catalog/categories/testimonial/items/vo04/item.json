@@ -1,6 +1,8 @@
 {
   "id": "vo04",
   "no": 4,
+  "name": "4つの札",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "短い声を並べる"
 }

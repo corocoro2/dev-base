@@ -1,6 +1,8 @@
 {
   "id": "pl07",
   "no": 7,
+  "name": "本文と傍注",
   "createdBy": "human",
-  "addedAt": "2026-12-15"
+  "addedAt": "2026-12-15",
+  "use": "解説の本"
 }

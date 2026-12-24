@@ -1,6 +1,8 @@
 {
   "id": "ca08",
   "no": 8,
+  "name": "資料の表紙",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "資料の請求"
 }

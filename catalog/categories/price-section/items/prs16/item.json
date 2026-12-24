@@ -1,6 +1,8 @@
 {
   "id": "prs16",
   "no": 16,
+  "name": "人の大きさ",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "年齢ごとの入館料"
 }

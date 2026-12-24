@@ -1,6 +1,7 @@
 {
   "id": "dm05",
   "no": 5,
+  "name": "薄紫と紫",
   "params": {
     "light": {
       "bg": "#f6f4fb",
@@ -14,5 +15,6 @@
     }
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "創作の道具"
 }

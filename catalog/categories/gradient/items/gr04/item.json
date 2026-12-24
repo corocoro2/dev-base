@@ -1,6 +1,7 @@
 {
   "id": "gr04",
   "no": 4,
+  "name": "紫から橙",
   "params": {
     "type": "linear",
     "angle": 45,
@@ -20,5 +21,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "大きな見出しの地"
 }

@@ -1,10 +1,12 @@
 {
   "id": "r07",
   "no": 7,
+  "name": "大きな丸み",
   "params": {
     "web": 24,
     "print": 6
   },
   "createdBy": "human",
-  "addedAt": "2026-12-11"
+  "addedAt": "2026-12-11",
+  "use": "写真や区画"
 }

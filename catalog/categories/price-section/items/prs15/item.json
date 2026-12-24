@@ -1,6 +1,8 @@
 {
   "id": "prs15",
   "no": 15,
+  "name": "内訳の帯",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "代金の使い道"
 }

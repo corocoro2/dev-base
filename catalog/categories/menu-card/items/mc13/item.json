@@ -1,6 +1,8 @@
 {
   "id": "mc13",
   "no": 13,
+  "name": "パフェの断面",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "中身を説明する"
 }

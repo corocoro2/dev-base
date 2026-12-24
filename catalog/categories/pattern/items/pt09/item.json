@@ -1,6 +1,8 @@
 {
   "id": "pt09",
   "no": 9,
+  "name": "小さな点",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "文字の下の地"
 }

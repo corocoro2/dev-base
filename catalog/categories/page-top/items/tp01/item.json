@@ -1,6 +1,8 @@
 {
   "id": "tp01",
   "no": 1,
+  "name": "紺と3つ",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "基本のトップ"
 }

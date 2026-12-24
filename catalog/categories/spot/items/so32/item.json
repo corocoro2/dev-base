@@ -1,6 +1,8 @@
 {
   "id": "so32",
   "no": 32,
+  "name": "うさぎ",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "動物や春"
 }

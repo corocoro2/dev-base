@@ -1,6 +1,8 @@
 {
   "id": "tl04",
   "no": 4,
+  "name": "横の時刻",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "当日の進み方"
 }

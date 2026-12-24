@@ -1,6 +1,8 @@
 {
   "id": "il16",
   "no": 16,
+  "name": "パン工場",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "作る工程"
 }

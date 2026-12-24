@@ -1,6 +1,7 @@
 {
   "id": "bt08",
   "no": 8,
+  "name": "読み込みの帯",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "送信や読み込みを待つ間"

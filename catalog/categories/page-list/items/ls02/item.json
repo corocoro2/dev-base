@@ -1,6 +1,8 @@
 {
   "id": "ls02",
   "no": 2,
+  "name": "絞り込み付き",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "商品を探す"
 }

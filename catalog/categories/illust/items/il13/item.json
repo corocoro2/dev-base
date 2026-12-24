@@ -1,6 +1,8 @@
 {
   "id": "il13",
   "no": 13,
+  "name": "ロケット",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "始まりの知らせ"
 }

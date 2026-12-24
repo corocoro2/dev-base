@@ -1,6 +1,8 @@
 {
   "id": "il17",
   "no": 17,
+  "name": "花火",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "夏の催し"
 }

@@ -1,6 +1,8 @@
 {
   "id": "pr03",
   "no": 3,
+  "name": "月と年",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "払い方で変わる"
 }

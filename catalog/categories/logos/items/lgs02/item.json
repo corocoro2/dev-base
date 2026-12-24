@@ -1,6 +1,8 @@
 {
   "id": "lgs02",
   "no": 2,
+  "name": "市松",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "社名を大きく"
 }

@@ -1,10 +1,12 @@
 {
   "id": "r05",
   "no": 5,
+  "name": "丸め",
   "params": {
     "web": 12,
     "print": 3
   },
   "createdBy": "human",
-  "addedAt": "2026-12-11"
+  "addedAt": "2026-12-11",
+  "use": "商品の札"
 }

@@ -1,6 +1,8 @@
 {
   "id": "mc14",
   "no": 14,
+  "name": "すしの木札",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "その日のネタ"
 }

@@ -1,14 +1,15 @@
 ---
 // 見本の着せ替え：全部の見本を選んだ色の組で見せる（サイト自体の色はそのまま）
-import { catalog, itemNumber } from "../lib/catalog";
+import { catalog, itemLabel } from "../lib/catalog";
 import { dressPresets } from "../lib/dress";
 import { url } from "../lib/url";
 
 const c = catalog();
 const { pairs, singles } = dressPresets(c);
+const name = (id: string) => c.items.find((i) => i.id === id)?.name ?? id;
 const no = (id: string) => {
   const it = c.items.find((i) => i.id === id);
-  return it ? itemNumber(c, it) : id;
+  return it ? itemLabel(c, it) : id;
 };
 ---
 <details class="dress" data-dress-box>
@@ -23,11 +24,11 @@ const no = (id: string) => {
     <ul class="pairs">
       {pairs.map((p) => (
         <li>
-          <button type="button" data-dress={p.id} data-v={p.packed} aria-pressed="false">
+          <button type="button" data-dress={p.id} data-v={p.packed} aria-pressed="false" title={no(p.id)}>
             <span class="chips" aria-hidden="true">
               {p.chips.map((h) => <i style={`background:${h}`}></i>)}
             </span>
-            <span class="num">{no(p.id)}</span>
+            <span class="nm">{name(p.id)}</span>
           </button>
         </li>
       ))}
@@ -137,6 +138,10 @@ const no = (id: string) => {
     border-radius: 8px;
     background: none;
   }
+  .nm {
+    font-size: 13px;
+    text-align: left;
+  }
   .chips {
     display: flex;
   }
@@ -150,9 +155,6 @@ const no = (id: string) => {
   }
   .chips i:last-child {
     border-radius: 0 4px 4px 0;
-  }
-  .num {
-    font: 12px var(--site-mono);
   }
   .singles button {
     display: grid;

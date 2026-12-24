@@ -1,6 +1,8 @@
 {
   "id": "acs11",
   "no": 11,
+  "name": "送迎の時刻",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "送迎便の案内"
 }

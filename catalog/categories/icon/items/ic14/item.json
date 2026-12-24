@@ -1,6 +1,8 @@
 {
   "id": "ic14",
   "no": 14,
+  "name": "食べもの",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "品書きや原材料"
 }

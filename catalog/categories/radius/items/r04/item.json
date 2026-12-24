@@ -1,10 +1,12 @@
 {
   "id": "r04",
   "no": 4,
+  "name": "標準の丸み",
   "params": {
     "web": 8,
     "print": 2
   },
   "createdBy": "human",
-  "addedAt": "2026-12-11"
+  "addedAt": "2026-12-11",
+  "use": "ボタンや札"
 }

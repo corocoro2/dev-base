@@ -1,6 +1,7 @@
 {
   "id": "gr02",
   "no": 2,
+  "name": "黄から橙",
   "params": {
     "type": "linear",
     "angle": 90,
@@ -16,5 +17,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "催しの帯"
 }

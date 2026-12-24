@@ -1,6 +1,8 @@
 {
   "id": "ad15",
   "no": 15,
+  "name": "記事を書く",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "記事の編集"
 }

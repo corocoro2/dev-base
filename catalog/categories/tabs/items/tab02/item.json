@@ -1,6 +1,7 @@
 {
   "id": "tab02",
   "no": 2,
+  "name": "日週月の線",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "日・週・月の切り替え"

@@ -1,11 +1,13 @@
 {
   "id": "ts10",
   "no": 10,
+  "name": "56px",
   "params": {
     "web": 56,
     "lineHeight": 1.2,
     "print": 44
   },
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "大きな題"
 }

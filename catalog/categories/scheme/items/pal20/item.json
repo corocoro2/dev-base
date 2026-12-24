@@ -1,6 +1,7 @@
 {
   "id": "pal20",
   "no": 20,
+  "name": "オリーブとれんが",
   "params": {
     "bg": "#f2f4e9",
     "ink": "#2a2e1b",
@@ -8,5 +9,6 @@
     "accent": "#b4532a"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "山や野外"
 }

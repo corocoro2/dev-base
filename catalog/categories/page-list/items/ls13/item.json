@@ -1,6 +1,8 @@
 {
   "id": "ls13",
   "no": 13,
+  "name": "あいうえお",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "言葉を引く"
 }

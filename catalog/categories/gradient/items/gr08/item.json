@@ -1,6 +1,7 @@
 {
   "id": "gr08",
   "no": 8,
+  "name": "薄い青",
   "params": {
     "type": "linear",
     "angle": 120,
@@ -20,5 +21,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "文字を載せる地"
 }

@@ -1,6 +1,7 @@
 {
   "id": "dm04",
   "no": 4,
+  "name": "白と赤",
   "params": {
     "light": {
       "bg": "#ffffff",
@@ -14,5 +15,6 @@
     }
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "知らせの多い画面"
 }

@@ -1,6 +1,8 @@
 {
   "id": "pc14",
   "no": 14,
+  "name": "切手",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "旅先の写真"
 }

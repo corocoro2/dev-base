@@ -1,11 +1,13 @@
 {
   "id": "ts09",
   "no": 9,
+  "name": "48px",
   "params": {
     "web": 48,
     "lineHeight": 1.25,
     "print": 36
   },
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "トップの題"
 }

@@ -1,6 +1,8 @@
 {
   "id": "hr04",
   "no": 4,
+  "name": "左黒右絵",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "新しい商品の知らせ"
 }

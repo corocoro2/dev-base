@@ -1,6 +1,8 @@
 {
   "id": "ft15",
   "no": 15,
+  "name": "地図",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "店への行き方"
 }

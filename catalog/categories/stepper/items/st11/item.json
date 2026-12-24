@@ -1,6 +1,7 @@
 {
   "id": "st11",
   "no": 11,
+  "name": "縦の入力",
   "createdBy": "human",
   "addedAt": "2026-12-18",
   "use": "入力欄を含む縦の手順"

@@ -1,6 +1,8 @@
 {
   "id": "ft10",
   "no": 10,
+  "name": "下のメニュー",
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "スマホの下の移動"
 }

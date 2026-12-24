@@ -1,6 +1,8 @@
 {
   "id": "tl03",
   "no": 3,
+  "name": "左右交互",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "店の歴史"
 }

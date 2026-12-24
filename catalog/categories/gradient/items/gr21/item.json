@@ -1,6 +1,7 @@
 {
   "id": "gr21",
   "no": 21,
+  "name": "茶畑",
   "params": {
     "type": "linear",
     "angle": 135,
@@ -20,5 +21,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "自然の背景"
 }

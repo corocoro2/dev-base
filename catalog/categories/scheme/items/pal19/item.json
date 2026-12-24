@@ -1,6 +1,7 @@
 {
   "id": "pal19",
   "no": 19,
+  "name": "赤紫と緑",
   "params": {
     "bg": "#fdf4f7",
     "ink": "#2e2230",
@@ -8,5 +9,6 @@
     "accent": "#4f8a78"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "花の店"
 }

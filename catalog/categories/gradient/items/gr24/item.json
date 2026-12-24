@@ -1,6 +1,7 @@
 {
   "id": "gr24",
   "no": 24,
+  "name": "斜めの2色",
   "params": {
     "type": "linear",
     "angle": 45,
@@ -24,5 +25,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "はっきり分ける地"
 }

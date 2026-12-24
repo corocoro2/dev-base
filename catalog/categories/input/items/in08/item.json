@@ -1,6 +1,7 @@
 {
   "id": "in08",
   "no": 8,
+  "name": "来店の日時",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "予約の日付と時刻"

@@ -1,6 +1,8 @@
 {
   "id": "so39",
   "no": 39,
+  "name": "目覚まし時計",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "時刻や朝"
 }

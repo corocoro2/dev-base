@@ -1,6 +1,7 @@
 {
   "id": "em08",
   "no": 8,
+  "name": "点線の棒グラフ",
   "createdBy": "human",
   "addedAt": "2026-12-14",
   "use": "集計する前"
