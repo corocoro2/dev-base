@@ -1,75 +1,86 @@
-ol {
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
-p {
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
   margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
 }
-
 .w {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  color: var(--dc-ink, #22252b);
+  box-sizing: border-box;
+  width: min(280px, 100%);
 }
-
-svg {
-  width: 64px;
-  height: 64px;
-  transform: rotate(-90deg);
-}
-
-.bg {
-  stroke: var(--dc-soft, #d8cfc3);
-}
-
-.fg {
-  stroke: var(--dc-main, #1f3a5f);
-}
-
-.t {
+.w {
   display: grid;
-  gap: 2px;
+  grid-template-columns: 104px 1fr;
+  gap: 16px;
+  align-items: center;
 }
-
-.t b {
-  font-size: 15px;
+svg.o {
+  width: 104px;
+  height: 104px;
 }
-
-.t span {
+.n {
   font-size: 12px;
   color: var(--dc-mute, #5b5750);
 }
-
-.n {
-  position: relative;
+b {
+  display: block;
+  font-size: 20px;
+  line-height: 1.4;
 }
-
-.n span {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font:
-    700 14px / 1 ui-monospace,
-    monospace;
-}
-
-/* 画面に入ったとき1回だけ動く */
-.fg {
-  animation: ring 900ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-}
-
-@keyframes ring {
-  from {
-    stroke-dasharray: 0 95;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fg {
-    animation: none;
-  }
+.x {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--dc-line, #b9b0a4);
+  font-size: 13px;
 }

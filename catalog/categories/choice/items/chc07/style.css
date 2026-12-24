@@ -2,60 +2,120 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
-
-fieldset {
-  box-sizing: border-box;
-  width: min(100%, 300px);
-  margin: auto;
-  padding: 0;
-  border: 0;
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
   color: var(--dc-ink, #22252b);
 }
-
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
 legend {
   padding: 0;
   margin-bottom: 8px;
   font-weight: 700;
-  font-size: 14px;
 }
-
+input[type="radio"],
+input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+}
 label {
   cursor: pointer;
 }
-
+label:has(:focus-visible) {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
 .g {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
 }
-
-input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
+label {
+  position: relative;
+  padding: 16px 12px 14px;
+  background: var(--dc-soft, #d8cfc3);
+  color: var(--dc-ink, #22252b);
+  text-align: center;
 }
-
-label span {
-  display: grid;
-  gap: 2px;
-  padding: 12px;
-  border: 1.5px solid var(--dc-line, #b9b0a4);
-  border-radius: 10px;
-  font-size: 14px;
+label b {
+  display: block;
+  font-size: 24px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
 }
-
-label span small {
-  color: var(--dc-mute, #5b5750);
+label small {
   font-size: 12px;
 }
-
-input:checked + span {
-  border-color: var(--dc-main, #1f3a5f);
-  box-shadow: inset 0 0 0 1px var(--dc-main, #1f3a5f);
+label:has(:checked) {
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  margin: -6px 0;
+  padding: 22px 12px 20px;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.25);
 }
-
-input:focus-visible + span {
-  outline: 2px solid var(--dc-main, #1f3a5f);
-  outline-offset: 2px;
+.t {
+  position: absolute;
+  right: -6px;
+  top: -10px;
+  padding: 2px 8px;
+  background: var(--dc-error, #b3261e);
+  color: var(--dc-on-error, #ffffff);
+  font-size: 12px;
+  font-weight: 700;
 }

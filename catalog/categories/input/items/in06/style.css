@@ -1,44 +1,109 @@
-.f {
-  display: grid;
-  gap: 6px;
-  width: min(260px, 100%);
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
   color: var(--dc-ink, #22252b);
 }
-
-label {
-  font-weight: 700;
-  font-size: 13px;
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
-input,
-textarea {
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+input {
   box-sizing: border-box;
   width: 100%;
-  min-height: 42px;
-  padding: 0 12px;
-  border: 1px solid var(--dc-mute, #5b5750);
-  border-radius: 8px;
-  background: var(--dc-surface, #ffffff);
-  color: var(--dc-ink, #22252b);
+  min-width: 0;
   font: inherit;
+  color: var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
 }
-
-input:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid var(--dc-main, #1f3a5f);
-  outline-offset: 1px;
-  border-color: var(--dc-main, #1f3a5f);
-}
-
-.ok {
-  border: 2px solid var(--dc-ok, #1e6b3a);
-}
-
-.m {
-  display: flex;
-  gap: 6px;
+.r {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
   align-items: center;
-  font-size: 12px;
-  color: var(--dc-ok, #1e6b3a);
+}
+.r span {
+  font-size: 26px;
+  color: var(--dc-error, #b3261e);
   font-weight: 700;
+}
+input {
+  height: 48px;
+  border: 2px solid var(--dc-ok, #1e6b3a);
+  padding: 0 12px;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.o {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 12px;
+  background: var(--dc-ok, #1e6b3a);
+  color: var(--dc-surface, #ffffff);
+}
+.o b {
+  display: block;
+  font-size: 17px;
+}
+.o small {
+  font-size: 12px;
 }

@@ -1,58 +1,99 @@
-a {
-  color: inherit;
-}
-
 :focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
-
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
 ol,
-ul {
+ul,
+dl,
+dd,
+h3,
+figure {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
-p {
-  margin: 0;
-}
-
-a,
-button {
-  font: inherit;
-  cursor: pointer;
+a {
+  color: inherit;
   text-decoration: none;
 }
-
-ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  width: min(320px, 100%);
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
-
-a {
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+ol {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: solid var(--dc-line, #b9b0a4);
+  border-width: 1px 0 0 1px;
+}
+li {
+  display: grid;
+  border: solid var(--dc-line, #b9b0a4);
+  border-width: 0 1px 1px 0;
+}
+a,
+li > span {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 32px;
-  color: var(--dc-ink, #22252b);
-  font-size: 14px;
+  height: 42px;
+  font-size: 18px;
 }
-
+li > span {
+  color: var(--dc-mute, #5b5750);
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 5px,
+    color-mix(in srgb, var(--dc-line, #b9b0a4) 40%, transparent) 5px 6px
+  );
+}
 a:hover {
-  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 50%, var(--dc-surface, #ffffff));
+  background: var(--dc-hl, #f5d77a);
 }
-
 [aria-current] {
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
   font-weight: 700;
 }
-
-.no {
-  color: var(--dc-mute, #5b5750);
-  opacity: 0.5;
-  pointer-events: none;
+.x {
+  margin-top: 10px;
+  font-size: 13px;
 }
