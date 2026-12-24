@@ -2,50 +2,125 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
-
-.f {
-  display: grid;
-  gap: 12px;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 18px 16px;
-  background: var(--dc-soft, #d8cfc3);
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
   color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+.w {
+  width: 100%;
+}
+.fo {
+  box-sizing: border-box;
+  width: 100%;
+}
+small {
   font-size: 12px;
 }
-
+nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fo {
+  padding: 22px 18px 16px;
+  background: var(--dc-surface, #ffffff);
+  border-top: 8px solid var(--dc-main, #1f3a5f);
+  display: grid;
+  gap: 16px;
+}
 .lg {
-  font-weight: 700;
-  font-size: 15px;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
 }
-
-.ad {
-  line-height: 1.7;
+.ad li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+  font-size: 14px;
 }
-
-.sns {
+.sn {
   display: flex;
   gap: 8px;
 }
-
-.sns a {
+.sn a {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--dc-surface, #ffffff);
-  color: var(--dc-ink, #22252b);
-  text-decoration: none;
-  font-weight: 700;
+  width: 46px;
+  height: 46px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
 }
-
-/* PC：ロゴ・住所・SNS を横の1行に */
+.sn a:hover {
+  background: var(--dc-deep, #0f2138);
+  color: #fff;
+}
 @container (min-width: 560px) {
-  .f {
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
+  .fo {
+    grid-template-columns: 1fr 1.3fr auto;
     gap: 32px;
-    padding: 24px 32px;
+    align-items: center;
+    padding: 26px 32px;
+  }
+  .lg {
+    font-size: 40px;
+  }
+  .ad li:last-child {
+    border: 0;
   }
 }

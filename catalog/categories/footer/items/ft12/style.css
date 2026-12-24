@@ -2,55 +2,112 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
-
-.f {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 16px 16px 0;
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  background: var(--dc-main, #1f3a5f);
-  color: var(--dc-on-main, #ffffff);
-  font-size: 13px;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-
-:focus-visible {
-  outline-color: var(--dc-on-main, #ffffff);
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
 }
-
-.r {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 16px;
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-}
-
 a {
   color: inherit;
   text-decoration: none;
 }
-
-small {
-  opacity: 0.8;
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
-
-/* 社名を幅いっぱいの大きさで、下端を少し切って置く */
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
 .w {
-  margin: 12px 0 -0.1em;
-  font-weight: 800;
-  font-size: 12cqi;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+.w {
+  width: 100%;
+}
+.fo {
+  box-sizing: border-box;
+  width: 100%;
+}
+small {
+  font-size: 12px;
+}
+nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fo {
+  padding: 16px 18px 0;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  overflow: hidden;
+}
+.r {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+  font-size: 14px;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+}
+nav a {
+  padding: 5px 0;
+}
+.r small {
+  padding-top: 7px;
   white-space: nowrap;
 }
-
+.big {
+  margin: 20px -4px -0.17em;
+  font-size: 23cqw;
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
 @container (min-width: 560px) {
-  .f {
-    padding: 24px 32px 0;
+  .fo {
+    padding: 22px 32px 0;
   }
 }

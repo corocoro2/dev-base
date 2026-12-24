@@ -2,55 +2,116 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
-
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
 .w {
-  display: grid;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+.w {
   width: 100%;
 }
-
-.n {
-  padding: 6px 12px;
-  background: var(--dc-main, #1f3a5f);
-  color: var(--dc-on-main, #ffffff);
-  font-size: 12px;
-  text-align: center;
-}
-
-.h {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 14px;
+header {
+  box-sizing: border-box;
+  width: 100%;
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
+}
+.n {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  background: var(--dc-hl, #f5d77a);
+  color: var(--dc-ink, #22252b);
+  font-size: 14px;
+  font-weight: 700;
+}
+header {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
   border-bottom: 1px solid var(--dc-line, #b9b0a4);
 }
-
 .lg {
-  font-weight: 700;
+  padding: 16px 18px;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.2;
 }
-
-.btn {
-  min-height: 34px;
-  padding: 0 14px;
-  border: 1px solid var(--dc-main, #1f3a5f);
-  border-radius: 999px;
-  background: none;
-  color: var(--dc-main, #1f3a5f);
-  font-weight: 700;
-  font-size: 13px;
-  text-decoration: none;
-  display: inline-flex;
+.bt {
+  display: flex;
   align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-size: 16px;
+  font-weight: 700;
 }
-
+.bt:hover {
+  background: var(--dc-deep, #0f2138);
+  color: #fff;
+}
 @container (min-width: 560px) {
-  .h {
-    padding: 14px 24px;
+  .lg {
+    padding: 22px 32px;
+    font-size: 32px;
   }
-
-  .n {
-    font-size: 13px;
+  .bt {
+    padding: 0 36px;
+    font-size: 18px;
   }
 }
