@@ -109,3 +109,23 @@ button .ic {
   font-size: 13px;
   color: var(--dc-mute, #5b5750);
 }
+[role="tabpanel"][hidden] {
+  display: none;
+}
+.bk {
+  display: grid;
+  align-content: center;
+  height: 92px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border: 1px solid var(--dc-line, #b9b0a4);
+  font-size: 13px;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+.bk b {
+  font-size: 15px;
+}
+.bk small {
+  color: var(--dc-mute, #5b5750);
+}

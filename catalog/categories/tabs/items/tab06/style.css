@@ -109,3 +109,6 @@ small {
   font-size: 12px;
   color: var(--dc-mute, #5b5750);
 }
+[role="tabpanel"][hidden] {
+  display: none;
+}

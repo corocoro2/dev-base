@@ -90,3 +90,6 @@ button {
   background: var(--dc-surface, #ffffff);
   line-height: 1.7;
 }
+[role="tabpanel"][hidden] {
+  display: none;
+}

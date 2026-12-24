@@ -1,0 +1,83 @@
+{
+  "id": "state",
+  "group": "parts",
+  "no": 10,
+  "name": "部品の状態",
+  "reading": "ぶひんのじょうたい",
+  "aliases": ["ステート", "state", "hover", "focus", "disabled", "状態遷移", "インタラクション"],
+  "definition": "重ねた時・押した時・使えない時など、1つの部品の見た目を並べた表",
+  "media": ["web"],
+  "renderMode": "snippet",
+  "targetCount": 17,
+  "lead": ["sg05", "sg14", "sg08"],
+  "related": ["button", "input", "choice", "hover", "click"],
+  "guide": {
+    "use": [
+      "押せるもの・入れられるものを作る時に、見た目を決め忘れていないか確かめる",
+      "いまの部品の状態だけを、見本に合わせて作り直す"
+    ],
+    "avoid": [
+      {
+        "when": "部品の形から選ぶ",
+        "to": "button"
+      },
+      {
+        "when": "操作のあとの知らせを出す",
+        "to": "toast"
+      },
+      {
+        "when": "中身が届くまでの形を見せる",
+        "to": "skeleton"
+      }
+    ],
+    "parts": [
+      "通常",
+      "ホバー（重ねた時）",
+      "フォーカス（キーで選んだ時）",
+      "押している間",
+      "処理中",
+      "使えない",
+      "誤り"
+    ],
+    "terms": [
+      {
+        "word": "ホバー・フォーカス",
+        "text": "ホバーはマウスを重ねた時、フォーカスはキーなどで操作の対象になった時"
+      },
+      {
+        "word": "disabled・aria-disabled",
+        "text": "disabled はキーでも選べない。理由を読ませたい時は aria-disabled にして、押しても動かないようにする"
+      },
+      {
+        "word": ":focus・:focus-visible",
+        "text": ":focus-visible は、枠を見せる必要がある時（主にキー操作）だけ効く"
+      }
+    ],
+    "values": [
+      {
+        "label": "フォーカスの線",
+        "value": "2px 以上の太さで1周。付く前との差は 3:1 以上",
+        "source": "wcag:2.4.13"
+      },
+      {
+        "label": "線や印の濃さ",
+        "value": "隣の色との差 3:1 以上（使えない部品は除く）",
+        "source": "wcag:1.4.11"
+      },
+      {
+        "label": "ホバーの替わる速さ",
+        "value": "0.1〜0.15秒",
+        "source": "own"
+      },
+      {
+        "label": "処理中の印",
+        "value": "1秒より長くかかる時に出す",
+        "source": "own"
+      }
+    ],
+    "keys": {
+      "text": "Tab で移り、フォーカスの線が必ず見えること"
+    },
+    "reader": "色だけで伝えない。誤りは文と aria-invalid、入れた印は aria-pressed、いまいる所は aria-current で伝える"
+  }
+}

@@ -58,3 +58,15 @@
   width: auto;
   white-space: nowrap;
 }
+[role="tabpanel"][hidden] {
+  display: none;
+}
+.w {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 260px);
+}
+[role="tabpanel"] {
+  font-size: 13px;
+  text-align: center;
+}

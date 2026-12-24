@@ -44,5 +44,56 @@ document.querySelectorAll(".dc-${id}").forEach((root) => {
     });
   });
 });`;
+  if (/class="sc"/.test(html) && /role="dialog"/.test(html))
+    return `// 窓の開閉。開くボタンに data-open="${id}" を付けて使う（付けるまでは開いたまま置かれる）。
+// 窓の中のボタン・後ろの幕・Esc で閉じ、押したボタンへ戻る。開いている間、Tab は窓の中だけを回る
+document.querySelectorAll(".dc-${id}").forEach((root) => {
+  const openers = document.querySelectorAll('[data-open="${id}"]');
+  if (openers.length === 0) return;
+  const veil = root.querySelector(".sc");
+  const dialog = root.querySelector('[role="dialog"]');
+  const stops = () => [...dialog.querySelectorAll("button, input, select, textarea, a[href]")];
+  let from;
+  dialog.setAttribute("aria-modal", "true");
+  Object.assign(root.style, { position: "fixed", inset: "0", zIndex: "100", padding: "0", display: "none" });
+  Object.assign(veil.style, { boxSizing: "border-box", width: "100%", height: "100dvh", borderRadius: "0" });
+  const close = () => {
+    root.style.display = "none";
+    from?.focus();
+  };
+  openers.forEach((b) => b.addEventListener("click", () => {
+    from = b;
+    root.style.display = "grid";
+    stops()[0]?.focus();
+  }));
+  root.addEventListener("click", (e) => {
+    if (e.target === veil || e.target.closest("button")) close();
+  });
+  root.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") close();
+    if (e.key !== "Tab") return;
+    const all = stops();
+    const edge = e.shiftKey ? all[0] : all.at(-1);
+    if (document.activeElement !== edge) return;
+    e.preventDefault();
+    (e.shiftKey ? all.at(-1) : all[0]).focus();
+  });
+});`;
+  if (/role="tooltip"/.test(html) && /aria-describedby/.test(html))
+    return `// 説明は、印に重ねるかキーで選んだ時だけ出す。Esc でも消える
+document.querySelectorAll(".dc-${id}").forEach((root) => {
+  const tip = root.querySelector('[role="tooltip"]');
+  const show = (on) => {
+    tip.style.visibility = on ? "" : "hidden";
+  };
+  root.querySelectorAll("[aria-describedby]").forEach((b) => {
+    b.addEventListener("pointerenter", () => show(true));
+    b.addEventListener("pointerleave", () => show(false));
+    b.addEventListener("focus", () => show(true));
+    b.addEventListener("blur", () => show(false));
+    b.addEventListener("keydown", (e) => e.key === "Escape" && show(false));
+  });
+  show(false);
+});`;
   return "";
 }

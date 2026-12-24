@@ -1,0 +1,9 @@
+{
+  "id": "sg01",
+  "no": 1,
+  "name": "塗りのボタン",
+  "aliases": ["ボタンの状態", "ホバー", "disabled", "hover", "active", "focus", "プライマリー"],
+  "createdBy": "human",
+  "addedAt": "2026-12-24",
+  "use": "画面で主になる操作"
+}

@@ -90,3 +90,6 @@ button {
     0 0 0 2px var(--dc-surface, #ffffff),
     0 0 0 4px var(--dc-main, #1f3a5f);
 }
+[role="tabpanel"][hidden] {
+  display: none;
+}

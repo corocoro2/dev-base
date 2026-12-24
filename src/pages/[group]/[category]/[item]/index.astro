@@ -62,6 +62,14 @@ const fonts = fontsIn(item.css).map((f) => ({
   sample: c.items.find((x) => x.category === "font" && x.params.package === f.package),
 }));
 const fontCat = c.categories.find((x) => x.id === "font");
+// 触ると動く見本に添える、触り方の1行
+const hint = /role="tablist"/.test(item.html)
+  ? "タブを押すと中身が替わります。← → のキーでも選べます。"
+  : /class="sc"|data-close/.test(item.html)
+    ? "窓の中のボタンか Esc で閉じ、もう一度開けます。"
+    : /role="tooltip"/.test(item.html) && /aria-describedby/.test(item.html)
+      ? "説明は、印に重ねるか、キーで選ぶと出ます。"
+      : "";
 // 幅を変えて見る（snippet だけ）。0 は枠いっぱい
 const WIDTHS: [number, string][] = [
   [0, "いっぱい"],
@@ -109,6 +117,7 @@ const WIDTHS: [number, string][] = [
         </>
       )}
     </div>
+    {hint && <p class="hint">{hint}</p>}
     {cat.id === "color" && (
       <p class="to-pal">
         <a href={url(`palette/#c=${String((item.params as { hex: string }).hex).slice(1)}`)}>この色をメインに配色案をつくる →</a>
@@ -274,6 +283,7 @@ const WIDTHS: [number, string][] = [
     align-items: start;
   }
   .show {
+    --dc-tip: 0;
     view-transition-name: sample;
     container: card / inline-size;
     padding: 16px;
@@ -282,6 +292,12 @@ const WIDTHS: [number, string][] = [
     border-radius: var(--site-radius);
   }
   /* 幅を変えて見る：ボタンで決めた幅（--w）か、右下のつまみで変える。見本は @container でこの幅を読む */
+  .hint {
+    grid-column: 1;
+    margin: 0;
+    font-size: 14px;
+    color: var(--site-mute);
+  }
   .to-pal {
     margin: 0;
     font-weight: 700;

@@ -1,4 +1,4 @@
-// 見本の中で押したときの動き（タブの切り替え・画面の切り替え）。
+// 見本の中で押したときの動き（タブの切り替え・窓の開閉・画面の切り替え）。
 // 持ち帰り用の JavaScript（lib/code/behavior.ts）と同じ動きをする
 const tabOf = (e: Event): HTMLElement | undefined =>
   e
@@ -20,10 +20,55 @@ function select(tab: HTMLElement, focus = false): void {
   if (focus) tab.focus();
 }
 
+// —— 窓（モーダル） ——
+// 閉じても見本の高さは変えない（下の並びを動かさない）。開き直すボタンを、同じ場所に出す
+function closeDialog(dlg: HTMLElement): void {
+  if (dlg.inert) return;
+  const veil = dlg.closest<HTMLElement>(".sc");
+  dlg.inert = true;
+  dlg.style.visibility = "hidden";
+  if (veil) veil.style.background = "none";
+  const open = document.createElement("button");
+  open.type = "button";
+  open.className = "dc-reopen";
+  open.textContent = "窓を開く";
+  open.addEventListener("click", () => {
+    open.remove();
+    dlg.inert = false;
+    dlg.style.visibility = "";
+    if (veil) veil.style.background = "";
+    dlg.querySelector<HTMLElement>("input, button")?.focus();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      dlg.animate([{ opacity: 0, translate: "0 12px" }, {}], { duration: 200, easing: "ease-out" });
+  });
+  dlg.getRootNode().appendChild(open);
+  open.focus();
+}
+function dialogClick(e: Event): void {
+  const path = e.composedPath().filter((n): n is HTMLElement => n instanceof HTMLElement);
+  if (path[0]?.matches(".sc")) {
+    const dlg = path[0].querySelector<HTMLElement>('[role="dialog"]');
+    if (dlg) closeDialog(dlg);
+    return;
+  }
+  const btn = path.find((n) => n.localName === "button");
+  const dlg = btn?.closest<HTMLElement>('[role="dialog"]');
+  if (!btn || !dlg || !(dlg.closest(".sc") || "close" in btn.dataset)) return;
+  // 1つを選ぶ窓（並び順など）は、選んだ印を移してから閉じる
+  if (btn.hasAttribute("aria-pressed")) {
+    const mark = dlg.querySelector('[aria-pressed="true"] > [aria-hidden]');
+    for (const b of dlg.querySelectorAll("[aria-pressed]"))
+      b.setAttribute("aria-pressed", String(b === btn));
+    if (mark) btn.append(mark);
+  }
+  closeDialog(dlg);
+}
+
 export function setupBehave(): void {
   document.addEventListener("click", (e) => {
     const tab = tabOf(e);
     if (tab) select(tab);
+    dialogClick(e);
     // 画面切替の見本：絵を押すか、右下のボタンで進む・戻る
     const btn = (e.target as Element | null)?.closest<HTMLElement>("[data-step]");
     const el = btn
@@ -35,6 +80,12 @@ export function setupBehave(): void {
     el.dataset.hand = String(Date.now());
   });
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      const dlg = e
+        .composedPath()
+        .find((n): n is HTMLElement => n instanceof HTMLElement && n.role === "dialog");
+      if (dlg?.getRootNode() instanceof ShadowRoot) closeDialog(dlg);
+    }
     const tab = tabOf(e);
     if (!tab) return;
     const tabs = [...(tab.closest('[role="tablist"]')?.querySelectorAll('[role="tab"]') ?? [])];

@@ -14,6 +14,7 @@ const WCAG: Record<string, string> = {
   "1.4.13": "content-on-hover-or-focus",
   "2.2.2": "pause-stop-hide",
   "2.3.1": "three-flashes-or-below-threshold",
+  "2.4.13": "focus-appearance",
   "2.5.5": "target-size-enhanced",
   "2.5.8": "target-size-minimum",
   "3.2.3": "consistent-navigation",
