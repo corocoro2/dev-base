@@ -9,5 +9,32 @@
   "media": ["web", "print"],
   "renderMode": "swatch",
   "targetCount": 30,
-  "related": ["color", "dark-mode"]
+  "related": ["color", "dark-mode"],
+  "guide": {
+    "use": ["案件の初めに、地・文字・主色・差し色を一度に決める", "複数の案を並べて比べる"],
+    "avoid": [
+      {
+        "when": "1色だけ選びたい",
+        "to": "color"
+      },
+      {
+        "when": "暗い地の組が要る",
+        "to": "dark-mode"
+      }
+    ],
+    "parts": ["背景", "文字", "主色", "差し色"],
+    "terms": [
+      {
+        "word": "配色案をつくる（/palette/）",
+        "text": "主色を1つ選ぶと、合う色を計算で出すページ。ここは決まった組の一覧"
+      }
+    ],
+    "values": [
+      {
+        "label": "文字と背景の明暗の差",
+        "value": "4.5:1 以上",
+        "source": "wcag:1.4.3"
+      }
+    ]
+  }
 }

@@ -41,6 +41,33 @@ export const attributeSchema = z.discriminatedUnion("type", [
   }),
 ]);
 
+/** 出典の印。中身は src/lib/sources.ts。own は「当カタログの目安」 */
+const sourceKey = z.string().regex(/^(own|jlreq|post|qr-margin|wcag:\d\.\d\.\d+|apg:[a-z-]+)$/);
+
+/** 分類の解説（使い分け・部位・紛らわしい言葉・目安の値・操作のしかた）。印象の言葉は書かない */
+export const guideSchema = z.object({
+  /** 使う時 */
+  use: z.array(z.string().min(1)).min(1).max(4),
+  /** 使わない時と、代わりに使う分類 */
+  avoid: z
+    .array(
+      z.object({ when: z.string().min(1), to: id.optional(), note: z.string().min(1).optional() }),
+    )
+    .min(1)
+    .max(4),
+  /** 部位の名前 */
+  parts: z.array(z.string().min(1)).default([]),
+  /** 紛らわしい言葉の違い */
+  terms: z.array(z.object({ word: z.string().min(1), text: z.string().min(1) })).default([]),
+  values: z
+    .array(z.object({ label: z.string().min(1), value: z.string().min(1), source: sourceKey }))
+    .default([]),
+  keys: z.object({ text: z.string().min(1), source: sourceKey.optional() }).optional(),
+  /** 読み上げ・HTML の書き方 */
+  reader: z.string().min(1).optional(),
+});
+export type Guide = z.infer<typeof guideSchema>;
+
 export const categorySchema = z.object({
   id,
   group: id,
@@ -54,6 +81,7 @@ export const categorySchema = z.object({
   /** 同じ部品を指す一般的な呼び名（英語も）。言葉で探すときに使う。印象の言葉は入れない */
   aliases: z.array(z.string().min(1).max(30)).default([]),
   definition: z.string().min(1).max(80),
+  guide: guideSchema.optional(),
   related: z.array(id).default([]),
   media,
   renderMode: z.enum(RENDER_MODES),

@@ -1,0 +1,81 @@
+---
+// 逆引き：「こうしたい」から分類へ、紛らわしい言葉から解説へ。どちらも分類の解説（guide）から作る
+import ToolHead from "../../components/look/ToolHead.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { catalog, categoriesOf, categoryPath } from "../../lib/catalog";
+import { url } from "../../lib/url";
+
+const c = catalog();
+const groups = c.groups.map((g) => ({
+  ...g,
+  rows: categoriesOf(c, g.id).flatMap((cat) => (cat.guide?.use ?? []).map((use) => ({ use, cat }))),
+}));
+const terms = c.groups
+  .flatMap((g) => categoriesOf(c, g.id))
+  .flatMap((cat) => (cat.guide?.terms ?? []).map((t) => ({ ...t, cat })))
+  .sort((a, b) => a.word.localeCompare(b.word, "ja"));
+---
+<BaseLayout title="逆引き" description="したいことから分類を引く表と、紛らわしい言葉の違い">
+  <ToolHead id="guide" title="逆引き">
+    <p>したいことから分類を引く表 {groups.reduce((n, g) => n + g.rows.length, 0)}行と、紛らわしい言葉の違い {terms.length}組です。<a href="#terms">言葉の違いへ</a></p>
+  </ToolHead>
+  {groups.filter((g) => g.rows.length > 0).map((g) => (
+    <section data-g={g.id} aria-labelledby={`w-${g.id}`}>
+      <h2 id={`w-${g.id}`}>{g.name}</h2>
+      <ul>
+        {g.rows.map((r) => (
+          <li><span>{r.use}</span><a href={url(`${categoryPath(r.cat)}#guide`)}>{r.cat.name}</a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <section aria-labelledby="terms" class="terms">
+    <h2 id="terms">言葉の違い</h2>
+    <ul>
+      {terms.map((t) => (
+        <li><b>{t.word}</b><span>{t.text}</span><a href={url(`${categoryPath(t.cat)}#guide`)}>{t.cat.name}</a></li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+<style>
+  section {
+    margin-bottom: 36px;
+    max-width: 1080px;
+  }
+  h2 {
+    margin: 0;
+    padding: 0 0 8px;
+    font-size: 20px;
+    border-bottom: 5px solid var(--g, var(--site-ink));
+    scroll-margin-top: calc(var(--site-bar, 56px) + 16px);
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15em;
+    gap: 2px 24px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--site-line);
+    break-inside: avoid;
+  }
+  .terms li {
+    grid-template-columns: 17em minmax(0, 1fr) 12em;
+  }
+  a {
+    font-weight: 700;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 720px) {
+    li,
+    .terms li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

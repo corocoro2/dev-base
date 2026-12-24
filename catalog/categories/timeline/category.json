@@ -16,5 +16,33 @@
   "renderMode": "snippet",
   "targetCount": 17,
   "viewports": true,
-  "lead": ["tl13", "tl16", "tl10"]
+  "lead": ["tl13", "tl16", "tl10"],
+  "guide": {
+    "use": ["会社の沿革、申し込みから納品までの流れ"],
+    "avoid": [
+      {
+        "when": "今どこにいるかを示す",
+        "to": "stepper"
+      },
+      {
+        "when": "日付から選ぶ",
+        "to": "calendar"
+      }
+    ],
+    "parts": ["年や番号", "つなぐ線", "題", "説明"],
+    "terms": [
+      {
+        "word": "沿革・流れ",
+        "text": "済んだことを年で並べる・これから起きることを順で並べる"
+      }
+    ],
+    "values": [
+      {
+        "label": "1つの説明",
+        "value": "2行まで",
+        "source": "own"
+      }
+    ],
+    "reader": "順番のある一覧（ol）で作る。線や点は読ませない"
+  }
 }

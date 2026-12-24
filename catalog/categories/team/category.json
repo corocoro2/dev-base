@@ -10,5 +10,27 @@
   "renderMode": "snippet",
   "targetCount": 16,
   "viewports": true,
-  "lead": ["tm12", "tm15", "tm16"]
+  "lead": ["tm12", "tm15", "tm16"],
+  "guide": {
+    "use": ["働く人・講師・担当者の顔と役割を見せる"],
+    "avoid": [
+      {
+        "when": "会社の実績を見せる",
+        "to": "stats"
+      },
+      {
+        "when": "お客さまの言葉",
+        "to": "testimonial"
+      }
+    ],
+    "parts": ["写真", "名前", "読み", "役割", "ひとこと"],
+    "values": [
+      {
+        "label": "写真",
+        "value": "縦横の比と、顔の大きさをそろえる",
+        "source": "own"
+      }
+    ],
+    "reader": "名前に読みを添える。写真の代わりの文は、隣に名前があれば空にする"
+  }
 }

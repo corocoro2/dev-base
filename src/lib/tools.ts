@@ -15,6 +15,12 @@ export const TOOLS: readonly Tool[] = [
     icon: "M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM10.5 10.5 14 14",
     g: "nav",
   },
+  {
+    id: "guide",
+    label: "逆引き",
+    icon: "M3 3h6a2 2 0 0 1 2 2v8M13 10l-2 3-2-3M3 7h4M3 11h3",
+    g: "nav",
+  },
   { id: "all", label: "索引", icon: "M5 4h9M5 8h9M5 12h9M2 4h.5M2 8h.5M2 12h.5", g: "type" },
   {
     id: "new",

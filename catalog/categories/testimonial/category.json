@@ -25,5 +25,33 @@
   "renderMode": "snippet",
   "targetCount": 17,
   "viewports": true,
-  "lead": ["vo14", "vo13", "vo16"]
+  "lead": ["vo14", "vo13", "vo16"],
+  "guide": {
+    "use": ["使った人の言葉で、選ぶ理由を伝える"],
+    "avoid": [
+      {
+        "when": "自分の言葉で強みを言う",
+        "to": "feature"
+      },
+      {
+        "when": "会話の形で見せる",
+        "to": "balloon"
+      }
+    ],
+    "parts": ["言葉", "名前", "立場", "写真", "星"],
+    "terms": [
+      {
+        "word": "感想・事例",
+        "text": "短い言葉・背景から結果までの読み物"
+      }
+    ],
+    "values": [
+      {
+        "label": "1件の長さ",
+        "value": "100字まで",
+        "source": "own"
+      }
+    ],
+    "reader": "言葉は blockquote、名前は cite か figcaption に入れる。載せる許しを取った本物だけを使う"
+  }
 }

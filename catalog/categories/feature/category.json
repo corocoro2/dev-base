@@ -16,5 +16,32 @@
   "renderMode": "snippet",
   "targetCount": 18,
   "viewports": true,
-  "lead": ["fe14", "fe16", "fe02"]
+  "lead": ["fe14", "fe16", "fe02"],
+  "guide": {
+    "use": ["選ばれる理由や、できることを並べる"],
+    "avoid": [
+      {
+        "when": "実績を数字で見せる",
+        "to": "stats"
+      },
+      {
+        "when": "値段の違いを比べる",
+        "to": "price-section"
+      }
+    ],
+    "parts": ["見出し", "項目の題", "説明", "印や写真"],
+    "values": [
+      {
+        "label": "項目の数",
+        "value": "3〜6",
+        "source": "own"
+      },
+      {
+        "label": "1項目の説明",
+        "value": "2〜3行",
+        "source": "own"
+      }
+    ],
+    "reader": "項目の題を見出しにし、印は読ませない"
+  }
 }

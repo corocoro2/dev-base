@@ -9,5 +9,32 @@
   "media": ["print"],
   "renderMode": "snippet",
   "targetCount": 17,
-  "lead": ["ib11", "ib15", "ib17"]
+  "lead": ["ib11", "ib15", "ib17"],
+  "guide": {
+    "use": ["日時・場所・問い合わせ先を、紙面の中でひとまとめにする"],
+    "avoid": [
+      {
+        "when": "画面のページに載せる",
+        "to": "access"
+      },
+      {
+        "when": "紙面全体",
+        "to": "flyer"
+      }
+    ],
+    "parts": ["見出し", "日時", "場所", "地図", "電話", "QRコード"],
+    "values": [
+      {
+        "label": "QRコードの周りの空き",
+        "value": "4セル以上",
+        "source": "qr-margin"
+      },
+      {
+        "label": "QRコードの大きさ",
+        "value": "20mm 角以上（読めるか実物で試す）",
+        "source": "own"
+      }
+    ],
+    "reader": "日付には曜日を添える。QRコードの隣に行き先の名前を書く"
+  }
 }

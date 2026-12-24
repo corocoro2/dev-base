@@ -9,5 +9,33 @@
   "media": ["web"],
   "renderMode": "sheet",
   "targetCount": 15,
-  "lead": ["ad14", "ad11", "ad13"]
+  "lead": ["ad14", "ad11", "ad13"],
+  "guide": {
+    "use": ["件数・売上・予約などを、毎日見て操作する"],
+    "avoid": [
+      {
+        "when": "外の人に見せる",
+        "to": "page-top"
+      },
+      {
+        "when": "1つの表だけ",
+        "to": "table"
+      }
+    ],
+    "parts": ["横の移動", "上の帯", "数字の要約", "グラフ", "一覧", "絞り込み"],
+    "terms": [
+      {
+        "word": "ダッシュボード・一覧画面",
+        "text": "要点をまとめて見る・1件ずつ探して直す"
+      }
+    ],
+    "values": [
+      {
+        "label": "最初に並べる数字",
+        "value": "3〜5個",
+        "source": "own"
+      }
+    ],
+    "reader": "表の並べ替えの状態を aria-sort で伝える"
+  }
 }

@@ -9,5 +9,33 @@
   "media": ["web"],
   "renderMode": "snippet",
   "targetCount": 17,
-  "lead": ["bc17", "bc16", "bc08"]
+  "lead": ["bc17", "bc16", "bc08"],
+  "guide": {
+    "use": ["階層の深いサイトで、今いる場所と戻り先を示す"],
+    "avoid": [
+      {
+        "when": "手順の途中を示す",
+        "to": "stepper"
+      },
+      {
+        "when": "前後のページへ移る",
+        "to": "pagination"
+      }
+    ],
+    "parts": ["上の階層へのリンク", "区切り", "今のページ"],
+    "terms": [
+      {
+        "word": "パンくず・進行ステップ",
+        "text": "パンくずはサイトの階層、進行ステップは手順の順番"
+      }
+    ],
+    "values": [
+      {
+        "label": "置く場所",
+        "value": "ヘッダーの下、題の上",
+        "source": "own"
+      }
+    ],
+    "reader": "nav 要素に「パンくず」と名付け、今のページに aria-current=\"page\" を付ける"
+  }
 }

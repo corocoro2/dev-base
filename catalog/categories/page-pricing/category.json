@@ -9,5 +9,27 @@
   "media": ["web"],
   "renderMode": "sheet",
   "targetCount": 15,
-  "lead": ["pr15", "pr11", "pr12"]
+  "lead": ["pr15", "pr11", "pr12"],
+  "guide": {
+    "use": ["料金の違いを、1ページで比べてもらう"],
+    "avoid": [
+      {
+        "when": "ほかの内容の途中に短く載せる",
+        "to": "price-section"
+      },
+      {
+        "when": "紙で品名と値段を見せる",
+        "to": "menu-card"
+      }
+    ],
+    "parts": ["プラン名", "値段", "単位（月・年）", "含まれるもの", "申し込み", "よくある質問"],
+    "values": [
+      {
+        "label": "プランの数",
+        "value": "3〜4",
+        "source": "own"
+      }
+    ],
+    "reader": "比べる表は table で作る。○×は「あり・なし」と読ませる"
+  }
 }

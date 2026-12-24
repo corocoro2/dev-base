@@ -1,5 +1,6 @@
 ---
 import type { GetStaticPaths } from "astro";
+import Guide from "../../../components/Guide.astro";
 import IconShelf from "../../../components/IconShelf.astro";
 import ItemCard from "../../../components/ItemCard.astro";
 import Band from "../../../components/look/Band.astro";
@@ -24,12 +25,17 @@ const cat = c.categories.find((x) => x.id === Astro.params.category);
 const group = c.groups.find((g) => g.id === cat?.group);
 if (!cat || !group) throw new Error(`分類がありません: ${Astro.params.category}`);
 const items = listedItems(c, cat);
-// 近い分類：決めてあればそれを、無ければ同じ大分類の前後（端は反対側へ回る）
+// 近い分類：決めてあればそれと、解説で「代わりに使う」とした分類。足りなければ同じ大分類の前後（端は反対側へ回る）
 const mates = c.categories.filter((x) => x.group === cat.group);
 const at = mates.indexOf(cat);
 const around = [1, 2, -1].map((d) => mates[(at + d + mates.length) % mates.length]);
 const related = [
-  ...new Set([...cat.related.map((id) => c.categories.find((x) => x.id === id)), ...around]),
+  ...new Set([
+    ...[...cat.related, ...(cat.guide?.avoid ?? []).map((a) => a.to)].map((id) =>
+      c.categories.find((x) => x.id === id),
+    ),
+    ...around,
+  ]),
 ]
   .filter((x) => x !== undefined)
   .filter((x) => x !== cat)
@@ -44,6 +50,7 @@ const MEDIA = { web: "Web", print: "紙" } as const;
       <span>{cat.media.map((m) => MEDIA[m]).join("・")}</span>
       <span class="num">{items.length} 件</span>
       {cat.lead.length > 0 && <span class="ord">先頭の{cat.lead.length}件のあとは番号順</span>}
+      {cat.guide && <a class="to-guide" href="#guide">使い分けと目安</a>}
       {items.length > 0 && <PresentStart />}
     </p>
   </Band>
@@ -74,6 +81,7 @@ const MEDIA = { web: "Web", print: "紙" } as const;
     )
   }
   <PresentBar title={cat.name} />
+  {cat.guide && <Guide category={cat} />}
   {
     related.length > 0 && (
       <nav class="related" aria-label="近い分類">

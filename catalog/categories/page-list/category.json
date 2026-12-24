@@ -9,5 +9,33 @@
   "media": ["web"],
   "renderMode": "sheet",
   "targetCount": 15,
-  "lead": ["ls15", "ls12", "ls11"]
+  "lead": ["ls15", "ls12", "ls11"],
+  "guide": {
+    "use": ["品物・記事・物件などを並べて、選んでもらう"],
+    "avoid": [
+      {
+        "when": "1件の中身を見せる",
+        "to": "page-detail"
+      },
+      {
+        "when": "値を縦に見比べる",
+        "to": "table"
+      }
+    ],
+    "parts": ["題", "件数", "絞り込み", "並べ替え", "1件ずつのまとまり", "ページ送り"],
+    "terms": [
+      {
+        "word": "絞り込み・並べ替え",
+        "text": "数を減らす・順番を変える"
+      }
+    ],
+    "values": [
+      {
+        "label": "1ページの件数",
+        "value": "12〜24件",
+        "source": "own"
+      }
+    ],
+    "reader": "絞り込んだ後の件数を role=\"status\" で伝える"
+  }
 }

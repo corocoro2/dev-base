@@ -14,6 +14,7 @@ export const GET: APIRoute = ({ site }) => {
         id: x.id,
         name: x.name,
         definition: x.definition,
+        guide: x.guide,
         items: c.items
           .filter((i) => i.category === x.id)
           .map((i) => ({

@@ -9,5 +9,33 @@
   "media": ["web"],
   "renderMode": "sheet",
   "targetCount": 15,
-  "lead": ["lgn14", "lgn12", "lgn08"]
+  "lead": ["lgn14", "lgn12", "lgn08"],
+  "guide": {
+    "use": ["会員だけの画面へ入る前に、本人かを確かめる"],
+    "avoid": [
+      {
+        "when": "新しく申し込む",
+        "to": "page-form"
+      }
+    ],
+    "parts": ["メールなどの名前", "パスワード", "表示の切替", "忘れたとき", "ほかの入り方"],
+    "terms": [
+      {
+        "word": "ログイン・会員登録",
+        "text": "すでに会員・これから会員。ボタンを取り違えないように文を分ける"
+      },
+      {
+        "word": "パスワード・パスキー",
+        "text": "覚えて入れる言葉・端末の指紋や顔で入る仕組み"
+      }
+    ],
+    "values": [
+      {
+        "label": "パスワードの貼り付け",
+        "value": "禁止しない（覚えることだけに頼らせない）",
+        "source": "wcag:3.3.8"
+      }
+    ],
+    "reader": "欄に autocomplete=\"username\"・\"current-password\" を付ける"
+  }
 }

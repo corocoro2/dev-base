@@ -16,5 +16,33 @@
   "renderMode": "snippet",
   "targetCount": 16,
   "viewports": true,
-  "lead": ["ca05", "ca07", "ca13"]
+  "lead": ["ca05", "ca07", "ca13"],
+  "guide": {
+    "use": ["ページの最後や途中で、問い合わせ・予約・申し込みへ促す"],
+    "avoid": [
+      {
+        "when": "ページの最初",
+        "to": "hero"
+      },
+      {
+        "when": "部品としてのボタンだけ",
+        "to": "button"
+      }
+    ],
+    "parts": ["促す言葉", "ボタン", "電話番号", "受付時間"],
+    "terms": [
+      {
+        "word": "CTA",
+        "text": "Call to Action の略。行動を促す場所のこと"
+      }
+    ],
+    "values": [
+      {
+        "label": "促す行動",
+        "value": "1か所に1つ（電話を添えるなら2つまで）",
+        "source": "own"
+      }
+    ],
+    "reader": "ボタンの文だけで行き先がわかるようにする（「こちら」だけにしない。WCAG 2.4.4）"
+  }
 }

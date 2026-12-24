@@ -9,5 +9,32 @@
   "media": ["print"],
   "renderMode": "sheet",
   "targetCount": 16,
-  "lead": ["mc15", "mc04", "mc14"]
+  "lead": ["mc15", "mc04", "mc14"],
+  "guide": {
+    "use": ["品名と値段を、席や受付で見せる"],
+    "avoid": [
+      {
+        "when": "画面で料金の違いを比べる",
+        "to": "page-pricing"
+      },
+      {
+        "when": "店の外で配る",
+        "to": "flyer"
+      }
+    ],
+    "parts": ["分類", "品名", "説明", "値段", "税の表示", "注意書き"],
+    "values": [
+      {
+        "label": "品名と値段のそろえ",
+        "value": "品名は左、値段は右で縦にそろえる",
+        "source": "own"
+      },
+      {
+        "label": "1行の高さ",
+        "value": "文字の 1.6 倍以上",
+        "source": "own"
+      }
+    ],
+    "reader": "税込か税別かを必ず書く。アレルギーは記号だけにせず凡例を付ける"
+  }
 }

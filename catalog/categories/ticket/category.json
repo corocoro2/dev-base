@@ -9,5 +9,33 @@
   "media": ["web", "print"],
   "renderMode": "snippet",
   "targetCount": 19,
-  "lead": ["tk08", "tk01", "tk19"]
+  "lead": ["tk08", "tk01", "tk19"],
+  "guide": {
+    "use": ["券・引換・整理番号のように、手元で見せるもの"],
+    "avoid": [
+      {
+        "when": "店の決まりや会員番号を載せる手のひら大の紙",
+        "to": "name-card"
+      },
+      {
+        "when": "ただ情報をまとめる",
+        "to": "card"
+      }
+    ],
+    "parts": ["券の名前", "日時・場所", "番号", "切り取り線", "半券"],
+    "terms": [
+      {
+        "word": "半券",
+        "text": "切り離して残る側。受付で切る側をもぎりと呼ぶ"
+      }
+    ],
+    "values": [
+      {
+        "label": "QRコードの周りの空き",
+        "value": "4セル以上",
+        "source": "qr-margin"
+      }
+    ],
+    "reader": "番号やコードは画像だけにせず、文字でも載せる"
+  }
 }

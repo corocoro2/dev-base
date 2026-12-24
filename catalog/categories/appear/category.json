@@ -29,5 +29,37 @@
       "vocab": "trigger",
       "source": "manual"
     }
-  ]
+  ],
+  "guide": {
+    "use": ["開いたとき、下へ読み進めたときに、要素を順に出す"],
+    "avoid": [
+      {
+        "when": "前後の画面をつなぐ",
+        "to": "transition"
+      },
+      {
+        "when": "進んだ量に合わせて動かす",
+        "to": "scroll"
+      }
+    ],
+    "terms": [
+      {
+        "word": "フェード・スライド・ワイプ",
+        "text": "濃さ・位置・見える範囲が変わる"
+      }
+    ],
+    "values": [
+      {
+        "label": "1つの長さ",
+        "value": "0.2〜0.6秒",
+        "source": "own"
+      },
+      {
+        "label": "ずらして出す間",
+        "value": "0.03〜0.1秒",
+        "source": "own"
+      }
+    ],
+    "reader": "動きを減らす設定では、最初から出しておく。JavaScript が動かなくても読めるようにする"
+  }
 }

@@ -110,6 +110,9 @@ export function crossCheck(c: Catalog): string[] {
     if (!groupIds.has(cat.group)) errors.push(`${cat.id}: 大分類「${cat.group}」がありません`);
     for (const r of cat.related)
       if (!catById.has(r)) errors.push(`${cat.id}: 近い分類「${r}」がありません`);
+    for (const a of cat.guide?.avoid ?? [])
+      if (a.to && (!catById.has(a.to) || a.to === cat.id))
+        errors.push(`${cat.id}: 代わりの分類「${a.to}」がありません`);
     for (const l of cat.lead)
       if (!c.items.some((i) => i.id === l && i.category === cat.id))
         errors.push(`${cat.id}: 先頭に置く見本「${l}」がこの分類にありません`);

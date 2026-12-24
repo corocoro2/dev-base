@@ -10,5 +10,27 @@
   "renderMode": "snippet",
   "targetCount": 16,
   "viewports": true,
-  "lead": ["prs14", "prs11", "prs16"]
+  "lead": ["prs14", "prs11", "prs16"],
+  "guide": {
+    "use": ["料金を、ほかの説明と同じページの中で見せる"],
+    "avoid": [
+      {
+        "when": "細かい違いまで比べる",
+        "to": "page-pricing"
+      },
+      {
+        "when": "紙の品書き",
+        "to": "menu-card"
+      }
+    ],
+    "parts": ["プラン名", "値段", "単位", "含まれるもの", "ボタン"],
+    "values": [
+      {
+        "label": "プランの数",
+        "value": "2〜4",
+        "source": "own"
+      }
+    ],
+    "reader": "取り消し線の旧価格は「通常価格」と文字でも書く"
+  }
 }
