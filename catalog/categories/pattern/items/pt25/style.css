@@ -1,0 +1,7 @@
+.p {
+  display: block;
+  width: min(280px, 100%);
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+/* 四分円・丸・三角・縞を同じます目に入れる。色は5つに限る */

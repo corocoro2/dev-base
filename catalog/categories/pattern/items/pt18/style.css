@@ -1,0 +1,7 @@
+.p {
+  display: block;
+  width: min(280px, 100%);
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+/* 麻の葉。正三角形を並べ、それぞれの中心から角へ線を引く */

@@ -1,0 +1,54 @@
+.b {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  min-height: 170px;
+  display: grid;
+  place-content: center;
+  padding: 34px 40px;
+  text-align: center;
+  color: var(--dc-ink, #22252b);
+}
+h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+}
+p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+.b svg {
+  position: absolute;
+  pointer-events: none;
+}
+/* 電球で囲んだ看板。2組の電球が交互に明るくなる */
+.b {
+  background: var(--night, #3a1420);
+  color: #fff;
+  border: 0;
+}
+.w {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.w g {
+  animation: bl 1.2s steps(1) infinite;
+}
+.w .o {
+  animation-delay: -0.6s;
+}
+h3 {
+  color: #fff;
+}
+@keyframes bl {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w g {
+    animation: none;
+  }
+}

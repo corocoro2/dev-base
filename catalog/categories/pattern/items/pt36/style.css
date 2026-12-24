@@ -1,0 +1,7 @@
+.p {
+  display: block;
+  width: min(280px, 100%);
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+/* 積んだ箱。ひし形3枚で1つの箱に見せる。明るい面は上だけ */

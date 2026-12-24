@@ -1,0 +1,7 @@
+.p {
+  display: block;
+  width: min(280px, 100%);
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+/* 波線・三角・輪・十字を散らす。向きを1つずつ変える */

@@ -1,0 +1,50 @@
+.b {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  min-height: 170px;
+  display: grid;
+  place-content: center;
+  padding: 34px 40px;
+  text-align: center;
+  color: var(--dc-ink, #22252b);
+}
+h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+}
+p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+.b svg {
+  position: absolute;
+  pointer-events: none;
+}
+/* 大きなかぎ括弧。左上と右下だけで囲み、題を読ませる */
+.b {
+  padding: 36px 48px;
+}
+.b::before,
+.b::after {
+  content: "";
+  position: absolute;
+  width: 44px;
+  height: 60px;
+  border: solid var(--dc-error, #b3261e);
+}
+.b::before {
+  left: 0;
+  top: 0;
+  border-width: 10px 0 0 10px;
+}
+.b::after {
+  right: 0;
+  bottom: 0;
+  border-width: 0 10px 10px 0;
+}
+h3 {
+  font-size: 24px;
+  text-align: left;
+}

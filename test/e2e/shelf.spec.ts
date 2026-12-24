@@ -54,3 +54,22 @@ test("新着：スマホでも最初の見本が1画面目に見える", async (
   const box = await page.locator(".card").first().boundingBox();
   expect(box?.y ?? 9999).toBeLessThan(812);
 });
+
+test("小さな絵：カードから、単体で開ける SVG ファイルを保存できる", async ({ page }) => {
+  await page.goto("deco/spot/");
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("link", { name: "SVG を保存 08-07-02", exact: true }).click(),
+  ]);
+  expect(file.suggestedFilename()).toBe("08-07-02.svg");
+  const res = await page.request.get("svg/08-07-02.svg");
+  expect(res.headers()["content-type"]).toContain("image/svg+xml");
+  // 画像として読み込めれば、ほかの道具でも開ける形になっている
+  const width = await page.evaluate(async (src) => {
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    return img.naturalWidth;
+  }, res.url());
+  expect(width).toBe(480);
+});

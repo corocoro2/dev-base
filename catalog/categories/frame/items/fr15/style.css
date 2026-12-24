@@ -1,0 +1,49 @@
+.b {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  min-height: 170px;
+  display: grid;
+  place-content: center;
+  padding: 34px 40px;
+  text-align: center;
+  color: var(--dc-ink, #22252b);
+}
+h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+}
+p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+.b svg {
+  position: absolute;
+  pointer-events: none;
+}
+/* 切手のふち。小さな丸で四辺を欠き、台紙から浮かせる */
+.b {
+  width: min(280px, 100%);
+  padding: 0;
+  place-content: stretch;
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.28));
+}
+.o {
+  padding: 16px;
+  background: var(--dc-surface, #ffffff);
+  -webkit-mask:
+    linear-gradient(#000 0 0) center / calc(100% - 14px) calc(100% - 14px) no-repeat,
+    radial-gradient(circle 4px, #0000 97%, #000) -7px -7px / 14px 14px;
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - 14px) calc(100% - 14px) no-repeat,
+    radial-gradient(circle 4px, #0000 97%, #000) -7px -7px / 14px 14px;
+}
+.i {
+  display: grid;
+  place-content: center;
+  height: 136px;
+  box-sizing: border-box;
+  background: var(--dc-hl, #f5d77a);
+  color: var(--dc-ink, #22252b);
+}

@@ -1,0 +1,56 @@
+.b {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  min-height: 170px;
+  display: grid;
+  place-content: center;
+  padding: 34px 40px;
+  text-align: center;
+  color: var(--dc-ink, #22252b);
+}
+h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+}
+p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+.b svg {
+  position: absolute;
+  pointer-events: none;
+}
+/* 向かい合う隅に雲を置く。残りの2つの隅は線だけで受ける */
+.c {
+  width: 68px;
+  height: 68px;
+}
+.c0 {
+  left: 0;
+  top: 0;
+}
+.c1 {
+  right: 0;
+  top: 0;
+  transform: scaleX(-1);
+}
+.c2 {
+  left: 0;
+  bottom: 0;
+  transform: scaleY(-1);
+}
+.c3 {
+  right: 0;
+  bottom: 0;
+  transform: scale(-1);
+}
+.b {
+  border: 2px solid var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+}
+.c1,
+.c2 {
+  display: none;
+}

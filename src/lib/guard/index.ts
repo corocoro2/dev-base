@@ -21,7 +21,7 @@ const ELEMENTS = new Set(
     "nav ol optgroup option output p pre progress q s samp search section select small span strong sub summary sup table " +
     "tbody td textarea tfoot th thead time tr u ul var wbr " +
     // SVG（図形だけ。外部を読む use・image・foreignObject は入れない）
-    "svg g path circle ellipse rect line polyline polygon defs lineargradient radialgradient stop title desc"
+    "svg g path circle ellipse rect line polyline polygon defs lineargradient radialgradient pattern stop title desc"
   ).split(" "),
 );
 const ATTRS = new Set(
@@ -30,7 +30,7 @@ const ATTRS = new Set(
     "selected readonly required open hidden lang dir title datetime min max step maxlength autocomplete inputmode " +
     "width height viewbox d cx cy r rx ry x y x1 y1 x2 y2 points fill stroke stroke-width stroke-linecap " +
     "stroke-linejoin stroke-dasharray stroke-dashoffset pathlength preserveaspectratio offset stop-color " +
-    "stop-opacity transform opacity fill-rule clip-rule gradientunits gradienttransform xmlns focusable"
+    "stop-opacity transform opacity fill-rule clip-rule gradientunits gradienttransform patternunits patterntransform xmlns focusable"
   ).split(" "),
 );
 
@@ -53,6 +53,9 @@ export function checkHtml(html: string): Violation[] {
           out.push({ rule: "html-attr", message: `使えない属性 ${name}（<${tag}>）` });
         if (/^\s*(javascript|vbscript|data):/i.test(value) || /javascript:/i.test(value))
           out.push({ rule: "html-scheme", message: `${name} に javascript: などは書けない` });
+        // 塗りの参照は、同じ SVG の中の模様・グラデーションだけ
+        if (name !== "style" && /url\(/i.test(value) && !/^url\(#[\w-]+\)$/.test(value.trim()))
+          out.push({ rule: "html-url", message: `${name} の url() は中の #id だけ` });
         if (name === "href" && !/^#[\w-]*$/.test(value))
           out.push({
             rule: "html-href",

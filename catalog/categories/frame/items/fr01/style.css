@@ -1,0 +1,51 @@
+.b {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  min-height: 170px;
+  display: grid;
+  place-content: center;
+  padding: 34px 40px;
+  text-align: center;
+  color: var(--dc-ink, #22252b);
+}
+h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+}
+p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+.b svg {
+  position: absolute;
+  pointer-events: none;
+}
+/* 四隅だけに唐草を置く。辺は引かず、文字の広さを保つ */
+.c {
+  width: 76px;
+  height: 76px;
+}
+.c0 {
+  left: 0;
+  top: 0;
+}
+.c1 {
+  right: 0;
+  top: 0;
+  transform: scaleX(-1);
+}
+.c2 {
+  left: 0;
+  bottom: 0;
+  transform: scaleY(-1);
+}
+.c3 {
+  right: 0;
+  bottom: 0;
+  transform: scale(-1);
+}
+.c {
+  color: var(--dc-main, #1f3a5f);
+}

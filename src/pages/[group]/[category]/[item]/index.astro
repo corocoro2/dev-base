@@ -17,6 +17,7 @@ import { catalog, categoryPath, itemNumber, itemsOf } from "../../../../lib/cata
 import { formatHtml, paint, stripDemo } from "../../../../lib/code";
 import { colorSetSpecs } from "../../../../lib/colorsets";
 import { fontFamilyCss } from "../../../../lib/fonts";
+import { svgFile } from "../../../../lib/svgfile";
 import { tokenSpecs } from "../../../../lib/tokens";
 import { url } from "../../../../lib/url";
 
@@ -110,6 +111,11 @@ const WIDTHS: [number, string][] = [
         <a href={url(`preview/#v=1&f=&p=web-top~scheme~${item.id}`)}>この4色でプレビューする →</a>
       </p>
     )}
+      {svgFile(item) && (
+        <p class="to-pal">
+          <a href={url(`svg/${no}.svg`)} download={`${no}.svg`}>SVG ファイルを保存 ↓</a>
+        </p>
+      )}
       {
         value && (
           <section>
