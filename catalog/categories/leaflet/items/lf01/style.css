@@ -1,0 +1,154 @@
+/* 台の上に実物の縦横比で紙を置く。紙の中の大きさは、紙の幅を100として決める */
+:host {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  min-height: 230px;
+  padding: 16px;
+  overflow: hidden;
+}
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 400;
+}
+b {
+  font-weight: 700;
+}
+small {
+  font-size: 0.7em;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.s {
+  container-type: inline-size;
+  position: relative;
+  width: min(94cqw, 460px);
+  aspect-ratio: 297 / 210;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.22);
+  font-family: system-ui, sans-serif;
+}
+.i {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--k1, #22252b);
+  font-size: 4cqw;
+  line-height: 1.6;
+}
+.i > * {
+  position: absolute;
+}
+/* 折り目：破線と、紙が起き上がる影 */
+.p {
+  top: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.p + .p {
+  border-left: 0.2cqw dashed rgb(0 0 0 / 0.35);
+  box-shadow: inset 2cqw 0 2cqw -2cqw rgb(0 0 0 / 0.35);
+}
+.p1 {
+  left: 0;
+  width: 32.66%;
+}
+.p2 {
+  left: 32.66%;
+  width: 33.67%;
+}
+.p3 {
+  left: 66.33%;
+  width: 33.67%;
+}
+.p {
+  padding: 3cqw 2.4cqw;
+  font-size: 1.7cqw;
+  line-height: 1.7;
+}
+h3 {
+  font:
+    700 2.7cqw / 1.4 "Zen Maru Gothic",
+    system-ui,
+    sans-serif;
+  color: var(--k2, #16697a);
+}
+ol {
+  margin: 1.4cqw 0 0;
+  padding: 0;
+  counter-reset: n;
+  list-style: none;
+}
+li {
+  counter-increment: n;
+  display: flex;
+  gap: 1cqw;
+  align-items: center;
+  margin-top: 1.4cqw;
+}
+li::before {
+  content: counter(n);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 4cqw;
+  height: 4cqw;
+  border-radius: 50%;
+  background: var(--k2, #16697a);
+  color: #ffffff;
+  font-weight: 700;
+}
+.n {
+  margin-top: 4cqw;
+  padding: 1.4cqw;
+  background: var(--k3, #e4f2f4);
+}
+table {
+  width: 100%;
+  margin: 1.4cqw 0 1cqw;
+  border-collapse: collapse;
+  font-size: 1.6cqw;
+  text-align: center;
+}
+th,
+td {
+  padding: 0.8cqw 0;
+  border-bottom: 0.15cqw solid var(--k4, #9fc3c9);
+  font-weight: 400;
+}
+.a {
+  position: absolute;
+  bottom: 3cqw;
+}
+.a b {
+  font-size: 2.8cqw;
+  color: var(--k2, #16697a);
+}
+.p3 {
+  background: var(--k2, #16697a);
+  color: #ffffff;
+  text-align: center;
+}
+.p3 .pic {
+  height: 30cqw;
+}
+.p3 h3 {
+  color: #ffffff;
+  font-size: 4.6cqw;
+  line-height: 1.25;
+}
+.p3 p {
+  margin-top: 2cqw;
+}
