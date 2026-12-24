@@ -9,5 +9,42 @@
   "media": ["web"],
   "renderMode": "snippet",
   "targetCount": 17,
-  "lead": ["tab17", "tab15", "tab16"]
+  "lead": ["tab17", "tab15", "tab16"],
+  "guide": {
+    "use": ["同じ対象の別の面（概要・仕様・口コミなど）を、同じ場所で切り替える"],
+    "avoid": [
+      {
+        "when": "見比べながら読む",
+        "to": "table",
+        "note": "1つずつしか見えないため"
+      },
+      {
+        "when": "順番に進む",
+        "to": "stepper"
+      },
+      {
+        "when": "別のページへ移る",
+        "to": "menu"
+      }
+    ],
+    "parts": ["タブ", "選んでいる印", "中身の面"],
+    "terms": [
+      {
+        "word": "タブ・区切り選択（セグメント）",
+        "text": "タブは中身の面を替える、区切り選択は同じ中身の見せ方を替える"
+      }
+    ],
+    "values": [
+      {
+        "label": "タブの数",
+        "value": "2〜6",
+        "source": "own"
+      }
+    ],
+    "keys": {
+      "text": "左右の矢印キーで移り、Enter か Space で開く（移ると同時に開いてもよい）。Tab で中身へ",
+      "source": "apg:tabs"
+    },
+    "reader": "tablist・tab・tabpanel の役割と aria-selected を付ける"
+  }
 }

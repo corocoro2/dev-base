@@ -9,5 +9,38 @@
   "media": ["web", "print"],
   "renderMode": "snippet",
   "targetCount": 18,
-  "lead": ["tb17", "tb18", "tb15"]
+  "lead": ["tb17", "tb18", "tb15"],
+  "guide": {
+    "use": ["同じ項目を縦・横に見比べる", "数値や明細を正確に伝える"],
+    "avoid": [
+      {
+        "when": "1件ごとに写真や説明を見せる",
+        "to": "card"
+      },
+      {
+        "when": "大小や変化の形を見せる",
+        "to": "chart-colors"
+      }
+    ],
+    "parts": ["表題", "見出しの行", "見出しの列", "ます", "合計"],
+    "terms": [
+      {
+        "word": "表・グラフ",
+        "text": "正確な値は表、大小や変化の形はグラフ"
+      }
+    ],
+    "values": [
+      {
+        "label": "数字のそろえ",
+        "value": "右寄せ、桁の幅が同じ数字を使う",
+        "source": "own"
+      },
+      {
+        "label": "罫線と文字の空き（紙）",
+        "value": "文字の半分（二分）",
+        "source": "jlreq"
+      }
+    ],
+    "reader": "見出しのますは th にして、行か列かを scope で示す。表題は caption に書く"
+  }
 }

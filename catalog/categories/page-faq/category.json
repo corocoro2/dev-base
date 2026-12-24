@@ -9,5 +9,31 @@
   "media": ["web"],
   "renderMode": "sheet",
   "targetCount": 15,
-  "lead": ["fq13", "fq15", "fq10"]
+  "lead": ["fq13", "fq15", "fq10"],
+  "guide": {
+    "use": ["同じ問い合わせが何度も来るとき"],
+    "avoid": [
+      {
+        "when": "個別の相談を受ける",
+        "to": "page-form"
+      },
+      {
+        "when": "手順を説明する",
+        "to": "timeline"
+      }
+    ],
+    "parts": ["分類", "問い", "答え", "探す欄", "解決しないときの問い合わせ先"],
+    "values": [
+      {
+        "label": "問いの書き方",
+        "value": "利用者の言葉で、文の形にする",
+        "source": "own"
+      }
+    ],
+    "keys": {
+      "text": "開閉の部品と同じ。Enter か Space で開く",
+      "source": "apg:accordion"
+    },
+    "reader": "問いを見出しにする"
+  }
 }

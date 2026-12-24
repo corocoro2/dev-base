@@ -15,5 +15,31 @@
       "type": "number",
       "source": "auto"
     }
-  ]
+  ],
+  "guide": {
+    "use": ["重なって浮いている面を示す（メニュー・モーダルなど）"],
+    "avoid": [
+      {
+        "when": "平らに並ぶ面を分けるだけ",
+        "to": "border"
+      }
+    ],
+    "terms": [
+      {
+        "word": "影・ドロップシャドウ",
+        "text": "同じもの。内側に落とす影は inset（インナーシャドウ）"
+      },
+      {
+        "word": "box-shadow・filter の drop-shadow",
+        "text": "前者は四角い枠に、後者は絵の形に沿って影がつく"
+      }
+    ],
+    "values": [
+      {
+        "label": "段階の数",
+        "value": "3〜5段",
+        "source": "own"
+      }
+    ]
+  }
 }

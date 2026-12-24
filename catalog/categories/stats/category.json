@@ -16,5 +16,32 @@
   "renderMode": "snippet",
   "targetCount": 16,
   "viewports": true,
-  "lead": ["nu14", "nu16", "nu10"]
+  "lead": ["nu14", "nu16", "nu10"],
+  "guide": {
+    "use": ["年数・件数・割合など、数字で言えることがあるとき"],
+    "avoid": [
+      {
+        "when": "数字が無く言葉で伝える",
+        "to": "feature"
+      },
+      {
+        "when": "正確な値を並べる",
+        "to": "table"
+      }
+    ],
+    "parts": ["数字", "単位", "何の数か", "いつの時点か"],
+    "values": [
+      {
+        "label": "数の個数",
+        "value": "3〜4",
+        "source": "own"
+      },
+      {
+        "label": "数字と単位の大きさ",
+        "value": "単位を数字の半分ほどに",
+        "source": "own"
+      }
+    ],
+    "reader": "動いて増える数字は、最後の値だけを読ませる。時点と調べ方を小さく添える"
+  }
 }

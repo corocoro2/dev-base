@@ -19,5 +19,32 @@
   "renderMode": "snippet",
   "targetCount": 40,
   "lead": ["so08", "so05", "so22"],
-  "dense": 0.66
+  "dense": 0.66,
+  "guide": {
+    "use": ["品名や項目に、物の絵を1つ添える"],
+    "avoid": [
+      {
+        "when": "操作や意味を短く示す",
+        "to": "icon"
+      },
+      {
+        "when": "場面や動きを見せる",
+        "to": "illust"
+      }
+    ],
+    "terms": [
+      {
+        "word": "小さな絵・アイコン",
+        "text": "絵は物そのもの、アイコンは意味や操作を表す"
+      }
+    ],
+    "values": [
+      {
+        "label": "並べるとき",
+        "value": "線の太さと光の向きをそろえる",
+        "source": "own"
+      }
+    ],
+    "reader": "隣に品名があるなら読ませない"
+  }
 }

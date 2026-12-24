@@ -18,5 +18,37 @@
   "media": ["print"],
   "renderMode": "sheet",
   "targetCount": 16,
-  "lead": ["fl15", "fl10", "fl13"]
+  "lead": ["fl15", "fl10", "fl13"],
+  "guide": {
+    "use": ["催し・開店・求人などを、配る・貼る・折り込む"],
+    "avoid": [
+      {
+        "when": "余白や段から自分で組む",
+        "to": "print-layout"
+      },
+      {
+        "when": "品と値段を並べて席で見せる",
+        "to": "menu-card"
+      }
+    ],
+    "parts": ["題", "日時・場所", "写真", "説明", "地図", "問い合わせ先"],
+    "terms": [
+      {
+        "word": "チラシ・フライヤー・ポスター",
+        "text": "新聞に折り込む・手で配る・貼って遠くから見る。使い方の違い"
+      }
+    ],
+    "values": [
+      {
+        "label": "塗り足し",
+        "value": "上下左右 3mm（入稿先の指定を優先）",
+        "source": "own"
+      },
+      {
+        "label": "印刷に使う写真",
+        "value": "実寸で 300〜350ppi",
+        "source": "own"
+      }
+    ]
+  }
 }

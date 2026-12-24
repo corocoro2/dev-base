@@ -16,5 +16,37 @@
   "media": ["web"],
   "renderMode": "snippet",
   "targetCount": 16,
-  "lead": ["ac06", "ac14", "ac04"]
+  "lead": ["ac06", "ac14", "ac04"],
+  "guide": {
+    "use": ["問いと答えのように、必要なものだけ開いて読む", "狭い画面で長い説明を縮める"],
+    "avoid": [
+      {
+        "when": "全員に読んでほしい",
+        "note": "たたまずに、そのまま並べる"
+      },
+      {
+        "when": "同じ場所で切り替えて比べる",
+        "to": "tabs"
+      }
+    ],
+    "parts": ["見出し（押す所）", "開閉の印", "中身"],
+    "terms": [
+      {
+        "word": "開閉・タブ",
+        "text": "開閉は縦に伸び、いくつも開ける。タブは同じ場所で1つだけ見せる"
+      }
+    ],
+    "values": [
+      {
+        "label": "開閉の動き",
+        "value": "0.15〜0.3秒",
+        "source": "own"
+      }
+    ],
+    "keys": {
+      "text": "Enter か Space で開閉する。Tab で次の見出しや中身へ",
+      "source": "apg:accordion"
+    },
+    "reader": "開いているかを aria-expanded で伝える。details 要素なら自動で伝わる"
+  }
 }

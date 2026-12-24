@@ -10,5 +10,31 @@
   "renderMode": "snippet",
   "targetCount": 15,
   "viewports": true,
-  "lead": ["lgs15", "lgs13", "lgs10"]
+  "lead": ["lgs15", "lgs13", "lgs10"],
+  "guide": {
+    "use": ["取引先・掲載先・使っている会社を見せる"],
+    "avoid": [
+      {
+        "when": "会社ごとの話を載せる",
+        "to": "testimonial"
+      },
+      {
+        "when": "人を紹介する",
+        "to": "team"
+      }
+    ],
+    "values": [
+      {
+        "label": "大きさのそろえ方",
+        "value": "高さではなく、見える面積をそろえる",
+        "source": "own"
+      },
+      {
+        "label": "流し続けるとき",
+        "value": "止めるボタンを付ける",
+        "source": "wcag:2.2.2"
+      }
+    ],
+    "reader": "印ごとに会社名を付ける。載せる許しと、使い方の決まりを確かめる"
+  }
 }

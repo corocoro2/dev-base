@@ -9,5 +9,33 @@
   "media": ["web"],
   "renderMode": "snippet",
   "targetCount": 20,
-  "lead": ["pg20", "pg16", "pg15"]
+  "lead": ["pg20", "pg16", "pg15"],
+  "guide": {
+    "use": ["件数の多い一覧を、決まった数ずつ見せる", "記事の前後へ移る"],
+    "avoid": [
+      {
+        "when": "手順を進む",
+        "to": "stepper"
+      },
+      {
+        "when": "写真を1枚ずつ見せる",
+        "to": "gallery"
+      }
+    ],
+    "parts": ["前へ", "番号", "今のページ", "省略", "次へ"],
+    "terms": [
+      {
+        "word": "番号・もっと見る・無限スクロール",
+        "text": "位置を覚えて戻れる・続きを足す・自動で足す。後の2つはフッターに届きにくい"
+      }
+    ],
+    "values": [
+      {
+        "label": "番号の押せる大きさ",
+        "value": "24×24px 以上",
+        "source": "wcag:2.5.8"
+      }
+    ],
+    "reader": "nav 要素に「ページ送り」と名付け、今の番号に aria-current=\"page\" を付ける"
+  }
 }

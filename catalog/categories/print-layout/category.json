@@ -9,5 +9,37 @@
   "media": ["print"],
   "renderMode": "sheet",
   "targetCount": 16,
-  "lead": ["pl13", "pl16", "pl14"]
+  "lead": ["pl13", "pl16", "pl14"],
+  "guide": {
+    "use": ["紙面の余白・段・写真の場所を先に決める"],
+    "avoid": [
+      {
+        "when": "中身の入ったひな形から始める",
+        "to": "flyer"
+      },
+      {
+        "when": "紙の大きさを決める",
+        "to": "paper-size"
+      }
+    ],
+    "parts": ["版面", "天・地・ノド・小口", "段", "段間", "柱", "ノンブル"],
+    "terms": [
+      {
+        "word": "天・地・ノド・小口",
+        "text": "上・下・とじる側・開く側の余白"
+      }
+    ],
+    "values": [
+      {
+        "label": "1行の長さ",
+        "value": "文字の大きさの整数倍",
+        "source": "jlreq"
+      },
+      {
+        "label": "横組みの1行",
+        "value": "40字まで。超えるなら段を分ける",
+        "source": "jlreq"
+      }
+    ]
+  }
 }

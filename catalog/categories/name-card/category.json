@@ -9,5 +9,42 @@
   "media": ["print"],
   "renderMode": "snippet",
   "targetCount": 16,
-  "lead": ["nc08", "nc09", "nc05"]
+  "lead": ["nc08", "nc09", "nc05"],
+  "guide": {
+    "use": ["名前や店の場所を、手渡しする", "会員証・ポイントカード・次の予約を書く紙"],
+    "avoid": [
+      {
+        "when": "切り離して使う券",
+        "to": "ticket"
+      },
+      {
+        "when": "大きな紙で配る",
+        "to": "flyer"
+      }
+    ],
+    "parts": ["名前", "読み", "肩書", "会社・店の名前", "住所・電話", "QRコード"],
+    "terms": [
+      {
+        "word": "名刺・ショップカード",
+        "text": "人を紹介する・店を紹介する"
+      }
+    ],
+    "values": [
+      {
+        "label": "大きさ",
+        "value": "91×55mm（日本で多い大きさ）",
+        "source": "own"
+      },
+      {
+        "label": "一番小さい文字",
+        "value": "6pt 以上",
+        "source": "own"
+      },
+      {
+        "label": "QRコードの周りの空き",
+        "value": "4セル以上",
+        "source": "qr-margin"
+      }
+    ]
+  }
 }

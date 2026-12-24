@@ -9,5 +9,33 @@
   "media": ["web", "print"],
   "renderMode": "snippet",
   "targetCount": 16,
-  "lead": ["fr11", "fr10", "fr04"]
+  "lead": ["fr11", "fr10", "fr04"],
+  "guide": {
+    "use": ["題や注意書きを囲んで、本文と分ける"],
+    "avoid": [
+      {
+        "when": "話し手がいる",
+        "to": "balloon"
+      },
+      {
+        "when": "情報を同じ形で並べる",
+        "to": "card"
+      }
+    ],
+    "parts": ["枠", "題", "角の飾り", "中の文"],
+    "terms": [
+      {
+        "word": "枠・飾り罫",
+        "text": "四方を囲む・1本の線"
+      }
+    ],
+    "values": [
+      {
+        "label": "枠と文字の空き",
+        "value": "文字1つ分以上",
+        "source": "own"
+      }
+    ],
+    "reader": "枠は飾りなので読ませない。題があるなら見出しにする"
+  }
 }

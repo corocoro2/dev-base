@@ -9,5 +9,33 @@
   "media": ["web"],
   "renderMode": "snippet",
   "targetCount": 17,
-  "lead": ["em16", "em15", "em17"]
+  "lead": ["em16", "em15", "em17"],
+  "guide": {
+    "use": ["まだ1件も無い、探しても見つからないとき"],
+    "avoid": [
+      {
+        "when": "読み込みの途中",
+        "to": "skeleton"
+      },
+      {
+        "when": "失敗した・ページが無い",
+        "to": "error-page"
+      }
+    ],
+    "parts": ["絵や印", "何が無いか", "次にすること"],
+    "terms": [
+      {
+        "word": "空・0件",
+        "text": "初めて使うときの空と、絞り込んだ結果の0件は、次にすることが違うので文を分ける"
+      }
+    ],
+    "values": [
+      {
+        "label": "ボタンの数",
+        "value": "1つ",
+        "source": "own"
+      }
+    ],
+    "reader": "0件になったことを role=\"status\" で伝える"
+  }
 }

@@ -10,5 +10,27 @@
   "renderMode": "snippet",
   "targetCount": 16,
   "viewports": true,
-  "lead": ["acs09", "acs16", "acs02"]
+  "lead": ["acs09", "acs16", "acs02"],
+  "guide": {
+    "use": ["店や会社へ来てもらう"],
+    "avoid": [
+      {
+        "when": "紙に載せる",
+        "to": "info-block"
+      },
+      {
+        "when": "全ページに住所だけ",
+        "to": "footer"
+      }
+    ],
+    "parts": ["住所", "地図", "最寄りと所要時間", "駐車場", "営業時間", "電話"],
+    "values": [
+      {
+        "label": "書く順",
+        "value": "住所 → 最寄りからの行き方 → 駐車場",
+        "source": "own"
+      }
+    ],
+    "reader": "地図の絵だけにせず、行き方を文で書く。iframe の地図には title を付ける"
+  }
 }

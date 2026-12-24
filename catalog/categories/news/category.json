@@ -10,5 +10,28 @@
   "renderMode": "snippet",
   "targetCount": 15,
   "viewports": true,
-  "lead": ["nw11", "nw12", "nw06"]
+  "lead": ["nw11", "nw12", "nw06"],
+  "guide": {
+    "use": ["休業日・新商品・催しなど、日付のある知らせを並べる"],
+    "avoid": [
+      {
+        "when": "1件の本文を見せる",
+        "to": "page-detail"
+      },
+      {
+        "when": "今すぐ全員に知らせる",
+        "to": "toast",
+        "note": "ページの上に帯で出す方法もある"
+      }
+    ],
+    "parts": ["日付", "種類", "題", "一覧へ"],
+    "values": [
+      {
+        "label": "トップに出す件数",
+        "value": "3〜5件",
+        "source": "own"
+      }
+    ],
+    "reader": "日付は time 要素に入れる"
+  }
 }

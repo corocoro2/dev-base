@@ -8,5 +8,42 @@
   "definition": "判型・塗り足し・安全域",
   "media": ["print"],
   "renderMode": "sheet",
-  "targetCount": 13
+  "targetCount": 13,
+  "guide": {
+    "use": ["作る紙の大きさと、仕上げの折り・切りを決める"],
+    "avoid": [
+      {
+        "when": "紙の中の配置を決める",
+        "to": "print-layout"
+      }
+    ],
+    "parts": ["仕上がりの線", "塗り足し", "安全域", "トンボ", "ノド"],
+    "terms": [
+      {
+        "word": "A判・B判",
+        "text": "どちらも縦横比は 1:√2。B4 は A4 より一回り大きい"
+      },
+      {
+        "word": "仕上がり・塗り足し",
+        "text": "切った後の大きさ・切りずれに備えて外へ伸ばす部分"
+      }
+    ],
+    "values": [
+      {
+        "label": "塗り足し",
+        "value": "上下左右 3mm（入稿先の指定を優先）",
+        "source": "own"
+      },
+      {
+        "label": "安全域",
+        "value": "仕上がりの線から 3〜5mm 内側",
+        "source": "own"
+      },
+      {
+        "label": "定形郵便物",
+        "value": "長さ14〜23.5cm、幅9〜12cm、厚さ1cmまで、50gまで",
+        "source": "post"
+      }
+    ]
+  }
 }

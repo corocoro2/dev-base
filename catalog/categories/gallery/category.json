@@ -16,5 +16,35 @@
   "renderMode": "snippet",
   "targetCount": 16,
   "viewports": true,
-  "lead": ["gl02", "gl15", "gl07"]
+  "lead": ["gl02", "gl15", "gl07"],
+  "guide": {
+    "use": ["施工例・作品・店内など、写真そのものを見せる"],
+    "avoid": [
+      {
+        "when": "題や値段も一緒に見せる",
+        "to": "card"
+      },
+      {
+        "when": "写真の形や色を変える",
+        "to": "photo-crop"
+      }
+    ],
+    "terms": [
+      {
+        "word": "グリッド・メイソンリー",
+        "text": "高さもそろえる・高さが違うまま詰める"
+      }
+    ],
+    "values": [
+      {
+        "label": "写真の間",
+        "value": "4〜16px",
+        "source": "own"
+      }
+    ],
+    "keys": {
+      "text": "拡大したときは矢印キーで前後、Esc で閉じる"
+    },
+    "reader": "写真ごとに、何が写っているかを文で付ける"
+  }
 }

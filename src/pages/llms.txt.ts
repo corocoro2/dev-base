@@ -13,7 +13,7 @@ export const GET: APIRoute = ({ site }) => {
     "",
     "番号がわかっているときは、HTML のページではなく JSON を読む。",
     "",
-    `- [全見本の目次](${abs("data/index.json")}): 分類・番号・名前・用途`,
+    `- [全見本の目次](${abs("data/index.json")}): 分類・番号・名前・用途と、分類ごとの解説（使う時・使わない時・目安の値・操作）`,
     `- 1件のデータ: ${abs("data/{番号}.json")}（HTML・CSS・JavaScript・値・CSS 変数の一覧）`,
     `- 1件のページ: ${abs("n/{番号}/")}`,
     "",

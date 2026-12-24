@@ -9,5 +9,33 @@
   "media": ["web"],
   "renderMode": "snippet",
   "targetCount": 17,
-  "lead": ["st17", "st15", "st16"]
+  "lead": ["st17", "st15", "st16"],
+  "guide": {
+    "use": ["申し込みなど、順番のある手順の今の位置を示す"],
+    "avoid": [
+      {
+        "when": "順番がなく切り替えるだけ",
+        "to": "tabs"
+      },
+      {
+        "when": "年や工程を説明として見せる",
+        "to": "timeline"
+      }
+    ],
+    "parts": ["段の番号", "段の名前", "つなぐ線", "済み・今・これからの印"],
+    "terms": [
+      {
+        "word": "進行ステップ・進み具合の棒",
+        "text": "段の名前が決まっているならステップ、量だけなら棒"
+      }
+    ],
+    "values": [
+      {
+        "label": "段の数",
+        "value": "3〜5段",
+        "source": "own"
+      }
+    ],
+    "reader": "今の段に aria-current=\"step\" を付ける。色だけで済み・未済を分けない"
+  }
 }

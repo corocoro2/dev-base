@@ -9,5 +9,41 @@
   "media": ["web"],
   "renderMode": "snippet",
   "targetCount": 17,
-  "lead": ["mn15", "mn17", "mn16"]
+  "lead": ["mn15", "mn17", "mn16"],
+  "guide": {
+    "use": ["行き先の一覧を見せる", "押したときだけ、操作の一覧を出す"],
+    "avoid": [
+      {
+        "when": "今のページの中で表示を切り替える",
+        "to": "tabs"
+      },
+      {
+        "when": "いつも横に出しておく",
+        "to": "sidebar"
+      }
+    ],
+    "parts": ["開くボタン", "項目", "今いる場所の印", "下の階層"],
+    "terms": [
+      {
+        "word": "ハンバーガー・ケバブ",
+        "text": "三本線は全体のメニュー、縦の三点はその1件への操作"
+      },
+      {
+        "word": "移動のメニュー・操作のメニュー",
+        "text": "移動はリンクの一覧、操作は role=\"menu\" の一覧。キーの使い方が違う"
+      }
+    ],
+    "values": [
+      {
+        "label": "項目の高さ",
+        "value": "44px（指で使う画面）",
+        "source": "wcag:2.5.5"
+      }
+    ],
+    "keys": {
+      "text": "操作のメニュー：Enter で開き、矢印キーで移り、Esc で閉じる",
+      "source": "apg:menu-button"
+    },
+    "reader": "開くボタンに aria-expanded を付ける。今いるページは aria-current=\"page\""
+  }
 }

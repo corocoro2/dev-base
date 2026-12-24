@@ -9,5 +9,46 @@
   "media": ["web"],
   "renderMode": "snippet",
   "targetCount": 17,
-  "lead": ["tt15", "tt16", "tt17"]
+  "lead": ["tt15", "tt16", "tt17"],
+  "guide": {
+    "use": ["印だけのボタンの名前や、短い補足を添える"],
+    "avoid": [
+      {
+        "when": "読まないと先へ進めない内容",
+        "note": "隠さず、その場に書く"
+      },
+      {
+        "when": "中にボタンやリンクを置く",
+        "to": "modal"
+      },
+      {
+        "when": "会話や説明の枠",
+        "to": "balloon"
+      }
+    ],
+    "parts": ["文", "指し示す先", "枠"],
+    "terms": [
+      {
+        "word": "ツールチップ・ポップオーバー",
+        "text": "ツールチップは重ねると出る短い文、ポップオーバーは押すと出て中を操作できる"
+      }
+    ],
+    "values": [
+      {
+        "label": "出るまでの間",
+        "value": "0.3〜0.5秒",
+        "source": "own"
+      },
+      {
+        "label": "消し方と残し方",
+        "value": "Esc で消せる。ポインターを文の上へ移しても消えない",
+        "source": "wcag:1.4.13"
+      }
+    ],
+    "keys": {
+      "text": "操作の位置が来たら出し、Esc で消す",
+      "source": "apg:tooltip"
+    },
+    "reader": "aria-describedby で元の部品と結ぶ"
+  }
 }
