@@ -1,6 +1,7 @@
 {
   "id": "hv13",
   "no": 13,
+  "use": "文字が入れ替わるボタン",
   "trigger": "ホバー",
   "posterAt": 0.5,
   "createdBy": "human",

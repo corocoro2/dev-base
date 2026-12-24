@@ -1,6 +1,7 @@
 {
   "id": "sc04",
   "no": 4,
+  "use": "見出しを縮めて残す",
   "trigger": "スクロール",
   "posterAt": 0.5,
   "createdBy": "human",

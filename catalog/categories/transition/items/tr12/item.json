@@ -1,6 +1,7 @@
 {
   "id": "tr12",
   "no": 12,
+  "use": "ぼかして入れ替える",
   "trigger": "画面切替",
   "posterAt": 0.5,
   "createdBy": "human",

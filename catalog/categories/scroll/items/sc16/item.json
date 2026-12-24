@@ -1,6 +1,7 @@
 {
   "id": "sc16",
   "no": 16,
+  "use": "道順を線でたどる",
   "trigger": "スクロール",
   "posterAt": 0.5,
   "createdBy": "human",

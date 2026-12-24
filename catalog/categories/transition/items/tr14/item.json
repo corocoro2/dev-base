@@ -1,6 +1,7 @@
 {
   "id": "tr14",
   "no": 14,
+  "use": "写真を短冊で入れ替える",
   "trigger": "画面切替",
   "posterAt": 0.5,
   "createdBy": "human",

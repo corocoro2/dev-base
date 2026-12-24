@@ -1,6 +1,7 @@
 {
   "id": "tr06",
   "no": 6,
+  "use": "押した所から円く開く",
   "trigger": "画面切替",
   "posterAt": 0.5,
   "createdBy": "human",

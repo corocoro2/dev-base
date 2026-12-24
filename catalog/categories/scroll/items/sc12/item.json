@@ -1,6 +1,7 @@
 {
   "id": "sc12",
   "no": 12,
+  "use": "棒グラフを伸ばす",
   "trigger": "スクロール",
   "posterAt": 0.5,
   "createdBy": "human",

@@ -1,6 +1,7 @@
 {
   "id": "tr17",
   "no": 17,
+  "use": "扉を左右に開く",
   "trigger": "画面切替",
   "posterAt": 0.5,
   "createdBy": "human",

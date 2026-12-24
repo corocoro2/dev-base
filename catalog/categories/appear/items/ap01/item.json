@@ -1,6 +1,7 @@
 {
   "id": "ap01",
   "no": 1,
+  "use": "その場で静かに出す",
   "trigger": "出現",
   "posterAt": 0.5,
   "createdBy": "human",

@@ -1,6 +1,7 @@
 {
   "id": "ap15",
   "no": 15,
+  "use": "写真を横から見せる",
   "trigger": "出現",
   "posterAt": 0.5,
   "createdBy": "human",

@@ -2,9 +2,9 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  padding: 10px 22px;
+  padding: 16px 30px;
+  font-size: 18px;
   border: 2px solid var(--dc-main, #1f3a5f);
-  border-radius: 8px;
   background: none;
   color: var(--dc-main, #1f3a5f);
   font-weight: 700;

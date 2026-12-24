@@ -3,6 +3,7 @@
   padding-bottom: 3px;
   color: var(--dc-main, #1f3a5f);
   font-weight: 700;
+  font-size: 24px;
 }
 .lk::after {
   content: "";
@@ -10,7 +11,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 2px;
+  height: 3px;
   background: currentColor;
 }
 

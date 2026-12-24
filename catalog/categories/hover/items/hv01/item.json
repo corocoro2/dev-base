@@ -1,6 +1,7 @@
 {
   "id": "hv01",
   "no": 1,
+  "use": "押せるカードを浮かせる",
   "trigger": "ホバー",
   "posterAt": 0.5,
   "createdBy": "human",

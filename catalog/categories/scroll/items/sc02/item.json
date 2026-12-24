@@ -1,6 +1,7 @@
 {
   "id": "sc02",
   "no": 2,
+  "use": "一覧を下から順に出す",
   "trigger": "スクロール",
   "posterAt": 0.5,
   "createdBy": "human",

@@ -1,6 +1,7 @@
 {
   "id": "sc06",
   "no": 6,
+  "use": "写真を広げて見せる",
   "trigger": "スクロール",
   "posterAt": 0.5,
   "createdBy": "human",

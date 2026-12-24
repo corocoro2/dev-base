@@ -1,6 +1,7 @@
 {
   "id": "tr04",
   "no": 4,
+  "use": "少し拡大して替える",
   "trigger": "画面切替",
   "posterAt": 0.5,
   "createdBy": "human",

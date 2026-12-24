@@ -1,6 +1,7 @@
 {
   "id": "sc07",
   "no": 7,
+  "use": "近づくほど大きく見せる",
   "trigger": "スクロール",
   "posterAt": 0.5,
   "createdBy": "human",

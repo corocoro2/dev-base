@@ -1,6 +1,7 @@
 {
   "id": "sc09",
   "no": 9,
+  "use": "先頭へ戻る印を出す",
   "trigger": "スクロール",
   "posterAt": 0.5,
   "createdBy": "human",

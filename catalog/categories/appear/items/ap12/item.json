@@ -1,6 +1,7 @@
 {
   "id": "ap12",
   "no": 12,
+  "use": "倒した札を起こす",
   "trigger": "出現",
   "posterAt": 0.5,
   "createdBy": "human",

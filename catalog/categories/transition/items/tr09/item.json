@@ -1,6 +1,7 @@
 {
   "id": "tr09",
   "no": 9,
+  "use": "上から下ろして重ねる",
   "trigger": "画面切替",
   "posterAt": 0.5,
   "createdBy": "human",

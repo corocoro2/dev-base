@@ -1,6 +1,7 @@
 .go {
   color: var(--dc-main, #1f3a5f);
   font-weight: 700;
+  font-size: 24px;
 }
 .ar {
   display: inline-block;

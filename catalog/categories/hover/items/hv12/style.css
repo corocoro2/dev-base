@@ -1,7 +1,7 @@
 .btn {
-  padding: 10px 22px;
+  padding: 16px 30px;
+  font-size: 18px;
   border: 2px solid var(--dc-ink, #22252b);
-  border-radius: 8px;
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
   font-weight: 700;

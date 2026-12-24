@@ -1,6 +1,7 @@
 {
   "id": "ap04",
   "no": 4,
+  "use": "左から出すカード",
   "trigger": "出現",
   "posterAt": 0.5,
   "createdBy": "human",

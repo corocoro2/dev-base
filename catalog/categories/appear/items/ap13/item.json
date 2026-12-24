@@ -1,6 +1,7 @@
 {
   "id": "ap13",
   "no": 13,
+  "use": "一覧を1行ずつ出す",
   "trigger": "出現",
   "posterAt": 0.5,
   "createdBy": "human",

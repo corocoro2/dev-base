@@ -1,6 +1,7 @@
 {
   "id": "tr13",
   "no": 13,
+  "use": "選んだ1枚を大きく開く",
   "trigger": "画面切替",
   "posterAt": 0.5,
   "createdBy": "human",

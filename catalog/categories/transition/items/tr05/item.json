@@ -1,6 +1,7 @@
 {
   "id": "tr05",
   "no": 5,
+  "use": "上に重ねて奥へ進む",
   "trigger": "画面切替",
   "posterAt": 0.5,
   "createdBy": "human",

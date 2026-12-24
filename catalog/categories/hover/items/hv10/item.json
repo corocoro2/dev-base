@@ -1,6 +1,7 @@
 {
   "id": "hv10",
   "no": 10,
+  "use": "写真の一覧",
   "trigger": "ホバー",
   "posterAt": 0.5,
   "createdBy": "human",
