@@ -1,22 +1,77 @@
-.h {
-  box-sizing: border-box;
-  width: min(100%, 320px);
-  margin: auto;
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
   color: var(--dc-ink, #22252b);
 }
-
-p {
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
-.ja {
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.3;
+a {
+  color: inherit;
+  text-decoration: none;
 }
-
-.ja {
-  display: inline;
-  background: linear-gradient(transparent 62%, var(--dc-hl, #f5d77a) 62%);
-  padding: 0 2px;
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+.w {
+  font-size: 28px;
+}
+h3 {
+  font-size: 28px;
+  line-height: 1.6;
+}
+mark {
+  color: inherit;
+  background: linear-gradient(transparent 58%, var(--dc-hl, #f5d77a) 58%);
+  padding: 0 4px;
+}
+p {
+  font-size: 13px;
+  color: var(--dc-mute, #5b5750);
 }

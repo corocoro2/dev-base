@@ -1,38 +1,104 @@
-[role="tablist"] {
-  display: flex;
-  color: var(--dc-ink, #22252b);
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-button:focus-visible {
+:focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
-
-[role="tablist"] {
-  gap: 6px;
-  align-items: flex-end;
-  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
 button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+button {
+  border: 0;
+  background: none;
+  color: var(--dc-mute, #5b5750);
+}
+button:hover {
+  color: var(--dc-ink, #22252b);
+}
+.w {
+  padding-top: 4px;
+}
+[role="tablist"] {
+  display: flex;
+  gap: 3px;
+  padding-left: 10px;
+}
+[role="tab"] {
+  min-width: 70px;
   min-height: 38px;
-  padding: 0 16px;
-  border: 1px solid var(--dc-line, #b9b0a4);
-  border-bottom: 0;
-  border-radius: 8px 8px 0 0;
   background: var(--dc-soft, #d8cfc3);
   color: var(--dc-ink, #22252b);
-  font-size: 13px;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
 }
-
 [aria-selected="true"] {
-  position: relative;
-  top: 1px;
+  min-height: 44px;
+  margin-top: -6px;
   background: var(--dc-surface, #ffffff);
   font-weight: 700;
+}
+[role="tabpanel"] {
+  padding: 16px;
+  background: var(--dc-surface, #ffffff);
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.1);
+}
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px 18px;
+  font-size: 13px;
+}
+dt {
+  color: var(--dc-mute, #5b5750);
 }

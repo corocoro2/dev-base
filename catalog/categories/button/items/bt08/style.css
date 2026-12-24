@@ -2,62 +2,106 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-  justify-content: center;
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 40px;
-  padding: 0 18px;
-  border: 2px solid transparent;
-  border-radius: 8px;
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
   font: inherit;
-  font-weight: 700;
+  color: inherit;
   cursor: pointer;
 }
-
-.p {
-  background: var(--dc-main, #1f3a5f);
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    var(--dc-main, #1f3a5f) 62%,
+    color-mix(in srgb, var(--dc-main, #1f3a5f) 78%, var(--dc-surface, #ffffff)) 62%
+  );
   color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+  text-align: left;
 }
-
-.o {
-  background: var(--dc-surface, #ffffff);
+.b {
+  margin-top: 10px;
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--dc-main, #1f3a5f);
   color: var(--dc-main, #1f3a5f);
-  border-color: var(--dc-main, #1f3a5f);
 }
-
-.btn[aria-busy="true"] {
-  cursor: progress;
-}
-
-.sp {
-  width: 16px;
-  height: 16px;
-  border: 2px solid currentColor;
+i {
+  width: 20px;
+  height: 20px;
+  border: 3px solid;
   border-right-color: transparent;
   border-radius: 50%;
-  animation: r 0.8s linear infinite;
-  animation-play-state: var(--dc-play, running);
+  box-sizing: border-box;
+  animation: sp 900ms linear infinite;
 }
-
-@keyframes r {
+small {
+  font-variant-numeric: tabular-nums;
+}
+@keyframes sp {
   to {
     transform: rotate(360deg);
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .sp {
+  i {
     animation: none;
   }
 }

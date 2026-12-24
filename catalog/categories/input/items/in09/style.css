@@ -1,63 +1,110 @@
-* {
-  box-sizing: border-box;
-}
-
 :focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
-
-.f {
-  display: grid;
-  gap: 6px;
-  width: min(100%, 260px);
-  margin: auto;
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-
-label {
-  font-size: 13px;
-  font-weight: 700;
+:host {
+  font-size: 14px;
   color: var(--dc-ink, #22252b);
 }
-
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
 input {
   box-sizing: border-box;
   width: 100%;
-  min-height: 42px;
-  padding: 0 12px;
-  border: 1px solid var(--dc-line, #b9b0a4);
-  border-radius: 8px;
-  background: var(--dc-surface, #ffffff);
-  color: var(--dc-ink, #22252b);
+  min-width: 0;
   font: inherit;
-}
-
-.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-
-output {
-  font-weight: 700;
   color: var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
 }
-
-input[type="range"] {
-  padding: 0;
-  border: 0;
-  min-height: 28px;
-  background: none;
+.v {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.v small {
+  font-size: 16px;
+}
+input {
+  height: 28px;
+  margin: 6px 0 0;
   accent-color: var(--dc-main, #1f3a5f);
+  background: none;
 }
-
-.sc {
+ol {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  height: 54px;
+  margin-top: 8px;
+}
+li {
+  flex: 1;
+  height: calc(var(--v) * 1%);
+  background: var(--dc-soft, #d8cfc3);
+}
+.on {
+  background: var(--dc-main, #1f3a5f);
+}
+.x {
   display: flex;
   justify-content: space-between;
   font-size: 12px;
   color: var(--dc-mute, #5b5750);
-}
-
-input[type="range"] {
-  margin: 0;
 }

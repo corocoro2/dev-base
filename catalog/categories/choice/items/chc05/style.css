@@ -1,57 +1,122 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 fieldset {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  max-width: 280px;
   margin: 0;
   padding: 0;
   border: 0;
+  min-width: 0;
 }
-
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
 legend {
-  margin-bottom: 6px;
+  padding: 0;
+  margin-bottom: 8px;
   font-weight: 700;
-  font-size: 13px;
-  color: var(--dc-ink, #22252b);
 }
-
-label {
-  position: relative;
-}
-
-input {
+input[type="radio"],
+input[type="checkbox"] {
   position: absolute;
   opacity: 0;
-  width: 1px;
-  height: 1px;
 }
-
-span {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 34px;
-  padding: 0 14px;
-  border: 1px solid var(--dc-line, #b9b0a4);
-  border-radius: 999px;
-  background: var(--dc-surface, #ffffff);
-  color: var(--dc-ink, #22252b);
-  font-size: 13px;
+label {
   cursor: pointer;
 }
-
-input:checked + span {
-  border-color: var(--dc-main, #1f3a5f);
-  background: var(--dc-soft, #d8cfc3);
-  color: var(--dc-ink, #22252b);
-  font-weight: 700;
-}
-
-input:checked + span::before {
-  content: "✓";
-}
-
-input:focus-visible + span {
+label:has(:focus-visible) {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
+}
+.g {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+label {
+  position: relative;
+  height: 84px;
+  color: #fff;
+  font-weight: 700;
+}
+label > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end start;
+  padding: 6px 8px;
+  background: linear-gradient(transparent 30%, rgb(0 0 0 / 0.78));
+  font-size: 13px;
+}
+.k {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-size: 12px;
+}
+label:has(:checked) {
+  box-shadow: 0 0 0 3px var(--dc-main, #1f3a5f);
+}
+:checked ~ .k {
+  display: grid;
 }

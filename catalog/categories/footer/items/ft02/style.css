@@ -1,43 +1,118 @@
-.f {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
   width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
   box-sizing: border-box;
-  padding: 14px;
-  border-top: 1px solid var(--dc-line, #b9b0a4);
+  width: min(280px, 100%);
+}
+.w {
+  width: 100%;
+}
+.fo {
+  box-sizing: border-box;
+  width: 100%;
+}
+small {
   font-size: 12px;
 }
-
+nav a:hover,
+.fo p a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fo {
+  padding: 14px 18px 12px;
+  border-top: 4px solid var(--dc-main, #1f3a5f);
+  background: var(--dc-surface, #ffffff);
+  display: grid;
+  gap: 10px;
+}
 nav {
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 13px;
 }
-
-a {
-  color: var(--dc-ink, #22252b);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+nav a {
+  padding: 4px 0;
 }
-
+.b {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.b b {
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
 small {
   color: var(--dc-mute, #5b5750);
 }
-
-nav {
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-/* PC：リンクを左、著作権表示を右の1行に */
 @container (min-width: 560px) {
-  .f {
+  .fo {
     grid-template-columns: 1fr auto;
     align-items: center;
-    padding: 14px 24px;
+    padding: 16px 28px;
   }
-
-  nav {
-    justify-self: start;
+  .b {
+    gap: 20px;
+  }
+  .b b {
+    order: 2;
   }
 }

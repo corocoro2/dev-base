@@ -1,56 +1,119 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 fieldset {
   margin: 0;
   padding: 0;
   border: 0;
-  color: var(--dc-ink, #22252b);
+  min-width: 0;
 }
-
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
 legend {
   padding: 0;
   margin-bottom: 8px;
   font-weight: 700;
-  font-size: 13px;
 }
-
-p {
-  margin: 0;
-}
-
-.st {
-  display: flex;
-  flex-direction: row-reverse;
-  justify-content: flex-end;
-  gap: 2px;
-}
-
-.st input {
+input[type="radio"],
+input[type="checkbox"] {
   position: absolute;
   opacity: 0;
-  width: 1px;
-  height: 1px;
 }
-
-.st label {
-  font-size: 28px;
-  line-height: 1;
-  color: var(--dc-line, #b9b0a4);
+label {
   cursor: pointer;
-  padding: 2px;
 }
-
-.st input:checked ~ label,
-.st label:hover,
-.st label:hover ~ label {
-  color: var(--dc-warn, #8a5300);
-}
-
-.st input:focus-visible + label {
+label:has(:focus-visible) {
   outline: 2px solid var(--dc-main, #1f3a5f);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
-
-.h {
-  margin-top: 4px;
+.w {
+  text-align: center;
+}
+legend {
+  width: 100%;
+  font-size: 18px;
+}
+.g {
+  display: flex;
+  justify-content: center;
+}
+label {
+  padding: 2px 4px;
+  color: var(--dc-soft, #d8cfc3);
+}
+svg {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+label:has(:checked),
+label:has(~ label :checked) {
+  color: var(--star, #f0a92b);
+}
+.x {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
   font-size: 12px;
   color: var(--dc-mute, #5b5750);
+}
+.x b {
+  font-size: 15px;
+  color: var(--dc-ink, #22252b);
 }
