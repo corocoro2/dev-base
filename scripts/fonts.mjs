@@ -70,50 +70,57 @@ for (const dir of readdirSync(ITEMS)) {
   writeFileSync(join(OUT, `${pkg}.sample.css`), `${sample.join("\n")}\n`);
 }
 
-// 見本が使う明朝（しっぽり明朝・OFL）：使う見本の文字だけに絞って1つにまとめる。端末に明朝が無くても同じ形で出る
-const MINCHO = "Shippori Mincho";
+// 見本（組んだ部品や紙面）が使う書体：使う見本の文字だけに絞る。端末に書体が無くても同じ形で出る。
+// ブラウザは、その書体を使う見本がある画面でだけ読み込む。すべて OFL（出典はフォント出典のページ）
+/** 書体の名前 → @fontsource の名前と、太さ（元の太さ・CSS で当てる範囲） */
+const SAMPLE_FONTS = JSON.parse(readFileSync("src/lib/sample-fonts.json", "utf8"));
 const CATS = "catalog/categories";
-const chars = new Set(
-  "0123456789０１２３４５６７８９ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz、。・ー「」（）¥,.-:/ ",
-);
+const BASE =
+  "0123456789０１２３４５６７８９ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz、。・ー「」（）¥,.-:/ ";
+const used = new Map(Object.keys(SAMPLE_FONTS).map((f) => [f, new Set()]));
 for (const cat of readdirSync(CATS)) {
   if (!existsSync(join(CATS, cat, "items"))) continue;
   for (const id of readdirSync(join(CATS, cat, "items"))) {
     const dir = join(CATS, cat, "items", id);
     if (!existsSync(join(dir, "style.css"))) continue;
     const css = readFileSync(join(dir, "style.css"), "utf8");
-    if (!css.includes(MINCHO)) continue;
-    for (const ch of readFileSync(join(dir, "markup.html"), "utf8").replace(/<[^>]*>/g, ""))
-      chars.add(ch);
-    for (const m of css.matchAll(/content:\s*"([^"]*)"/g)) for (const ch of m[1]) chars.add(ch);
+    const html = readFileSync(join(dir, "markup.html"), "utf8");
+    for (const [family, chars] of used) {
+      if (!css.includes(`"${family}"`)) continue;
+      for (const ch of BASE) chars.add(ch);
+      for (const ch of html.replace(/<[^>]*>/g, "")) chars.add(ch);
+      // 擬似要素の文字：content の直書きと、attr() で写す data-*
+      for (const m of css.matchAll(/content:\s*"([^"]*)"/g)) for (const ch of m[1]) chars.add(ch);
+      for (const m of html.matchAll(/data-[a-z]+="([^"]*)"/g)) for (const ch of m[1]) chars.add(ch);
+    }
   }
 }
 const faces = [];
 let bytes = 0;
-for (const [weight, range] of [
-  [500, "400 500"],
-  [700, "600 800"],
-]) {
-  const src = join(
-    "node_modules/@fontsource/shippori-mincho/files",
-    `shippori-mincho-japanese-${weight}-normal.woff2`,
-  );
-  const latin = join(
-    "node_modules/@fontsource/shippori-mincho/files",
-    `shippori-mincho-latin-${weight}-normal.woff2`,
-  );
-  for (const [name, file, cps, unicode] of [
-    ["ja", src, [...chars].filter((c) => c > "\u00ff"), "U+2000-ffff"],
-    ["la", latin, [...chars].filter((c) => c <= "\u00ff"), "U+20-ff"],
-  ]) {
-    const out = await subsetFont(readFileSync(file), cps.join(""), { targetFormat: "woff2" });
-    writeFileSync(join(OUT, `sample-mincho-${name}-${weight}.woff2`), out);
-    bytes += out.length;
-    faces.push(
-      `@font-face{font-family:"${MINCHO}";font-weight:${range};font-display:swap;src:url(./sample-mincho-${name}-${weight}.woff2) format("woff2");unicode-range:${unicode}}`,
-    );
+for (const [family, chars] of used) {
+  if (chars.size === 0) continue;
+  const { package: pkg, weights } = SAMPLE_FONTS[family];
+  for (const [weight, range] of weights) {
+    for (const [part, cps, unicode] of [
+      ["japanese", [...chars].filter((c) => c > "\u00ff"), "U+2000-ffff"],
+      ["latin", [...chars].filter((c) => c <= "\u00ff"), "U+20-ff"],
+    ]) {
+      const file = join(
+        "node_modules/@fontsource",
+        pkg,
+        "files",
+        `${pkg}-${part}-${weight}-normal.woff2`,
+      );
+      const out = await subsetFont(readFileSync(file), cps.join(""), { targetFormat: "woff2" });
+      const name = `sample-${pkg}-${part}-${weight}.woff2`;
+      writeFileSync(join(OUT, name), out);
+      bytes += out.length;
+      faces.push(
+        `@font-face{font-family:"${family}";font-weight:${range};font-display:swap;src:url(./${name}) format("woff2");unicode-range:${unicode}}`,
+      );
+    }
   }
 }
-writeFileSync(join(OUT, "sample-mincho.css"), `${faces.join("\n")}\n`);
-console.log(`mincho: ${chars.size} 字・${Math.round(bytes / 1024)}KB`);
+writeFileSync(join(OUT, "samples.css"), `${faces.join("\n")}\n`);
+console.log(`見本の書体: ${faces.length / 2} 種・${Math.round(bytes / 1024)}KB`);
 console.log(`fonts: ${files} 個の woff2 を ${OUT} へ`);

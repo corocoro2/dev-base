@@ -1,0 +1,9 @@
+{
+  "id": "jk13",
+  "no": 13,
+  "name": "文中の強調",
+  "aliases": ["圏点", "傍点", "text-emphasis", "太字", "下線"],
+  "createdBy": "human",
+  "addedAt": "2026-12-24",
+  "use": "1か所だけ目立たせる"
+}

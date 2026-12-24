@@ -1,0 +1,9 @@
+{
+  "id": "jk05",
+  "no": 5,
+  "name": "題の改行",
+  "aliases": ["文節改行", "word-break", "auto-phrase", "折り返し"],
+  "createdBy": "human",
+  "addedAt": "2026-12-24",
+  "use": "言葉の途中で折り返さない"
+}

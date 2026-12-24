@@ -1,0 +1,9 @@
+{
+  "id": "jk10",
+  "no": 10,
+  "name": "数字の桁そろえ",
+  "aliases": ["等幅数字", "tabular-nums", "右寄せ", "桁揃え"],
+  "createdBy": "human",
+  "addedAt": "2026-12-24",
+  "use": "値段や数を縦に見比べる"
+}

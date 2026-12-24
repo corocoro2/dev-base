@@ -1,0 +1,9 @@
+{
+  "id": "jk01",
+  "no": 1,
+  "name": "行送り",
+  "aliases": ["行間", "line-height", "行高"],
+  "createdBy": "human",
+  "addedAt": "2026-12-24",
+  "use": "本文の行の間をあける"
+}

@@ -17,3 +17,9 @@ test.describe("分類の解説と逆引き", () => {
     await expect(page.locator("#guide")).toBeInViewport();
   });
 });
+
+test("配布書体を使う見本は、書体の入手先へつなぐ", async ({ page }) => {
+  await page.goto("type/lettering/lt04/");
+  await page.getByRole("link", { name: "Dela Gothic One" }).click();
+  await expect(page).toHaveURL(/\/type\/font\/fn\d+\/$/);
+});

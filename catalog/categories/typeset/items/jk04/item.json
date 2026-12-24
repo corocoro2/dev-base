@@ -1,0 +1,9 @@
+{
+  "id": "jk04",
+  "no": 4,
+  "name": "見出しの字詰め",
+  "aliases": ["カーニング", "文字詰め", "letter-spacing", "palt", "トラッキング"],
+  "createdBy": "human",
+  "addedAt": "2026-12-24",
+  "use": "仮名のすき間を詰めて、題をまとめる"
+}

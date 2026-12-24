@@ -1,0 +1,9 @@
+{
+  "id": "jk09",
+  "no": 9,
+  "name": "和文と欧文の間",
+  "aliases": ["和欧間", "四分アキ", "text-autospace", "英数字"],
+  "createdBy": "human",
+  "addedAt": "2026-12-24",
+  "use": "漢字かなと英数字の間を少しあける"
+}

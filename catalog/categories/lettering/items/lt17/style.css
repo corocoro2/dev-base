@@ -1,0 +1,55 @@
+:host {
+  display: grid;
+  place-items: center;
+  min-height: 190px;
+  padding: 0;
+  overflow: hidden;
+}
+p,
+h3 {
+  margin: 0;
+  font-weight: 400;
+}
+.a {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  padding: 18px 12px;
+  text-align: center;
+  background: var(--bg, #fff200);
+}
+h3 {
+  display: flex;
+  align-items: flex-end;
+  color: var(--c1, #c4161c);
+  font:
+    400 26px / 1 "Dela Gothic One",
+    system-ui,
+    sans-serif;
+}
+small {
+  writing-mode: vertical-rl;
+  padding: 6px 4px;
+  margin: 0 6px 12px 0;
+  background: var(--c1, #c4161c);
+  color: #ffffff;
+  font-size: 22px;
+}
+b {
+  font-size: 92px;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+span {
+  display: grid;
+  margin: 0 0 9px 5px;
+  font-size: 36px;
+}
+i {
+  font-style: normal;
+  font-size: 18px;
+}

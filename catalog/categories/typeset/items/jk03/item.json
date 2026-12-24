@@ -1,0 +1,9 @@
+{
+  "id": "jk03",
+  "no": 3,
+  "name": "約物の詰め",
+  "aliases": ["句読点の空き", "約物半角", "text-spacing-trim", "font-feature-settings", "カギ括弧"],
+  "createdBy": "human",
+  "addedAt": "2026-12-24",
+  "use": "かっこや句読点が続く所を詰める"
+}
