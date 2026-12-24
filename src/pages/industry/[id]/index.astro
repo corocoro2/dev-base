@@ -37,7 +37,7 @@ const from = (items: (typeof x.rows)[number]["items"]) =>
       <ol>
         {r.items.map((i) => {
           const k = catOf(i.category);
-          return k && <ItemCard item={i} category={k} anyMedia />;
+          return k && <ItemCard item={i} category={k} anyMedia useFirst />;
         })}
       </ol>
     </section>
@@ -94,21 +94,6 @@ const from = (items: (typeof x.rows)[number]["items"]) =>
     gap: 12px;
     margin: 0;
     padding: 0;
-  }
-  /* 用途を名前のすぐ下に出す（業種では、何に使うかを先に読む） */
-  ol :global(.card) {
-    display: flex;
-    flex-direction: column;
-  }
-  ol :global(.card > *) {
-    order: 1;
-  }
-  ol :global(.card > .top) {
-    order: 0;
-  }
-  ol :global(.card > .use) {
-    order: 0;
-    margin: 0 0 8px;
   }
   .ex {
     max-width: 640px;
