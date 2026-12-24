@@ -18,6 +18,7 @@ import { paint } from "../../../../lib/code";
 import { aiPrompt, takeHome } from "../../../../lib/code/take";
 import { itemValue } from "../../../../lib/code/value";
 import { colorSetSpecs } from "../../../../lib/colorsets";
+import { fontsIn } from "../../../../lib/sample-fonts";
 import { svgFile } from "../../../../lib/svgfile";
 import { url } from "../../../../lib/url";
 
@@ -55,6 +56,12 @@ const wrapAll = [
 ].join("\n");
 // 値だけを持ち帰る見本（色・数値）
 const value = itemValue(item, cat);
+// 見本が使う配布書体：読み込みは別に要る。書体の見本（利用条件・入手先）へつなぐ
+const fonts = fontsIn(item.css).map((f) => ({
+  ...f,
+  sample: c.items.find((x) => x.category === "font" && x.params.package === f.package),
+}));
+const fontCat = c.categories.find((x) => x.id === "font");
 // 幅を変えて見る（snippet だけ）。0 は枠いっぱい
 const WIDTHS: [number, string][] = [
   [0, "いっぱい"],
@@ -184,6 +191,20 @@ const WIDTHS: [number, string][] = [
           <p class="note">
             指定はすべて <code>.dc-{item.id}</code> の中だけに効くので、貼り先のほかの部分は変わりません。色は{" "}
             <code>var(--dc-main, 既定の色)</code> の形で、変数を決めなければ既定の色で動きます。
+          </p>
+        )
+      }
+      {
+        fonts.length > 0 && fontCat && (
+          <p class="note">
+            書体は{" "}
+            {fonts.map((f, i) => (
+              <>
+                {i > 0 && "、"}
+                {f.sample ? <a href={url(`${categoryPath(fontCat)}${f.sample.id}/`)}>{f.family}</a> : f.family}
+              </>
+            ))}{" "}
+            です。同じ形で出すには、リンク先の入手先から書体を読み込んでください。無ければ端末の書体で出ます。
           </p>
         )
       }

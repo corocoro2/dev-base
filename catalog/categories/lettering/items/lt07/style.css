@@ -1,0 +1,39 @@
+:host {
+  display: grid;
+  place-items: center;
+  min-height: 190px;
+  padding: 0;
+  overflow: hidden;
+}
+p,
+h3 {
+  margin: 0;
+  font-weight: 400;
+}
+.a {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  padding: 18px 12px;
+  text-align: center;
+  background: var(--bg, #fbe3ea);
+}
+h3 {
+  display: flex;
+  font:
+    400 46px / 1 "Hachi Maru Pop",
+    system-ui,
+    sans-serif;
+  color: var(--c1, #b0306a);
+}
+h3 span {
+  transform: translateY(14px) rotate(-6deg);
+}
+h3 span:nth-child(even) {
+  transform: translateY(-14px) rotate(7deg);
+  color: var(--c2, #1f6f8f);
+}

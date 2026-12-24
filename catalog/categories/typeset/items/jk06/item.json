@@ -1,0 +1,9 @@
+{
+  "id": "jk06",
+  "no": 6,
+  "name": "段落の字下げ",
+  "aliases": ["インデント", "text-indent", "字下げ", "段落"],
+  "createdBy": "human",
+  "addedAt": "2026-12-24",
+  "use": "段落の始まりを示す"
+}

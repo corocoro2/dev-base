@@ -1,0 +1,16 @@
+{
+  "Shippori Mincho": {
+    "package": "shippori-mincho",
+    "weights": [[500, "400 500"], [700, "600 800"]]
+  },
+  "Dela Gothic One": { "package": "dela-gothic-one", "weights": [[400, "400 900"]] },
+  "Reggae One": { "package": "reggae-one", "weights": [[400, "400 900"]] },
+  "RocknRoll One": { "package": "rocknroll-one", "weights": [[400, "400 900"]] },
+  "Yusei Magic": { "package": "yusei-magic", "weights": [[400, "400 900"]] },
+  "Yuji Syuku": { "package": "yuji-syuku", "weights": [[400, "400 900"]] },
+  "Hachi Maru Pop": { "package": "hachi-maru-pop", "weights": [[400, "400 900"]] },
+  "DotGothic16": { "package": "dotgothic16", "weights": [[400, "400 900"]] },
+  "Zen Maru Gothic": { "package": "zen-maru-gothic", "weights": [[700, "400 900"]] },
+  "Kaisei Decol": { "package": "kaisei-decol", "weights": [[700, "400 900"]] },
+  "Zen Antique": { "package": "zen-antique", "weights": [[400, "400 900"]] }
+}

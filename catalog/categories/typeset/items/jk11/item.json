@@ -1,0 +1,9 @@
+{
+  "id": "jk11",
+  "no": 11,
+  "name": "縦書きの数字",
+  "aliases": ["縦中横", "text-combine-upright", "tcy", "縦組み"],
+  "createdBy": "human",
+  "addedAt": "2026-12-24",
+  "use": "縦の行の中で、2桁の数字を起こす"
+}

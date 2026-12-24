@@ -1,0 +1,9 @@
+{
+  "id": "jk02",
+  "no": 2,
+  "name": "1行の字数",
+  "aliases": ["行長", "字詰め", "max-width", "段組みの幅"],
+  "createdBy": "human",
+  "addedAt": "2026-12-24",
+  "use": "読む幅を決める"
+}
