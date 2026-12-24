@@ -1,36 +1,101 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
 ol {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 13px;
 }
-
+li {
+  display: flex;
+  align-items: center;
+}
+nav {
+  margin-bottom: 10px;
+}
 a {
+  display: block;
+  padding: 5px 0;
   color: var(--dc-main, #1f3a5f);
+  font-weight: 700;
+}
+a:hover {
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
 }
-
-[aria-current] {
-  color: var(--dc-ink, #22252b);
-}
-
 li + li::before {
   content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 8px;
+  width: 7px;
+  height: 7px;
+  margin: 0 10px 0 6px;
   border: solid var(--dc-mute, #5b5750);
-  border-width: 1.5px 1.5px 0 0;
+  border-width: 2px 2px 0 0;
   transform: rotate(45deg);
 }
-
-a {
-  text-decoration: none;
+.f {
+  height: 120px;
+}
+.r {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
   font-weight: 700;
 }

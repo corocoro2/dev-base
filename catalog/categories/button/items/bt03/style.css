@@ -2,61 +2,90 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-  justify-content: center;
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  padding: 0 18px;
-  border: 2px solid transparent;
-  border-radius: 8px;
-  font-weight: 700;
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
   cursor: pointer;
 }
-
-.btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
 .t {
-  padding: 0 10px;
+  font-size: 15px;
+  line-height: 2;
+}
+button {
+  padding: 2px 0;
+  min-height: 26px;
+  border: 0;
+  border-bottom: 2px solid var(--dc-main, #1f3a5f);
   background: none;
   color: var(--dc-main, #1f3a5f);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  font-weight: 700;
 }
-
-/* 触れたとき・押したときの反応 */
-.btn:not(:disabled) {
-  transition:
-    background-color 160ms,
-    color 160ms,
-    border-color 160ms,
-    box-shadow 160ms,
-    translate 120ms;
+button:hover {
+  background: var(--dc-hl, #f5d77a);
+  color: var(--dc-ink, #22252b);
 }
-
-.btn:not(:disabled):active {
-  translate: 0 1px;
+.r {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--dc-line, #b9b0a4);
 }
-
-.t:hover {
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btn:not(:disabled) {
-    transition: none;
-  }
+.q {
+  border-color: transparent;
+  color: var(--dc-mute, #5b5750);
+  font-weight: 400;
 }

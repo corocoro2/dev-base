@@ -1,31 +1,110 @@
-.f {
-  display: grid;
-  gap: 6px;
-  width: min(240px, 100%);
-}
-
-label {
-  font-weight: 700;
-  font-size: 13px;
-}
-
-input {
-  min-height: 42px;
-  padding: 0 12px;
-  border: 1px solid var(--dc-mute, #5b5750);
-  border-radius: 8px;
-  background: var(--dc-surface, #ffffff);
-  color: var(--dc-ink, #22252b);
-  font: inherit;
-}
-
-input:focus-visible {
+:focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
-  outline-offset: 1px;
-  border-color: var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
 }
-
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+}
+.l {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.l span {
+  color: var(--dc-mute, #5b5750);
+  font-size: 12px;
+}
+.b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+  padding: 0 12px;
+}
+.b:focus-within {
+  border-color: var(--dc-main, #1f3a5f);
+  box-shadow: 0 0 0 3px var(--dc-hl, #f5d77a);
+}
+input {
+  height: 48px;
+  border: 0;
+  outline: 0;
+  font-size: 18px;
+  padding: 0;
+}
+input::placeholder {
+  color: var(--dc-mute, #5b5750);
+}
 .h {
+  margin-top: 6px;
   font-size: 12px;
   color: var(--dc-mute, #5b5750);
 }
