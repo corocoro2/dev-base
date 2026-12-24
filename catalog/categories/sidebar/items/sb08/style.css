@@ -1,69 +1,94 @@
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
 :focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
-
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
 ul,
-ol {
+dl,
+dd,
+h3,
+figure {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
-.s {
-  box-sizing: border-box;
-  width: min(100%, 220px);
-  color: var(--dc-ink, #22252b);
-  font-size: 14px;
+a {
+  color: inherit;
+  text-decoration: none;
 }
-
-details {
-  border-bottom: 1px solid var(--dc-line, #b9b0a4);
-}
-
-summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: 40px;
-  font-weight: 700;
+button {
+  font: inherit;
+  color: inherit;
   cursor: pointer;
-  list-style: none;
 }
-
-summary::-webkit-details-marker {
-  display: none;
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-
-summary::after {
-  content: "+";
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+.w {
+  width: min(230px, 100%);
+}
+li a {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+  padding: 6px 0;
+}
+.f {
+  height: 44px;
+}
+a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+a b {
+  font-size: 12px;
   font-weight: 400;
   color: var(--dc-mute, #5b5750);
 }
-
-details[open] summary::after {
-  content: "−";
-}
-
-ul {
-  display: grid;
-  gap: 0;
-  padding: 0 0 12px 10px;
-  color: var(--dc-mute, #5b5750);
-}
-
-a[aria-current] {
-  color: var(--dc-main, #1f3a5f);
+[aria-current] {
   font-weight: 700;
 }
-
-ul a {
-  display: flex;
-  align-items: center;
-  min-height: 28px;
+[aria-current] .f {
+  box-shadow: 0 0 0 3px var(--dc-main, #1f3a5f);
+}
+h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
 }

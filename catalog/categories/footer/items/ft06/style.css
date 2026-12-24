@@ -2,66 +2,119 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
-
-.f {
-  display: grid;
-  gap: 10px;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 18px 16px;
-  background: var(--dc-surface, #ffffff);
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
   color: var(--dc-ink, #22252b);
-  border-top: 4px solid var(--dc-main, #1f3a5f);
-  font-size: 13px;
 }
-
-.t {
-  font-weight: 700;
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
-.r {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
+a {
+  color: inherit;
+  text-decoration: none;
 }
-
-input {
-  flex: 1;
-  min-width: 0;
-  min-height: 38px;
-  padding: 0 10px;
-  border: 1px solid var(--dc-mute, #5b5750);
-  border-radius: 8px;
-  background: var(--dc-surface, #ffffff);
-  color: var(--dc-ink, #22252b);
-  font: inherit;
-}
-
 button {
-  min-height: 38px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--dc-main, #1f3a5f);
-  color: var(--dc-on-main, #ffffff);
-  font-weight: 700;
+  font: inherit;
+  color: inherit;
   cursor: pointer;
 }
-
-small {
-  color: var(--dc-mute, #5b5750);
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-
-/* PC：見出しと登録欄を横並びに */
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+.w {
+  width: 100%;
+}
+.fo {
+  box-sizing: border-box;
+  width: 100%;
+}
+small {
+  font-size: 12px;
+}
+nav a:hover,
+.fo p a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fo {
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  padding: 20px 18px 14px;
+  display: grid;
+  gap: 18px;
+}
+.l {
+  font-size: 22px;
+  font-weight: 900;
+}
+.c {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+h3 {
+  font-size: 12px;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid;
+  font-weight: 400;
+}
+nav a {
+  display: block;
+  padding: 4px 0;
+  font-size: 14px;
+}
 @container (min-width: 560px) {
-  .f {
-    grid-template-columns: auto minmax(0, 420px);
-    align-items: center;
-    gap: 12px 24px;
-    padding: 22px 32px;
+  .fo {
+    grid-template-columns: 1.2fr 2fr;
+    padding: 28px 32px 18px;
   }
-
+  .c {
+    grid-template-columns: repeat(3, 1fr);
+  }
   small {
     grid-column: 1 / -1;
   }
+}
+.p {
+  font-size: 13px;
+  margin-top: 6px;
 }

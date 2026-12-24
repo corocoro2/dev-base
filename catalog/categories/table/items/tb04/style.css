@@ -1,42 +1,118 @@
-table {
-  border-collapse: collapse;
-  font-size: 13px;
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
   color: var(--dc-ink, #22252b);
-  min-width: min(280px, 100%);
 }
-
-caption {
-  margin-bottom: 6px;
-  text-align: left;
-  font-weight: 700;
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
-th,
-td {
-  padding: 8px 10px;
-  text-align: left;
+a {
+  color: inherit;
+  text-decoration: none;
 }
-
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
 table {
-  border: 1px solid var(--dc-line, #b9b0a4);
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
 }
-
-th,
-td {
-  border: 1px solid var(--dc-line, #b9b0a4);
-}
-
-thead th {
-  background: var(--dc-soft, #d8cfc3);
-}
-
-td.y {
-  color: var(--dc-ok, #1e6b3a);
+caption {
+  text-align: left;
   font-weight: 700;
-  text-align: center;
+  font-size: 16px;
+  padding-bottom: 8px;
 }
-
-td.x {
-  color: var(--dc-mute, #5b5750);
+.w {
+  background: var(--dc-surface, #ffffff);
+}
+thead th {
+  padding: 10px 6px;
+  font-size: 13px;
+  vertical-align: bottom;
+}
+thead small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+}
+tbody th {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 400;
+}
+td {
   text-align: center;
+  font-size: 16px;
+  color: var(--dc-mute, #5b5750);
+}
+tbody tr > * {
+  border-top: 1px solid var(--dc-line, #b9b0a4);
+}
+.r {
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+}
+thead .r {
+  padding: 16px 6px 10px;
+}
+caption {
+  padding-bottom: 14px;
 }

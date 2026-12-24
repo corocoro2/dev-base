@@ -2,72 +2,93 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
-
-.c {
-  background: var(--dc-surface, #ffffff);
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
   color: var(--dc-ink, #22252b);
-  border: 1px solid var(--dc-line, #b9b0a4);
-  border-radius: 12px;
-  padding: 14px;
-  box-sizing: border-box;
-  width: min(100%, 280px);
-  margin: auto;
 }
-
-p {
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
-.c {
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+.w {
+  background: var(--dc-surface, #ffffff);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.12);
+}
+.w {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 14px;
-  align-items: center;
+  grid-template-columns: 86px 1fr;
 }
-
 .d {
   display: grid;
-  place-items: center;
-  width: 56px;
-  padding: 6px 0;
-  border-radius: 8px;
+  align-content: center;
+  text-align: center;
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
-  line-height: 1.1;
+  line-height: 1.15;
 }
-
 .d b {
-  font-size: 22px;
+  font-size: 44px;
 }
-
-.d span {
-  font-size: 11px;
+.f {
+  height: 92px;
 }
-
 .t {
-  font-weight: 700;
+  padding: 12px 14px;
 }
-
-.x {
-  margin-top: 2px;
+.t b {
+  display: block;
+  font-size: 17px;
+}
+.t p {
   font-size: 13px;
   color: var(--dc-mute, #5b5750);
-}
-
-/* 触れたとき：少し浮いて、絵が寄る */
-.c {
-  transition:
-    translate 220ms,
-    box-shadow 220ms;
-}
-
-.c:hover {
-  translate: 0 -3px;
-  box-shadow: 0 12px 26px rgb(0 0 0 / 0.16);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .c {
-    transition: none;
-  }
 }
