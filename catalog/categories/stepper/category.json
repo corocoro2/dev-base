@@ -7,5 +7,6 @@
   "definition": "手順の現在位置",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 17
+  "targetCount": 17,
+  "lead": ["st17", "st15", "st16"]
 }

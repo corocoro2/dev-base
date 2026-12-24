@@ -7,5 +7,6 @@
   "definition": "移動先の一覧",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 17
+  "targetCount": 17,
+  "lead": ["mn15", "mn17", "mn16"]
 }

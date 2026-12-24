@@ -7,5 +7,6 @@
   "definition": "本人確認の入力ページ",
   "media": ["web"],
   "renderMode": "sheet",
-  "targetCount": 15
+  "targetCount": 15,
+  "lead": ["lgn14", "lgn12", "lgn08"]
 }

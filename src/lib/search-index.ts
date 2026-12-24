@@ -32,6 +32,7 @@ export function searchTextOf(c: Catalog, item: LoadedItem, cat: Category): strin
     item.id,
     ...(item.media ?? cat.media).map((m) => MEDIA[m]),
     item.trigger ?? "",
+    item.use ?? "",
     ...facets,
     ...values(item.params),
     ...values(item.attrs),

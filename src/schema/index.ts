@@ -60,6 +60,10 @@ export const categorySchema = z.object({
   autoAdd: z.boolean().default(false),
   /** 一覧で PC とスマホの2つの幅を並べて見せる（ヘッダーなど、幅で形が変わる部品） */
   viewports: z.boolean().default(false),
+  /** 一覧の先頭に置く見本（最大3件。1件目は大きく出す）。残りは番号順 */
+  lead: z.array(id).max(3).default([]),
+  /** 小さい部品：スマホの一覧を2列にし、見本をこの倍率に縮めて出す */
+  dense: z.number().min(0.4).max(1).optional(),
 });
 
 /** フォントのライセンス：可・不可・条件付き・不明の4値（要件 §10.5） */
@@ -96,6 +100,8 @@ export const itemSchema = z
     states: z.array(z.string()).optional(),
     posterAt: z.number().min(0).max(1).optional(),
     trigger: z.string().optional(),
+    /** 何に使うか。場面や役割を短く書く（感想や雰囲気は書かない） */
+    use: z.string().min(2).max(24).optional(),
     font: fontLicenseSchema.optional(),
     print: printColorSchema.optional(),
     createdBy: z.enum(["human", "auto"]),

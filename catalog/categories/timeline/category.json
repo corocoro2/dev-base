@@ -14,5 +14,6 @@
   "media": ["web"],
   "renderMode": "snippet",
   "targetCount": 17,
-  "viewports": true
+  "viewports": true,
+  "lead": ["tl13", "tl16", "tl10"]
 }

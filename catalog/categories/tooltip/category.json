@@ -7,5 +7,6 @@
   "definition": "要素に添えて出る短い説明",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 17
+  "targetCount": 17,
+  "lead": ["tt15", "tt16", "tt17"]
 }

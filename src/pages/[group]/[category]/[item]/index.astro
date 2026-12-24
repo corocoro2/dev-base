@@ -70,6 +70,7 @@ const WIDTHS: [number, string][] = [
         <a href={url(categoryPath(cat))}>{cat.name}</a>
       </p>
       <FavButton id={item.id} label={no} slot="beside" />
+      {item.use && <p>{item.use}</p>}
     </Band>
   </div>
 

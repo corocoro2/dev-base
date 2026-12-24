@@ -7,5 +7,6 @@
   "definition": "飲食店や教室が、品名と値段を並べて見せる紙",
   "media": ["print"],
   "renderMode": "sheet",
-  "targetCount": 16
+  "targetCount": 16,
+  "lead": ["mc15", "mc04", "mc14"]
 }

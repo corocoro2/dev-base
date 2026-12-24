@@ -8,5 +8,6 @@
   "media": ["web"],
   "renderMode": "snippet",
   "targetCount": 16,
-  "viewports": true
+  "viewports": true,
+  "lead": ["prs14", "prs11", "prs16"]
 }

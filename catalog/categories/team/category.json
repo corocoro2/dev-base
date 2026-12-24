@@ -8,5 +8,6 @@
   "media": ["web"],
   "renderMode": "snippet",
   "targetCount": 16,
-  "viewports": true
+  "viewports": true,
+  "lead": ["tm12", "tm15", "tm16"]
 }

@@ -7,5 +7,6 @@
   "definition": "サイトの入口のページ",
   "media": ["web"],
   "renderMode": "sheet",
-  "targetCount": 15
+  "targetCount": 15,
+  "lead": ["tp15", "tp13", "tp06"]
 }

@@ -13,7 +13,7 @@ function show(i: number): void {
   for (const c of list) c.toggleAttribute("data-on", c === list[at]);
   const cur = list[at] as HTMLElement;
   const bar = document.querySelector<HTMLElement>("[data-present-bar]");
-  const no = cur.querySelector(".no")?.textContent?.trim() ?? "";
+  const no = cur.querySelector(".no a")?.textContent?.trim() ?? "";
   bar?.querySelector("[data-present-no]")?.replaceChildren(no);
   bar?.querySelector("[data-present-count]")?.replaceChildren(`${at + 1} / ${list.length}`);
   say(`${no}（${at + 1} / ${list.length}）`);

@@ -14,5 +14,6 @@
   "media": ["web"],
   "renderMode": "snippet",
   "targetCount": 16,
-  "viewports": true
+  "viewports": true,
+  "lead": ["gl02", "gl15", "gl07"]
 }

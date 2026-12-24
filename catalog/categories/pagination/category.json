@@ -7,5 +7,6 @@
   "definition": "複数ページの移動",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 20
+  "targetCount": 20,
+  "lead": ["pg20", "pg16", "pg15"]
 }
