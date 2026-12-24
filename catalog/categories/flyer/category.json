@@ -7,5 +7,6 @@
   "definition": "チラシ全体の見本",
   "media": ["print"],
   "renderMode": "sheet",
-  "targetCount": 16
+  "targetCount": 16,
+  "lead": ["fl15", "fl10", "fl13"]
 }

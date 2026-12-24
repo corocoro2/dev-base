@@ -7,5 +7,6 @@
   "definition": "文字や数値を入力する部品",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 18
+  "targetCount": 18,
+  "lead": ["in17", "in16", "in15"]
 }

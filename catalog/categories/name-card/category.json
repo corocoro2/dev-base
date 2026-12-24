@@ -7,5 +7,6 @@
   "definition": "名刺や店のカードなど、手のひら大の紙のひな形",
   "media": ["print"],
   "renderMode": "snippet",
-  "targetCount": 16
+  "targetCount": 16,
+  "lead": ["nc08", "nc09", "nc05"]
 }

@@ -7,5 +7,6 @@
   "definition": "行と列で値を並べる部品",
   "media": ["web", "print"],
   "renderMode": "snippet",
-  "targetCount": 18
+  "targetCount": 18,
+  "lead": ["tb17", "tb18", "tb15"]
 }

@@ -7,5 +7,6 @@
   "definition": "入力して送信するページ",
   "media": ["web"],
   "renderMode": "sheet",
-  "targetCount": 15
+  "targetCount": 15,
+  "lead": ["fm15", "fm13", "fm08"]
 }

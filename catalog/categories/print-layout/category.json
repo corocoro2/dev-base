@@ -7,5 +7,6 @@
   "definition": "版面と段組み",
   "media": ["print"],
   "renderMode": "sheet",
-  "targetCount": 16
+  "targetCount": 16,
+  "lead": ["pl13", "pl16", "pl14"]
 }

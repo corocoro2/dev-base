@@ -7,5 +7,6 @@
   "definition": "同じ場所で表示を切り替える見出し",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 17
+  "targetCount": 17,
+  "lead": ["tab17", "tab15", "tab16"]
 }

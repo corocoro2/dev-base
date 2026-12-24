@@ -7,5 +7,6 @@
   "definition": "項目を並べて探すページ",
   "media": ["web"],
   "renderMode": "sheet",
-  "targetCount": 15
+  "targetCount": 15,
+  "lead": ["ls15", "ls12", "ls11"]
 }

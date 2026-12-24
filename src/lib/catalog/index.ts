@@ -110,6 +110,10 @@ export function crossCheck(c: Catalog): string[] {
     if (!groupIds.has(cat.group)) errors.push(`${cat.id}: 大分類「${cat.group}」がありません`);
     for (const r of cat.related)
       if (!catById.has(r)) errors.push(`${cat.id}: 近い分類「${r}」がありません`);
+    for (const l of cat.lead)
+      if (!c.items.some((i) => i.id === l && i.category === cat.id))
+        errors.push(`${cat.id}: 先頭に置く見本「${l}」がこの分類にありません`);
+    for (const d of dup(cat.lead)) errors.push(`${cat.id}: 先頭に置く見本「${d}」が重複`);
     for (const a of cat.attributes)
       if (a.type === "enum" && !c.vocab[a.vocab])
         errors.push(`${cat.id}: 決められた語「${a.vocab}」が vocab.json にありません`);
@@ -214,5 +218,11 @@ export const formerPlaces = (c: Catalog, cat: Category): { no: string; path: str
   }));
 export const categoriesOf = (c: Catalog, groupId: string): Category[] =>
   c.categories.filter((x) => x.group === groupId);
+/** 一覧での並び：先頭に置く見本、そのあと番号順 */
+export function listedItems(c: Catalog, cat: Category): LoadedItem[] {
+  const items = itemsOf(c, cat.id);
+  const lead = cat.lead.flatMap((id) => items.filter((i) => i.id === id));
+  return [...lead, ...items.filter((i) => !cat.lead.includes(i.id))];
+}
 export const itemsOf = (c: Catalog, categoryId: string): LoadedItem[] =>
   c.items.filter((x) => x.category === categoryId);

@@ -7,5 +7,7 @@
   "definition": "写真の形の切り抜きや処理",
   "media": ["web", "print"],
   "renderMode": "snippet",
-  "targetCount": 18
+  "targetCount": 18,
+  "lead": ["pc17", "pc14", "pc13"],
+  "dense": 0.56
 }

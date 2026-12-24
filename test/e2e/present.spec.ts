@@ -6,6 +6,7 @@ test.describe("見せるモード", () => {
     await page.goto("parts/card/");
     // 件数は見本の追加で増えるので、一覧から数える
     const total = await page.locator(".grid > .card").count();
+    const ids = await page.locator(".grid > .card").evaluateAll((l) => l.map((x) => x.id));
     const last = await page.locator(".grid > .card").last().getAttribute("id");
     const start = page.getByRole("button", { name: "見せる" });
     await start.click();
@@ -13,10 +14,10 @@ test.describe("見せるモード", () => {
     await expect(bar).toBeVisible();
     await expect(bar).toContainText(`1 / ${total}`);
     await expect(page.locator(".grid > .card:visible")).toHaveCount(1);
-    await expect(page.locator(".card[data-on]")).toHaveAttribute("id", "cd01");
+    await expect(page.locator(".card[data-on]")).toHaveAttribute("id", ids[0] ?? "");
 
     await page.keyboard.press("ArrowRight");
-    await expect(page.locator(".card[data-on]")).toHaveAttribute("id", "cd02");
+    await expect(page.locator(".card[data-on]")).toHaveAttribute("id", ids[1] ?? "");
     await page.keyboard.press("ArrowLeft");
     await page.keyboard.press("ArrowLeft");
     await expect(page.locator(".card[data-on]")).toHaveAttribute("id", last ?? "");
@@ -50,9 +51,10 @@ test.describe("見せるモード", () => {
 
   test("ボタンで送れる（スマホ）", async ({ page }) => {
     await page.goto("parts/button/");
+    const second = await page.locator(".grid > .card").nth(1).getAttribute("id");
     await page.getByRole("button", { name: "見せる" }).click();
     await page.getByRole("button", { name: "次の見本" }).click();
-    await expect(page.locator(".card[data-on]")).toHaveAttribute("id", "bt02");
+    await expect(page.locator(".card[data-on]")).toHaveAttribute("id", second ?? "");
     await page.getByRole("button", { name: "戻る" }).click();
     await expect(page.getByRole("group", { name: "見せるモード" })).toBeHidden();
   });

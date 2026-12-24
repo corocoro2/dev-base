@@ -7,5 +7,6 @@
   "definition": "画面の端に一時的に出て自動で消える通知",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 17
+  "targetCount": 17,
+  "lead": ["to15", "to17", "to10"]
 }

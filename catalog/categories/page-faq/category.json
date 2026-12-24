@@ -7,5 +7,6 @@
   "definition": "よくある質問のページ",
   "media": ["web"],
   "renderMode": "sheet",
-  "targetCount": 15
+  "targetCount": 15,
+  "lead": ["fq13", "fq15", "fq10"]
 }

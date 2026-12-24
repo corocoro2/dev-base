@@ -80,3 +80,9 @@
     transition: none;
   }
 }
+
+/* 指で押せる大きさ */
+.dd {
+  min-width: 44px;
+  min-height: 44px;
+}

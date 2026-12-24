@@ -7,5 +7,6 @@
   "definition": "選択肢から選ぶ部品",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 17
+  "targetCount": 17,
+  "lead": ["chc15", "chc16", "chc17"]
 }

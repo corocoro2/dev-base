@@ -7,5 +7,6 @@
   "definition": "表示する内容が無いときの画面",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 17
+  "targetCount": 17,
+  "lead": ["em16", "em15", "em17"]
 }

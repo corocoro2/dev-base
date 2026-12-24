@@ -7,5 +7,6 @@
   "definition": "データを管理する画面",
   "media": ["web"],
   "renderMode": "sheet",
-  "targetCount": 15
+  "targetCount": 15,
+  "lead": ["ad14", "ad11", "ad13"]
 }

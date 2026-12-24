@@ -14,5 +14,6 @@
   "media": ["web"],
   "renderMode": "snippet",
   "targetCount": 17,
-  "viewports": true
+  "viewports": true,
+  "lead": ["hr02", "hr13", "hr10"]
 }

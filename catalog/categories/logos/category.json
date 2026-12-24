@@ -8,5 +8,6 @@
   "media": ["web"],
   "renderMode": "snippet",
   "targetCount": 15,
-  "viewports": true
+  "viewports": true,
+  "lead": ["lgs15", "lgs13", "lgs10"]
 }

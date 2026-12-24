@@ -7,5 +7,6 @@
   "definition": "失敗や見つからないことを伝える画面",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 16
+  "targetCount": 16,
+  "lead": ["er14", "er11", "er13"]
 }
