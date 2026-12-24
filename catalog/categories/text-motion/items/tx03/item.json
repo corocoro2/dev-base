@@ -1,6 +1,7 @@
 {
   "id": "tx03",
   "no": 3,
+  "use": "見出しをぼかして1文字ずつ",
   "trigger": "出現",
   "posterAt": 0.5,
   "createdBy": "human",

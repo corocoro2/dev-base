@@ -1,6 +1,7 @@
 {
   "id": "ld06",
   "no": 6,
+  "use": "返事を待つ間",
   "trigger": "ループ",
   "posterAt": 0.5,
   "createdBy": "human",

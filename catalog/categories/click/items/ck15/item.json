@@ -1,6 +1,7 @@
 {
   "id": "ck15",
   "no": 15,
+  "use": "リンクを写す",
   "trigger": "クリック",
   "posterAt": 0.5,
   "createdBy": "human",

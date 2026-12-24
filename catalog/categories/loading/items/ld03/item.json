@@ -1,6 +1,7 @@
 {
   "id": "ld03",
   "no": 3,
+  "use": "写真を開く間",
   "trigger": "ループ",
   "posterAt": 0.5,
   "createdBy": "human",

@@ -1,6 +1,7 @@
 {
   "id": "at14",
   "no": 14,
+  "use": "初めての人への案内",
   "trigger": "出現",
   "posterAt": 0.5,
   "createdBy": "human",

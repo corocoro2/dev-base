@@ -1,7 +1,7 @@
 .btn {
-  padding: 10px 22px;
+  padding: 13px 8px;
+  font-size: 15px;
   border: 0;
-  border-radius: 8px;
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
   font-weight: 700;
@@ -20,4 +20,37 @@
 .btn:focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 3px;
+}
+
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+p {
+  margin: 0;
+}
+.card {
+  width: min(220px, 100%);
+  box-sizing: border-box;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.card .im {
+  height: 96px;
+}
+.cap {
+  padding: 10px 14px 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.card .btn {
+  position: relative;
+  display: block;
+  width: calc(100% - 28px);
+  margin: 10px 14px 14px;
 }

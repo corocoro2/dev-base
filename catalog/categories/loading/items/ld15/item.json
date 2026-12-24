@@ -1,6 +1,7 @@
 {
   "id": "ld15",
   "no": 15,
+  "use": "現在地を探す間",
   "trigger": "ループ",
   "posterAt": 0.5,
   "createdBy": "human",

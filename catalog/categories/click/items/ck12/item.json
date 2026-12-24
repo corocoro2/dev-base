@@ -1,6 +1,7 @@
 {
   "id": "ck12",
   "no": 12,
+  "use": "よくある質問を開く",
   "trigger": "クリック",
   "posterAt": 0.5,
   "createdBy": "human",

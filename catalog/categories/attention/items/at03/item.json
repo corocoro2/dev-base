@@ -1,6 +1,7 @@
 {
   "id": "at03",
   "no": 3,
+  "use": "未入力を知らせる",
   "trigger": "出現",
   "posterAt": 0.5,
   "createdBy": "human",

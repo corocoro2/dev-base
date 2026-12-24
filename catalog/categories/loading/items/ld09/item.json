@@ -1,6 +1,7 @@
 {
   "id": "ld09",
   "no": 9,
+  "use": "ファイルを送る進み具合",
   "trigger": "ループ",
   "posterAt": 0.5,
   "createdBy": "human",

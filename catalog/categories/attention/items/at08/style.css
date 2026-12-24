@@ -20,3 +20,36 @@
     transform: scale(1.1);
   }
 }
+
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+p {
+  margin: 0;
+}
+.card {
+  width: min(220px, 100%);
+  box-sizing: border-box;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.card .im {
+  height: 116px;
+}
+.r {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+.r b {
+  display: block;
+  font-size: 17px;
+}

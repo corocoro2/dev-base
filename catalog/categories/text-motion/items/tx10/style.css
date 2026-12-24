@@ -1,5 +1,6 @@
 .g {
-  font-size: 22px;
+  font-size: 42px;
+  line-height: 1.4;
   font-weight: 700;
   color: var(--dc-main, #1f3a5f);
   background:
@@ -14,4 +15,8 @@
   to {
     background-position: -200% 0;
   }
+}
+
+p {
+  margin: 0;
 }

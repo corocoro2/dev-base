@@ -1,6 +1,7 @@
 {
   "id": "at04",
   "no": 4,
+  "use": "いま開いている印",
   "trigger": "ループ",
   "posterAt": 0.5,
   "createdBy": "human",

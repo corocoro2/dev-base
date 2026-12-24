@@ -1,6 +1,7 @@
 {
   "id": "tx08",
   "no": 8,
+  "use": "見出しを左から見せる",
   "trigger": "出現",
   "posterAt": 0.5,
   "createdBy": "human",

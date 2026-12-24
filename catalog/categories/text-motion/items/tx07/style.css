@@ -4,7 +4,9 @@
   justify-content: center;
   align-items: flex-end;
   column-gap: 0.3em;
-  font-size: 16px;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
 }
 .w {
   display: inline-block;
@@ -41,4 +43,12 @@
   100% {
     transform: translateY(-6em);
   }
+}
+
+p {
+  margin: 0;
+  color: var(--dc-ink, #22252b);
+}
+.w {
+  font-size: 34px;
 }

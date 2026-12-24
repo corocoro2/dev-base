@@ -1,6 +1,7 @@
 {
   "id": "tx13",
   "no": 13,
+  "use": "催しの題を波打たせる",
   "trigger": "ループ",
   "posterAt": 0.5,
   "createdBy": "human",

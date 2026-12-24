@@ -1,5 +1,6 @@
 .t {
-  font-size: 26px;
+  font-size: 28px;
+  line-height: 1.5;
   font-weight: 700;
 }
 .t span {
@@ -22,4 +23,35 @@
   100% {
     transform: none;
   }
+}
+
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+p {
+  margin: 0;
+}
+.card {
+  width: min(220px, 100%);
+  box-sizing: border-box;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.card .im {
+  height: 104px;
+}
+.hx {
+  padding: 12px 14px 16px;
+}
+small {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--dc-mute, #5b5750);
+  font-size: 12px;
 }

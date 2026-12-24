@@ -1,6 +1,7 @@
 {
   "id": "at15",
   "no": 15,
+  "use": "次に押す所を示す",
   "trigger": "出現",
   "posterAt": 0.5,
   "createdBy": "human",

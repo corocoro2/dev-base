@@ -1,6 +1,7 @@
 {
   "id": "ld05",
   "no": 5,
+  "use": "相手が書いている印",
   "trigger": "ループ",
   "posterAt": 0.5,
   "createdBy": "human",

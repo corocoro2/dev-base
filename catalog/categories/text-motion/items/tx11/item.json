@@ -1,6 +1,7 @@
 {
   "id": "tx11",
   "no": 11,
+  "use": "数字を回して合わせる",
   "trigger": "出現",
   "posterAt": 0.5,
   "createdBy": "human",

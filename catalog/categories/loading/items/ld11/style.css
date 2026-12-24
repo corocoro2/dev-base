@@ -7,7 +7,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: var(--dc-main, #1f3a5f);
+  background: var(--dc-surface, #ffffff);
   animation: q 1600ms ease-out infinite;
 }
 .p i + i {
@@ -22,4 +22,35 @@
     transform: none;
     opacity: 0;
   }
+}
+
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+p {
+  margin: 0;
+}
+.card {
+  width: min(220px, 100%);
+  box-sizing: border-box;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.ph {
+  position: relative;
+  height: 170px;
+}
+.ph .p {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 90px;
+  height: 90px;
+  margin: -45px;
 }

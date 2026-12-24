@@ -2,10 +2,11 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: min(140px, 100%);
+  width: min(190px, 100%);
   box-sizing: border-box;
-  height: 44px;
-  border-radius: 22px;
+  height: 58px;
+  border-radius: 29px;
+  font-size: 18px;
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
   font-weight: 700;
@@ -41,7 +42,7 @@
   transition: opacity 150ms;
 }
 .send:has(:checked) {
-  width: 44px;
+  width: 58px;
 }
 .send:has(:checked) .t {
   opacity: 0;

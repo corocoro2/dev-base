@@ -1,8 +1,4 @@
 .f {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-  background: var(--dc-main, #1f3a5f);
   box-shadow: 0 8px 16px rgb(0 0 0 / 0.15);
   animation: f 3000ms ease-in-out infinite;
 }
@@ -10,4 +6,27 @@
   50% {
     transform: translateY(-4px);
   }
+}
+
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+p {
+  margin: 0;
+}
+.card {
+  width: min(220px, 100%);
+  box-sizing: border-box;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.f {
+  height: 150px;
+  overflow: hidden;
 }

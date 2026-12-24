@@ -1,5 +1,6 @@
 .t {
-  font-size: 22px;
+  font-size: 23px;
+  line-height: 1.8;
   font-weight: 700;
 }
 .t span {
@@ -12,4 +13,9 @@
   from {
     background-size: 0 40%;
   }
+}
+
+p {
+  margin: 0;
+  color: var(--dc-ink, #22252b);
 }

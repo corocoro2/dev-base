@@ -1,15 +1,15 @@
 .bd {
   display: grid;
   place-items: center;
-  min-width: 26px;
-  height: 26px;
+  min-width: 32px;
+  height: 32px;
   padding: 0 8px;
   box-sizing: border-box;
-  border-radius: 13px;
+  border-radius: 16px;
   background: var(--dc-error, #b3261e);
   color: var(--dc-on-error, #ffffff);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .bd {
@@ -22,4 +22,34 @@
   60% {
     transform: scale(1.2);
   }
+}
+
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
+}
+.kb .ic {
+  width: 40px;
+  height: 40px;
+}
+.kb .bd {
+  position: absolute;
+  top: -12px;
+  right: -12px;
 }

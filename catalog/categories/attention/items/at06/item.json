@@ -1,6 +1,7 @@
 {
   "id": "at06",
   "no": 6,
+  "use": "未読の数",
   "trigger": "ループ",
   "posterAt": 0.5,
   "createdBy": "human",

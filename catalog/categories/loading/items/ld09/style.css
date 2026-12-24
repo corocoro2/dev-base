@@ -1,8 +1,7 @@
 .t {
-  width: min(150px, 100%);
+  width: 100%;
   box-sizing: border-box;
-  height: 6px;
-  border-radius: 3px;
+  height: 8px;
   background: var(--dc-soft, #d8cfc3);
   overflow: hidden;
 }
@@ -21,4 +20,47 @@
   100% {
     transform: none;
   }
+}
+
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+p {
+  margin: 0;
+}
+.card {
+  width: min(220px, 100%);
+  box-sizing: border-box;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.card {
+  padding: 14px;
+}
+.ro {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.ro .im {
+  height: 46px;
+}
+.ro b,
+.ro small {
+  display: block;
+}
+.ro b {
+  font-size: 15px;
+}
+.ro small {
+  color: var(--dc-mute, #5b5750);
+  font-size: 13px;
 }
