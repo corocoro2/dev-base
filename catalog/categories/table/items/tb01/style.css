@@ -1,31 +1,119 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
 table {
+  width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
-  background: var(--dc-surface, #ffffff);
-}
-
-caption {
-  margin-bottom: 6px;
-  font-weight: 700;
-  text-align: left;
-}
-
-th,
-td {
-  padding: 8px 12px;
-  text-align: left;
-}
-
-td.n,
-th.n {
-  text-align: right;
   font-variant-numeric: tabular-nums;
 }
-
+caption {
+  text-align: left;
+  font-weight: 700;
+  font-size: 16px;
+  padding-bottom: 8px;
+}
+thead {
+  font-size: 12px;
+  color: var(--dc-mute, #5b5750);
+}
+th,
+td {
+  padding: 9px 0;
+  text-align: right;
+  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+}
+th:first-child {
+  text-align: left;
+  white-space: nowrap;
+}
 thead th {
   border-bottom: 2px solid var(--dc-ink, #22252b);
+  font-weight: 400;
 }
-
-tbody tr:nth-child(even) {
-  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 45%, transparent);
+.g {
+  width: 38%;
+  padding: 9px 12px;
+}
+i {
+  display: block;
+  height: 14px;
+  width: calc(var(--v) * 1%);
+  background: var(--dc-soft, #d8cfc3);
+}
+.on {
+  font-weight: 700;
+}
+.on i {
+  background: var(--dc-main, #1f3a5f);
+}
+td:last-child {
+  color: var(--dc-ok, #1e6b3a);
 }

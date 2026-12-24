@@ -1,28 +1,125 @@
-table {
-  border-collapse: collapse;
-  font-size: 13px;
-  color: var(--dc-ink, #22252b);
-  min-width: min(280px, 100%);
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
 }
-
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
 caption {
-  margin-bottom: 6px;
   text-align: left;
   font-weight: 700;
+  font-size: 16px;
+  padding-bottom: 8px;
 }
-
-th,
-td {
-  padding: 8px 10px;
+td,
+th {
+  padding: 10px 0 10px 10px;
+  border-top: 1px solid var(--dc-line, #b9b0a4);
   text-align: left;
+  vertical-align: top;
 }
-
-thead th {
-  border-bottom: 2px solid var(--dc-ink, #22252b);
+tr:last-child > * {
+  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+}
+th {
+  width: 40px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--dc-mute, #5b5750);
+}
+th b {
+  display: block;
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--dc-ink, #22252b);
+}
+td b {
+  display: block;
+}
+td small {
   font-size: 12px;
   color: var(--dc-mute, #5b5750);
 }
-
-tbody tr:nth-child(even) {
-  background: var(--dc-soft, #d8cfc3);
+.w td:last-child {
+  text-align: right;
+  padding-right: 10px;
+  white-space: nowrap;
+}
+.on > * {
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  border-color: var(--dc-main, #1f3a5f);
+}
+.on b,
+.on small {
+  color: inherit;
 }

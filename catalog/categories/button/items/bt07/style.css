@@ -2,64 +2,101 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-  justify-content: center;
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+.f {
+  position: relative;
+  height: 176px;
+}
+.r {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: grid;
+  gap: 8px;
+}
+button {
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  border: 1px solid var(--dc-line, #b9b0a4);
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
-  cursor: pointer;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
 }
-
-.ic.p {
+.on {
+  color: var(--dc-error, #b3261e);
+}
+.on .ic {
+  fill: currentColor;
+}
+.n {
+  position: absolute;
+  left: 10px;
+  bottom: -14px;
+  width: 52px;
+  height: 52px;
   background: var(--dc-main, #1f3a5f);
-  border-color: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
 }
-
-.ic svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* 触れたとき・押したときの反応 */
-.ic {
-  transition:
-    background-color 160ms,
-    color 160ms,
-    border-color 160ms,
-    box-shadow 160ms,
-    translate 120ms;
-}
-
-.ic:active {
-  scale: 0.94;
-}
-
-.ic:hover {
-  border-color: var(--dc-main, #1f3a5f);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.14);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ic {
-    transition: none;
-  }
+button:hover {
+  transform: scale(1.08);
 }
