@@ -1,6 +1,8 @@
 {
   "id": "fq04",
   "no": 4,
+  "name": "QとA",
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "一問一答"
 }

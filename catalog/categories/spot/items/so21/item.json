@@ -1,6 +1,8 @@
 {
   "id": "so21",
   "no": 21,
+  "name": "電車",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "交通の案内"
 }

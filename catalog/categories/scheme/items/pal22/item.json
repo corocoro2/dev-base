@@ -1,6 +1,7 @@
 {
   "id": "pal22",
   "no": 22,
+  "name": "夜紺に水色と橙",
   "params": {
     "bg": "#0f2138",
     "ink": "#eef3fa",
@@ -8,5 +9,6 @@
     "accent": "#f08a5d"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "宿や星空"
 }

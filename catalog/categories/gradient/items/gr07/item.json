@@ -1,6 +1,7 @@
 {
   "id": "gr07",
   "no": 7,
+  "name": "緑の丘",
   "params": {
     "type": "radial",
     "at": "50% 100%",
@@ -16,5 +17,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "下から明るい地"
 }

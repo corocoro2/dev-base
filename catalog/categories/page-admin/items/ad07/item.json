@@ -1,6 +1,8 @@
 {
   "id": "ad07",
   "no": 7,
+  "name": "受信箱",
   "createdBy": "human",
-  "addedAt": "2026-12-18"
+  "addedAt": "2026-12-18",
+  "use": "問い合わせの返事"
 }

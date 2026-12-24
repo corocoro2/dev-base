@@ -29,6 +29,7 @@ export function searchTextOf(c: Catalog, item: LoadedItem, cat: Category): strin
     ...(ALIASES[cat.id] ?? []),
     cat.id,
     itemNumber(c, item),
+    item.name,
     item.id,
     ...(item.media ?? cat.media).map((m) => MEDIA[m]),
     item.trigger ?? "",

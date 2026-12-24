@@ -1,6 +1,7 @@
 {
   "id": "dm16",
   "no": 16,
+  "name": "薄紫と濃い紫",
   "params": {
     "light": {
       "bg": "#f3f0fa",
@@ -14,5 +15,6 @@
     }
   },
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "音楽や動画"
 }

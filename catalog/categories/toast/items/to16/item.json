@@ -1,6 +1,7 @@
 {
   "id": "to16",
   "no": 16,
+  "name": "緑の残り秒",
   "createdBy": "human",
   "addedAt": "2026-12-23",
   "use": "残り時間付きの知らせ"

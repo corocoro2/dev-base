@@ -1,6 +1,7 @@
 {
   "id": "dm17",
   "no": 17,
+  "name": "緑みの白と緑",
   "params": {
     "light": {
       "bg": "#eef6f0",
@@ -14,5 +15,6 @@
     }
   },
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "お金や予約"
 }

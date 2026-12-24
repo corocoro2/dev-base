@@ -1,9 +1,11 @@
 {
   "id": "cc01",
   "no": 1,
+  "name": "青・橙・緑・黄土",
   "params": {
     "colors": ["#1f4fa3", "#e0795a", "#2f8f5b", "#c9a227"]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "4つの種類を分ける"
 }

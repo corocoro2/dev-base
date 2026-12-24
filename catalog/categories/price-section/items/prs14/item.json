@@ -1,6 +1,8 @@
 {
   "id": "prs14",
   "no": 14,
+  "name": "階段",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "上の段ほど多く含む"
 }

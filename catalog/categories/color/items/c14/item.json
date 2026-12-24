@@ -1,9 +1,11 @@
 {
   "id": "c14",
   "no": 14,
+  "name": "れんが赤",
   "params": {
     "hex": "#9c2f2f"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "文字やボタン"
 }

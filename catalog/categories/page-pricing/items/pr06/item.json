@@ -1,6 +1,8 @@
 {
   "id": "pr06",
   "no": 6,
+  "name": "品目の表",
   "createdBy": "human",
-  "addedAt": "2026-12-18"
+  "addedAt": "2026-12-18",
+  "use": "制作の料金"
 }

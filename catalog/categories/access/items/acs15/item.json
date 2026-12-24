@@ -1,6 +1,8 @@
 {
   "id": "acs15",
   "no": 15,
+  "name": "乗り物で切り替え",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "来かたごとの道順"
 }

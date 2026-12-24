@@ -1,6 +1,8 @@
 {
   "id": "tl16",
   "no": 16,
+  "name": "写真と点",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "1日の過ごし方"
 }

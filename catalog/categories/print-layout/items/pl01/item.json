@@ -1,6 +1,8 @@
 {
   "id": "pl01",
   "no": 1,
+  "name": "1段組",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "手紙や挨拶文"
 }

@@ -1,6 +1,8 @@
 {
   "id": "ft05",
   "no": 5,
+  "name": "先頭へ戻る",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "長いページの終わり"
 }

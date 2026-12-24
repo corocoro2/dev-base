@@ -1,6 +1,8 @@
 {
   "id": "tl17",
   "no": 17,
+  "name": "折り返し",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "工程が多いとき"
 }

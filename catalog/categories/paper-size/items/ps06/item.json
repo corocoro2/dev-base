@@ -1,6 +1,8 @@
 {
   "id": "ps06",
   "no": 6,
+  "name": "はがき",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "知らせの郵送"
 }

@@ -1,6 +1,7 @@
 {
   "id": "pal25",
   "no": 25,
+  "name": "こげ茶に杏と緑",
   "params": {
     "bg": "#201c17",
     "ink": "#f3ead9",
@@ -8,5 +9,6 @@
     "accent": "#8fb6a0"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "喫茶や工芸"
 }

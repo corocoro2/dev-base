@@ -1,6 +1,8 @@
 {
   "id": "hr11",
   "no": 11,
+  "name": "画面の見本",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "アプリの紹介"
 }

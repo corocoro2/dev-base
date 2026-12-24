@@ -1,6 +1,7 @@
 {
   "id": "fn17",
   "no": 17,
+  "name": "Kiwi Maru",
   "params": {
     "family": "Kiwi Maru",
     "package": "kiwi-maru",
@@ -26,5 +27,6 @@
     "redistribute": "conditional"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "絵本や菓子の文字"
 }

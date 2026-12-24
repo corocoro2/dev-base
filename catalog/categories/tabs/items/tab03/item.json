@@ -1,6 +1,7 @@
 {
   "id": "tab03",
   "no": 3,
+  "name": "支払いの3つ",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "支払い方法の切り替え"

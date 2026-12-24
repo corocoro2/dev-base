@@ -94,6 +94,8 @@ export const itemSchema = z
   .object({
     id,
     no: z.number().int().positive(),
+    /** 打ち合わせで呼ぶための名前。見えているものを短い言葉で（分類の中で重ねない。感想は書かない） */
+    name: z.string().min(1).max(19),
     media: media.optional(),
     params: z.record(z.string(), z.unknown()).default({}),
     attrs: z.record(z.string(), z.unknown()).default({}),

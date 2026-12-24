@@ -1,6 +1,8 @@
 {
   "id": "hd05",
   "no": 5,
+  "name": "黄色の知らせ",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "知らせと予約"
 }

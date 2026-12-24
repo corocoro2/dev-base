@@ -1,6 +1,7 @@
 {
   "id": "tg03",
   "no": 3,
+  "name": "紺の条件",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "選んだ条件を1つずつ外す"

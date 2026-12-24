@@ -1,9 +1,11 @@
 {
   "id": "cc13",
   "no": 13,
+  "name": "紫から黄",
   "params": {
     "colors": ["#5b2a86", "#a83f8f", "#e0647a", "#f6a25c", "#f9e08b"]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "温度などの高低"
 }

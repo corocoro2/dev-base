@@ -1,6 +1,7 @@
 {
   "id": "tg05",
   "no": 5,
+  "name": "枠の状態",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "枠付きの稼働状態"

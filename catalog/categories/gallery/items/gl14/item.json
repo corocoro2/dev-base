@@ -1,6 +1,8 @@
 {
   "id": "gl14",
   "no": 14,
+  "name": "値段付き4列",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "商品の一覧"
 }

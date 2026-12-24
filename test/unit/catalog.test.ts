@@ -73,7 +73,7 @@ describe("壊れたデータは止まる", () => {
     styles: {},
     markups: {},
   };
-  const item = { id: "a", no: 1, createdBy: "human", addedAt: "2026-12-11" };
+  const item = { id: "a", no: 1, name: "見本", createdBy: "human", addedAt: "2026-12-11" };
   it("正しい最小構成は通る", () => {
     expect(() => buildCatalog(base)).not.toThrow();
   });
@@ -117,6 +117,22 @@ describe("壊れたデータは止まる", () => {
       "x/categories/spinner/category.json": { ...loading, id: "spinner" },
     };
     expect(() => buildCatalog({ ...base, categories })).toThrow(/分類の番号 1 が重複/);
+  });
+  it("同じ分類で名前が重複すると止まる", () => {
+    const items = {
+      "x/categories/loading/items/a/item.json": { ...item, trigger: "ループ", posterAt: 0 },
+      "x/categories/loading/items/b/item.json": {
+        ...item,
+        id: "b",
+        no: 2,
+        trigger: "ループ",
+        posterAt: 0,
+      },
+    };
+    expect(() => buildCatalog({ ...base, items })).toThrow(/名前「見本」が重複/);
+  });
+  it("実物の見本は、すべて用途の一言を持つ", () => {
+    expect(c.items.filter((i) => !i.use).map((i) => i.id)).toEqual([]);
   });
   it("移った分類の古い番号を使い回すと止まる", () => {
     const loading = base.categories["x/categories/loading/category.json"];

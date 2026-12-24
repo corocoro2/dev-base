@@ -1,11 +1,13 @@
 {
   "id": "r13",
   "no": 13,
+  "name": "上だけ丸い",
   "params": {
     "web": 16,
     "print": 4,
     "corners": [16, 16, 0, 0]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "見出しの札"
 }

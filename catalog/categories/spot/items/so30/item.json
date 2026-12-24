@@ -1,6 +1,8 @@
 {
   "id": "so30",
   "no": 30,
+  "name": "黒猫",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "猫や秋の催し"
 }

@@ -1,6 +1,8 @@
 {
   "id": "fe13",
   "no": 13,
+  "name": "時刻の表",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "焼き上がりなどの時刻"
 }

@@ -1,9 +1,11 @@
 {
   "id": "c03",
   "no": 3,
+  "name": "若竹",
   "params": {
     "hex": "#a7c4b2"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-11"
+  "addedAt": "2026-12-11",
+  "use": "面や帯"
 }

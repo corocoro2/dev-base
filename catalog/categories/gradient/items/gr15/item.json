@@ -1,6 +1,7 @@
 {
   "id": "gr15",
   "no": 15,
+  "name": "右上の太陽",
   "params": {
     "type": "radial",
     "at": "80% 20%",
@@ -24,5 +25,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "ポスターの地"
 }

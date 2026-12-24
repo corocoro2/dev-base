@@ -1,6 +1,8 @@
 {
   "id": "il06",
   "no": 6,
+  "name": "たき火",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "野外の催し"
 }

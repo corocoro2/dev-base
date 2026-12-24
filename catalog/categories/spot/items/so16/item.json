@@ -1,6 +1,8 @@
 {
   "id": "so16",
   "no": 16,
+  "name": "家",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "住まいの案内"
 }

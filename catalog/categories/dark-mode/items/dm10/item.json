@@ -1,6 +1,7 @@
 {
   "id": "dm10",
   "no": 10,
+  "name": "薄桃と赤紫",
   "params": {
     "light": {
       "bg": "#fff7f9",
@@ -14,5 +15,6 @@
     }
   },
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "美容や花の店"
 }

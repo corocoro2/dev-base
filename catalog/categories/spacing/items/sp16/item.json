@@ -1,10 +1,12 @@
 {
   "id": "sp16",
   "no": 16,
+  "name": "40px",
   "params": {
     "web": 40,
     "print": 10
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "札の大きな内側"
 }

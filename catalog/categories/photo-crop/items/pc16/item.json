@@ -1,6 +1,8 @@
 {
   "id": "pc16",
   "no": 16,
+  "name": "ちぎり紙",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "食べものの写真"
 }

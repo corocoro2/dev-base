@@ -1,6 +1,8 @@
 {
   "id": "fl08",
   "no": 8,
+  "name": "教室の4枚",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "講座の募集"
 }

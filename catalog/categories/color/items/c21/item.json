@@ -1,9 +1,11 @@
 {
   "id": "c21",
   "no": 21,
+  "name": "からし",
   "params": {
     "hex": "#b5892f"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "大きな文字や印"
 }

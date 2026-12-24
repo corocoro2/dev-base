@@ -1,6 +1,8 @@
 {
   "id": "ft17",
   "no": 17,
+  "name": "困りごと",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "問い合わせの前の案内"
 }

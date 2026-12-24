@@ -1,6 +1,8 @@
 {
   "id": "hd08",
   "no": 8,
+  "name": "左右分け",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "商品と店の案内"
 }

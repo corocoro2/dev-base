@@ -1,10 +1,12 @@
 {
   "id": "r11",
   "no": 11,
+  "name": "大きめの丸み",
   "params": {
     "web": 20,
     "print": 5
   },
   "createdBy": "human",
-  "addedAt": "2026-12-18"
+  "addedAt": "2026-12-18",
+  "use": "画面に重ねる窓"
 }

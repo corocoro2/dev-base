@@ -1,6 +1,7 @@
 {
   "id": "gr19",
   "no": 19,
+  "name": "空と砂浜",
   "params": {
     "type": "linear",
     "angle": 180,
@@ -24,5 +25,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "景色の背景"
 }

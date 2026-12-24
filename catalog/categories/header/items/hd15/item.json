@@ -1,6 +1,8 @@
 {
   "id": "hd15",
   "no": 15,
+  "name": "ぶら下がり",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "売り場の切り替え"
 }

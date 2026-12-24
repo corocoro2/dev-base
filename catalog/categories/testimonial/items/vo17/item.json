@@ -1,6 +1,8 @@
 {
   "id": "vo17",
   "no": 17,
+  "name": "声と直し",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "声を受けて直したこと"
 }

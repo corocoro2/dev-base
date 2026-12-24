@@ -1,6 +1,8 @@
 {
   "id": "dt15",
   "no": 15,
+  "name": "寸法",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "家具の大きさ"
 }

@@ -129,6 +129,7 @@ export function crossCheck(c: Catalog): string[] {
   for (const cat of c.categories) {
     const its = c.items.filter((i) => i.category === cat.id);
     for (const d of dup(its.map((i) => i.no))) errors.push(`${cat.id}: 番号 ${d} が重複`);
+    for (const d of dup(its.map((i) => i.name))) errors.push(`${cat.id}: 名前「${d}」が重複`);
   }
   for (const it of c.items) {
     const cat = catById.get(it.category);
@@ -209,6 +210,9 @@ export function itemNumber(c: Catalog, item: LoadedItem): string {
   const cat = c.categories.find((x) => x.id === item.category);
   return cat ? `${categoryNumber(c, cat)}-${pad2(item.no)}` : pad2(item.no);
 }
+/** 声に出して呼べる形：名前と番号（例：波線 08-03-02） */
+export const itemLabel = (c: Catalog, item: LoadedItem): string =>
+  `${item.name} ${itemNumber(c, item)}`;
 export const categoryPath = (cat: Category): string => `${cat.group}/${cat.id}/`;
 /** 大分類を移る前の番号と URL。古いリンクを今のページへつなぐのに使う（ADR 0014） */
 export const formerPlaces = (c: Catalog, cat: Category): { no: string; path: string }[] =>

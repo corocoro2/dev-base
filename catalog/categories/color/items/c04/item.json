@@ -1,9 +1,11 @@
 {
   "id": "c04",
   "no": 4,
+  "name": "焦げ茶",
   "params": {
     "hex": "#4a3b2f"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-11"
+  "addedAt": "2026-12-11",
+  "use": "文字やボタン"
 }

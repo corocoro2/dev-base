@@ -1,6 +1,8 @@
 {
   "id": "acs14",
   "no": 14,
+  "name": "駐車場の図",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "停める場所を示す"
 }

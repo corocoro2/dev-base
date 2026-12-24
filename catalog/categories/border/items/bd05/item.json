@@ -1,11 +1,13 @@
 {
   "id": "bd05",
   "no": 5,
+  "name": "中くらいの破線",
   "params": {
     "web": 2,
     "print": 0.25,
     "style": "dashed"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "置き場所の枠"
 }

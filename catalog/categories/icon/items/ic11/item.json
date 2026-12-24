@@ -1,6 +1,8 @@
 {
   "id": "ic11",
   "no": 11,
+  "name": "知らせの4色",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "結果や注意"
 }

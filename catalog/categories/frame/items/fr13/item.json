@@ -1,6 +1,8 @@
 {
   "id": "fr13",
   "no": 13,
+  "name": "金の額縁",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "受賞作品"
 }

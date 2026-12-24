@@ -1,6 +1,8 @@
 {
   "id": "pr02",
   "no": 2,
+  "name": "比べる表",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "機能の違い"
 }

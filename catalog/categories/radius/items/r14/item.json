@@ -1,11 +1,13 @@
 {
   "id": "r14",
   "no": 14,
+  "name": "右だけ丸い",
   "params": {
     "web": 16,
     "print": 4,
     "corners": [0, 16, 16, 0]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "左端に付く帯"
 }

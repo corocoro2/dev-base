@@ -1,6 +1,8 @@
 {
   "id": "acs16",
   "no": 16,
+  "name": "歩ける範囲",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "周りの場所までの時間"
 }

@@ -1,6 +1,8 @@
 {
   "id": "fl05",
   "no": 5,
+  "name": "喫茶の品書き",
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "飲食の品書き"
 }

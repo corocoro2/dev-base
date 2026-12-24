@@ -1,6 +1,8 @@
 {
   "id": "vo10",
   "no": 10,
+  "name": "付箋",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "ひとことを集める"
 }

@@ -1,9 +1,11 @@
 {
   "id": "c23",
   "no": 23,
+  "name": "松葉",
   "params": {
     "hex": "#5e7f6b"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "大きな文字や印"
 }

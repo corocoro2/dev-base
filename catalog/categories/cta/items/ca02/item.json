@@ -1,6 +1,8 @@
 {
   "id": "ca02",
   "no": 2,
+  "name": "白地に2択",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "試すか資料かを選ぶ"
 }

@@ -1,9 +1,11 @@
 {
   "id": "c01",
   "no": 1,
+  "name": "栗茶",
   "params": {
     "hex": "#8c6f5a"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-11"
+  "addedAt": "2026-12-11",
+  "use": "文字やボタン"
 }

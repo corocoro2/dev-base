@@ -1,6 +1,8 @@
 {
   "id": "fr09",
   "no": 9,
+  "name": "赤いロゼット",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "点数や賞"
 }

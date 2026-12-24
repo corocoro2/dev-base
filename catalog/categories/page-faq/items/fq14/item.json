@@ -1,6 +1,8 @@
 {
   "id": "fq14",
   "no": 14,
+  "name": "連絡の3択",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "急ぎ具合で選ぶ"
 }

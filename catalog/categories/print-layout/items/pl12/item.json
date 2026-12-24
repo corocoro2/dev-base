@@ -1,6 +1,8 @@
 {
   "id": "pl12",
   "no": 12,
+  "name": "上半分の断ち落とし",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "取材の記事"
 }

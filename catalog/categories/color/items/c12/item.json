@@ -1,9 +1,11 @@
 {
   "id": "c12",
   "no": 12,
+  "name": "つつじ",
   "params": {
     "hex": "#c2577a"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-11"
+  "addedAt": "2026-12-11",
+  "use": "大きな文字や印"
 }

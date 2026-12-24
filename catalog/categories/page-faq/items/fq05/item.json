@@ -1,6 +1,8 @@
 {
   "id": "fq05",
   "no": 5,
+  "name": "会話",
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "話しながら答える"
 }

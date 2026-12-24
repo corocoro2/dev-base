@@ -1,6 +1,8 @@
 {
   "id": "ls03",
   "no": 3,
+  "name": "日付の行",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "短いお知らせ"
 }

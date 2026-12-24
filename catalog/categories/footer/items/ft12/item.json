@@ -1,6 +1,8 @@
 {
   "id": "ft12",
   "no": 12,
+  "name": "大きな社名",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "社名を大きく残す"
 }

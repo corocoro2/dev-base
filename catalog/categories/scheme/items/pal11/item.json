@@ -1,6 +1,7 @@
 {
   "id": "pal11",
   "no": 11,
+  "name": "白に青緑とオレンジ",
   "params": {
     "bg": "#ffffff",
     "ink": "#22252b",
@@ -8,5 +9,6 @@
     "accent": "#d07e00"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "医院や相談"
 }

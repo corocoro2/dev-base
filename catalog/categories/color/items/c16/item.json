@@ -1,9 +1,11 @@
 {
   "id": "c16",
   "no": 16,
+  "name": "あんず",
   "params": {
     "hex": "#d98a6c"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "面や帯"
 }

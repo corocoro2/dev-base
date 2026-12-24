@@ -1,6 +1,8 @@
 {
   "id": "so28",
   "no": 28,
+  "name": "すし",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "和食の店"
 }

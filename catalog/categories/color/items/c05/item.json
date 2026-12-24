@@ -1,9 +1,11 @@
 {
   "id": "c05",
   "no": 5,
+  "name": "生成り",
   "params": {
     "hex": "#f2ece4"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-11"
+  "addedAt": "2026-12-11",
+  "use": "文字の下の地"
 }

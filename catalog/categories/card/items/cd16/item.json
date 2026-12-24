@@ -1,6 +1,7 @@
 {
   "id": "cd16",
   "no": 16,
+  "name": "貸出の記録",
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "本の貸し出し記録"

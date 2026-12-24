@@ -1,6 +1,8 @@
 {
   "id": "nw01",
   "no": 1,
+  "name": "分類付きの行",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "お知らせの一覧"
 }

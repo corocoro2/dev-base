@@ -1,6 +1,8 @@
 {
   "id": "so07",
   "no": 7,
+  "name": "文鳥",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "小鳥や手紙"
 }

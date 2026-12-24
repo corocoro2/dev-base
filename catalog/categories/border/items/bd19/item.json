@@ -1,6 +1,7 @@
 {
   "id": "bd19",
   "no": 19,
+  "name": "左の極太線",
   "params": {
     "web": 8,
     "print": 1,
@@ -8,5 +9,6 @@
     "side": "left"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "見出しの印"
 }

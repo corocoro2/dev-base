@@ -1,9 +1,11 @@
 {
   "id": "c18",
   "no": 18,
+  "name": "わら",
   "params": {
     "hex": "#e3d5b8"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "文字の下の地"
 }

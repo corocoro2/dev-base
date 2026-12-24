@@ -1,9 +1,11 @@
 {
   "id": "cc02",
   "no": 2,
+  "name": "紺の濃淡",
   "params": {
     "colors": ["#0f2138", "#3d6aa8", "#7fa6d9", "#c3d6ee"]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "量の少ない順"
 }

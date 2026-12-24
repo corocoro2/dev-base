@@ -1,6 +1,7 @@
 {
   "id": "gr20",
   "no": 20,
+  "name": "ぶどうから橙",
   "params": {
     "type": "linear",
     "angle": 90,
@@ -20,5 +21,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "横長の帯"
 }

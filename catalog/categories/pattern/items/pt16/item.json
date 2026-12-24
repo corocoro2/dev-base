@@ -1,6 +1,8 @@
 {
   "id": "pt16",
   "no": 16,
+  "name": "れんが",
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "壁に見せる地"
 }

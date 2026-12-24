@@ -1,6 +1,8 @@
 {
   "id": "nw15",
   "no": 15,
+  "name": "月ごとの棒",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "1年分のお知らせ"
 }

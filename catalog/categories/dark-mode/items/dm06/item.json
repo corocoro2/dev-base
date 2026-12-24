@@ -1,6 +1,7 @@
 {
   "id": "dm06",
   "no": 6,
+  "name": "クリームと橙茶",
   "params": {
     "light": {
       "bg": "#fffaf0",
@@ -14,5 +15,6 @@
     }
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "飲食の店"
 }

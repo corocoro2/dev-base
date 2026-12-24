@@ -1,6 +1,8 @@
 {
   "id": "fe07",
   "no": 7,
+  "name": "比べる表",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "ほかの方法との違い"
 }

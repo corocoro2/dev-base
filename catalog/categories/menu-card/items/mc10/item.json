@@ -1,6 +1,8 @@
 {
   "id": "mc10",
   "no": 10,
+  "name": "茶の濃さ",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "味の違いを示す"
 }

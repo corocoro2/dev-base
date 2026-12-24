@@ -1,9 +1,11 @@
 {
   "id": "c07",
   "no": 7,
+  "name": "砂ねずみ",
   "params": {
     "hex": "#b8b0a6"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-11"
+  "addedAt": "2026-12-11",
+  "use": "面や帯"
 }

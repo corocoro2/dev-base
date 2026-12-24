@@ -1,6 +1,7 @@
 {
   "id": "pal12",
   "no": 12,
+  "name": "藍とれんが",
   "params": {
     "bg": "#f0ece6",
     "ink": "#2c2a35",
@@ -8,5 +9,6 @@
     "accent": "#b5674f"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "本や文具"
 }

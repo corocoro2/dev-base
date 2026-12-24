@@ -1,11 +1,13 @@
 {
   "id": "ts02",
   "no": 2,
+  "name": "14px",
   "params": {
     "web": 14,
     "lineHeight": 1.7,
     "print": 8
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "補足や項目名"
 }

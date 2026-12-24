@@ -13,7 +13,7 @@ interface Props {
   art?: boolean;
   /** 道具のページ：線の絵（16×16 の path） */
   icon?: string | undefined;
-  /** 見出しを番号の書体で出す（見本の詳細） */
+  /** 見出しを小さめに出す（見本の詳細） */
   mono?: boolean;
   /** スクリプトから見出しへ移れるようにする */
   focusable?: boolean;
@@ -24,7 +24,7 @@ const { g, title, no, art = false, icon, mono = false, focusable = false } = Ast
   <div class="txt">
     <slot name="crumb" />
     <div class="ttl">
-      <h1 class:list={{ num: mono }} tabindex={focusable ? -1 : undefined}>{title}</h1>
+      <h1 tabindex={focusable ? -1 : undefined}>{title}</h1>
       {no && <span class="bno num">{no}</span>}
       <slot name="beside" />
     </div>

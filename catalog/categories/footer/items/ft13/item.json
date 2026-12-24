@@ -1,6 +1,8 @@
 {
   "id": "ft13",
   "no": 13,
+  "name": "開く列",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "スマホで畳む案内"
 }

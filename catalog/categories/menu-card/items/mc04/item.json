@@ -1,6 +1,8 @@
 {
   "id": "mc04",
   "no": 4,
+  "name": "赤いラーメン",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "主役が1つの店"
 }

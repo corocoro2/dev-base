@@ -1,9 +1,11 @@
 {
   "id": "c15",
   "no": 15,
+  "name": "すみれ",
   "params": {
     "hex": "#5b4a8a"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "文字やボタン"
 }

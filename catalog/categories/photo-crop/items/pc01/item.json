@@ -1,6 +1,8 @@
 {
   "id": "pc01",
   "no": 1,
+  "name": "丸・角丸・葉形",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "顔や小さな写真"
 }

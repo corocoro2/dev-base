@@ -1,6 +1,8 @@
 {
   "id": "so20",
   "no": 20,
+  "name": "贈り物",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "贈り物の案内"
 }

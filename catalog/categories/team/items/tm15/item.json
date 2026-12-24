@@ -1,6 +1,8 @@
 {
   "id": "tm15",
   "no": 15,
+  "name": "年数の台",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "経験の長さ"
 }

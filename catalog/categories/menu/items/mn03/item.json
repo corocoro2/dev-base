@@ -1,6 +1,7 @@
 {
   "id": "mn03",
   "no": 3,
+  "name": "右クリック",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "右クリックで出す操作"

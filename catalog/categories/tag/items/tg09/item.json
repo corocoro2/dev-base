@@ -1,6 +1,7 @@
 {
   "id": "tg09",
   "no": 9,
+  "name": "条件の行",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "検索条件をまとめて外す"

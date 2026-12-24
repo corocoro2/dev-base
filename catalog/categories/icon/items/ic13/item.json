@@ -1,6 +1,8 @@
 {
   "id": "ic13",
   "no": 13,
+  "name": "天気",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "天気の表示"
 }

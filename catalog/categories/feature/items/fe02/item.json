@@ -1,6 +1,8 @@
 {
   "id": "fe02",
   "no": 2,
+  "name": "左右交互",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "仕事の内容を順に見せる"
 }

@@ -50,7 +50,7 @@ const favorites = ["c1", "c2", "c3", "c4", "f1", "r1", "r2", "t1", "b1", "zz"];
 const index = new Map(
   favorites
     .filter((x) => x !== "zz")
-    .map((id) => [id, { no: data.items[id]?.no ?? "", cat: "x", href: `/x/${id}/` }]),
+    .map((id) => [id, { no: data.items[id]?.no ?? "", name: "見本", cat: "x", href: `/x/${id}/` }]),
 );
 const model = (media: "web" | "print") =>
   buildModel(data, { media, favorites, picks: {} }, index, {

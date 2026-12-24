@@ -1,6 +1,7 @@
 {
   "id": "sh01",
   "no": 1,
+  "name": "ごく薄い影",
   "params": {
     "x": 0,
     "y": 1,
@@ -9,5 +10,6 @@
     "alpha": 0.12
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "並ぶ札"
 }

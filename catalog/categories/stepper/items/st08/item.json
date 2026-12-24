@@ -1,6 +1,7 @@
 {
   "id": "st08",
   "no": 8,
+  "name": "日付の縦並び",
   "createdBy": "human",
   "addedAt": "2026-12-14",
   "use": "案件の進み具合"

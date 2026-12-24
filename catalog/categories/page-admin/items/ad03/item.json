@@ -1,6 +1,8 @@
 {
   "id": "ad03",
   "no": 3,
+  "name": "設定",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "通知などの設定"
 }

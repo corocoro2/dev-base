@@ -1,9 +1,11 @@
 {
   "id": "cc03",
   "no": 3,
+  "name": "はっきり6色",
   "params": {
     "colors": ["#1f4fa3", "#d1495b", "#edae49", "#00798c", "#6a4c93", "#8f8f8f"]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "6つの種類を分ける"
 }

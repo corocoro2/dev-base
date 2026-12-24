@@ -1,6 +1,8 @@
 {
   "id": "so06",
   "no": 6,
+  "name": "コーヒー",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "喫茶や休憩"
 }

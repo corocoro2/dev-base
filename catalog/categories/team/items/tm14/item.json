@@ -1,6 +1,8 @@
 {
   "id": "tm14",
   "no": 14,
+  "name": "1日の時刻",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "ある日の仕事"
 }

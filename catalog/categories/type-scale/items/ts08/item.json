@@ -1,11 +1,13 @@
 {
   "id": "ts08",
   "no": 8,
+  "name": "40px",
   "params": {
     "web": 40,
     "lineHeight": 1.3,
     "print": 28
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "ページの題"
 }

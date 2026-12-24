@@ -1,6 +1,8 @@
 {
   "id": "vo16",
   "no": 16,
+  "name": "3家族",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "同じ質問への答え"
 }

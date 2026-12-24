@@ -1,6 +1,8 @@
 {
   "id": "dt12",
   "no": 12,
+  "name": "酒",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "味の違いを示す商品"
 }

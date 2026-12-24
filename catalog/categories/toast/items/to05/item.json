@@ -1,6 +1,7 @@
 {
   "id": "to05",
   "no": 5,
+  "name": "写真の進み",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "送信の進み具合"

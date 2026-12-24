@@ -1,6 +1,8 @@
 {
   "id": "fm15",
   "no": 15,
+  "name": "体の図",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "痛む場所を示す"
 }

@@ -1,6 +1,8 @@
 {
   "id": "il03",
   "no": 3,
+  "name": "気球の空",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "旅や催し"
 }

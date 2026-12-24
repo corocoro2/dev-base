@@ -1,6 +1,8 @@
 {
   "id": "tm09",
   "no": 9,
+  "name": "勤務の帯",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "今日の担当"
 }

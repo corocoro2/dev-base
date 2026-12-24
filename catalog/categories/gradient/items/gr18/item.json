@@ -1,6 +1,7 @@
 {
   "id": "gr18",
   "no": 18,
+  "name": "金",
   "params": {
     "type": "linear",
     "angle": 100,
@@ -28,5 +29,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "賞状や券"
 }

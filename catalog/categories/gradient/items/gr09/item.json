@@ -1,6 +1,7 @@
 {
   "id": "gr09",
   "no": 9,
+  "name": "夕焼け桃",
   "params": {
     "type": "linear",
     "angle": 180,
@@ -20,5 +21,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "写真のかわり"
 }

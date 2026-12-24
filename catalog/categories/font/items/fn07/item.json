@@ -1,6 +1,7 @@
 {
   "id": "fn07",
   "no": 7,
+  "name": "Shippori Mincho",
   "params": {
     "family": "Shippori Mincho",
     "package": "shippori-mincho",
@@ -26,5 +27,6 @@
     "redistribute": "conditional"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "本や雑誌の見出し"
 }

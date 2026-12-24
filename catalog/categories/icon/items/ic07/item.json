@@ -1,6 +1,8 @@
 {
   "id": "ic07",
   "no": 7,
+  "name": "赤い件数付き",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "届いた数を示す"
 }

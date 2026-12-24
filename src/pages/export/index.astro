@@ -4,7 +4,7 @@
 import ItemIndex from "../../components/ItemIndex.astro";
 import ToolHead from "../../components/look/ToolHead.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { catalog, itemNumber, itemsOf } from "../../lib/catalog";
+import { catalog, itemLabel, itemsOf } from "../../lib/catalog";
 import { TOKEN_CATEGORIES } from "../../lib/export/tokenvars";
 import { TEMPLATES } from "../../lib/preview";
 import { url } from "../../lib/url";
@@ -27,7 +27,7 @@ for (const cat of c.categories) {
   for (const it of list) {
     const p = it.params;
     items[it.id] = {
-      no: itemNumber(c, it),
+      no: itemLabel(c, it),
       category: cat.id,
       ...(typeof p.hex === "string" ? { hex: p.hex } : {}),
       ...(cat.id === "scheme" ? { scheme: p } : {}),

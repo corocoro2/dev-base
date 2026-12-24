@@ -1,6 +1,8 @@
 {
   "id": "lgn01",
   "no": 1,
+  "name": "中央の札",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "基本のログイン"
 }

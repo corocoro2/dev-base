@@ -1,6 +1,8 @@
 {
   "id": "ic17",
   "no": 17,
+  "name": "赤い差し色",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "項目の見出し"
 }

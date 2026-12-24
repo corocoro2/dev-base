@@ -1,6 +1,8 @@
 {
   "id": "pt36",
   "no": 36,
+  "name": "積み木",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "箱や表紙"
 }

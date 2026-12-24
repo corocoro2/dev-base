@@ -1,11 +1,13 @@
 {
   "id": "bd08",
   "no": 8,
+  "name": "二重線",
   "params": {
     "web": 4,
     "print": 0.5,
     "style": "double"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "券や賞状の囲み"
 }

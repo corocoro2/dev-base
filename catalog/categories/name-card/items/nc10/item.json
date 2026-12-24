@@ -1,6 +1,7 @@
 {
   "id": "nc10",
   "no": 10,
+  "name": "診察券",
   "createdBy": "human",
   "addedAt": "2026-12-22",
   "use": "次の予約を書く診察券"

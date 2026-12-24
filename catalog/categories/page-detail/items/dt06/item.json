@@ -1,6 +1,8 @@
 {
   "id": "dt06",
   "no": 6,
+  "name": "作り方",
   "createdBy": "human",
-  "addedAt": "2026-12-18"
+  "addedAt": "2026-12-18",
+  "use": "料理の手順"
 }

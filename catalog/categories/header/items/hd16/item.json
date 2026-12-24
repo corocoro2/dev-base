@@ -1,6 +1,8 @@
 {
   "id": "hd16",
   "no": 16,
+  "name": "雪の塀",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "宿の入口"
 }

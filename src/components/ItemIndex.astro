@@ -15,6 +15,7 @@ const index = c.items.map((item) => {
   return {
     id: item.id,
     no: itemNumber(c, item),
+    name: item.name,
     cat: cat?.name ?? "",
     href: cat ? url(`${categoryPath(cat)}${item.id}/`) : "",
     bg: chipOf(cat?.id ?? "", item.params),

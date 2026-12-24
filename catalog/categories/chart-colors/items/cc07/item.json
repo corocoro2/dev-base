@@ -1,9 +1,11 @@
 {
   "id": "cc07",
   "no": 7,
+  "name": "青・灰・赤",
   "params": {
     "colors": ["#2f6f9f", "#b7c4cf", "#d06a4f"]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "良い・中間・悪い"
 }

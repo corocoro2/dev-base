@@ -1,9 +1,11 @@
 {
   "id": "cc10",
   "no": 10,
+  "name": "青から茶",
   "params": {
     "colors": ["#1f4e79", "#6f9fc9", "#e6e6e6", "#e3a07a", "#a3401f"]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "平均より下と上"
 }

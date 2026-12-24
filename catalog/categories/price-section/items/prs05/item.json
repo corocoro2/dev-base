@@ -1,6 +1,8 @@
 {
   "id": "prs05",
   "no": 5,
+  "name": "点線の品書き",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "技術ごとの料金"
 }

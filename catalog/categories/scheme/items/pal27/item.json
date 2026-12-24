@@ -1,6 +1,7 @@
 {
   "id": "pal27",
   "no": 27,
+  "name": "暗い紫に藤と青緑",
   "params": {
     "bg": "#1f1b33",
     "ink": "#f1eefb",
@@ -8,5 +9,6 @@
     "accent": "#6fd0c4"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "音楽や動画"
 }

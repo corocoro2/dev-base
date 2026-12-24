@@ -1,6 +1,8 @@
 {
   "id": "fr06",
   "no": 6,
+  "name": "黒板",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "日替わりの品"
 }

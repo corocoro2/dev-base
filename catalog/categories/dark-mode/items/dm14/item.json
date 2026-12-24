@@ -1,6 +1,7 @@
 {
   "id": "dm14",
   "no": 14,
+  "name": "薄灰と朱",
   "params": {
     "light": {
       "bg": "#f6f7fb",
@@ -14,5 +15,6 @@
     }
   },
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "注文や配達"
 }

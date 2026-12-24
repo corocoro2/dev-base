@@ -1,6 +1,8 @@
 {
   "id": "so18",
   "no": 18,
+  "name": "本",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "読みもの"
 }

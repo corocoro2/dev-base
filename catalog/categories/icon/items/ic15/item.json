@@ -1,6 +1,8 @@
 {
   "id": "ic15",
   "no": 15,
+  "name": "入と切",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "押す前と後"
 }

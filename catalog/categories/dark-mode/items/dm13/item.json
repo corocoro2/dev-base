@@ -1,6 +1,7 @@
 {
   "id": "dm13",
   "no": 13,
+  "name": "生成りと苔色",
   "params": {
     "light": {
       "bg": "#fbf9f4",
@@ -14,5 +15,6 @@
     }
   },
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "園芸や食品"
 }

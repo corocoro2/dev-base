@@ -64,7 +64,7 @@ const ROLES = [
         ))}
       </ul>
       <ol>
-        <li><a href={hrefOf(ex.schemeItem)}><span>4色の組</span><span class="num">{itemNumber(c, ex.schemeItem)}</span></a></li>
+        <li><a href={hrefOf(ex.schemeItem)}><span>4色の組「{ex.schemeItem.name}」</span><span class="num">{itemNumber(c, ex.schemeItem)}</span></a></li>
         {ex.fonts.map((f) => (
           <li><a href={hrefOf(f)}><span>{String(f.params.family)}</span><span class="num">{itemNumber(c, f)}</span></a></li>
         ))}

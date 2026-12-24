@@ -1,9 +1,11 @@
 {
   "id": "cc06",
   "no": 6,
+  "name": "茶の濃淡",
   "params": {
     "colors": ["#5e2a1a", "#9c4a2f", "#d98a6c", "#f2c9b3"]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "量の少ない順"
 }

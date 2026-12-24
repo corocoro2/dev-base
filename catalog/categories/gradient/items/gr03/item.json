@@ -1,6 +1,7 @@
 {
   "id": "gr03",
   "no": 3,
+  "name": "白から砂",
   "params": {
     "type": "linear",
     "angle": 180,
@@ -16,5 +17,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "区画の地"
 }

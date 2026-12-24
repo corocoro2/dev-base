@@ -1,6 +1,8 @@
 {
   "id": "lo04",
   "no": 4,
+  "name": "自動で並ぶ札",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "商品や写真の一覧"
 }

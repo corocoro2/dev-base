@@ -1,6 +1,8 @@
 {
   "id": "lgn04",
   "no": 4,
+  "name": "外の口座",
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "別の登録で入る"
 }

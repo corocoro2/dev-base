@@ -1,6 +1,7 @@
 {
   "id": "gr01",
   "no": 1,
+  "name": "紺から青緑",
   "params": {
     "type": "linear",
     "angle": 135,
@@ -16,5 +17,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "左右のある帯"
 }

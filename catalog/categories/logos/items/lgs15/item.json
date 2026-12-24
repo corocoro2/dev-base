@@ -1,6 +1,8 @@
 {
   "id": "lgs15",
   "no": 15,
+  "name": "店の写真付き",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "使っている店の紹介"
 }

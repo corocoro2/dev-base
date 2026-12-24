@@ -1,6 +1,8 @@
 {
   "id": "gl10",
   "no": 10,
+  "name": "前後の比較",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "改装の前と後"
 }

@@ -1,9 +1,11 @@
 {
   "id": "c09",
   "no": 9,
+  "name": "電気の青",
   "params": {
     "hex": "#3d5afe"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-11"
+  "addedAt": "2026-12-11",
+  "use": "文字やボタン"
 }

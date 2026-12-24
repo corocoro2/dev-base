@@ -12,7 +12,7 @@ const category = {
   renderMode: "swatch",
   targetCount: 24,
 };
-const item = { id: "c-8c6f5a", no: 1, createdBy: "human", addedAt: "2026-12-11" };
+const item = { id: "c-8c6f5a", no: 1, name: "見本", createdBy: "human", addedAt: "2026-12-11" };
 
 describe("分類のスキーマ", () => {
   it("正しい定義を受け付ける", () => {
@@ -32,6 +32,10 @@ describe("分類のスキーマ", () => {
 describe("要素のスキーマ", () => {
   it("最小の要素を受け付ける", () => {
     expect(itemSchema.parse(item).status).toBe("approved");
+  });
+  it("名前が無い・長すぎるものは拒否", () => {
+    expect(itemSchema.safeParse({ ...item, name: undefined }).success).toBe(false);
+    expect(itemSchema.safeParse({ ...item, name: "あ".repeat(20) }).success).toBe(false);
   });
   it("知らない項目（雰囲気タグなど）は拒否", () => {
     expect(itemSchema.safeParse({ ...item, tags: { warm: 1 } }).success).toBe(false);

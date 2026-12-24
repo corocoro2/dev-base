@@ -1,6 +1,8 @@
 {
   "id": "lgn14",
   "no": 14,
+  "name": "2つの入口",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "客と店で分ける"
 }

@@ -1,6 +1,8 @@
 {
   "id": "ft08",
   "no": 8,
+  "name": "言語付き",
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "製品のサイト"
 }

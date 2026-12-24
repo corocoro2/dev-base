@@ -297,7 +297,7 @@ export function setupPreview(): void {
                 ? `${DEFAULT_COLORS[s.key as ColorRole]}（既定）`
                 : (it?.hex ?? "")
               : it
-                ? `${it.no}${s.kind === "font" && it.family ? ` ${it.family}` : ""}${c.fromFavorites || chosen ? "" : "（既定）"}`
+                ? `${it.no}${c.fromFavorites || chosen ? "" : "（既定）"}`
                 : "—";
       const count =
         s.kind === "scheme" && id === DEFAULT_PICK
@@ -342,7 +342,14 @@ export function setupPreview(): void {
             "span",
             { class: "pv-now" },
             chip,
-            h("span", { class: "num" }, what),
+            h(
+              "span",
+              {},
+              // 番号は途中で折り返さない
+              ...what
+                .split(/(\d\d-\d\d-\d\d)/)
+                .map((t, i) => (i % 2 ? h("span", { class: "num pv-no" }, t) : t)),
+            ),
             h("small", {}, count),
           ),
           arrow(1),

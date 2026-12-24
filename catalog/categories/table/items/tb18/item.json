@@ -1,6 +1,7 @@
 {
   "id": "tb18",
   "no": 18,
+  "name": "混み具合",
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "曜日と時間帯の混み具合"

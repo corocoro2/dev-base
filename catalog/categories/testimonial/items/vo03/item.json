@@ -1,6 +1,8 @@
 {
   "id": "vo03",
   "no": 3,
+  "name": "写真と成果",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "事例と数字"
 }

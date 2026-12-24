@@ -1,6 +1,8 @@
 {
   "id": "pc08",
   "no": 8,
+  "name": "ずれた線",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "室内の写真"
 }

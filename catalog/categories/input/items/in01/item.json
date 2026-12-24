@@ -1,6 +1,7 @@
 {
   "id": "in01",
   "no": 1,
+  "name": "人の印と名前",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "名前など1行の入力"

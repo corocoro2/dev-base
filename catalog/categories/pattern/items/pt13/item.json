@@ -1,6 +1,8 @@
 {
   "id": "pt13",
   "no": 13,
+  "name": "輪の並び",
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "区画の地"
 }

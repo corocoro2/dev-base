@@ -8,7 +8,7 @@ import Playground from "../components/look/Playground.astro";
 import Sheet from "../components/poster/Sheet.astro";
 import Frame from "../components/render/Frame.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { catalog, categoriesOf, categoryPath, itemNumber } from "../lib/catalog";
+import { catalog, categoriesOf, categoryPath, itemLabel, itemNumber } from "../lib/catalog";
 import { dressPresets } from "../lib/dress";
 import { EXAMPLES, loadExample } from "../lib/examples";
 import { TOOLS, tool } from "../lib/tools";
@@ -21,7 +21,7 @@ const countIn = (groupId: string) =>
 const pick = (id: string) => {
   const it = c.items.find((i) => i.id === id);
   if (!it) throw new Error(`表紙の見本が見つかりません: ${id}`);
-  return { id, css: it.css, html: it.html, label: `見本 ${itemNumber(c, it)}` };
+  return { id, css: it.css, html: it.html, label: `見本 ${it.name} ${itemNumber(c, it)}` };
 };
 const show = {
   head: pick("hd01"),
@@ -49,7 +49,8 @@ const gallery = c.items
     return {
       item: i,
       no,
-      name: cat.name,
+      name: i.name,
+      cat: cat.name,
       href: url(`${categoryPath(cat)}${i.id}/`),
       sheet: cat.media.includes("web") ? ("web" as const) : ("paper" as const),
     };
@@ -75,7 +76,7 @@ const examples = ["inn", "event", "dental", "shop"].flatMap((id) => {
 });
 const pairs = dressPresets(c).pairs.map((p) => {
   const it = c.items.find((i) => i.id === p.id);
-  return { ...p, no: it ? itemNumber(c, it) : p.id };
+  return { ...p, no: it ? itemLabel(c, it) : p.id };
 });
 ---
 <BaseLayout title="dev-base カタログ" wide>
@@ -176,10 +177,10 @@ const pairs = dressPresets(c).pairs.map((p) => {
         gallery.map((g) => (
           <li>
             <a href={g.href} class:list={["gcard", g.sheet]}>
-              <Frame item={g.item} label={`${g.name} ${g.no}`} sheet={g.sheet} />
+              <Frame item={g.item} label={`${g.cat} ${g.name} ${g.no}`} sheet={g.sheet} />
               <span class="gcap">
-                <span class="num">{g.no}</span>
                 <span>{g.name}</span>
+                <span class="num">{g.no}</span>
               </span>
             </a>
           </li>
@@ -728,10 +729,11 @@ const pairs = dressPresets(c).pairs.map((p) => {
     display: flex;
     gap: 8px;
     font-size: 13px;
-    color: var(--site-mute);
+    font-weight: 700;
   }
   .gcap .num {
-    color: var(--site-ink);
+    color: var(--site-mute);
+    font-weight: 400;
   }
   @media (prefers-reduced-motion: reduce) {
     .gcard :global(.sheet),

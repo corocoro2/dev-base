@@ -1,11 +1,13 @@
 {
   "id": "ts13",
   "no": 13,
+  "name": "13px",
   "params": {
     "web": 13,
     "lineHeight": 1.8,
     "print": 7.5
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "表や札の文字"
 }

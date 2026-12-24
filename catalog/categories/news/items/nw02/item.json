@@ -1,6 +1,8 @@
 {
   "id": "nw02",
   "no": 2,
+  "name": "写真3枚",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "新着の記事"
 }

@@ -1,6 +1,7 @@
 {
   "id": "dm12",
   "no": 12,
+  "name": "白と群青",
   "params": {
     "light": {
       "bg": "#ffffff",
@@ -14,5 +15,6 @@
     }
   },
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "数字の多い画面"
 }

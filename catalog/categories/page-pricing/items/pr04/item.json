@@ -1,6 +1,8 @@
 {
   "id": "pr04",
   "no": 4,
+  "name": "1つだけ",
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "1種類の料金"
 }

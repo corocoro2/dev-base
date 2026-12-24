@@ -1,6 +1,8 @@
 {
   "id": "so19",
   "no": 19,
+  "name": "カメラ",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "写真の案内"
 }

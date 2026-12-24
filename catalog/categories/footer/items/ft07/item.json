@@ -1,6 +1,8 @@
 {
   "id": "ft07",
   "no": 7,
+  "name": "店の絵",
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "店の場所と電話"
 }

@@ -1,6 +1,8 @@
 {
   "id": "ft04",
   "no": 4,
+  "name": "相談の誘い",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "最後に相談へ誘う"
 }

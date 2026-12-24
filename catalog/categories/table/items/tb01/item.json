@@ -1,6 +1,7 @@
 {
   "id": "tb01",
   "no": 1,
+  "name": "棒付きの月別",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "月別の数の一覧"

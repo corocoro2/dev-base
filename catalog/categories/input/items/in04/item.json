@@ -1,6 +1,7 @@
 {
   "id": "in04",
   "no": 4,
+  "name": "候補が出る検索",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "言葉で探す"

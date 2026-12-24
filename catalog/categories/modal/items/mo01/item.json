@@ -1,6 +1,7 @@
 {
   "id": "mo01",
   "no": 1,
+  "name": "保存の確認",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "保存するか確かめる"

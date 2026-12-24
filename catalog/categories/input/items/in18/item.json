@@ -1,6 +1,7 @@
 {
   "id": "in18",
   "no": 18,
+  "name": "残りの文字数",
   "createdBy": "human",
   "addedAt": "2026-12-24",
   "use": "残りの文字数を見せる"

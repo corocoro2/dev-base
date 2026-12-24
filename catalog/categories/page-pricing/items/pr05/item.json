@@ -1,6 +1,8 @@
 {
   "id": "pr05",
   "no": 5,
+  "name": "人数つまみ",
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "人数で決まる"
 }

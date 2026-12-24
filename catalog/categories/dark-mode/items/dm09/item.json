@@ -1,6 +1,7 @@
 {
   "id": "dm09",
   "no": 9,
+  "name": "白黒と青",
   "params": {
     "light": {
       "bg": "#ffffff",
@@ -14,5 +15,6 @@
     }
   },
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "文字の差を最大にする"
 }

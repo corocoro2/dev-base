@@ -1,6 +1,8 @@
 {
   "id": "dt05",
   "no": 5,
+  "name": "教室",
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "講座の申し込み"
 }

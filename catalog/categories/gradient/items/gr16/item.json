@@ -1,6 +1,7 @@
 {
   "id": "gr16",
   "no": 16,
+  "name": "深い海",
   "params": {
     "type": "linear",
     "angle": 160,
@@ -20,5 +21,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "縦長の背景"
 }

@@ -1,6 +1,8 @@
 {
   "id": "lgs08",
   "no": 8,
+  "name": "業種別の表",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "業種ごとの取引先"
 }

@@ -1,6 +1,7 @@
 {
   "id": "gr10",
   "no": 10,
+  "name": "墨の濃淡",
   "params": {
     "type": "linear",
     "angle": 90,
@@ -16,5 +17,6 @@
     ]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "黒い帯"
 }

@@ -1,6 +1,8 @@
 {
   "id": "lo14",
   "no": 14,
+  "name": "一覧と詳細",
   "createdBy": "human",
-  "addedAt": "2026-12-19"
+  "addedAt": "2026-12-19",
+  "use": "受信箱や名簿"
 }

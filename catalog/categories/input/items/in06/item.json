@@ -1,6 +1,7 @@
 {
   "id": "in06",
   "no": 6,
+  "name": "郵便番号",
   "createdBy": "human",
   "addedAt": "2026-12-13",
   "use": "入力が正しい時の知らせ"

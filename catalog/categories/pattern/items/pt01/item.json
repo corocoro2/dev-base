@@ -1,6 +1,8 @@
 {
   "id": "pt01",
   "no": 1,
+  "name": "黒い水玉",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "地にうすく敷く"
 }

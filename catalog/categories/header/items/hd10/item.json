@@ -1,6 +1,8 @@
 {
   "id": "hd10",
   "no": 10,
+  "name": "写真に重ねる",
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "トップの一番上"
 }

@@ -1,6 +1,7 @@
 {
   "id": "fn15",
   "no": 15,
+  "name": "Zen Antique",
   "params": {
     "family": "Zen Antique",
     "package": "zen-antique",
@@ -26,5 +27,6 @@
     "redistribute": "conditional"
   },
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "古い本や看板の題"
 }

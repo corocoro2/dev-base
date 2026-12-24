@@ -1,6 +1,7 @@
 {
   "id": "dm08",
   "no": 8,
+  "name": "水色と青緑",
   "params": {
     "light": {
       "bg": "#f3f8f9",
@@ -14,5 +15,6 @@
     }
   },
   "createdBy": "human",
-  "addedAt": "2026-12-17"
+  "addedAt": "2026-12-17",
+  "use": "医院や天気"
 }

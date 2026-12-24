@@ -1,6 +1,8 @@
 {
   "id": "so26",
   "no": 26,
+  "name": "食パン",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "朝ごはん"
 }

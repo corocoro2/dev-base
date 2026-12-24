@@ -1,11 +1,13 @@
 {
   "id": "r15",
   "no": 15,
+  "name": "斜めの葉形",
   "params": {
     "web": 24,
     "print": 6,
     "corners": [24, 0, 24, 0]
   },
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "写真の飾り"
 }

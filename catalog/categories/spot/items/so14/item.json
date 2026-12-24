@@ -1,6 +1,8 @@
 {
   "id": "so14",
   "no": 14,
+  "name": "雪だるま",
   "createdBy": "human",
-  "addedAt": "2026-12-24"
+  "addedAt": "2026-12-24",
+  "use": "冬の案内"
 }

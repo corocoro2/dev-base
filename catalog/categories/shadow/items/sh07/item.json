@@ -1,6 +1,7 @@
 {
   "id": "sh07",
   "no": 7,
+  "name": "輪郭だけ",
   "params": {
     "x": 0,
     "y": 0,
@@ -9,5 +10,6 @@
     "alpha": 0.12
   },
   "createdBy": "human",
-  "addedAt": "2026-12-13"
+  "addedAt": "2026-12-13",
+  "use": "枠のかわり"
 }

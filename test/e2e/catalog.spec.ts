@@ -71,7 +71,7 @@ test.describe("見本の詳細", () => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("motion/hover/");
     await page.getByRole("link", { name: "07-03-05" }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("07-03-05");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("左から塗る");
     await page.getByRole("button", { name: "コピー" }).last().click();
     await expect(page.locator("#announce")).toHaveText("コピーしました");
     const text = await page.evaluate(() => navigator.clipboard.readText());
@@ -86,7 +86,7 @@ test.describe("見本の詳細", () => {
       .locator("[data-pager]")
       .getByRole("link", { name: /01-01-02/ })
       .click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("01-01-02");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("小麦");
   });
 });
 
@@ -99,8 +99,8 @@ test.describe("お気に入り・最近見た", () => {
     await expect(page.locator("[data-fav-count]").first()).toHaveText("1");
     await page.goto("favorites/");
     await expect(page.locator('[data-list="fav"] li')).toHaveCount(1);
-    await expect(page.locator('[data-list="fav"] li')).toContainText("01-01-03");
-    await page.getByRole("button", { name: "01-01-03 をお気に入りから外す" }).click();
+    await expect(page.locator('[data-list="fav"] li')).toContainText("若竹01-01-03");
+    await page.getByRole("button", { name: "01-01-03 若竹 をお気に入りから外す" }).click();
     await expect(page.locator('[data-list="fav"] li')).toHaveCount(0);
     await expect(page.getByText("まだありません。")).toBeVisible();
   });

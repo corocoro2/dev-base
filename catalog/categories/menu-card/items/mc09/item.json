@@ -1,6 +1,8 @@
 {
   "id": "mc09",
   "no": 9,
+  "name": "選ぶ弁当",
   "createdBy": "human",
-  "addedAt": "2026-12-22"
+  "addedAt": "2026-12-22",
+  "use": "組み合わせを選ぶ"
 }

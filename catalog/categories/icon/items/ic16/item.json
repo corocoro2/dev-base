@@ -1,6 +1,8 @@
 {
   "id": "ic16",
   "no": 16,
+  "name": "赤い手描き",
   "createdBy": "human",
-  "addedAt": "2026-12-23"
+  "addedAt": "2026-12-23",
+  "use": "写真への書き込み"
 }
