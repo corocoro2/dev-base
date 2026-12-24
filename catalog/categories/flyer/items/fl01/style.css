@@ -89,12 +89,11 @@ h1 {
   font-size: 2.8cqw;
 }
 
+/* 読み取れる実物のコード。まわりの空き（4セル）を含む大きさ */
 .qr {
-  width: 12cqw;
-  height: 12cqw;
-  background:
-    repeating-conic-gradient(var(--dc-ink, #22252b) 0 25%, var(--dc-surface, #ffffff) 0 50%) 0 0 /
-    3cqw 3cqw;
+  display: block;
+  width: 15cqw;
+  aspect-ratio: 1;
 }
 
 .im {
