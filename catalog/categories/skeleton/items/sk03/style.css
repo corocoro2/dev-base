@@ -1,30 +1,111 @@
-.k {
-  background: var(--dc-soft, #d8cfc3);
-  border-radius: 6px;
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
 }
-
-table {
-  border-collapse: collapse;
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
   width: min(280px, 100%);
 }
-
-td {
-  padding: 10px 6px;
-  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+.k {
+  background:
+    linear-gradient(
+      100deg,
+      var(--dc-soft, #d8cfc3) 40%,
+      color-mix(in srgb, var(--dc-soft, #d8cfc3) 45%, var(--dc-surface, #ffffff)) 50%,
+      var(--dc-soft, #d8cfc3) 60%
+    )
+    0 0 / 280px 100%;
+  animation: sk 1.6s linear infinite;
 }
-
+@keyframes sk {
+  from {
+    background-position: -140px 0;
+  }
+  to {
+    background-position: 140px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k {
+    animation: none;
+  }
+}
 .l {
-  height: 10px;
+  height: 11px;
 }
-
-.w1 {
-  width: 70%;
+.w {
+  background: var(--dc-surface, #ffffff);
 }
-
-.w2 {
-  width: 40%;
+.r {
+  display: grid;
+  grid-template-columns: 16px 1.6fr 1fr 44px;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 14px;
+  border-top: 1px solid var(--dc-line, #b9b0a4);
 }
-
-.w3 {
-  width: 55%;
+.r:first-child {
+  border: 0;
+  background: var(--dc-ink, #22252b);
+  padding: 9px 14px;
+}
+.r:first-child .k {
+  background: var(--dc-mute, #5b5750);
+  height: 7px;
+}
+.b {
+  height: 16px;
 }

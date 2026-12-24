@@ -1,43 +1,105 @@
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-  justify-content: center;
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
 }
-
-.r {
-  display: inline-flex;
-  align-items: center;
-  min-height: 22px;
-  padding: 0 8px;
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+.g {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.c {
+  position: relative;
+}
+.f {
+  height: 84px;
+}
+.c > span {
+  position: absolute;
+  left: -4px;
+  top: 8px;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 800;
   background: var(--dc-error, #b3261e);
   color: var(--dc-on-error, #ffffff);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
 }
-
-.n {
-  display: inline-flex;
-  align-items: center;
-  min-height: 22px;
-  padding: 0 8px;
-  border-radius: 4px;
+.c .n {
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
-  font-size: 11px;
-  font-weight: 700;
 }
-
-.o {
-  display: inline-flex;
-  align-items: center;
-  min-height: 22px;
-  padding: 0 8px;
-  border: 1px solid var(--dc-main, #1f3a5f);
-  border-radius: 4px;
-  color: var(--dc-main, #1f3a5f);
-  font-size: 11px;
-  font-weight: 700;
+.c .l {
+  left: auto;
+  right: -4px;
+  top: -8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--dc-hl, #f5d77a);
+  color: var(--dc-ink, #22252b);
+}
+small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
 }

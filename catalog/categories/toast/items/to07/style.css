@@ -2,63 +2,99 @@
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
-
-.t {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  box-sizing: border-box;
-  width: min(100%, 320px);
-  margin: auto;
-  padding: 12px 14px;
-  border-radius: 10px;
-  background: var(--dc-ink, #22252b);
-  color: var(--dc-surface, #ffffff);
-  font-size: 14px;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
 button {
   font: inherit;
+  color: inherit;
   cursor: pointer;
 }
-
-.t {
-  background: var(--dc-surface, #ffffff);
-  color: var(--dc-ink, #22252b);
-  border: 1px solid var(--dc-line, #b9b0a4);
-  border-left: 4px solid var(--dc-ok, #1e6b3a);
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-
-.h {
-  font-weight: 700;
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-
-.x {
-  margin-left: auto;
-  width: 32px;
-  height: 32px;
+fieldset {
+  margin: 0;
+  padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: none;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+.w {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  background: var(--dc-surface, #ffffff);
+  box-shadow: 0 6px 22px rgb(0 0 0 / 0.2);
+}
+b {
+  display: block;
+}
+small {
+  font-size: 12px;
   color: var(--dc-mute, #5b5750);
-  font-size: 18px;
 }
-
-/* 画面に入ったとき1回だけ動く */
-.t {
-  animation: right 450ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+button {
+  border: 0;
+  background: none;
+  padding: 0;
 }
-
-@keyframes right {
-  from {
-    opacity: 0;
-    translate: 24px 0;
-  }
+.w {
+  grid-template-columns: auto 1fr auto;
+  border-top: 6px solid var(--dc-ok, #1e6b3a);
+  padding: 14px 8px 14px 16px;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .t {
-    animation: none;
-  }
+.d {
+  text-align: center;
+  padding-right: 14px;
+  border-right: 1px solid var(--dc-line, #b9b0a4);
+}
+.d b {
+  font-size: 30px;
+  line-height: 1.1;
+}
+button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
 }

@@ -1,83 +1,101 @@
-* {
-  box-sizing: border-box;
-}
-
-.t {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: min(300px, 100%);
-  padding: 12px 14px;
-  border-radius: 10px;
-  font-size: 14px;
-  box-shadow: 0 8px 20px rgb(0 0 0 / 0.18);
-}
-
-.i {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.t {
-  background: var(--dc-surface, #ffffff);
-  color: var(--dc-ink, #22252b);
-  border-left: 4px solid var(--dc-error, #b3261e);
-}
-
-.i {
-  background: var(--dc-error, #b3261e);
-  color: var(--dc-on-error, #ffffff);
-}
-
-.m {
-  flex: 1;
-}
-
-button {
-  min-height: 32px;
-  padding: 0 8px;
-  border: 0;
-  background: none;
-  color: var(--dc-main, #1f3a5f);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-button:focus-visible {
+:focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
 }
-
-.m {
-  min-width: 0;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-button {
-  flex: none;
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
-
-/* 画面に入ったとき1回だけ動く */
-.t {
-  animation: right 450ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
 }
-
-@keyframes right {
-  from {
-    opacity: 0;
-    translate: 24px 0;
-  }
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .t {
-    animation: none;
-  }
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+.w {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  background: var(--dc-surface, #ffffff);
+  box-shadow: 0 6px 22px rgb(0 0 0 / 0.2);
+}
+b {
+  display: block;
+}
+small {
+  font-size: 12px;
+  color: var(--dc-mute, #5b5750);
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.w {
+  grid-template-columns: 48px 1fr auto;
+  gap: 10px;
+}
+.i {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 68px;
+  background: var(--dc-error, #b3261e);
+  color: var(--dc-on-error, #ffffff);
+  font-size: 18px;
+}
+button {
+  min-height: 44px;
+  margin-right: 10px;
+  padding: 0 9px;
+  background: var(--dc-error, #b3261e);
+  color: var(--dc-on-error, #ffffff);
+  font-weight: 700;
 }

@@ -1,33 +1,118 @@
-table {
-  width: min(320px, 100%);
-  border-collapse: collapse;
-  font-size: 13px;
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
   color: var(--dc-ink, #22252b);
 }
-
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
 caption {
   text-align: left;
   font-weight: 700;
-  margin-bottom: 6px;
+  font-size: 16px;
+  padding-bottom: 8px;
 }
-
-th,
-td {
-  padding: 8px 10px;
+thead th {
+  padding: 9px 12px;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
+  font-size: 12px;
   text-align: left;
 }
-
-thead th {
-  background: var(--dc-main, #1f3a5f);
-  color: var(--dc-on-main, #ffffff);
-  font-size: 12px;
-}
-
-tbody tr:nth-child(even) {
-  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 7%, var(--dc-surface, #ffffff));
-}
-
-td.n {
+thead th:last-child {
   text-align: right;
-  font-variant-numeric: tabular-nums;
+}
+tbody > tr > * {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+  background: var(--dc-surface, #ffffff);
+}
+tbody td:last-child {
+  text-align: right;
+  font-weight: 700;
+}
+.k {
+  width: 26px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--dc-mute, #5b5750);
+}
+.on > * {
+  background: var(--dc-hl, #f5d77a);
+}
+tbody .on td:last-child {
+  font-size: 20px;
+}
+.on .k {
+  color: inherit;
+  font-size: 26px;
 }

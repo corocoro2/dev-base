@@ -1,28 +1,115 @@
-.b {
-  position: relative;
-  padding: 10px 14px;
-  border-radius: 14px;
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
   font-size: 14px;
-  line-height: 1.6;
-  max-width: 220px;
-}
-
-.c {
-  display: grid;
-  gap: 8px;
-  width: min(260px, 100%);
-}
-
-.me {
-  justify-self: end;
-  background: var(--dc-main, #1f3a5f);
-  color: var(--dc-on-main, #ffffff);
-  border-bottom-right-radius: 4px;
-}
-
-.you {
-  justify-self: start;
-  background: var(--dc-soft, #d8cfc3);
   color: var(--dc-ink, #22252b);
-  border-bottom-left-radius: 4px;
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+.w {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+}
+.r {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  align-items: end;
+}
+.f {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.r p {
+  position: relative;
+  justify-self: start;
+  padding: 9px 13px;
+  background: var(--dc-surface, #ffffff);
+}
+.r p::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  bottom: 8px;
+  border: solid transparent;
+  border-width: 0 9px 9px 0;
+  border-right-color: var(--dc-surface, #ffffff);
+}
+.m {
+  position: relative;
+  justify-self: end;
+  margin-right: 10px;
+  padding: 9px 13px;
+  background: var(--dc-hl, #f5d77a);
+}
+.m::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  bottom: 8px;
+  border: solid transparent;
+  border-width: 9px 0 0 9px;
+  border-left-color: var(--dc-hl, #f5d77a);
+}
+.p {
+  justify-self: end;
+  width: 130px;
+  height: 78px;
+  margin-right: 10px;
 }

@@ -1,43 +1,125 @@
-.e {
-  box-sizing: border-box;
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  width: min(260px, 100%);
-  color: var(--dc-ink, #22252b);
-  text-align: center;
-}
-
-.t {
-  font-weight: 700;
-  font-size: 15px;
-}
-
 :focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 2px;
 }
-
-.e {
-  grid-template-columns: auto 1fr;
-  justify-items: start;
-  align-items: center;
-  gap: 4px 12px;
-  width: min(300px, 100%);
-  padding: 14px;
-  border-radius: 10px;
-  background: var(--dc-soft, #d8cfc3);
-  text-align: left;
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .ic {
-  grid-row: span 2;
-  color: var(--dc-main, #1f3a5f);
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-
-.l {
-  grid-column: 2;
-  color: var(--dc-main, #1f3a5f);
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
+}
+h3 {
+  font-size: 18px;
+  margin-top: 14px;
+}
+.w {
+  text-align: center;
+}
+.x {
+  margin-top: 4px;
   font-size: 13px;
+  color: var(--dc-mute, #5b5750);
+}
+.bt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 0 20px;
+  border: 0;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
   font-weight: 700;
+}
+.bt:hover {
+  background: var(--dc-deep, #0f2138);
+  color: #fff;
+}
+.v {
+  width: 150px;
+  height: auto;
+}
+.w {
+  text-align: left;
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+.c {
+  background: var(--dc-surface, #ffffff);
+  text-align: center;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.15);
+}
+.c small {
+  display: block;
+  padding: 4px;
+  background: var(--dc-error, #b3261e);
+  color: var(--dc-on-error, #ffffff);
+  font-size: 12px;
+}
+.c b {
+  font-size: 44px;
+  line-height: 1.5;
+}
+h3 {
+  margin: 0;
+}
+.x a {
+  color: var(--dc-main, #1f3a5f);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
