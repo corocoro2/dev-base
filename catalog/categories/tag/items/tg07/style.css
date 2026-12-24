@@ -67,6 +67,7 @@ ul {
 }
 button {
   display: block;
+  min-width: 50px;
   padding: 0 0 8px;
   border: 0;
   border-bottom: 5px solid transparent;

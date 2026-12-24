@@ -68,7 +68,8 @@ fieldset {
   font-weight: 700;
 }
 .h button {
-  padding: 4px 0;
+  min-height: 46px;
+  padding: 0;
   border: 0;
   background: none;
   color: var(--dc-error, #b3261e);
@@ -86,8 +87,8 @@ li {
 li button {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 46px;
+  height: 46px;
   padding: 0;
   border: 0;
   background: none;
