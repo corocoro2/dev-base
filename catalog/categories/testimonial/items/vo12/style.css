@@ -10,77 +10,107 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
 p,
-h1,
-h2,
-h3 {
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 a {
   color: inherit;
   text-decoration: none;
 }
-ul,
-ol,
-dl {
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+fieldset {
   margin: 0;
   padding: 0;
-  list-style: none;
+  border: 0;
+  min-width: 0;
 }
-figure,
-blockquote,
-dd {
-  margin: 0;
+.w {
+  box-sizing: border-box;
+  width: min(280px, 100%);
 }
 .s {
   box-sizing: border-box;
   width: 100%;
-  padding: 40px;
   color: var(--dc-ink, #22252b);
-  background: var(--dc-surface, #ffffff);
 }
 h2 {
-  font-size: 24px;
-  margin-bottom: 22px;
-}
-.x {
-  color: var(--dc-mute, #5b5750);
-  line-height: 1.8;
-}
-@container (max-width: 559px) {
-  .s {
-    padding: 28px 18px;
-  }
-  h2 {
-    font-size: 20px;
-  }
+  margin: 0;
 }
 .s {
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
 }
 figure {
-  max-width: 36em;
+  display: grid;
 }
-.q {
-  font-size: 26px;
-  line-height: 1.6;
+.f {
+  height: 180px;
+  overflow: hidden;
+}
+.x {
+  padding: 22px 18px 24px;
+}
+blockquote {
+  margin: 0;
+  font-size: 29px;
   font-weight: 800;
+  line-height: 1.5;
 }
 figcaption {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  margin-top: 20px;
-  font-size: 13px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 2px solid;
+  font-size: 14px;
 }
-figcaption i {
-  width: 28px;
-  height: 2px;
-  background: currentColor;
-}
-@container (max-width: 559px) {
-  .q {
-    font-size: 19px;
+@container (min-width: 560px) {
+  figure {
+    grid-template-columns: 1fr 1fr;
+  }
+  .f {
+    height: auto;
+    min-height: 320px;
+    position: relative;
+  }
+  .f svg {
+    position: absolute;
+    inset: 0;
+  }
+  .x {
+    padding: 40px 36px;
+    align-self: center;
+  }
+  blockquote {
+    font-size: 36px;
   }
 }
