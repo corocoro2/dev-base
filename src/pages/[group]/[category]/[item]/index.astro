@@ -18,6 +18,7 @@ import { paint } from "../../../../lib/code";
 import { aiPrompt, takeHome } from "../../../../lib/code/take";
 import { itemValue } from "../../../../lib/code/value";
 import { colorSetSpecs } from "../../../../lib/colorsets";
+import { realSize } from "../../../../lib/realsize";
 import { fontsIn } from "../../../../lib/sample-fonts";
 import { svgFile } from "../../../../lib/svgfile";
 import { url } from "../../../../lib/url";
@@ -70,6 +71,8 @@ const hint = /role="tablist"/.test(item.html)
     : /role="tooltip"/.test(item.html) && /aria-describedby/.test(item.html)
       ? "説明は、印に重ねるか、キーで選ぶと出ます。"
       : "";
+// 紙の見本の仕上がり寸法（分かるものだけ）
+const real = realSize(item);
 // 幅を変えて見る（snippet だけ）。0 は枠いっぱい
 const WIDTHS: [number, string][] = [
   [0, "いっぱい"],
@@ -101,6 +104,21 @@ const WIDTHS: [number, string][] = [
           </button>
         ))}
         <output class="num" data-width-now aria-live="off"></output>
+      </div>
+    )}
+    {real && (
+      <div class="real" data-real={real.w}>
+        <button type="button" data-real-on aria-pressed="false">実際の大きさ</button>
+        <span class="num">{real.w} × {real.h}mm</span>
+        <div class="fit">
+          <span data-real-note></span>
+          <details>
+            <summary>画面に合わせる</summary>
+            <p>交通系のカードや銀行のカードを画面に当て、短い辺と下の線の長さがそろうまで動かします。</p>
+            <div class="ruler" aria-hidden="true"></div>
+            <input type="range" min="2.5" max="8" step="0.02" data-real-mm aria-label="1mm の大きさ" />
+          </details>
+        </div>
       </div>
     )}
     <div class="show" data-mode={cat.renderMode}>
@@ -310,6 +328,64 @@ const WIDTHS: [number, string][] = [
     align-items: center;
     font-size: 13px;
   }
+  .real {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    align-items: center;
+    font-size: 14px;
+  }
+  .real > button {
+    min-height: 40px;
+    padding: 0;
+    border: 0;
+    border-bottom: 3px solid var(--site-line);
+    background: none;
+    color: var(--site-ink);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .real > button[aria-pressed="true"] {
+    border-color: var(--site-accent);
+  }
+  .fit {
+    display: none;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    align-items: baseline;
+    color: var(--site-mute);
+  }
+  .real[data-on] .fit {
+    display: flex;
+  }
+  .fit summary {
+    padding: 8px 0;
+    color: var(--site-accent);
+    cursor: pointer;
+  }
+  .fit details[open] {
+    flex-basis: 100%;
+    color: var(--site-ink);
+  }
+  .fit p {
+    margin: 0 0 10px;
+  }
+  .ruler {
+    box-sizing: border-box;
+    width: calc(54 * var(--mm, 3.78px));
+    max-width: none;
+    height: 28px;
+    border: solid var(--site-ink);
+    border-width: 0 2px;
+    background: linear-gradient(var(--site-ink), var(--site-ink)) center / 100% 2px no-repeat;
+  }
+  .fit input {
+    width: min(420px, 100%);
+    height: 44px;
+    accent-color: var(--site-accent);
+  }
   .wl {
     color: var(--site-mute);
   }
@@ -342,6 +418,11 @@ const WIDTHS: [number, string][] = [
     min-width: 240px;
     resize: horizontal;
     overflow: hidden;
+  }
+  .show[data-mode][data-realsize] {
+    max-width: 100%;
+    max-height: 85dvh;
+    overflow: auto;
   }
   .detail[data-wide],
   .detail[data-roomy] {

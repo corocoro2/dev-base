@@ -1,36 +1,51 @@
 ---
-// 全分類の索引：読みの五十音順
+// 全分類の索引：読みの五十音順。ほかの呼び名（see）も同じ並びに入れ、どの分類を見ればよいかを示す
 import ToolHead from "../../components/look/ToolHead.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { catalog, categoryNumber, categoryPath } from "../../lib/catalog";
 import { byGojuon } from "../../lib/gojuon";
+import { seeAlso } from "../../lib/see";
 import { url } from "../../lib/url";
 
 const c = catalog();
-const rows = byGojuon(c.categories);
+const see = seeAlso(c.categories);
+type Entry = { reading: string; cat?: (typeof c.categories)[number]; see?: (typeof see)[number] };
+const rows = byGojuon<Entry>([
+  ...c.categories.map((cat) => ({ reading: cat.reading, cat })),
+  ...see.map((x) => ({ reading: x.reading, see: x })),
+]);
+const rowName = (r: string) => (r === "他" ? "英数" : r);
 const count = (id: string) => c.items.filter((i) => i.category === id).length;
 ---
 <BaseLayout title="索引" description="全分類を五十音順に並べた索引">
   <ToolHead id="all" title="索引">
-    <p class="lead">全 {c.categories.length} 分類を読みの五十音順に並べています。</p>
+    <p class="lead">全 {c.categories.length} 分類を、読みの五十音順に並べています。ほかの呼び名 {see.length}語からも引けます。</p>
   </ToolHead>
   <nav class="rows" aria-label="行">
-    {rows.map(([r]) => <a href={`#row-${r}`}>{r}</a>)}
+    {rows.map(([r]) => <a href={`#row-${r}`}>{rowName(r)}</a>)}
   </nav>
   {
     rows.map(([r, list]) => (
       <section aria-labelledby={`row-${r}`}>
-        <h2 id={`row-${r}`}>{r}</h2>
+        <h2 id={`row-${r}`}>{rowName(r)}</h2>
         <ul class="list">
-          {list.map((cat) => (
-            <li>
-              <a href={url(categoryPath(cat))} data-g={cat.group}>
-                <span class="num">{categoryNumber(c, cat)}</span>
-                <span class="nm">{cat.name}</span>
-                <span class="n num">{count(cat.id)}</span>
-              </a>
-            </li>
-          ))}
+          {list.map(({ cat, see }) =>
+            cat ? (
+              <li>
+                <a href={url(categoryPath(cat))} data-g={cat.group}>
+                  <span class="num">{categoryNumber(c, cat)}</span>
+                  <span class="nm">{cat.name}</span>
+                  <span class="n num">{count(cat.id)}</span>
+                </a>
+              </li>
+            ) : (
+              <li class="see">
+                <span>{see?.word}</span>
+                <span class="to" aria-hidden="true">→</span>
+                <span>{see?.to.map((t, i) => <>{i > 0 && "、"}<a href={url(categoryPath(t))}>{t.name}</a></>)}</span>
+              </li>
+            ),
+          )}
         </ul>
       </section>
     ))
@@ -65,14 +80,33 @@ const count = (id: string) => c.items.filter((i) => i.category === id).length;
     scroll-margin-top: calc(var(--site-bar) + 64px);
   }
   .list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 0 24px;
+    columns: 250px;
+    column-gap: 28px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .list a {
+  .list li {
+    break-inside: avoid;
+  }
+  .see {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    padding: 4px 0 4px 22px;
+    border-bottom: 1px solid var(--site-line);
+    font-size: 14px;
+  }
+  .see a {
+    display: inline-block;
+    padding: 5px 0;
+    color: var(--site-accent);
+    text-underline-offset: 4px;
+  }
+  .see .to {
+    color: var(--site-mute);
+  }
+  .list li:not(.see) a {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -81,10 +115,10 @@ const count = (id: string) => c.items.filter((i) => i.category === id).length;
     color: var(--site-ink);
     text-decoration: none;
   }
-  .list a:hover {
+  .list li:not(.see) a:hover {
     border-color: var(--site-ink);
   }
-  .list a::before {
+  .list li:not(.see) a::before {
     content: "";
     align-self: center;
     width: 10px;
