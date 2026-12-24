@@ -53,6 +53,12 @@ export const TOOLS: readonly Tool[] = [
     g: "color",
   },
   {
+    id: "tempo",
+    label: "動き比べ",
+    icon: "M2 4h7M2 8h12M2 12h4M9 2v4M14 6v4M6 10v4",
+    g: "motion",
+  },
+  {
     id: "examples",
     label: "完成例",
     icon: "M2 2h7v12H2zM2 5h7M4 8h3M4 10.5h3M11 5h3v9h-3zM12 7h1",

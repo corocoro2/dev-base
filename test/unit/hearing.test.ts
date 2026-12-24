@@ -80,3 +80,11 @@ describe("ヒアリングの答え", () => {
     expect(decodeHearing("#v=1&h=web&a=x.q.<b>")?.answers).toEqual({});
   });
 });
+
+it("「まず」で聞く質問は6問で、ほかの答えがなくても出る", () => {
+  for (const p of PURPOSES) {
+    const first = p.questions.filter((q) => q.first);
+    expect(first.length, p.id).toBe(6);
+    expect(first.filter((q) => q.when).map((q) => q.id)).toEqual([]);
+  }
+});

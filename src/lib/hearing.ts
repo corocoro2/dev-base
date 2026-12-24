@@ -23,6 +23,8 @@ export interface Question {
   categories?: string[];
   /** この答えのときだけ聞く（one/many はどれかを選んだ、each はどれかを「必要」にした） */
   when?: { q: string; any: string[] };
+  /** 「まず6問」で聞く（これだけで、たたき台を作り始められるもの） */
+  first?: boolean;
 }
 
 export interface Purpose {
@@ -48,6 +50,7 @@ export const PURPOSES: Purpose[] = [
     questions: [
       {
         id: "kind",
+        first: true,
         stage: "前提",
         q: "新しく作りますか、作り直しますか",
         kind: "one",
@@ -55,6 +58,7 @@ export const PURPOSES: Purpose[] = [
       },
       {
         id: "goal",
+        first: true,
         stage: "前提",
         q: "主な目的はどれですか（いくつでも）",
         kind: "many",
@@ -64,6 +68,7 @@ export const PURPOSES: Purpose[] = [
       },
       {
         id: "who",
+        first: true,
         stage: "前提",
         q: "主に見るのはどんな人ですか",
         kind: "one",
@@ -102,6 +107,7 @@ export const PURPOSES: Purpose[] = [
       },
       {
         id: "color",
+        first: true,
         stage: "見た目",
         q: "メインにしたい色は",
         help: "近いものを選んでください。あとから配色案（7色の組）にできます。",
@@ -133,6 +139,7 @@ export const PURPOSES: Purpose[] = [
       },
       {
         id: "pages",
+        first: true,
         stage: "構成",
         q: "載せるページを選んでください",
         help: "迷うものは「あとで」のままで大丈夫です。",
@@ -232,6 +239,7 @@ export const PURPOSES: Purpose[] = [
       },
       {
         id: "when",
+        first: true,
         stage: "運用",
         q: "公開したい時期は",
         kind: "one",
@@ -255,6 +263,7 @@ export const PURPOSES: Purpose[] = [
     questions: [
       {
         id: "goal",
+        first: true,
         stage: "前提",
         q: "主な目的は",
         kind: "one",
@@ -262,6 +271,7 @@ export const PURPOSES: Purpose[] = [
       },
       {
         id: "hand",
+        first: true,
         stage: "前提",
         q: "どう配りますか（いくつでも）",
         memo: "ポスティングや折込は、大きさ・紙の厚さに決まりがあることが多い。",
@@ -270,6 +280,7 @@ export const PURPOSES: Purpose[] = [
       },
       {
         id: "size",
+        first: true,
         stage: "紙",
         q: "大きさは",
         help: "大きさ比べの図で、実際の大きさを確かめられます。",
@@ -286,6 +297,7 @@ export const PURPOSES: Purpose[] = [
       },
       {
         id: "count",
+        first: true,
         stage: "紙",
         q: "部数は",
         kind: "one",
@@ -316,6 +328,7 @@ export const PURPOSES: Purpose[] = [
       },
       {
         id: "layout",
+        first: true,
         stage: "見た目",
         q: "紙面の組み方は",
         kind: "items",
@@ -323,6 +336,7 @@ export const PURPOSES: Purpose[] = [
       },
       {
         id: "parts",
+        first: true,
         stage: "内容",
         q: "載せるものを選んでください",
         kind: "each",

@@ -18,7 +18,7 @@ import { url } from "../../lib/url";
         <a href={url(`hearing/${p.id}/`)}>
           <span class="nm">{p.name}</span>
           <span class="ld">{p.lead}</span>
-          <span class="ct num">{p.questions.length} 問・{p.stages.join(" → ")}</span>
+          <span class="ct num">まず {p.questions.filter((q) => q.first).length} 問、全部で {p.questions.length} 問・{p.stages.join(" → ")}</span>
         </a>
       </li>
     ))}
