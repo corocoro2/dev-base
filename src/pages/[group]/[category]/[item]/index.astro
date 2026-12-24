@@ -1,5 +1,6 @@
 ---
 import type { GetStaticPaths } from "astro";
+import ColorTry from "../../../../components/ColorTry.astro";
 import CopyButton from "../../../../components/CopyButton.astro";
 import FavButton from "../../../../components/FavButton.astro";
 import ItemCard from "../../../../components/ItemCard.astro";
@@ -151,6 +152,8 @@ const WIDTHS: [number, string][] = [
       }
     </div>
   </div>
+
+  {cat.renderMode === "snippet" && <ColorTry item={item} sets={cat.viewports ? 2 : 5} />}
 
   <nav class="pager" aria-label="同じ分類の見本" data-pager>
     {prev ? <a href={href(prev.id)} rel="prev">← <span class="num">{itemNumber(c, prev)}</span></a> : <span />}

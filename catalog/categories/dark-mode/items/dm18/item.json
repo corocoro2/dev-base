@@ -1,0 +1,18 @@
+{
+  "id": "dm18",
+  "no": 18,
+  "params": {
+    "light": {
+      "bg": "#ffffff",
+      "ink": "#111111",
+      "main": "#111111"
+    },
+    "dark": {
+      "bg": "#000000",
+      "ink": "#ffffff",
+      "main": "#ffffff"
+    }
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-24"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "dm16",
+  "no": 16,
+  "params": {
+    "light": {
+      "bg": "#f3f0fa",
+      "ink": "#231b38",
+      "main": "#6a35b8"
+    },
+    "dark": {
+      "bg": "#17122a",
+      "ink": "#ebe4fb",
+      "main": "#c3a2ff"
+    }
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-24"
+}

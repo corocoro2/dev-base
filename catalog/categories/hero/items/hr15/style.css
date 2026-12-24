@@ -1,0 +1,123 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul,
+ol,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+figure,
+blockquote,
+dd {
+  margin: 0;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 40px;
+  color: var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+}
+h2 {
+  font-size: 24px;
+  margin-bottom: 22px;
+}
+.x {
+  color: var(--dc-mute, #5b5750);
+  line-height: 1.8;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 28px 18px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* 題字を画面の幅いっぱいに。写真は文字の間から細く見せる */
+.s {
+  padding: 0 0 28px;
+  background: var(--dc-surface, #ffffff);
+}
+.f {
+  height: 210px;
+  overflow: hidden;
+}
+h1 {
+  padding: 18px 40px 0;
+  font-size: 88px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.b {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 28px;
+  padding: 14px 40px 0;
+}
+.bt {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 0 0 24px;
+  }
+  .f {
+    height: 190px;
+  }
+  h1 {
+    padding: 14px 16px 0;
+    font-size: 46px;
+  }
+  .b {
+    display: grid;
+    padding: 10px 16px 0;
+  }
+  .bt {
+    justify-content: center;
+  }
+}

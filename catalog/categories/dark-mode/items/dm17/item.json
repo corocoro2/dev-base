@@ -1,0 +1,18 @@
+{
+  "id": "dm17",
+  "no": 17,
+  "params": {
+    "light": {
+      "bg": "#eef6f0",
+      "ink": "#14281c",
+      "main": "#156b45"
+    },
+    "dark": {
+      "bg": "#0e1b14",
+      "ink": "#dcefe3",
+      "main": "#6fd39b"
+    }
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-24"
+}

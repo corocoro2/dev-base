@@ -27,6 +27,27 @@ test("お気に入りが空のあいだは、使えない操作の代わりに�
   await expect(start).toBeHidden();
 });
 
+test("見本の詳細：別の色で並べ、気に入った色をそのまま着せられる", async ({ page }) => {
+  await page.goto("parts/card/cd15/");
+  const box = page.getByRole("region", { name: "別の色で見る" });
+  await expect(box.locator("dc-item")).toHaveCount(6);
+  const main = () =>
+    page.evaluate(() => document.documentElement.style.getPropertyValue("--dc-main"));
+  expect(await main()).toBe("");
+  const b = box.getByRole("button", { name: /この色にする/ }).first();
+  await b.click();
+  await expect(b).toHaveAttribute("aria-pressed", "true");
+  expect(await main()).toContain("light-dark(");
+});
+
+test("探す：言葉が空のあいだは分類の一覧を出し、入れると隠す", async ({ page }) => {
+  await page.goto("search/");
+  const browse = page.getByRole("navigation", { name: "分類から選ぶ" });
+  await expect(browse.getByRole("link", { name: /^ヒーロー/ })).toBeVisible();
+  await page.getByRole("searchbox").fill("ボタン");
+  await expect(browse).toBeHidden();
+});
+
 test("新着：スマホでも最初の見本が1画面目に見える", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("new/");

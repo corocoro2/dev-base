@@ -1,0 +1,162 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul,
+ol,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+figure,
+blockquote,
+dd {
+  margin: 0;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 40px;
+  color: var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+}
+h2 {
+  font-size: 24px;
+  margin-bottom: 22px;
+}
+.x {
+  color: var(--dc-mute, #5b5750);
+  line-height: 1.8;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 28px 18px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.h {
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+.lg {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+nav ul {
+  display: flex;
+}
+a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.mb {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+}
+/* 索引の見出し。ナビを上の端から下げた札にし、今いる場所だけ長くする */
+.h {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  padding: 0 32px;
+  border-top: 8px solid var(--dc-main, #1f3a5f);
+  min-height: 104px;
+}
+.lg {
+  padding-top: 26px;
+}
+nav ul {
+  gap: 6px;
+}
+nav a {
+  align-items: end;
+  justify-content: center;
+  min-width: 84px;
+  height: 56px;
+  padding-bottom: 10px;
+  box-sizing: border-box;
+  background: var(--dc-soft, #d8cfc3);
+}
+nav a[aria-current] {
+  height: 76px;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font-weight: 700;
+}
+@container (max-width: 559px) {
+  .h {
+    display: grid;
+    justify-content: stretch;
+    align-items: stretch;
+    padding: 0;
+    min-height: 0;
+  }
+  .lg {
+    padding: 14px 16px;
+  }
+  nav {
+    order: -1;
+  }
+  nav ul {
+    gap: 3px;
+  }
+  nav li {
+    flex: 1;
+  }
+  nav a {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    font-size: 13px;
+  }
+  nav a[aria-current] {
+    height: 54px;
+  }
+}

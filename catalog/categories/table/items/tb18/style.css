@@ -1,0 +1,95 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host {
+  font-size: 14px;
+  color: var(--dc-ink, #22252b);
+}
+p,
+ol,
+ul,
+dl,
+dd,
+h3,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+table {
+  border-collapse: collapse;
+  width: min(300px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+caption {
+  padding-bottom: 8px;
+  text-align: left;
+  font-weight: 700;
+}
+th,
+td {
+  padding: 9px 10px;
+  text-align: left;
+  font-weight: 400;
+}
+.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* 混み具合の表。数字の大きさに合わせて、ますの色を濃くする */
+table {
+  table-layout: fixed;
+}
+th,
+td {
+  padding: 0;
+  height: 38px;
+  text-align: center;
+  font-size: 13px;
+}
+td {
+  border: 2px solid var(--dc-surface, #ffffff);
+  background: color-mix(
+    in srgb,
+    var(--dc-main, #1f3a5f) calc(var(--v) * 1%),
+    var(--dc-surface, #ffffff)
+  );
+  font-variant-numeric: tabular-nums;
+}
+.d {
+  color: var(--dc-on-main, #ffffff);
+}

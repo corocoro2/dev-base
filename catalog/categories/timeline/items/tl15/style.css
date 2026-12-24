@@ -1,0 +1,104 @@
+:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul,
+ol,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+figure,
+blockquote,
+dd {
+  margin: 0;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 40px;
+  color: var(--dc-ink, #22252b);
+  background: var(--dc-surface, #ffffff);
+}
+h2 {
+  font-size: 24px;
+  margin-bottom: 22px;
+}
+.x {
+  color: var(--dc-mute, #5b5750);
+  line-height: 1.8;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 28px 18px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+}
+.ic {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* 地層。古いほど下に、時代の長さを厚みで見せる */
+.g {
+  display: grid;
+  gap: 4px;
+}
+.g div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: 20px;
+  min-height: var(--h);
+  padding: 0 24px;
+  background: color-mix(in srgb, var(--dc-main, #1f3a5f) var(--c), var(--dc-surface, #ffffff));
+}
+.g b {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.o {
+  color: var(--dc-on-main, #ffffff);
+}
+@container (max-width: 559px) {
+  .g div {
+    grid-template-columns: 78px 1fr;
+    gap: 12px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  .g b {
+    font-size: 19px;
+  }
+}
