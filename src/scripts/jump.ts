@@ -76,9 +76,9 @@ export function setupJump(): void {
         behavior: still ? "auto" : "smooth",
       });
     }
-    // おまかせ：番号の一覧から1件を選んで開く
+    // おまかせ：見本1件を選んで開く。一覧には大分類・分類の番号も入るので、3段の番号だけを使う
     else if (t?.closest("[data-random]")) {
-      const all = [...known].filter(Boolean);
+      const all = [...known].filter((n) => n.split("-").length === 3);
       const no = all[Math.floor(Math.random() * all.length)];
       if (no) location.href = `${dlg.dataset.base}${no}/`;
     }
