@@ -1,0 +1,7 @@
+.p {
+  display: block;
+  width: min(280px, 100%);
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+/* 泳ぐ魚。段ごとに向きを変え、色を交互に置く */

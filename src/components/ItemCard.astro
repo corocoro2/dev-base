@@ -3,6 +3,7 @@
 import { catalog, categoryPath, itemNumber, type LoadedItem } from "../lib/catalog";
 import { colorSetSpecs } from "../lib/colorsets";
 import { facetsOf } from "../lib/facets";
+import { svgFile } from "../lib/svgfile";
 import { url } from "../lib/url";
 import type { Category } from "../schema";
 import FavButton from "./FavButton.astro";
@@ -47,6 +48,9 @@ const facets = Object.fromEntries(
       <button type="button" class="pick" data-hear-pick={item.id} aria-pressed="false" aria-label={`${no} にする`}>
         <span aria-hidden="true" class="box"></span>選ぶ
       </button>
+    )}
+    {!pick && svgFile(item) && (
+      <a class="dl" href={url(`svg/${no}.svg`)} download={`${no}.svg`} aria-label={`SVG を保存 ${no}`}>SVG<span aria-hidden="true"> ↓</span></a>
     )}
     <FavButton id={item.id} label={no} />
   </div>
@@ -119,6 +123,21 @@ const facets = Object.fromEntries(
     text-underline-offset: 3px;
   }
   .no a:hover {
+    color: var(--site-accent);
+  }
+  .dl {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    margin-left: auto;
+    padding: 0 8px;
+    color: var(--site-ink);
+    font-size: 12px;
+    font-weight: 700;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+  .dl:hover {
     color: var(--site-accent);
   }
   .pick {

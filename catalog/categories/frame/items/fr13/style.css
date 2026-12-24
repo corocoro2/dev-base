@@ -1,0 +1,37 @@
+.b {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  min-height: 170px;
+  display: grid;
+  place-content: center;
+  padding: 34px 40px;
+  text-align: center;
+  color: var(--dc-ink, #22252b);
+}
+h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+}
+p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+.b svg {
+  position: absolute;
+  pointer-events: none;
+}
+/* 額縁。斜めの継ぎ目で光と影を分け、内側に白い台紙を挟む */
+.b {
+  padding: 26px;
+  border: 18px solid;
+  border-color: var(--gold-1, #e2c06a) var(--gold-3, #9c7527) var(--gold-4, #80601f)
+    var(--gold-2, #c9a044);
+  background: var(--dc-surface, #ffffff);
+  box-shadow:
+    0 8px 18px rgb(0 0 0 / 0.25),
+    inset 0 0 0 2px var(--gold-4, #80601f),
+    inset 0 0 0 12px var(--dc-surface, #ffffff),
+    inset 0 0 0 13px var(--dc-line, #b9b0a4);
+}

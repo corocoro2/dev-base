@@ -1,0 +1,46 @@
+.b {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  min-height: 170px;
+  display: grid;
+  place-content: center;
+  padding: 34px 40px;
+  text-align: center;
+  color: var(--dc-ink, #22252b);
+}
+h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+}
+p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+.b svg {
+  position: absolute;
+  pointer-events: none;
+}
+/* 題をリボンに載せ、枠の上辺に重ねる。折り返しの影を濃くして前後を見せる */
+.b {
+  margin-top: 18px;
+  padding: 44px 26px 24px;
+  border: 3px solid var(--dc-main, #1f3a5f);
+}
+.r {
+  left: calc(50% - 105px);
+  top: -22px;
+  width: 210px;
+}
+h3 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  font-size: 18px;
+  color: var(--dc-on-main, #ffffff);
+}
+b {
+  font-size: 24px;
+}

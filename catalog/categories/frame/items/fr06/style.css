@@ -1,0 +1,41 @@
+.b {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  min-height: 170px;
+  display: grid;
+  place-content: center;
+  padding: 34px 40px;
+  text-align: center;
+  color: var(--dc-ink, #22252b);
+}
+h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+}
+p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+.b svg {
+  position: absolute;
+  pointer-events: none;
+}
+/* 黒板。木の枠と、下に置いたチョークまで描く */
+.b {
+  border: 12px solid var(--wood, #a9713f);
+  background: var(--board, #2f4a3f);
+  color: #fff;
+  padding: 22px;
+}
+.k {
+  right: 14px;
+  bottom: -9px;
+  width: 64px;
+}
+h3 {
+  border-bottom: 2px dashed rgb(255 255 255 / 0.6);
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}

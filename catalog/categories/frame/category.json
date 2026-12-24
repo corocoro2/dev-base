@@ -1,0 +1,11 @@
+{
+  "id": "frame",
+  "group": "deco",
+  "no": 6,
+  "name": "飾り枠",
+  "reading": "かざりわく",
+  "definition": "題や文を囲む枠",
+  "media": ["web", "print"],
+  "renderMode": "snippet",
+  "targetCount": 16
+}
