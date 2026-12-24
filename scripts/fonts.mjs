@@ -3,8 +3,17 @@
 // - 文字範囲（unicode-range）ごとに分かれたまま写すので、ブラウザは表示する文字の分だけ読み込む
 // - 一覧の見本の文だけを描く小さな CSS（<書体>.sample.css）も作る。自由入力が始まったら全体の CSS に切り替える
 // - 書き出し先は .gitignore 済み。ビルドと開発の前に毎回作り直す
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
+import subsetFont from "subset-font";
 
 const ITEMS = "catalog/categories/font/items";
 const specimen = JSON.parse(readFileSync("src/lib/specimen.json", "utf8"));
@@ -60,4 +69,51 @@ for (const dir of readdirSync(ITEMS)) {
   writeFileSync(join(OUT, `${pkg}.css`), `${css.join("\n")}\n`);
   writeFileSync(join(OUT, `${pkg}.sample.css`), `${sample.join("\n")}\n`);
 }
+
+// 見本が使う明朝（しっぽり明朝・OFL）：使う見本の文字だけに絞って1つにまとめる。端末に明朝が無くても同じ形で出る
+const MINCHO = "Shippori Mincho";
+const CATS = "catalog/categories";
+const chars = new Set(
+  "0123456789０１２３４５６７８９ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz、。・ー「」（）¥,.-:/ ",
+);
+for (const cat of readdirSync(CATS)) {
+  if (!existsSync(join(CATS, cat, "items"))) continue;
+  for (const id of readdirSync(join(CATS, cat, "items"))) {
+    const dir = join(CATS, cat, "items", id);
+    if (!existsSync(join(dir, "style.css"))) continue;
+    const css = readFileSync(join(dir, "style.css"), "utf8");
+    if (!css.includes(MINCHO)) continue;
+    for (const ch of readFileSync(join(dir, "markup.html"), "utf8").replace(/<[^>]*>/g, ""))
+      chars.add(ch);
+    for (const m of css.matchAll(/content:\s*"([^"]*)"/g)) for (const ch of m[1]) chars.add(ch);
+  }
+}
+const faces = [];
+let bytes = 0;
+for (const [weight, range] of [
+  [500, "400 500"],
+  [700, "600 800"],
+]) {
+  const src = join(
+    "node_modules/@fontsource/shippori-mincho/files",
+    `shippori-mincho-japanese-${weight}-normal.woff2`,
+  );
+  const latin = join(
+    "node_modules/@fontsource/shippori-mincho/files",
+    `shippori-mincho-latin-${weight}-normal.woff2`,
+  );
+  for (const [name, file, cps, unicode] of [
+    ["ja", src, [...chars].filter((c) => c > "\u00ff"), "U+2000-ffff"],
+    ["la", latin, [...chars].filter((c) => c <= "\u00ff"), "U+20-ff"],
+  ]) {
+    const out = await subsetFont(readFileSync(file), cps.join(""), { targetFormat: "woff2" });
+    writeFileSync(join(OUT, `sample-mincho-${name}-${weight}.woff2`), out);
+    bytes += out.length;
+    faces.push(
+      `@font-face{font-family:"${MINCHO}";font-weight:${range};font-display:swap;src:url(./sample-mincho-${name}-${weight}.woff2) format("woff2");unicode-range:${unicode}}`,
+    );
+  }
+}
+writeFileSync(join(OUT, "sample-mincho.css"), `${faces.join("\n")}\n`);
+console.log(`mincho: ${chars.size} 字・${Math.round(bytes / 1024)}KB`);
 console.log(`fonts: ${files} 個の woff2 を ${OUT} へ`);

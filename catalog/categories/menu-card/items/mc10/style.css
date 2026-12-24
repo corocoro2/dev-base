@@ -61,7 +61,7 @@ dd {
   height: 27cqw;
 }
 h1 {
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
   font-size: 11cqw;
   font-weight: 500;
   line-height: 1.3;
@@ -75,7 +75,7 @@ h1 {
   border-top: 0.3cqw solid var(--dc-ink, #22252b);
 }
 h2 {
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
   font-size: 5.4cqw;
   font-weight: 600;
 }

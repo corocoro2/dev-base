@@ -23,6 +23,15 @@ const loop = isInfinite(item.css);
     label={label}
   />
   {
+    item.trigger === "画面切替" && (
+      <button type="button" class="replay" data-step={item.id} aria-label={`${label} を進める・戻す`}>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2 5.5h11M10 2.5l3 3-3 3M14 10.5H3M6 7.5l-3 3 3 3" />
+        </svg>
+      </button>
+    )
+  }
+  {
     !loop && item.trigger === "出現" && (
       <button type="button" class="replay" data-replay={item.id} aria-label={`${label} をもう一度再生`}>
         <svg viewBox="0 0 16 16" aria-hidden="true">

@@ -29,7 +29,7 @@ test.describe("見本の幅を変えて見る", () => {
     await page.goto("section/news/nw01/");
     const show = await page.locator(".show").boundingBox();
     expect(show?.width).toBeGreaterThan(900);
-    await expect(page.locator("#html-nw01")).toContainText(/\n {2}<div class="hd">\n {4}<h2>/);
+    await expect(page.locator("#html-nw01")).toContainText(/\n( +)<div class="hd">\n\1 {2}<h2>/);
   });
 
   test("色や動きの見本には出さない", async ({ page }) => {
@@ -44,7 +44,9 @@ test("詳細ページ：色分けしたコードは見たままの文字でコ�
   await page.goto("page/page-list/ls14/");
   const html = page.locator("#html-ls14");
   await expect(html.locator("i.t").first()).toHaveText("<div");
-  expect((await html.textContent())?.startsWith('<div class="pg">\n  <div class="hd">')).toBe(true);
+  expect((await html.textContent())?.startsWith(
+      '<div class="dc-ls14">\n  <div class="dc-in">\n    <div class="pg">\n      <div class="hd">',
+    )).toBe(true);
   const more = page.locator(".more .card");
   await expect(more).toHaveCount(4);
   await more.first().locator(".no a").click();

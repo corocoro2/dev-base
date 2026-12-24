@@ -7,6 +7,8 @@
 // - 「すべて停止」中・視差効果を減らす設定のときは自動で動かさない
 export const MAX_PLAYING = 12;
 export const DEMO_MS = 1600;
+/** 手で切り替えた見本を、自動の実演に戻すまでの時間 */
+export const HAND_MS = 8000;
 export const SCROLL_PERIOD_MS = 6000;
 const DEMO_TRIGGERS = new Set(["ホバー", "クリック", "画面切替"]);
 
@@ -61,7 +63,7 @@ export function setupPlayback(doc: Document = document): void {
   for (const el of [...demos, ...scrolls]) {
     const hold = () => {
       touching.add(el);
-      el.removeAttribute("data-demo");
+      if (!el.dataset.hand) el.removeAttribute("data-demo");
     };
     const release = () => touching.delete(el);
     el.addEventListener("pointerenter", hold);
@@ -87,6 +89,13 @@ export function setupPlayback(doc: Document = document): void {
   setInterval(() => {
     phase = !phase;
     for (const el of demos) {
+      // 手で動かした見本は、触り終えてからもしばらくそのままにする（scripts/behave.ts）
+      if (
+        Date.now() - Number(el.dataset.hand ?? 0) < HAND_MS ||
+        (el.dataset.hand && touching.has(el))
+      )
+        continue;
+      delete el.dataset.hand;
       const on = phase && visible.has(el) && !touching.has(el) && !paused(doc);
       el.toggleAttribute("data-demo", on);
     }

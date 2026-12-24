@@ -151,7 +151,7 @@
 |---|---|
 | 色 | HEX／RGB／OKLCH／CSS 変数1行（色見本はマスのクリックでもコピー） |
 | 動き | `@keyframes`＋`animation` 宣言＋`prefers-reduced-motion` の上書きを1かたまりで |
-| 部品 | HTML／CSS |
+| 部品 | HTML／CSS（押すと変わるものは JavaScript も）。外枠 `.dc-<ID>` に収め、貼り先を壊さない形（ADR 0016）。まとめてコピーと、AI の道具向けの指示文も |
 | 共通 | 「CSS 変数のまま」と「値を埋め込んだ版」を切替 |
 
 ### 5.4 紙モードでの表示

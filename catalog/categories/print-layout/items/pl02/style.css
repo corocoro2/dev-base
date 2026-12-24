@@ -34,7 +34,7 @@
 
 .ar {
   position: absolute;
-  inset: 7% 8% 8% 9%;
+  inset: 6.734% 7.619% 7.407% 8.571%;
   outline: 1px dashed var(--dc-main, #1f3a5f);
 }
 
@@ -66,6 +66,11 @@ h1 {
 .cl {
   grid-template-columns: 1fr 1fr;
   align-content: start;
+}
+
+/* 段間 5mm（紙の幅 210mm の 2.381%） */
+.cl {
+  column-gap: 2.381cqw;
 }
 
 .hd2 {

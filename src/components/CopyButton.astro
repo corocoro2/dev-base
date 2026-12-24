@@ -1,13 +1,16 @@
 ---
 // コピーのボタン。from に要素の ID を渡すとその文字を、text に渡すとその文字をコピーする
 interface Props {
+  /** 要素の ID。空白区切りで複数書ける */
   from?: string;
+  /** 複数をはめる枠（{1} {2} …） */
+  wrap?: string;
   text?: string;
   label?: string;
 }
-const { from, text, label = "コピー" } = Astro.props;
+const { from, text, wrap, label = "コピー" } = Astro.props;
 ---
-<button type="button" class="copy" data-copy-from={from} data-copy-text={text}>
+<button type="button" class="copy" data-copy-from={from} data-copy-text={text} data-copy-wrap={wrap}>
   <span class="a">{label}</span><span class="b" aria-hidden="true">コピー済み</span>
 </button>
 <style>

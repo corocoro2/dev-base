@@ -248,16 +248,7 @@ const json = JSON.stringify(data).replace(/</g, "\\u003c");
       size: A4;
       margin: 14mm;
     }
-    body * {
-      visibility: hidden;
-    }
-    .doc,
-    .doc * {
-      visibility: visible;
-    }
     .doc {
-      position: absolute;
-      inset: 0 0 auto;
       padding: 0;
       border: 0;
       background: none;
@@ -268,6 +259,23 @@ const json = JSON.stringify(data).replace(/</g, "\\u003c");
     }
     .doc .tw {
       overflow: visible;
+    }
+  }
+</style>
+<style is:global>
+  /* 印刷：定義書だけを残す。見えなくするだけだと場所が残り、白紙のページが続いてしまう */
+  @media print {
+    body:has(.doc) *:not(:has(.doc), .doc, .doc *) {
+      display: none !important;
+    }
+    body:has(.doc) *:has(.doc) {
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow: visible !important;
     }
   }
 </style>

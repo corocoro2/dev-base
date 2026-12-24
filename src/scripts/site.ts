@@ -67,6 +67,7 @@ if (document.querySelector("[data-hearing]"))
   void import("./hearing").then((m) => m.setupHearing());
 if (document.querySelector("[data-sheet]")) void import("./poster").then((m) => m.setupPoster());
 if (document.querySelector("[data-play]")) void import("./play").then((m) => m.setupPlay());
+if (document.querySelector("dc-item")) void import("./behave").then((m) => m.setupBehave());
 if (document.querySelector("[data-font]")) void import("./examples");
 void import("./fx").then((m) => m.setupFx());
 setupFavorites();
@@ -103,15 +104,18 @@ document.addEventListener("click", async (e) => {
     "[data-copy-from],[data-copy-text]",
   );
   if (!btn) return;
+  // data-copy-from は空白区切りで複数書ける。data-copy-wrap があれば、その枠に順にはめる（{1} {2} …）
   const from = btn.dataset.copyFrom;
-  const text = from
-    ? (document.getElementById(from)?.textContent ?? "")
+  const parts = from?.split(" ").map((id) => document.getElementById(id)?.textContent ?? "");
+  const text = parts
+    ? (btn.dataset.copyWrap?.replace(/\{(\d)\}/g, (_, n: string) => parts[Number(n) - 1] ?? "") ??
+      parts.join("\n"))
     : (btn.dataset.copyText ?? "");
   try {
     await navigator.clipboard.writeText(text);
   } catch {
     // クリップボードが使えない環境：選択状態にして手でコピーしてもらう
-    const target = from ? document.getElementById(from) : null;
+    const target = from ? document.getElementById(from.split(" ")[0] ?? "") : null;
     if (target) getSelection()?.selectAllChildren(target);
     if (announce) announce.textContent = "選択しました。手でコピーしてください";
     return;

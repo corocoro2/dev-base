@@ -1,0 +1,55 @@
+// 見本の中で押したときの動き（タブの切り替え・画面の切り替え）。
+// 持ち帰り用の JavaScript（lib/code/behavior.ts）と同じ動きをする
+const tabOf = (e: Event): HTMLElement | undefined =>
+  e
+    .composedPath()
+    .find((n): n is HTMLElement => n instanceof HTMLElement && n.getAttribute("role") === "tab");
+
+function select(tab: HTMLElement, focus = false): void {
+  const root = tab.getRootNode() as ShadowRoot | Document;
+  const list = tab.closest('[role="tablist"]');
+  if (!list || !(root instanceof ShadowRoot)) return;
+  const tabs = [...list.querySelectorAll<HTMLElement>('[role="tab"]')];
+  const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+  tabs.forEach((t, i) => {
+    t.setAttribute("aria-selected", String(t === tab));
+    t.tabIndex = t === tab ? 0 : -1;
+    const p = panels[i];
+    if (p && panels.length === tabs.length) p.hidden = t !== tab;
+  });
+  if (focus) tab.focus();
+}
+
+export function setupBehave(): void {
+  document.addEventListener("click", (e) => {
+    const tab = tabOf(e);
+    if (tab) select(tab);
+    // 画面切替の見本：絵を押すか、右下のボタンで進む・戻る
+    const btn = (e.target as Element | null)?.closest<HTMLElement>("[data-step]");
+    const el = btn
+      ? document.querySelector<HTMLElement>(`dc-item[data-id="${btn.dataset.step}"]`)
+      : (e.target as Element | null)?.closest<HTMLElement>('dc-item[data-trigger="画面切替"]');
+    if (!el) return;
+    el.toggleAttribute("data-demo", !el.hasAttribute("data-demo"));
+    // 手で動かしたら、自動の実演はしばらく休む（scripts/playback.ts）
+    el.dataset.hand = String(Date.now());
+  });
+  document.addEventListener("keydown", (e) => {
+    const tab = tabOf(e);
+    if (!tab) return;
+    const tabs = [...(tab.closest('[role="tablist"]')?.querySelectorAll('[role="tab"]') ?? [])];
+    const at = tabs.indexOf(tab);
+    const n = tabs.length;
+    const to = {
+      ArrowRight: (at + 1) % n,
+      ArrowDown: (at + 1) % n,
+      ArrowLeft: (at - 1 + n) % n,
+      ArrowUp: (at - 1 + n) % n,
+      Home: 0,
+      End: n - 1,
+    }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    select(tabs[to] as HTMLElement, true);
+  });
+}

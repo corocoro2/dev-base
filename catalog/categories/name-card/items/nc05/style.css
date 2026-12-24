@@ -48,7 +48,7 @@ p {
   display: grid;
   place-content: center;
   text-align: center;
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
 }
 .o {
   font-size: 3.24cqw;
