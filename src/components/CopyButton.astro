@@ -7,14 +7,17 @@ interface Props {
   wrap?: string;
   text?: string;
   label?: string;
+  /** 同じボタンが並ぶとき、何をコピーするかを読み上げで伝える */
+  what?: string;
 }
-const { from, text, wrap, label = "コピー" } = Astro.props;
+const { from, text, wrap, label = "コピー", what } = Astro.props;
 ---
 <button type="button" class="copy" data-copy-from={from} data-copy-text={text} data-copy-wrap={wrap}>
-  <span class="a">{label}</span><span class="b" aria-hidden="true">コピー済み</span>
+  <span class="a">{label}{what && <span class="w">：{what}</span>}</span><span class="b" aria-hidden="true">コピー済み</span>
 </button>
 <style>
   .copy {
+    position: relative;
     display: inline-grid;
     min-height: 32px;
     padding: 0 12px;
@@ -25,6 +28,14 @@ const { from, text, wrap, label = "コピー" } = Astro.props;
     font-size: 13px;
     cursor: pointer;
     overflow: hidden;
+  }
+  .w {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .copy:hover {
     border-color: var(--site-ink);

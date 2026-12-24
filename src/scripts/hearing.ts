@@ -57,7 +57,13 @@ export function setupHearing(): void {
     say("送られてきた答えを読み込みました");
   }
 
-  const live = () => ids.filter((id) => id === "summary" || asks(qOf(id), answers));
+  // 聞く範囲：まず数問だけ（data-first）か、全部か。途中まで答えてあれば全部から始める
+  const firsts = new Set(
+    sections.filter((s) => s.hasAttribute("data-first")).map((s) => s.dataset.hq ?? ""),
+  );
+  let all = Object.keys(answers).some((id) => !firsts.has(id));
+  const every = () => ids.filter((id) => id === "summary" || asks(qOf(id), answers));
+  const live = () => every().filter((id) => all || id === "summary" || firsts.has(id));
   let now = live()[0] ?? "summary";
 
   const sync = (id: string) => {
@@ -101,6 +107,7 @@ export function setupHearing(): void {
           root.querySelector<HTMLElement>(`section[data-hq="${id}"]`)?.dataset.stage ===
           st.dataset.stage,
       );
+      st.hidden = qs.length === 0;
       const done = qs.filter((id) => answers[id]).length;
       st.style.setProperty("--done", `${qs.length ? (done / qs.length) * 100 : 0}%`);
       st.toggleAttribute("data-now", st.dataset.stage === nowStage);
@@ -125,7 +132,15 @@ export function setupHearing(): void {
     paint();
   };
 
+  const scope = (to: boolean) => {
+    all = to;
+    for (const b of root.querySelectorAll<HTMLButtonElement>(".mode [data-hear-scope]"))
+      b.setAttribute("aria-pressed", String((b.dataset.hearScope === "all") === all));
+  };
+
   const show = (id: string, focus = true) => {
+    // まとめから、まだ聞いていない質問を開いたときは、全部を聞く側に切り替える
+    if (!live().includes(id)) scope(true);
     now = id;
     for (const s of sections) s.hidden = s.dataset.hq !== id;
     sync(id);
@@ -153,7 +168,7 @@ export function setupHearing(): void {
   // —— 答える操作 ——
   root.addEventListener("click", (e) => {
     const t = (e.target as Element).closest<HTMLElement>(
-      "[data-opt],[data-each],[data-hear-pick],[data-set],[data-go],[data-jump],[data-hear-mode],[data-hear-copy],[data-hear-print],[data-hear-reset]",
+      "[data-opt],[data-each],[data-hear-pick],[data-set],[data-go],[data-jump],[data-hear-mode],[data-hear-scope],[data-hear-copy],[data-hear-print],[data-hear-reset]",
     );
     if (!t) return;
     const sec = t.closest<HTMLElement>("section[data-hq]");
@@ -193,11 +208,24 @@ export function setupHearing(): void {
       show(t.dataset.jump);
     } else if (t.dataset.hearMode) {
       mode(t.dataset.hearMode);
-    } else if (t.hasAttribute("data-hear-copy")) {
+    } else if (t.dataset.hearScope) {
+      scope(t.dataset.hearScope === "all");
+      // 全部にしたら、まだ聞いていない最初の質問へ。絞ったら、範囲の中に戻す
+      const on = live();
+      const rest = on.find((x) => x !== "summary" && !answers[x]);
+      show(now === "summary" ? (rest ?? now) : on.includes(now) ? now : (on[0] ?? now));
+    } else if (t.dataset.hearCopy) {
+      const text = t.dataset.hearCopy === "text";
       navigator.clipboard
-        .writeText(location.href)
-        .then(() => say("URL をコピーしました。書き込んだ文章は入っていません"))
-        .catch(() => say("コピーできませんでした"));
+        .writeText(text ? asText() : location.href)
+        .then(() =>
+          note(
+            text
+              ? "文章でコピーしました。書き込んだ文章も入っています"
+              : "URL をコピーしました。書き込んだ文章は入っていません",
+          ),
+        )
+        .catch(() => note("コピーできませんでした。印刷・PDF を使ってください"));
     } else if (t.hasAttribute("data-hear-print")) {
       print();
     } else if (t.hasAttribute("data-hear-reset")) {
@@ -228,6 +256,9 @@ export function setupHearing(): void {
   });
 
   // —— 使い方（相手が答える／見せながら入力する）——
+  const note = (text: string) =>
+    root.querySelector("[data-hear-note]")?.replaceChildren(document.createTextNode(text));
+
   const mode = (m: string) => {
     root.toggleAttribute("data-guide", m === "guide");
     for (const b of root.querySelectorAll<HTMLButtonElement>("[data-hear-mode]"))
@@ -247,7 +278,12 @@ export function setupHearing(): void {
   function summary(): void {
     const box = root?.querySelector<HTMLElement>("[data-hear-sum]");
     if (!box || !root) return;
-    const on = live().filter((x) => x !== "summary");
+    const on = every().filter((x) => x !== "summary");
+    const rest = on.filter((x) => !firsts.has(x)).length;
+    const more = root.querySelector<HTMLElement>("[data-hear-more]");
+    if (more) more.hidden = all;
+    root.querySelector("[data-hear-rest]")?.replaceChildren(`続けて残り${rest}問を聞く`);
+    note("");
     const groups: Record<string, string[]> = { d: [], l: [], n: [], todo: [] };
     for (const id of on) (groups[answers[id]?.s ?? "todo"] as string[]).push(id);
     const t = root.querySelector("[data-hear-tally]");
@@ -283,6 +319,32 @@ export function setupHearing(): void {
     );
   }
 
+  /** メールやチャットに貼れる、答えの文章（書き込んだ文章も入る） */
+  function asText(): string {
+    const on = every().filter((x) => x !== "summary");
+    const pick = (s: string) => on.filter((id) => (answers[id]?.s ?? "todo") === s);
+    const list = (title: string, s: string) => {
+      const qs = pick(s);
+      if (!qs.length) return [];
+      return [
+        "",
+        `■ ${title}`,
+        ...qs.map(
+          (id) =>
+            `・${titleOf(id)}${s === "d" ? `\n　→ ${valueText(id).replaceAll("\n", "\n　　")}` : ""}`,
+        ),
+      ];
+    };
+    return [
+      `${root?.querySelector("h1")?.textContent?.trim()}：ヒアリングの答え`,
+      ...list("決めたこと", "d"),
+      ...list("あとで決めること", "l"),
+      ...list("まだ聞いていないこと", "todo"),
+      "",
+      location.href,
+    ].join("\n");
+  }
+
   function valueText(id: string): string {
     const a = answers[id];
     const sec = root?.querySelector<HTMLElement>(`section[data-hq="${id}"]`);
@@ -314,6 +376,7 @@ export function setupHearing(): void {
 
   for (const s of sections) sync(s.dataset.hq ?? "");
   // URL に答えを映しておく（コピーしやすいように）
+  scope(all);
   store();
   show(now, false);
   // 準備ができるまでは押せないようにしてある（先に押した答えが消えないように）

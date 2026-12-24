@@ -13,6 +13,7 @@ export const getStaticPaths = (() =>
 
 const { p } = Astro.props as { p: Purpose };
 const c = catalog();
+const firsts = p.questions.filter((q) => q.first).length;
 const cat = (id: string) => c.categories.find((x) => x.id === id);
 ---
 <BaseLayout title={`ヒアリング：${p.name}`} description={p.lead}>
@@ -20,6 +21,10 @@ const cat = (id: string) => c.categories.find((x) => x.id === id);
     <header class="hh">
       <p class="crumb"><a href={url("hearing/")}>ヒアリング</a></p>
       <h1>{p.name}</h1>
+      <div class="mode" role="group" aria-label="聞く数">
+        <button type="button" data-hear-scope="first" aria-pressed="true">まず{firsts}問</button>
+        <button type="button" data-hear-scope="all" aria-pressed="false">全部</button>
+      </div>
       <div class="mode" role="group" aria-label="使い方">
         <button type="button" data-hear-mode="answer" aria-pressed="true">相手が答える</button>
         <button type="button" data-hear-mode="guide" aria-pressed="false">見せながら入力する</button>
@@ -35,7 +40,7 @@ const cat = (id: string) => c.categories.find((x) => x.id === id);
     <div class="flow">
       <div class="main">
         {p.questions.map((q, i) => (
-          <section class="q" data-hq={q.id} data-kind={q.kind} data-stage={q.stage} hidden={i > 0} aria-labelledby={`q-${q.id}`}>
+          <section class="q" data-hq={q.id} data-kind={q.kind} data-first={q.first} data-stage={q.stage} hidden={i > 0} aria-labelledby={`q-${q.id}`}>
             <p class="pos num" data-hear-pos></p>
             <h2 id={`q-${q.id}`} tabindex="-1">{q.q}</h2>
             {q.help && <p class="help">{q.help}</p>}
@@ -99,14 +104,20 @@ const cat = (id: string) => c.categories.find((x) => x.id === id);
         <section class="q sum" data-hq="summary" hidden aria-labelledby="q-summary">
           <h2 id="q-summary" tabindex="-1">まとめ</h2>
           <p class="tally num" data-hear-tally></p>
+          <p class="more" data-hear-more hidden>
+            <button type="button" data-hear-scope="all"><span data-hear-rest></span> →</button>
+            <span>はじめの{firsts}問に答えてあれば、たたき台は作れます。</span>
+          </p>
           <div class="cols" data-hear-sum></div>
           <p class="acts">
-            <button type="button" data-hear-copy>URL をコピー</button>
+            <button type="button" data-hear-copy="url">URL をコピー</button>
+            <button type="button" data-hear-copy="text">答えを文章でコピー</button>
             <button type="button" data-hear-print>印刷・PDF にする</button>
             <a href={url("favorites/")}>選んだ見本をお気に入りで見る</a>
             <button type="button" data-hear-reset>答えを消して最初から</button>
           </p>
-          <p class="help">URL に入るのは選択肢と見本の番号だけです。書き込んだ文章はこの端末の印刷・PDF にだけ載ります。</p>
+          <p class="note" data-hear-note role="status"></p>
+          <p class="help">URL に入るのは選択肢と見本の番号だけです。書き込んだ文章は「答えを文章でコピー」と、印刷・PDF に載ります。</p>
         </section>
       </div>
 
@@ -143,7 +154,34 @@ const cat = (id: string) => c.categories.find((x) => x.id === id);
   .mode {
     display: flex;
     gap: 16px;
-    margin-left: auto;
+  }
+  h1 + .mode {
+    margin: 0 20px 0 auto;
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    align-items: center;
+    margin: 0;
+  }
+  .more button {
+    min-height: 48px;
+    padding: 0 22px;
+    border: 0;
+    background: var(--site-ink);
+    color: var(--site-bg);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .more[hidden] {
+    display: none;
+  }
+  .note {
+    min-height: 1.6em;
+    margin: 0;
+    font-weight: 700;
   }
   .mode button,
   .seg button {
@@ -547,6 +585,9 @@ const cat = (id: string) => c.categories.find((x) => x.id === id);
     .mode {
       margin-left: 0;
     }
+    h1 + .mode {
+      margin-left: 0;
+    }
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
@@ -573,6 +614,8 @@ const cat = (id: string) => c.categories.find((x) => x.id === id);
     .side,
     .q:not(.sum),
     .acts,
+    .more,
+    .note,
     .nav {
       display: none !important;
     }

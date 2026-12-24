@@ -6,6 +6,9 @@ test("用途を選ぶと、1問ずつ聞いて、不要にした質問の続き�
   await expect(
     page.getByRole("heading", { level: 2, name: "新しく作りますか、作り直しますか" }),
   ).toBeVisible();
+  // 初めは6問だけ。「全部」にすると残りも聞く
+  await expect(page.locator("[data-toc]:not([hidden])")).toHaveCount(7);
+  await page.getByRole("button", { name: "全部" }).click();
   // 作り直すと「困っていること」が増える
   const toc = page.locator('[data-toc="pain"]');
   await expect(toc).toBeHidden();
@@ -29,6 +32,7 @@ test("用途を選ぶと、1問ずつ聞いて、不要にした質問の続き�
 
 test("書いた文章は URL に入らず、送った URL から答えが戻る", async ({ page }) => {
   await page.goto("hearing/web/");
+  await page.getByRole("button", { name: "全部" }).click();
   await page.getByRole("button", { name: "作り直す" }).click();
   await page.locator('[data-jump="pain"]').click();
   await page.locator('[data-hq="pain"] textarea').fill("サンプル商店 03-0000-0000");
@@ -64,4 +68,31 @@ test("見せながら入力するときだけ進行メモが出る", async ({ pa
   await expect(memo).toBeHidden();
   await page.getByRole("button", { name: "見せながら入力する" }).click();
   await expect(memo).toBeVisible();
+});
+
+test("まず6問で終えてまとめが出て、続けて残りを聞ける。答えは文章でもコピーできる @desktop", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("hearing/web/");
+  await page.getByRole("button", { name: "作り直す" }).click();
+  // 1つ選ぶ質問は自分で次へ進む。進んでから残り5問を送る
+  await expect(page.getByRole("heading", { level: 2, name: /主な目的/ })).toBeVisible();
+  for (let i = 0; i < 5; i++)
+    await page.locator("section[data-hq]:visible").getByRole("button", { name: "次へ" }).click();
+  await expect(page.getByRole("heading", { level: 2, name: "まとめ" })).toBeVisible();
+  await page.getByRole("button", { name: /^続けて残り\d+問を聞く/ }).click();
+  await expect(page.getByRole("button", { name: "全部" })).toHaveAttribute("aria-pressed", "true");
+  await page.locator('[data-toc="pain"] a').click();
+  await page.locator('[data-hq="pain"] textarea').fill("写真が古い");
+  await page.locator('[data-jump="summary"]').click();
+  await expect(page.locator("[data-hear-more]")).toBeHidden();
+  await page.getByRole("button", { name: "URL をコピー" }).click();
+  await expect(page.locator("[data-hear-note]")).toContainText("URL をコピーしました");
+  await page.getByRole("button", { name: "答えを文章でコピー" }).click();
+  await expect(page.locator("[data-hear-note]")).toContainText("書き込んだ文章も入っています");
+  const text = await page.evaluate(() => navigator.clipboard.readText());
+  expect(text).toContain("写真が古い");
+  expect(text).toContain("→ 作り直す");
 });
