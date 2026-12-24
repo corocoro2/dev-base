@@ -2,7 +2,7 @@
   display: flex;
   color: var(--dc-ink, #22252b);
   font-weight: 700;
-  font-size: 16px;
+  font-size: 20px;
 }
 .w span {
   animation: ld16 1200ms ease-in-out infinite;
@@ -19,4 +19,35 @@
     transform: translateY(-6px);
     color: var(--dc-main, #1f3a5f);
   }
+}
+
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+p {
+  margin: 0;
+}
+.card {
+  width: min(220px, 100%);
+  box-sizing: border-box;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.ph {
+  position: relative;
+  height: 170px;
+}
+.ov {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  place-items: center;
+  padding: 14px 0 12px;
+  background: var(--dc-surface, #ffffff);
 }

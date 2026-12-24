@@ -1,6 +1,7 @@
 {
   "id": "at05",
   "no": 5,
+  "use": "写真の中の押せる場所",
   "trigger": "ループ",
   "posterAt": 0.5,
   "createdBy": "human",

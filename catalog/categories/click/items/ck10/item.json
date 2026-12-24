@@ -1,6 +1,7 @@
 {
   "id": "ck10",
   "no": 10,
+  "use": "厚みのあるボタン",
   "trigger": "クリック",
   "posterAt": 0.5,
   "createdBy": "human",

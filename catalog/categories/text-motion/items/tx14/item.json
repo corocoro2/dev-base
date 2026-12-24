@@ -1,6 +1,7 @@
 {
   "id": "tx14",
   "no": 14,
+  "use": "見出しをせり上げる",
   "trigger": "出現",
   "posterAt": 0.5,
   "createdBy": "human",

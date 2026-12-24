@@ -23,3 +23,28 @@
     opacity: 0;
   }
 }
+
+p {
+  margin: 0;
+}
+.no {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 12px 20px 22px;
+  white-space: nowrap;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
+}
+.no b,
+.no small {
+  display: block;
+}
+.no b {
+  font-size: 17px;
+}
+.no small {
+  color: var(--dc-mute, #5b5750);
+  font-size: 13px;
+}

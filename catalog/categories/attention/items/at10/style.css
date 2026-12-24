@@ -46,3 +46,30 @@
     transform: rotate(-4deg);
   }
 }
+
+p {
+  margin: 0;
+}
+.no {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  padding: 24px 20px 22px 26px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
+}
+.bell {
+  flex: none;
+}
+.no b,
+.no small {
+  display: block;
+}
+.no b {
+  font-size: 17px;
+}
+.no small {
+  color: var(--dc-mute, #5b5750);
+  font-size: 13px;
+}

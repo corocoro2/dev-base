@@ -1,11 +1,10 @@
 .seg {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, 48px);
+  grid-template-columns: repeat(3, 56px);
   padding: 4px;
   border: 0;
   margin: 0;
-  border-radius: 10px;
   background: var(--dc-soft, #d8cfc3);
 }
 .seg label {
@@ -13,7 +12,7 @@
   z-index: 1;
   display: grid;
   place-items: center;
-  height: 34px;
+  height: 48px;
   cursor: pointer;
   transition: color 250ms;
 }
@@ -30,23 +29,21 @@
 .seg label:has(:focus-visible) {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: -2px;
-  border-radius: 7px;
 }
 .seg i {
   position: absolute;
   top: 4px;
   left: 4px;
-  width: 48px;
-  height: 34px;
-  border-radius: 7px;
+  width: 56px;
+  height: 48px;
   background: var(--dc-main, #1f3a5f);
   transition: transform 250ms cubic-bezier(0.2, 0, 0, 1);
 }
 .seg:has(label:nth-of-type(2) :checked) i {
-  transform: translateX(48px);
+  transform: translateX(56px);
 }
 .seg:has(label:nth-of-type(3) :checked) i {
-  transform: translateX(96px);
+  transform: translateX(112px);
 }
 legend {
   position: absolute;
@@ -54,4 +51,9 @@ legend {
   height: 1px;
   margin: 0;
   opacity: 0;
+}
+
+.seg {
+  font-size: 18px;
+  font-weight: 700;
 }

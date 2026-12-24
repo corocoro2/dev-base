@@ -1,6 +1,7 @@
 {
   "id": "ck11",
   "no": 11,
+  "use": "表示の単位を選ぶ",
   "trigger": "クリック",
   "posterAt": 0.5,
   "createdBy": "human",

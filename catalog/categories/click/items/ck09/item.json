@@ -1,6 +1,7 @@
 {
   "id": "ck09",
   "no": 9,
+  "use": "うっかり消すのを防ぐ",
   "trigger": "クリック",
   "posterAt": 0.5,
   "createdBy": "human",

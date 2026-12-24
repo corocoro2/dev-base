@@ -1,6 +1,7 @@
 {
   "id": "tx07",
   "no": 7,
+  "use": "扱う品を順に見せる",
   "trigger": "ループ",
   "posterAt": 0.5,
   "createdBy": "human",

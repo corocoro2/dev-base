@@ -1,6 +1,7 @@
 {
   "id": "ld12",
   "no": 12,
+  "use": "中身が届く前の仮の形",
   "trigger": "ループ",
   "posterAt": 0.5,
   "createdBy": "human",

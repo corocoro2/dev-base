@@ -1,8 +1,8 @@
 .s {
-  width: 36px;
-  height: 36px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  border: 4px solid var(--dc-soft, #d8cfc3);
+  border: 5px solid var(--dc-soft, #d8cfc3);
   border-top-color: var(--dc-main, #1f3a5f);
   animation: r 800ms linear infinite;
 }
@@ -10,4 +10,38 @@
   to {
     transform: rotate(1turn);
   }
+}
+
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+p {
+  margin: 0;
+}
+.card {
+  width: min(220px, 100%);
+  box-sizing: border-box;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.card {
+  display: grid;
+  justify-items: center;
+  padding: 30px 12px 20px;
+}
+.cap {
+  margin-top: 20px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.sm {
+  margin-top: 2px;
+  color: var(--dc-mute, #5b5750);
+  font-size: 13px;
 }

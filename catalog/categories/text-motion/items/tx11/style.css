@@ -2,7 +2,7 @@
   display: inline-flex;
   height: 1em;
   overflow: hidden;
-  font-size: 34px;
+  font-size: 72px;
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -30,4 +30,18 @@
   from {
     transform: none;
   }
+}
+
+p {
+  margin: 0;
+}
+.yr {
+  color: var(--dc-ink, #22252b);
+  text-align: center;
+}
+small {
+  display: block;
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 700;
 }

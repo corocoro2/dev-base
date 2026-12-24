@@ -1,6 +1,7 @@
 {
   "id": "ld16",
   "no": 16,
+  "use": "最初の画面を開く間",
   "trigger": "ループ",
   "posterAt": 0.5,
   "createdBy": "human",

@@ -1,9 +1,9 @@
 .in {
-  width: min(170px, 100%);
+  width: 100%;
   box-sizing: border-box;
-  padding: 9px 12px;
+  padding: 13px 14px;
+  font-size: 17px;
   border: 2px solid var(--dc-error, #b3261e);
-  border-radius: 8px;
   background: var(--dc-surface, #ffffff);
 }
 
@@ -19,4 +19,21 @@
   80% {
     transform: translateX(6px);
   }
+}
+
+.fd {
+  width: min(220px, 100%);
+  color: var(--dc-ink, #22252b);
+}
+.fd b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.fd small {
+  display: block;
+  margin-top: 6px;
+  color: var(--dc-error, #b3261e);
+  font-size: 13px;
+  font-weight: 700;
 }

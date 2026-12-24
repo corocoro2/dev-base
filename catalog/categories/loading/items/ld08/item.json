@@ -1,6 +1,7 @@
 {
   "id": "ld08",
   "no": 8,
+  "use": "次の画面へ移る間",
   "trigger": "ループ",
   "posterAt": 0.5,
   "createdBy": "human",

@@ -1,6 +1,7 @@
 .go {
-  padding: 8px 16px;
-  border-radius: 999px;
+  padding: 16px 20px;
+  font-size: 17px;
+  white-space: nowrap;
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
   font-weight: 700;

@@ -10,3 +10,11 @@ mark {
     background-size: 0 40%;
   }
 }
+
+p {
+  margin: 0;
+  color: var(--dc-ink, #22252b);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.7;
+}

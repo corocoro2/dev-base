@@ -1,6 +1,7 @@
 {
   "id": "ck06",
   "no": 6,
+  "use": "通知を受け取る切り替え",
   "trigger": "クリック",
   "posterAt": 0.5,
   "createdBy": "human",

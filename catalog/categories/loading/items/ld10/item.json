@@ -1,6 +1,7 @@
 {
   "id": "ld10",
   "no": 10,
+  "use": "写真を送る進み具合",
   "trigger": "ループ",
   "posterAt": 0.5,
   "createdBy": "human",

@@ -1,6 +1,7 @@
 {
   "id": "ck08",
   "no": 8,
+  "use": "送信の完了を伝える",
   "trigger": "クリック",
   "posterAt": 0.5,
   "createdBy": "human",

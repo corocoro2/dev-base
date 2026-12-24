@@ -1,6 +1,7 @@
 {
   "id": "ck07",
   "no": 7,
+  "use": "設定の入と切",
   "trigger": "クリック",
   "posterAt": 0.5,
   "createdBy": "human",

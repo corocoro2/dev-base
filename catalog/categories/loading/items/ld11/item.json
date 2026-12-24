@@ -1,6 +1,7 @@
 {
   "id": "ld11",
   "no": 11,
+  "use": "周りを探している印",
   "trigger": "ループ",
   "posterAt": 0.5,
   "createdBy": "human",
