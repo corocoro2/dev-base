@@ -1,60 +1,81 @@
-[role="tablist"] {
-  display: flex;
-  gap: 4px;
+p,
+h3,
+ul,
+ol,
+li,
+small,
+b {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
-[role="tab"] {
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(236px, 100%);
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 13px;
+  line-height: 1.6;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+}
+button {
+  box-sizing: border-box;
   min-height: 40px;
-  padding: 0 14px;
+  padding: 8px 14px;
   border: 0;
-  background: none;
-  color: var(--dc-mute, #5b5750);
+  border-radius: 0;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
   font: inherit;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
-
-[role="tab"]:focus-visible {
-  outline: 2px solid var(--dc-main, #1f3a5f);
-  outline-offset: -2px;
+:focus-visible {
+  outline: 3px solid var(--k2, #e2653b);
+  outline-offset: 2px;
 }
 
 [role="tablist"] {
-  gap: 24px;
-  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
 }
-
 [role="tab"] {
-  padding: 0;
-  display: grid;
-  justify-items: start;
-  gap: 2px;
-  min-height: 0;
-  padding-bottom: 10px;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -1px;
+  position: relative;
+  padding: 6px 0 8px;
+  background: var(--k3, #e6ddcd);
+  color: var(--k1, #22252b);
+  font-size: 14px;
+  line-height: 1.3;
 }
-
-[role="tab"] small {
-  font:
-    600 10px / 1 ui-monospace,
-    monospace;
-  letter-spacing: 0.15em;
-  color: var(--dc-mute, #5b5750);
+[role="tab"] b {
+  display: block;
+  font-size: 28px;
+  line-height: 1.15;
 }
-
 [role="tab"][aria-selected="true"] {
-  border-bottom-color: var(--dc-ink, #22252b);
-  color: var(--dc-ink, #22252b);
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
 }
-[role="tabpanel"][hidden] {
-  display: none;
+[role="tab"]:focus-visible {
+  outline-offset: -5px;
 }
-.w {
-  display: grid;
-  gap: 12px;
+.im {
+  height: 96px;
 }
-[role="tabpanel"] {
-  min-height: 3em;
-  font-size: 13px;
+h3 {
+  padding: 10px 14px 0;
+  font-size: 19px;
+  line-height: 1.4;
+}
+p {
+  padding: 0 14px 12px;
 }

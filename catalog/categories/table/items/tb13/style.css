@@ -1,65 +1,98 @@
-table {
-  width: min(320px, 100%);
-  border-collapse: collapse;
-  font-size: 13px;
-  color: var(--dc-ink, #22252b);
+p,
+h3,
+ul,
+ol,
+li,
+small,
+b {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
-caption {
-  text-align: left;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-th,
-td {
-  padding: 8px 10px;
-  text-align: left;
-}
-
-thead th {
-  border-bottom: 2px solid var(--dc-ink, #22252b);
-  font-size: 12px;
-}
-
-td {
-  border-bottom: 1px solid var(--dc-soft, #d8cfc3);
-}
-
-.br {
+.pic {
   display: block;
-  height: 8px;
-  border-radius: 99px;
-  background: var(--dc-soft, #d8cfc3);
-}
-
-.br i {
-  display: block;
+  width: 100%;
   height: 100%;
-  border-radius: inherit;
+}
+.im {
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(236px, 100%);
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 13px;
+  line-height: 1.6;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+}
+button {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 0;
   background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #e2653b);
+  outline-offset: 2px;
 }
 
-td.n {
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+caption {
+  padding: 12px 14px 8px;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 17px;
+  font-weight: 700;
+  text-align: left;
+}
+tbody th {
+  position: relative;
+  height: 44px;
+  padding: 0;
+  border-top: 2px solid #ffffff;
+  background: var(--k3, #ece7dd);
+  font-size: 15px;
+  text-align: left;
+}
+i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--k4, #f0b73f);
+}
+tbody tr:first-child i {
+  background: var(--k2, #e2653b);
+}
+span {
+  position: relative;
+  padding-left: 14px;
+}
+td {
+  width: 74px;
+  padding: 0 12px 0 0;
+  border-top: 2px solid #ffffff;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
   text-align: right;
-  width: 3em;
-  font-variant-numeric: tabular-nums;
 }
-
-/* 画面に入ったとき1回だけ動く */
-.br i {
-  transform-origin: left;
-  animation: growx 800ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+td small {
+  font-size: 14px;
 }
-
-@keyframes growx {
-  from {
-    scale: 0 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .br i {
-    animation: none;
-  }
+.vh th {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
