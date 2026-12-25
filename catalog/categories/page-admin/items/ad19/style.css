@@ -1,0 +1,205 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 3.6cqw;
+  line-height: 1.6;
+}
+p,
+h2,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+fieldset,
+legend,
+b,
+small,
+table {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pg {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+.im {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+h2 {
+  font-size: 7.4cqw;
+  font-weight: 700;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 4.8cqw;
+  font-weight: 700;
+  line-height: 1.5;
+}
+label {
+  display: block;
+  font-size: 3.4cqw;
+  font-weight: 700;
+}
+input,
+textarea,
+select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 11cqw;
+  margin: 0.6cqw 0 2.6cqw;
+  padding: 0 3cqw;
+  border: 1px solid var(--k2, #6d6a64);
+  border-radius: 0;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font: inherit;
+  font-size: 4cqw;
+  font-weight: 400;
+}
+.bt {
+  box-sizing: border-box;
+  min-height: 26px;
+  padding: 2.6cqw 5cqw;
+  border: 0;
+  border-radius: 0;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font: inherit;
+  font-size: 4.2cqw;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.bt:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 0.8cqw solid var(--k3, #e2653b);
+  outline-offset: 0.6cqw;
+}
+a {
+  display: inline-block;
+  min-height: 24px;
+  color: inherit;
+}
+
+.pg {
+  display: flex;
+  flex-direction: column;
+  background: var(--k4, #f6f0df);
+}
+.h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 4cqw 5cqw 2.4cqw;
+}
+h2 {
+  font-size: 9cqw;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+.h p {
+  font-size: 3.6cqw;
+  font-weight: 700;
+}
+.m {
+  flex: 1;
+  display: grid;
+  grid-template: 1fr 1fr / 1.2fr 1fr 1fr;
+  gap: 1.4cqw;
+  min-height: 0;
+  padding: 1.4cqw;
+  background: var(--k5, #8a6238);
+}
+.m div {
+  display: grid;
+  align-content: end;
+  padding: 2.4cqw;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--k6, #7cc06a) 0 2.4cqw,
+    var(--k7, #a4d692) 2.4cqw 4.8cqw
+  );
+}
+.m b {
+  justify-self: start;
+  padding: 0 1.6cqw;
+  background: #ffffff;
+  font-size: 5.4cqw;
+}
+.m span {
+  justify-self: start;
+  padding: 0 1.6cqw 0.6cqw;
+  background: #ffffff;
+  font-size: 3.6cqw;
+}
+.m .c {
+  grid-area: 1 / 2 / 2 / 4;
+}
+.m .now {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--k8, #ffcf33) 0 2.4cqw,
+    var(--k9, #ffe38a) 2.4cqw 4.8cqw
+  );
+  outline: 1cqw solid var(--k10, #c22f22);
+  outline-offset: -1cqw;
+}
+.m .d {
+  background: var(--k11, #c9a273);
+}
+.m .b {
+  background: repeating-linear-gradient(
+    0deg,
+    var(--k12, #cfe8a9) 0 3cqw,
+    var(--k7, #a4d692) 3cqw 6cqw
+  );
+}
+h3 {
+  padding: 3cqw 5cqw 1cqw;
+}
+ul {
+  padding: 0 5cqw 4cqw;
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  min-height: 24px;
+  padding: 1cqw 0;
+  font-size: 4.4cqw;
+  font-weight: 700;
+}
+input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  flex: none;
+}
+:checked {
+  accent-color: var(--k13, #2f6b57);
+}
