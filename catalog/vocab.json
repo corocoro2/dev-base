@@ -20,7 +20,9 @@
     "letter-spacing",
     "mask-position",
     "background-size",
-    "padding-block"
+    "padding-block",
+    "flex-grow",
+    "fill"
   ],
   "typeface": [
     "ゴシック",

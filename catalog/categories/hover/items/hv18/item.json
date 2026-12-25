@@ -1,0 +1,11 @@
+{
+  "id": "hv18",
+  "no": 18,
+  "name": "白黒が色づく",
+  "aliases": ["モノクロ", "グレースケール", "grayscale", "色がつく"],
+  "use": "並んだ写真の、選んでいる1枚だけに色をつける",
+  "trigger": "ホバー",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

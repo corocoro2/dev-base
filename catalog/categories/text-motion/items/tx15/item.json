@@ -1,0 +1,11 @@
+{
+  "id": "tx15",
+  "no": 15,
+  "name": "灯るネオン管",
+  "aliases": ["ネオン", "点灯", "看板", "neon"],
+  "use": "夜の店の名前を、管の灯りのように出す",
+  "trigger": "出現",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

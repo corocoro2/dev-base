@@ -1,0 +1,86 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.c {
+  padding: 22px 12px 18px;
+  text-align: center;
+}
+legend {
+  float: left;
+  width: 100%;
+  font-size: 18px;
+  font-weight: 700;
+}
+.r {
+  display: flex;
+  clear: both;
+  padding: 14px 0 10px;
+}
+label {
+  position: relative;
+  flex: 1;
+  cursor: pointer;
+}
+svg {
+  display: block;
+  width: 100%;
+  fill: var(--k1, #f2b01e);
+  stroke: var(--k2, #b87a00);
+  stroke-width: 1;
+  transition:
+    fill 200ms,
+    transform 350ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+label:has(:checked) ~ label svg {
+  fill: #ffffff;
+}
+label:has(:checked) svg {
+  transform: scale(1.22) rotate(-10deg);
+}
+label:has(:focus-visible) {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 2px;
+}
+p {
+  font-size: 13px;
+}

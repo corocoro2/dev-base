@@ -1,0 +1,11 @@
+{
+  "id": "tx20",
+  "no": 20,
+  "name": "行きちがう帯",
+  "aliases": ["マーキー", "流れる文字", "ティッカー", "marquee"],
+  "use": "店の名前を、上下で逆に流す",
+  "trigger": "ループ",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

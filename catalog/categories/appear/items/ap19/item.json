@@ -1,0 +1,11 @@
+{
+  "id": "ap19",
+  "no": 19,
+  "name": "ますで現れる写真",
+  "aliases": ["モザイク", "タイル", "グリッド", "mosaic"],
+  "use": "写真を、小さなますに分けて見せる",
+  "trigger": "出現",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "tx16",
+  "no": 16,
+  "name": "ぱたぱた替わる札",
+  "aliases": ["反転フラップ", "発車案内", "空港", "split flap"],
+  "use": "駅の案内板のように、行き先を替える",
+  "trigger": "ループ",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

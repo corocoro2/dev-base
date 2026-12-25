@@ -1,0 +1,83 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+
+.c {
+  display: flex;
+  height: 224px;
+  background: var(--k1, #f7f3ea);
+  color: var(--k2, #22252b);
+}
+.im {
+  width: 38%;
+}
+p {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 8px;
+  font:
+    700 21px / 1.5 "Shippori Mincho",
+    serif;
+  letter-spacing: 0.06em;
+  writing-mode: vertical-rl;
+}
+span {
+  display: block;
+  animation: d 900ms ease-out both;
+}
+span:nth-child(2) {
+  padding-top: 1em;
+  animation-delay: 600ms;
+}
+span:nth-child(3) {
+  padding-top: 2em;
+  animation-delay: 1200ms;
+}
+@keyframes d {
+  from {
+    clip-path: inset(0 0 100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "ck19",
+  "no": 19,
+  "name": "星を塗る",
+  "aliases": ["レーティング", "星", "評価", "口コミ", "rating"],
+  "use": "5段階で評価をつける",
+  "trigger": "クリック",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

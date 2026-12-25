@@ -90,9 +90,9 @@ export function transitionProperties(css: string): string[] {
   return out;
 }
 
-/** 動かすプロパティ（keyframes と transition の和）。独自プロパティとベンダー接頭辞つきは除く */
+/** 動かすプロパティ（keyframes と transition の和）。独自プロパティ・接頭辞つきと、途中の速さの指定は除く */
 export function motionProperties(css: string): string[] {
   return [...new Set([...keyframeProperties(css), ...transitionProperties(css)])].filter(
-    (p) => !p.startsWith("-"),
+    (p) => !p.startsWith("-") && p !== "animation-timing-function",
   );
 }

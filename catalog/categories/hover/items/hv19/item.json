@@ -1,0 +1,11 @@
+{
+  "id": "hv19",
+  "no": 19,
+  "name": "角がめくれる",
+  "aliases": ["ページめくり", "カール", "めくり", "page curl"],
+  "use": "紙の右下をめくり、次があることを示す",
+  "trigger": "ホバー",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

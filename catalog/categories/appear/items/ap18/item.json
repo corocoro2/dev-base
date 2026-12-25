@@ -1,0 +1,11 @@
+{
+  "id": "ap18",
+  "no": 18,
+  "name": "折り紙が開く",
+  "aliases": ["折りたたみ", "展開", "unfold", "三つ折り"],
+  "use": "たたんだ紙を、上から3つに開く",
+  "trigger": "出現",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

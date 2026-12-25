@@ -1,0 +1,11 @@
+{
+  "id": "ld18",
+  "no": 18,
+  "name": "返る砂時計",
+  "aliases": ["砂時計", "タイマー", "hourglass", "待ち時間"],
+  "use": "長めの計算を待つ間",
+  "trigger": "ループ",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

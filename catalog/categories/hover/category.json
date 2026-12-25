@@ -8,7 +8,7 @@
   "definition": "ポインターを重ねたときの反応",
   "media": ["web"],
   "renderMode": "motion",
-  "targetCount": 15,
+  "targetCount": 21,
   "attributes": [
     {
       "key": "durationMs",

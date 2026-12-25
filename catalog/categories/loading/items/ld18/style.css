@@ -1,0 +1,140 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+
+.c {
+  background: var(--k1, #20314f);
+  color: #ffffff;
+  text-align: center;
+}
+.h {
+  display: grid;
+  place-items: center;
+  height: 170px;
+}
+.g {
+  position: relative;
+  width: 84px;
+  height: 128px;
+  border: 7px solid var(--k2, #e8b04a);
+  border-width: 7px 0;
+  animation: t 4s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+.g::before {
+  content: "";
+  position: absolute;
+  inset: 0 6px;
+  background: var(--k3, #48608c);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 14%,
+    54% 50%,
+    100% 86%,
+    100% 100%,
+    0 100%,
+    0 86%,
+    46% 50%,
+    0 14%
+  );
+}
+.s {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 50%;
+  background: var(--k4, #ffd98a);
+}
+.a {
+  top: 0;
+  clip-path: polygon(0 28%, 100% 28%, 54% 100%, 46% 100%);
+  animation: a 4s linear infinite;
+}
+.b {
+  bottom: 0;
+  clip-path: polygon(50% 100%, 50% 100%, 100% 100%, 0 100%);
+  animation: b 4s linear infinite;
+}
+.n {
+  position: absolute;
+  left: calc(50% - 1.5px);
+  top: 50%;
+  width: 3px;
+  height: 50%;
+  background: var(--k4, #ffd98a);
+  animation: n 4s linear infinite;
+}
+p {
+  padding: 0 0 18px;
+  font-size: 16px;
+  font-weight: 700;
+}
+@keyframes t {
+  0%,
+  82% {
+    transform: none;
+  }
+  100% {
+    transform: rotate(180deg);
+  }
+}
+@keyframes a {
+  0% {
+    clip-path: polygon(0 28%, 100% 28%, 54% 100%, 46% 100%);
+  }
+  80%,
+  100% {
+    clip-path: polygon(46% 100%, 54% 100%, 54% 100%, 46% 100%);
+  }
+}
+@keyframes b {
+  0% {
+    clip-path: polygon(50% 100%, 50% 100%, 100% 100%, 0 100%);
+  }
+  80%,
+  100% {
+    clip-path: polygon(46% 0, 54% 0, 100% 72%, 0 72%);
+  }
+}
+@keyframes n {
+  0%,
+  76% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}

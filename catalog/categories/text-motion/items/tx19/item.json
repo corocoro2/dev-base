@@ -1,0 +1,11 @@
+{
+  "id": "tx19",
+  "no": 19,
+  "name": "輪を回る文字",
+  "aliases": ["円形テキスト", "回転", "バッジ", "circular text"],
+  "use": "丸い印のまわりに、短い文を回す",
+  "trigger": "ループ",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

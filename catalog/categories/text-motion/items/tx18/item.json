@@ -1,0 +1,11 @@
+{
+  "id": "tx18",
+  "no": 18,
+  "name": "判が押される",
+  "aliases": ["スタンプ", "はんこ", "承認", "完売", "stamp"],
+  "use": "済んだ印を、紙に押すように出す",
+  "trigger": "出現",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}
