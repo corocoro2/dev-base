@@ -1,0 +1,49 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+
+.w {
+  background: #ffffff;
+}
+dl {
+  padding: 8px 14px 12px;
+  font-size: 13px;
+}
+dl div {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  padding: 5px 0;
+}
+dl div + div {
+  border-top: 1px solid var(--k2, #9fb8c0);
+}
+dt {
+  font-weight: 800;
+}

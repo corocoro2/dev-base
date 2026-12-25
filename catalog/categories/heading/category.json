@@ -8,7 +8,7 @@
   "definition": "見出しの文字・線・余白の組み合わせ",
   "media": ["web", "print"],
   "renderMode": "snippet",
-  "targetCount": 18,
+  "targetCount": 22,
   "lead": ["hg15", "hg16", "hg17"],
   "dense": 0.66,
   "guide": {
