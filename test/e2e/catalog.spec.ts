@@ -208,8 +208,15 @@ test.describe("書体の見本", () => {
 test.describe("索引・新着・フォントの出典", () => {
   test("索引から分類へ移動できる", async ({ page }) => {
     await page.goto("all/");
-    await page.locator(".list").getByRole("link", { name: /角丸/ }).click();
+    await page
+      .locator(".list")
+      .getByRole("link", { name: /^\d+-\d+\s*角丸/ })
+      .click();
     await expect(page.getByRole("heading", { level: 1, name: "角丸" })).toBeVisible();
+    // ほかの呼び名からも引ける
+    await page.goto("all/");
+    await page.locator(".see", { hasText: "アコーディオン" }).getByRole("link").click();
+    await expect(page).toHaveURL(/\/parts\/accordion\/$/);
   });
   test("新着に見本が並び、フォントの出典に全書体が載る", async ({ page }) => {
     await page.goto("new/");

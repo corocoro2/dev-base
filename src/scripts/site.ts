@@ -65,6 +65,7 @@ if (document.querySelector("[data-search]"))
   void import("./search-page").then((m) => m.setupSearch());
 if (document.querySelector("[data-hearing]"))
   void import("./hearing").then((m) => m.setupHearing());
+if (document.querySelector("[data-real]")) void import("./realsize").then((m) => m.setupRealsize());
 if (document.querySelector("[data-tempo]")) void import("./tempo").then((m) => m.setupTempo());
 if (document.querySelector("[data-sheet]")) void import("./poster").then((m) => m.setupPoster());
 if (document.querySelector("[data-play]")) void import("./play").then((m) => m.setupPlay());
