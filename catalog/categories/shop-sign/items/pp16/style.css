@@ -1,0 +1,78 @@
+/* 台の上に実物の縦横比で紙を置く。紙の中の大きさは、紙の幅を100として決める */
+:host {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  min-height: 230px;
+  padding: 16px;
+  overflow: hidden;
+}
+p,
+h3,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 400;
+}
+small {
+  font-size: 0.6em;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.s {
+  container-type: inline-size;
+  position: relative;
+  width: min(88cqw, 340px);
+  aspect-ratio: 200 / 110;
+  font-family: system-ui, sans-serif;
+}
+.i {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--k1, #22252b);
+}
+.i > * {
+  position: absolute;
+}
+.a {
+  left: 7cqw;
+  top: 17cqw;
+  font:
+    700 14.5cqw / 1.35 "Shippori Mincho",
+    serif;
+  color: #ffffff;
+  white-space: nowrap;
+}
+.b {
+  left: 31cqw;
+  top: 17cqw;
+  font:
+    700 14.5cqw / 1.35 "Shippori Mincho",
+    serif;
+  color: #ffffff;
+  white-space: nowrap;
+}
+.c {
+  left: 55cqw;
+  top: 17cqw;
+  font:
+    700 14.5cqw / 1.35 "Shippori Mincho",
+    serif;
+  color: #ffffff;
+  white-space: nowrap;
+}
+.d {
+  left: 79cqw;
+  top: 17cqw;
+  font:
+    700 14.5cqw / 1.35 "Shippori Mincho",
+    serif;
+  color: #ffffff;
+  white-space: nowrap;
+}

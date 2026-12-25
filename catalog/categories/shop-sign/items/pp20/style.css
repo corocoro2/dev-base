@@ -1,0 +1,66 @@
+/* 台の上に実物の縦横比で紙を置く。紙の中の大きさは、紙の幅を100として決める */
+:host {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  min-height: 230px;
+  padding: 16px;
+  overflow: hidden;
+}
+p,
+h3,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 400;
+}
+small {
+  font-size: 0.6em;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.s {
+  container-type: inline-size;
+  position: relative;
+  width: min(60cqw, 220px);
+  aspect-ratio: 100 / 100;
+  font-family: system-ui, sans-serif;
+}
+.i {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--k1, #22252b);
+}
+.i > * {
+  position: absolute;
+}
+.a {
+  left: 0;
+  width: 100%;
+  text-align: center;
+  top: 74cqw;
+  font:
+    400 10cqw / 1.25 "Dela Gothic One",
+    system-ui,
+    sans-serif;
+  color: var(--k2, #4a2410);
+  white-space: nowrap;
+}
+.b {
+  left: 0;
+  width: 100%;
+  text-align: center;
+  top: 13cqw;
+  font:
+    400 8cqw / 1.25 "Dela Gothic One",
+    system-ui,
+    sans-serif;
+  color: var(--k2, #4a2410);
+  white-space: nowrap;
+}
