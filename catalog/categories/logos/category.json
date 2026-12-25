@@ -8,7 +8,7 @@
   "definition": "取引先や掲載先の名前・印を並べる区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 20,
+  "targetCount": 24,
   "viewports": true,
   "lead": ["lgs15", "lgs13", "lgs10"],
   "guide": {
