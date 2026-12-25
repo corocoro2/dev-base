@@ -1,0 +1,81 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.c {
+  text-align: center;
+}
+.v {
+  position: relative;
+  height: 146px;
+  overflow: hidden;
+}
+p {
+  padding: 12px 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.sv {
+  display: block;
+}
+
+.c {
+  background: var(--k1, #cfe6da);
+  color: var(--k2, #22252b);
+}
+.s {
+  position: absolute;
+  left: calc(50% - 26px);
+  bottom: 0;
+  width: 52px;
+  height: 50px;
+  background: var(--k2, #22252b);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.y {
+  position: absolute;
+  left: calc(50% - 90px);
+  top: 12px;
+  width: 180px;
+  transform-origin: 50% 84px;
+  animation: y 1500ms ease-in-out infinite alternate;
+}
+@keyframes y {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}

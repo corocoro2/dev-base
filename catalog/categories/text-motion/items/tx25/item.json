@@ -1,0 +1,11 @@
+{
+  "id": "tx25",
+  "no": 25,
+  "name": "水面にうつる題",
+  "aliases": ["水面", "反射", "映る", "波"],
+  "use": "海や川辺の店",
+  "trigger": "ループ",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}
