@@ -1,0 +1,135 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 3.6cqw;
+  line-height: 1.6;
+}
+p,
+h2,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+fieldset,
+legend,
+b,
+small,
+table {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pg {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+.im {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+h2 {
+  font-size: 7.4cqw;
+  font-weight: 700;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 4.8cqw;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.pg {
+  display: flex;
+  flex-direction: column;
+  background: var(--k2, #22121a);
+  color: #ffffff;
+}
+.c {
+  display: grid;
+  place-items: center;
+  height: 34cqw;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--k3, #b3202c) 0 3cqw,
+    var(--k4, #8f1722) 3cqw 6cqw
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 84% 78%, 50% 70%, 16% 78%, 0 100%);
+}
+h2 {
+  margin-top: -8cqw;
+  color: var(--k5, #ffe08a);
+  font-size: 11cqw;
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+}
+ul {
+  flex: 1;
+  display: grid;
+  min-height: 0;
+  padding: 0 6cqw;
+}
+li {
+  display: grid;
+  grid-template-columns: 17cqw 1fr auto;
+  align-items: center;
+  gap: 3cqw;
+  border-bottom: 0.3cqw solid var(--k6, #7a5a66);
+}
+time {
+  display: flex;
+  align-items: baseline;
+  gap: 1cqw;
+  font-size: 3.8cqw;
+}
+time b {
+  font-size: 11cqw;
+  line-height: 1;
+}
+h3 {
+  font-size: 5.6cqw;
+  line-height: 1.35;
+}
+li p {
+  font-size: 3.4cqw;
+}
+li i {
+  padding: 1cqw 2.4cqw;
+  font-size: 3.8cqw;
+  font-style: normal;
+  font-weight: 700;
+}
+.a {
+  background: var(--k7, #ffd83d);
+  color: var(--k1, #22252b);
+}
+.b {
+  background: #ffffff;
+  color: var(--k1, #22252b);
+}
+.z {
+  background: none;
+  color: var(--k8, #d9c3cb);
+}
+.sv {
+  display: block;
+  width: 100%;
+  margin-top: 2cqw;
+}

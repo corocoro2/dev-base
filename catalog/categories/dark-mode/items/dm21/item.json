@@ -1,0 +1,21 @@
+{
+  "id": "dm21",
+  "no": 21,
+  "name": "薄青と檸檬",
+  "aliases": ["青", "黄色", "レモン"],
+  "params": {
+    "light": {
+      "bg": "#eaf3fb",
+      "ink": "#14253a",
+      "main": "#1d4fa0"
+    },
+    "dark": {
+      "bg": "#101a2c",
+      "ink": "#e6eefb",
+      "main": "#f2d94e"
+    }
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-25",
+  "use": "学びや子ども"
+}

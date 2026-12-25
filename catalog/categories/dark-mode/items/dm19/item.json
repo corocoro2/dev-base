@@ -1,0 +1,21 @@
+{
+  "id": "dm19",
+  "no": 19,
+  "name": "砂色と夜の海",
+  "aliases": ["ベージュ", "紺", "旅"],
+  "params": {
+    "light": {
+      "bg": "#f5ecdc",
+      "ink": "#2b2418",
+      "main": "#0f5f73"
+    },
+    "dark": {
+      "bg": "#0d1b26",
+      "ink": "#e8e2d4",
+      "main": "#6cc5d9"
+    }
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-25",
+  "use": "旅や宿"
+}

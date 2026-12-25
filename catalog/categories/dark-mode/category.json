@@ -8,7 +8,7 @@
   "definition": "暗い背景用に意味の色を差し替えた組",
   "media": ["web"],
   "renderMode": "swatch",
-  "targetCount": 18,
+  "targetCount": 22,
   "guide": {
     "use": ["端末の設定が暗い配色のときに、色の組を差し替える", "暗い場所で長く見る画面を作る"],
     "avoid": [
