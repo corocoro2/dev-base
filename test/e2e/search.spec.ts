@@ -74,7 +74,7 @@ test.describe("言葉で探す", () => {
   test("番号で移動の欄に言葉を入れると、探すページへ行く @desktop", async ({ page }) => {
     await page.goto("./");
     await page.keyboard.press("/");
-    const input = page.getByRole("textbox", { name: "番号" });
+    const input = page.getByRole("textbox", { name: "番号か言葉" });
     await input.fill("トースト");
     await input.press("Enter");
     await expect(page).toHaveURL(/search\/\?q=/);

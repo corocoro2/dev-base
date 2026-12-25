@@ -1,0 +1,157 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 3.6cqw;
+  line-height: 1.6;
+}
+p,
+h2,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+fieldset,
+legend,
+b,
+small,
+table {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pg {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+.im {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+h2 {
+  font-size: 7.4cqw;
+  font-weight: 700;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 4.8cqw;
+  font-weight: 700;
+  line-height: 1.5;
+}
+label {
+  display: block;
+  font-size: 3.4cqw;
+  font-weight: 700;
+}
+input,
+textarea,
+select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 11cqw;
+  margin: 0.6cqw 0 2.6cqw;
+  padding: 0 3cqw;
+  border: 1px solid var(--k2, #6d6a64);
+  border-radius: 0;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font: inherit;
+  font-size: 4cqw;
+  font-weight: 400;
+}
+.bt {
+  box-sizing: border-box;
+  min-height: 26px;
+  padding: 2.6cqw 5cqw;
+  border: 0;
+  border-radius: 0;
+  background: var(--k3, #8e1522);
+  color: #ffffff;
+  font: inherit;
+  font-size: 4.2cqw;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.bt:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 0.8cqw solid var(--k4, #e2653b);
+  outline-offset: 0.6cqw;
+}
+a {
+  display: inline-block;
+  min-height: 24px;
+  color: inherit;
+}
+.pg {
+  display: grid;
+  padding: 6cqw;
+  background: var(--k5, #2a1520);
+}
+.tk {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--k6, #fff6e4);
+  color: var(--k1, #22252b);
+}
+.im {
+  flex: 1;
+}
+.t {
+  padding: 4cqw 5cqw;
+}
+h2 {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+  font-size: 9.4cqw;
+}
+.t p {
+  font-size: 4.6cqw;
+  font-weight: 700;
+}
+.b {
+  position: relative;
+  padding: 5cqw;
+  border-top: 0.8cqw dashed var(--k5, #2a1520);
+}
+.b::before,
+.b::after {
+  content: "";
+  position: absolute;
+  top: -3.4cqw;
+  left: -3cqw;
+  width: 6cqw;
+  height: 6cqw;
+  border-radius: 50%;
+  background: var(--k5, #2a1520);
+}
+.b::after {
+  left: auto;
+  right: -3cqw;
+}
+.bt {
+  width: 100%;
+}

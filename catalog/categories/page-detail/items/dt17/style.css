@@ -1,0 +1,136 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 3.6cqw;
+  line-height: 1.6;
+}
+p,
+h2,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+fieldset,
+legend,
+b,
+small,
+table {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pg {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+.im {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+h2 {
+  font-size: 7.4cqw;
+  font-weight: 700;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 4.8cqw;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.bt {
+  box-sizing: border-box;
+  min-height: 26px;
+  padding: 2.6cqw 5cqw;
+  border: 0;
+  border-radius: 0;
+  background: var(--k2, #24543a);
+  color: #ffffff;
+  font: inherit;
+  font-size: 4.2cqw;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.bt:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 0.8cqw solid var(--k3, #e2653b);
+  outline-offset: 0.6cqw;
+}
+a {
+  display: inline-block;
+  min-height: 24px;
+  color: inherit;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  background: var(--k4, #d9e6bf);
+  color: var(--k5, #1c3524);
+}
+.im {
+  flex: 1;
+}
+.t {
+  padding: 4cqw 5cqw 5cqw;
+}
+h2 {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+  font-size: 8.4cqw;
+}
+dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 2cqw 0;
+}
+dd {
+  font-size: 17cqw;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+small {
+  font-size: 5cqw;
+  letter-spacing: 0;
+}
+dt {
+  font-size: 4.2cqw;
+  font-weight: 700;
+}
+p {
+  font-size: 4.2cqw;
+}
+.f {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 3cqw;
+}
+.f b {
+  font-size: 5.6cqw;
+}
+.bt {
+  padding: 3cqw 11cqw;
+}

@@ -1,0 +1,137 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 3.6cqw;
+  line-height: 1.6;
+}
+p,
+h2,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+fieldset,
+legend,
+b,
+small,
+table {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pg {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+.im {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+h2 {
+  font-size: 7.4cqw;
+  font-weight: 700;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 4.8cqw;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.bt {
+  box-sizing: border-box;
+  min-height: 26px;
+  padding: 2.6cqw 5cqw;
+  border: 0;
+  border-radius: 0;
+  background: var(--k2, #c23a1e);
+  color: #ffffff;
+  font: inherit;
+  font-size: 4.2cqw;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.bt:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 0.8cqw solid var(--k3, #e2653b);
+  outline-offset: 0.6cqw;
+}
+a {
+  display: inline-block;
+  min-height: 24px;
+  color: inherit;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  background: var(--k4, #fff7e8);
+  color: var(--k1, #22252b);
+}
+.im {
+  height: 47cqw;
+}
+h2 {
+  position: absolute;
+  left: 5cqw;
+  bottom: 3cqw;
+  padding: 2cqw 4cqw;
+  background: var(--k4, #fff7e8);
+  font-size: 7.6cqw;
+}
+ol {
+  display: grid;
+  flex: 1;
+  align-content: space-evenly;
+  margin-left: 9cqw;
+  border-left: 1.2cqw solid var(--k2, #c23a1e);
+}
+li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 19cqw 1fr;
+  padding-left: 6cqw;
+  font-size: 4.6cqw;
+}
+li::before {
+  content: "";
+  position: absolute;
+  left: -2.6cqw;
+  top: 1.6cqw;
+  width: 2cqw;
+  height: 2cqw;
+  border: 1cqw solid var(--k2, #c23a1e);
+  border-radius: 50%;
+  background: #ffffff;
+}
+.f {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3cqw 5cqw;
+  background: var(--k5, #f3dfba);
+}
+strong {
+  font-size: 8cqw;
+}

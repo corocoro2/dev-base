@@ -8,7 +8,7 @@
   "definition": "料金の比較ページ",
   "media": ["web"],
   "renderMode": "sheet",
-  "targetCount": 15,
+  "targetCount": 18,
   "lead": ["pr15", "pr11", "pr12"],
   "guide": {
     "use": ["料金の違いを、1ページで比べてもらう"],
