@@ -15,7 +15,7 @@
   "definition": "見出しを押すと中身が開く部品",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 23,
+  "targetCount": 26,
   "lead": ["ac06", "ac14", "ac04"],
   "guide": {
     "use": ["問いと答えのように、必要なものだけ開いて読む", "狭い画面で長い説明を縮める"],

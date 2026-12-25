@@ -8,7 +8,7 @@
   "definition": "同じ場所で表示を切り替える見出し",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 23,
+  "targetCount": 26,
   "lead": ["tab17", "tab15", "tab16"],
   "guide": {
     "use": ["同じ対象の別の面（概要・仕様・口コミなど）を、同じ場所で切り替える"],

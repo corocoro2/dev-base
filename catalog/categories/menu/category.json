@@ -8,7 +8,7 @@
   "definition": "移動先の一覧",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 23,
+  "targetCount": 26,
   "lead": ["mn15", "mn17", "mn16"],
   "guide": {
     "use": ["行き先の一覧を見せる", "押したときだけ、操作の一覧を出す"],
