@@ -1,0 +1,35 @@
+.b {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  min-height: 170px;
+  display: grid;
+  place-content: center;
+  padding: 34px 40px;
+  text-align: center;
+  color: var(--k1, #22252b);
+}
+h3 {
+  position: relative;
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+}
+p {
+  position: relative;
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+.b svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.b {
+  padding-bottom: 46px;
+  color: #ffffff;
+}
+h3 {
+  font-size: 28px;
+}

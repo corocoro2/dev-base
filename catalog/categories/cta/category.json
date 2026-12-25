@@ -14,7 +14,7 @@
   "definition": "申し込み・問い合わせへ促す区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 16,
+  "targetCount": 19,
   "viewports": true,
   "lead": ["ca05", "ca07", "ca13"],
   "guide": {

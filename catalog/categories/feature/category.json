@@ -14,7 +14,7 @@
   "definition": "できること・強みを並べる区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 18,
+  "targetCount": 20,
   "viewports": true,
   "lead": ["fe14", "fe16", "fe02"],
   "guide": {

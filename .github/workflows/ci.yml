@@ -103,6 +103,10 @@ jobs:
           for i in 1 2 3; do
             timeout -k 10 240 pnpm exec playwright install --with-deps ${{ matrix.browsers }} && exit 0
             echo "::warning::ブラウザの導入に失敗（$i 回目）"
+            # 打ち切った apt が残ると、次の回が鍵待ちですぐ落ちる。片づけて少し待つ
+            sudo pkill -9 apt-get || true
+            sudo dpkg --configure -a || true
+            sleep 20
           done
           exit 1
       - run: pnpm e2e ${{ matrix.projects }}

@@ -1,0 +1,34 @@
+.b {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  min-height: 170px;
+  display: grid;
+  place-content: center;
+  padding: 34px 40px;
+  text-align: center;
+  color: var(--k1, #22252b);
+}
+h3 {
+  position: relative;
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+}
+p {
+  position: relative;
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+.b svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+h3 {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: 0.1em;
+}
