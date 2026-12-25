@@ -1,0 +1,52 @@
+.art {
+  display: block;
+  width: min(420px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.art :where([class]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.wn {
+  animation: wn 4s ease-in-out infinite alternate;
+}
+.w1 {
+  animation-delay: -1.4s;
+}
+.w2 {
+  animation-delay: -2.8s;
+}
+.ca {
+  animation: ca 11s linear infinite;
+}
+.pg {
+  animation: pg 6s ease-in-out infinite alternate;
+}
+@keyframes wn {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+@keyframes ca {
+  to {
+    transform: translateX(490px);
+  }
+}
+@keyframes pg {
+  to {
+    transform: translate(60px, -18px) rotate(8deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ca,
+  .pg,
+  .wn {
+    animation: none;
+  }
+}
