@@ -1,0 +1,11 @@
+{
+  "id": "ap17",
+  "no": 17,
+  "name": "封筒から出る手紙",
+  "aliases": ["封筒", "招待状", "手紙", "letter"],
+  "use": "案内状や招待を、封を開けて見せる",
+  "trigger": "出現",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

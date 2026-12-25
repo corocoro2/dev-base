@@ -1,0 +1,11 @@
+{
+  "id": "ap16",
+  "no": 16,
+  "name": "幕が左右に開く",
+  "aliases": ["カーテン", "緞帳", "オープニング", "curtain"],
+  "use": "催しの写真を、幕を開けて見せる",
+  "trigger": "出現",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

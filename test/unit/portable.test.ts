@@ -58,3 +58,23 @@ describe("貼り先を壊さない形にする", () => {
       expect(t).toContain(s);
   });
 });
+
+describe("同じページに2つ貼っても壊れない", () => {
+  it("選択肢の name に番号が付く", () => {
+    const { html } = portable({
+      id: "xx01",
+      css: ".a { color: red; }",
+      html: '<label><input type="radio" name="p">あ</label><input type="text" name="q">',
+    });
+    expect(html).toContain('name="xx01-p"');
+    expect(html).toContain('name="q"');
+  });
+  it("transition だけ止めている見本でも、動きを減らす設定で animation が止まる", () => {
+    const { css } = portable({
+      id: "xx02",
+      css: "@media (prefers-reduced-motion: reduce) { * { transition: none !important; } } .a { animation: r 1s infinite; } @keyframes r { to { rotate: 1turn; } }",
+      html: '<i class="a"></i>',
+    });
+    expect(css).toContain("animation: none !important;");
+  });
+});

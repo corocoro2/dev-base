@@ -16,7 +16,7 @@
   "definition": "待ち時間を示す繰り返しの動き",
   "media": ["web"],
   "renderMode": "motion",
-  "targetCount": 16,
+  "targetCount": 22,
   "attributes": [
     {
       "key": "durationMs",

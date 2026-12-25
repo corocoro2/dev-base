@@ -1,0 +1,11 @@
+{
+  "id": "ap20",
+  "no": 20,
+  "name": "上から積まれる",
+  "aliases": ["落下", "積み木", "drop", "スタック"],
+  "use": "積み木のように、順に落として重ねる",
+  "trigger": "出現",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}
