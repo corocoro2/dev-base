@@ -1,0 +1,98 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+figure,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+
+.w {
+  width: min(230px, 100%);
+  padding: 10px;
+  background: var(--k3, #c9281e);
+  box-shadow: 0 12px 26px rgb(0 0 0 / 0.32);
+}
+.p {
+  padding: 16px 14px 18px;
+  background: var(--k4, #fffaf0);
+  color: var(--k5, #3a1512);
+  text-align: center;
+}
+.n {
+  font-size: 14px;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+}
+h3 {
+  margin: 2px 0 8px;
+  color: var(--k6, #b3201a);
+  font-size: 66px;
+  line-height: 1.15;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+}
+.v {
+  display: inline-block;
+  height: 142px;
+  writing-mode: vertical-rl;
+  text-align: left;
+  font-size: 16px;
+  line-height: 2;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+}
+button {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 6px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}

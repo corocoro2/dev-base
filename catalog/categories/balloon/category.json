@@ -8,7 +8,7 @@
   "definition": "話し手や指し示す先を持つ枠",
   "media": ["web", "print"],
   "renderMode": "snippet",
-  "targetCount": 17,
+  "targetCount": 22,
   "lead": ["bl17", "bl16", "bl15"],
   "guide": {
     "use": ["会話や、人物の言葉を見せる", "図の一部を指して説明する"],
