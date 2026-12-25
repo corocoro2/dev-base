@@ -1,0 +1,126 @@
+.ic {
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:host {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  padding: 14px 16px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w {
+  width: min(100%, 460px);
+}
+.w > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 0 14px;
+  align-items: center;
+  min-height: 58px;
+  padding: 7px 0;
+  box-sizing: border-box;
+  border-top: 1px solid var(--dc-line, #c9cdd3);
+}
+.w > li:first-child {
+  border-top: 0;
+}
+.n b {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.n small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--dc-mute, #55504a);
+  word-break: auto-phrase;
+}
+.v {
+  min-width: 0;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.t {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--k1, #eef1f4);
+  color: var(--k2, #22252b);
+  cursor: pointer;
+}
+.t:hover {
+  background: var(--k3, #dbe1e8);
+}
+.t:focus-visible {
+  outline: 3px solid var(--k4, #1a63d8);
+  outline-offset: 2px;
+}
+.ic {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.t i {
+  position: absolute;
+  left: 30px;
+  top: 3px;
+  box-sizing: border-box;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  border-radius: 11px;
+  background: var(--k5, #c21f1f);
+  color: #ffffff;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 21px;
+  text-align: center;
+}
+.t .o {
+  min-width: 10px;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  left: 31px;
+  top: 9px;
+}
+.is-off {
+  color: var(--k6, #6b7079);
+}
+.is-off::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 3px;
+  background: var(--k6, #6b7079);
+  outline: 2px solid var(--k1, #eef1f4);
+  rotate: 45deg;
+}

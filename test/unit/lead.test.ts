@@ -13,6 +13,12 @@ describe("一覧の並び", () => {
     expect(rest).toEqual([...rest].sort((a, b) => a - b));
     expect(new Set(l).size).toBe(cat.targetCount);
   });
+  it("どの分類も、書いてある件数と実際の件数が同じ", () => {
+    const wrong = c.categories
+      .map((x) => ({ id: x.id, want: x.targetCount, got: listedItems(c, x).length }))
+      .filter((x) => x.want !== x.got);
+    expect(wrong).toEqual([]);
+  });
   it("ほかの分類の見本を先頭に置くと、誤りになる", () => {
     const categories = c.categories.map((x) => (x.id === "button" ? { ...x, lead: ["cd01"] } : x));
     expect(crossCheck({ ...c, categories })).toEqual([

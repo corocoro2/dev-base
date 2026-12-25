@@ -8,7 +8,7 @@
   "definition": "判型・塗り足し・安全域",
   "media": ["print"],
   "renderMode": "sheet",
-  "targetCount": 19,
+  "targetCount": 18,
   "guide": {
     "use": ["作る紙の大きさと、仕上げの折り・切りを決める"],
     "avoid": [

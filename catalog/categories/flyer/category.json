@@ -17,7 +17,7 @@
   "definition": "チラシ全体の見本",
   "media": ["print"],
   "renderMode": "sheet",
-  "targetCount": 23,
+  "targetCount": 22,
   "lead": ["fl15", "fl10", "fl13"],
   "guide": {
     "use": ["催し・開店・求人などを、配る・貼る・折り込む"],

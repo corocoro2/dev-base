@@ -1,0 +1,12 @@
+{
+  "id": "cc19",
+  "no": 19,
+  "name": "夕焼けの5段",
+  "aliases": ["濃淡", "暖色", "ヒートマップ"],
+  "params": {
+    "colors": ["#ffe8a3", "#fdb863", "#ee7a4c", "#c03a4f", "#6a1b4d"]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-25",
+  "use": "少ないから多い"
+}

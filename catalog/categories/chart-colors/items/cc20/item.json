@@ -1,0 +1,12 @@
+{
+  "id": "cc20",
+  "no": 20,
+  "name": "水色・黄・桃・黄緑",
+  "aliases": ["ダーク", "ネオン", "暗い画面"],
+  "params": {
+    "colors": ["#4de1ff", "#ffd23f", "#ff6fae", "#8dff9e"]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-25",
+  "use": "黒い画面の折れ線"
+}
