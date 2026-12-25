@@ -1,0 +1,123 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 3.6cqw;
+  line-height: 1.6;
+}
+p,
+h2,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+fieldset,
+legend,
+b,
+small,
+table {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pg {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+.im {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+h2 {
+  font-size: 7.4cqw;
+  font-weight: 700;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 4.8cqw;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.pg {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(var(--k2, #a9743f) 12%, transparent 13%) 0 0 / 5cqw 5cqw,
+    radial-gradient(var(--k3, #d9a56b) 12%, transparent 13%) 2.5cqw 2.5cqw / 5cqw 5cqw,
+    var(--k4, #c48b50);
+  color: var(--k1, #22252b);
+}
+h2 {
+  padding: 4cqw 5cqw;
+  background: var(--k5, #4a2a14);
+  color: #ffffff;
+  font-size: 7cqw;
+}
+ul {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  gap: 5cqw 4cqw;
+  min-height: 0;
+  padding: 7cqw 5cqw;
+}
+li {
+  position: relative;
+  padding: 9cqw 3.6cqw 3cqw;
+  box-shadow: 0.6cqw 1.2cqw 2cqw rgb(0 0 0 / 0.35);
+}
+li::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 2cqw);
+  top: 2.4cqw;
+  width: 4cqw;
+  height: 4cqw;
+  border-radius: 50%;
+  background: var(--k6, #c9281e);
+  box-shadow: 0.4cqw 0.8cqw 0.6cqw rgb(0 0 0 / 0.4);
+}
+li b {
+  display: block;
+  font-size: 5.4cqw;
+  line-height: 1.4;
+}
+li p {
+  margin-top: 1.4cqw;
+  font-size: 4.4cqw;
+  line-height: 1.6;
+}
+.a {
+  background: var(--k7, #ffe778);
+  transform: rotate(-2deg);
+}
+.b {
+  background: #ffffff;
+  transform: rotate(1.6deg);
+}
+.c {
+  background: var(--k8, #bfe3f2);
+  transform: rotate(1deg);
+}
+.d {
+  background: var(--k9, #f9c6cf);
+  transform: rotate(-1.4deg);
+}

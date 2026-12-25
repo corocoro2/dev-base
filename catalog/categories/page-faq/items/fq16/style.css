@@ -1,0 +1,98 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 3.6cqw;
+  line-height: 1.6;
+}
+p,
+h2,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+fieldset,
+legend,
+b,
+small,
+table {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pg {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+.im {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+h2 {
+  font-size: 7.4cqw;
+  font-weight: 700;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 4.8cqw;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.pg {
+  display: flex;
+  flex-direction: column;
+  background: var(--k2, #0f6b57);
+  color: #ffffff;
+}
+.q {
+  padding: 6cqw 6cqw 0;
+  font-size: 7cqw;
+  font-weight: 700;
+  line-height: 1.4;
+}
+strong {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  padding-left: 4cqw;
+  color: var(--k3, #ffe08a);
+  font-size: 32cqw;
+  line-height: 1;
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+}
+.s {
+  padding: 0 6cqw 5cqw;
+  font-size: 4.4cqw;
+}
+ul {
+  background: #ffffff;
+  color: var(--k4, #12302a);
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  padding: 3cqw 6cqw;
+  font-size: 4.6cqw;
+}
+li + li {
+  border-top: 0.3cqw solid var(--k5, #9fbfb6);
+}

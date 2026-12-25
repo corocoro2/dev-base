@@ -1,0 +1,137 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 3.6cqw;
+  line-height: 1.6;
+}
+p,
+h2,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+fieldset,
+legend,
+b,
+small,
+table {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pg {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+.im {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+h2 {
+  font-size: 7.4cqw;
+  font-weight: 700;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 4.8cqw;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.bt {
+  box-sizing: border-box;
+  min-height: 26px;
+  padding: 2.6cqw 5cqw;
+  border: 0;
+  border-radius: 0;
+  background: var(--k2, #16181d);
+  color: #ffffff;
+  font: inherit;
+  font-size: 4.2cqw;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.bt:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 0.8cqw solid var(--k3, #e2653b);
+  outline-offset: 0.6cqw;
+}
+a {
+  display: inline-block;
+  min-height: 24px;
+  color: inherit;
+}
+.pg {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  background: #ffffff;
+}
+h2 {
+  display: grid;
+}
+h2 span {
+  display: grid;
+  place-items: center;
+  font-size: 25cqw;
+  line-height: 1;
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+}
+.a {
+  background: var(--k4, #ff5c39);
+}
+.c {
+  background: var(--k5, #ffd23f);
+}
+.d {
+  background: var(--k6, #1746a2);
+  color: #ffffff;
+}
+.e {
+  background: var(--k7, #f7b9cc);
+}
+.t {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.im {
+  flex: 1;
+}
+dl {
+  padding: 3cqw 5cqw 1cqw;
+}
+dt {
+  font-size: 3.8cqw;
+}
+dd {
+  margin-bottom: 1.6cqw;
+  font-size: 7cqw;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.bt {
+  padding: 4cqw;
+}
