@@ -1,0 +1,70 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+.k {
+  display: block;
+  background:
+    linear-gradient(100deg, var(--k3, #c9d0d6) 40%, #ffffff 50%, var(--k3, #c9d0d6) 60%) 0 0 / 200%
+    100%;
+  animation: sk 1.6s linear infinite;
+}
+@keyframes sk {
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k {
+    animation: none;
+  }
+}
+
+.w {
+  padding: 14px;
+  background: var(--k1, #22252b);
+}
+.g {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+.g i {
+  height: 150px;
+}
+.g u {
+  position: absolute;
+  top: 0;
+  width: 8%;
+  height: 92px;
+  background: var(--k1, #22252b);
+}

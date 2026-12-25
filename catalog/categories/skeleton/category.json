@@ -8,7 +8,7 @@
   "definition": "読み込みの間に置く形だけの表示",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 23,
+  "targetCount": 25,
   "lead": ["sk12", "sk08", "sk01"],
   "dense": 0.66,
   "guide": {

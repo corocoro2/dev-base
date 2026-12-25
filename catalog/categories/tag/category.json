@@ -8,7 +8,7 @@
   "definition": "短いラベルや件数を示す小さな部品",
   "media": ["web", "print"],
   "renderMode": "snippet",
-  "targetCount": 25,
+  "targetCount": 28,
   "lead": ["tg17", "tg15", "tg13"],
   "dense": 0.56,
   "guide": {
