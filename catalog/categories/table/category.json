@@ -8,7 +8,7 @@
   "definition": "行と列で値を並べる部品",
   "media": ["web", "print"],
   "renderMode": "snippet",
-  "targetCount": 22,
+  "targetCount": 25,
   "lead": ["tb17", "tb18", "tb15"],
   "guide": {
     "use": ["同じ項目を縦・横に見比べる", "数値や明細を正確に伝える"],
