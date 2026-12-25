@@ -1,120 +1,192 @@
-:focus-visible {
-  outline: 2px solid var(--dc-main, #1f3a5f);
-  outline-offset: 2px;
-}
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 p,
-h1,
 h2,
-h3 {
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+b,
+small,
+strong {
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pic,
+.map {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 44px 48px;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 19px;
+  line-height: 1.6;
+}
+h2 {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+h3 {
+  font-size: 27px;
+  line-height: 1.4;
+}
+strong {
+  display: block;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 a {
   color: inherit;
   text-decoration: none;
 }
-ul,
-ol,
-dl {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+:focus-visible {
+  outline: 4px solid var(--k2, #e2653b);
+  outline-offset: 3px;
 }
-figure,
-blockquote,
-dd {
-  margin: 0;
-}
+
 .s {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 40px;
-  color: var(--dc-ink, #22252b);
-  background: var(--dc-surface, #ffffff);
-}
-h2 {
-  font-size: 24px;
-  margin-bottom: 22px;
-}
-.x {
-  color: var(--dc-mute, #5b5750);
-  line-height: 1.8;
-}
-@container (max-width: 559px) {
-  .s {
-    padding: 28px 18px;
-  }
-  h2 {
-    font-size: 20px;
-  }
-}
-.w {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 32px;
-  align-items: start;
+  grid-template-columns: 56% 44%;
+  padding: 0;
+  background: #ffffff;
+  counter-reset: yen 1280;
 }
 fieldset {
+  min-width: 0;
   margin: 0;
-  padding: 0;
+  padding: 34px 40px 40px 48px;
   border: 0;
-  min-inline-size: auto;
 }
 legend {
-  padding: 0 0 8px;
+  float: left;
+  width: 100%;
+  padding: 0 0 12px;
+  font-size: 40px;
   font-weight: 700;
+  line-height: 1.3;
 }
 label {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 12px;
+  clear: both;
+  grid-template-columns: 50px 1fr auto;
   align-items: center;
-  min-height: 52px;
-  border-top: 1px solid var(--dc-soft, #d8cfc3);
-  font-size: 14px;
+  min-height: 74px;
+  margin-top: 8px;
+  padding: 0 20px;
+  border: 3px solid var(--k3, #7a4a9e);
+  font-size: 26px;
+  font-weight: 700;
   cursor: pointer;
 }
 input {
-  width: 20px;
-  height: 20px;
+  width: 30px;
+  height: 30px;
   margin: 0;
-  accent-color: var(--dc-main, #1f3a5f);
+  accent-color: var(--k4, #4b2467);
 }
-label b {
-  font-family: ui-monospace, monospace;
+label:hover {
+  background: var(--k5, #f6effa);
+}
+label:has(:checked) {
+  background: var(--k6, #dcc3ec);
+}
+label:has(:focus-visible) {
+  outline: 4px solid var(--k2, #e2653b);
+  outline-offset: 2px;
+}
+.p800 :checked {
+  counter-increment: yen 800;
+}
+.p400 :checked {
+  counter-increment: yen 400;
+}
+.p600 :checked {
+  counter-increment: yen 600;
+}
+.p500 :checked {
+  counter-increment: yen 500;
 }
 .c {
-  padding: 24px;
-  border: 2px solid var(--dc-ink, #22252b);
+  display: grid;
+  align-content: center;
+  padding: 30px 20px 30px 40px;
+  background: var(--k4, #4b2467);
+  color: #ffffff;
 }
 .c p {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-  line-height: 2;
-}
-.c .t {
-  align-items: baseline;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--dc-soft, #d8cfc3);
+  font-size: 24px;
   font-weight: 700;
 }
-.c strong {
-  font:
-    800 30px / 1 ui-monospace,
-    monospace;
+.n::before {
+  content: counter(yen);
+}
+strong {
+  font-size: 158px;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+strong small {
+  display: block;
+  font-size: 32px;
+  letter-spacing: 0;
 }
 @container (max-width: 559px) {
-  .w {
+  .s {
+    padding: 26px 20px;
+    font-size: 17px;
+  }
+  h2 {
+    font-size: 29px;
+  }
+  h3 {
+    font-size: 21px;
+  }
+  .s {
     grid-template-columns: 1fr;
-    gap: 18px;
+    padding: 0;
+  }
+  fieldset {
+    padding: 20px;
+  }
+  legend {
+    padding-bottom: 6px;
+    font-size: 27px;
+  }
+  label {
+    grid-template-columns: 38px 1fr auto;
+    min-height: 52px;
+    margin-top: 6px;
+    padding: 0 12px;
+    border-width: 2px;
+    font-size: 18px;
+  }
+  input {
+    width: 24px;
+    height: 24px;
+  }
+  .c {
+    padding: 14px 20px 20px;
+  }
+  .c p {
+    font-size: 17px;
+  }
+  strong {
+    font-size: 100px;
+  }
+  strong small {
+    display: inline;
+    margin-left: 8px;
+    font-size: 22px;
   }
 }
