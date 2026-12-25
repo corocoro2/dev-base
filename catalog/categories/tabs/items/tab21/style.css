@@ -1,0 +1,88 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+[role="tabpanel"][hidden] {
+  display: none;
+}
+
+.w {
+  padding-bottom: 12px;
+  background: var(--k3, #ef6a3a);
+  color: var(--k1, #22252b);
+}
+[role="tablist"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 14px 12px;
+}
+[role="tab"] {
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #ffffff 0 30%, transparent 31%),
+    repeating-radial-gradient(circle, var(--k1, #22252b) 0 3px, var(--k4, #4a4e57) 3px 4px);
+  font-size: 24px;
+  font-weight: 800;
+}
+[aria-selected="true"] {
+  background:
+    radial-gradient(circle, var(--k5, #ffd83d) 0 40%, transparent 41%),
+    repeating-radial-gradient(circle, var(--k1, #22252b) 0 3px, var(--k4, #4a4e57) 3px 4px);
+  box-shadow: 0 0 0 5px #ffffff;
+}
+[role="tabpanel"] {
+  margin: 0 12px;
+  padding: 4px 12px;
+  background: #ffffff;
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+li + li {
+  border-top: 1px solid var(--k1, #22252b);
+}
+li span {
+  font-weight: 400;
+}

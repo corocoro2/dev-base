@@ -8,7 +8,7 @@
   "definition": "切り取り線や番号のついた、券の形の部品",
   "media": ["web", "print"],
   "renderMode": "snippet",
-  "targetCount": 19,
+  "targetCount": 23,
   "lead": ["tk08", "tk01", "tk19"],
   "guide": {
     "use": ["券・引換・整理番号のように、手元で見せるもの"],

@@ -1,0 +1,60 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+
+.w {
+  color: #ffffff;
+}
+li {
+  background: var(--c);
+}
+a {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 4px;
+  min-height: 64px;
+  padding: 0 10px;
+}
+small {
+  font-size: 13px;
+}
+b {
+  font-size: 18px;
+  white-space: nowrap;
+}
+[aria-current] {
+  color: var(--k1, #22252b);
+}
+.sv {
+  width: 44px;
+}
