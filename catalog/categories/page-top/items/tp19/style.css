@@ -85,16 +85,18 @@ a {
 }
 .pg {
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   grid-template-columns: 44% 56%;
   background: #ffffff;
 }
 h2 {
   display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
 }
 h2 span {
   display: grid;
   place-items: center;
-  font-size: 25cqw;
+  font-size: 20cqw;
   line-height: 1;
   font-family: "Dela Gothic One", system-ui, sans-serif;
   font-weight: 400;

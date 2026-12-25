@@ -142,7 +142,7 @@ test.describe("並べ替え・絞り込み・番号で移動", () => {
   test("/ キーで番号を入れて移動できる。無い番号はその場で知らせる @desktop", async ({ page }) => {
     await page.goto("./");
     await page.keyboard.press("/");
-    const input = page.getByRole("textbox", { name: "番号" });
+    const input = page.getByRole("textbox", { name: "番号か言葉" });
     await expect(input).toBeFocused();
     await input.fill("07-99-01");
     await input.press("Enter");
@@ -178,7 +178,7 @@ test.describe("並べ替え・絞り込み・番号で移動", () => {
   test("番号の入力でも、移る前の古い番号を受け付ける @desktop", async ({ page }) => {
     await page.goto("./");
     await page.keyboard.press("/");
-    const input = page.getByRole("textbox", { name: "番号" });
+    const input = page.getByRole("textbox", { name: "番号か言葉" });
     await input.fill("09-15");
     await input.press("Enter");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("写真の並べ方");
