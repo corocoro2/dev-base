@@ -42,6 +42,12 @@ legend {
   inset: 0;
   background: rgb(0 0 0 / 0.55);
 }
+.sc:has(.d[inert]) .bg::after {
+  opacity: 0;
+}
+.bg {
+  pointer-events: none;
+}
 .im {
   overflow: hidden;
 }

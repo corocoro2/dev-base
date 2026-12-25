@@ -42,6 +42,12 @@ legend {
   inset: 0;
   background: rgb(0 0 0 / 0.55);
 }
+.sc:has(.d[inert]) .bg::after {
+  opacity: 0;
+}
+.bg {
+  pointer-events: none;
+}
 .im {
   overflow: hidden;
 }
@@ -97,43 +103,26 @@ input:focus-visible {
   padding: 5cqw 0 0;
   background: var(--k3, #f4efe4);
 }
-legend {
+h3 {
   padding: 0 6cqw 3cqw;
-  font-size: 7.6cqw;
-  font-weight: 700;
 }
-label {
-  position: relative;
-  display: block;
-  cursor: pointer;
-}
-input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-span {
-  display: flex;
-  justify-content: space-between;
+.d button {
+  display: grid;
+  grid-template-columns: 1fr auto 6cqw;
+  gap: 3cqw;
   align-items: center;
-  padding: 3cqw 6cqw;
+  width: 100%;
+  padding: 2.4cqw 4cqw 2.4cqw 6cqw;
   border-top: 1px solid var(--k4, #b0a58f);
+  background: none;
   font-size: 6.6cqw;
-  font-weight: 700;
+  text-align: left;
 }
 small {
   font-size: 5cqw;
   font-weight: 400;
 }
-:checked + span {
+.d [aria-pressed="true"] {
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
-}
-:focus-visible + span {
-  outline: 0.8cqw solid var(--k2, #e2653b);
-  outline-offset: -1.6cqw;
 }
