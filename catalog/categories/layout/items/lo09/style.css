@@ -7,36 +7,119 @@
   overflow: hidden;
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
-  font-size: 3.4cqw;
-  line-height: 1.45;
+  font-size: 3.3cqw;
+  line-height: 1.6;
 }
-
-.pg {
-  display: grid;
-  gap: 2.4cqw;
+p,
+h2,
+h3,
+ul,
+li,
+b,
+small {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+b,
+small {
+  display: block;
+}
+.pic {
+  display: block;
+  width: 100%;
   height: 100%;
-  padding: 3cqw;
-  box-sizing: border-box;
 }
-
-.pg > * {
+.pg {
   display: grid;
-  place-items: center;
-  border-radius: 1.6cqw;
-  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 12%, var(--dc-surface, #ffffff));
-  outline: 1px dashed color-mix(in srgb, var(--dc-main, #1f3a5f) 45%, transparent);
-  font:
-    600 2.8cqw / 1.2 ui-monospace,
-    monospace;
-  color: var(--dc-main, #1f3a5f);
+  height: 100%;
+}
+.im {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.r {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.r::after {
+  content: "";
+  position: absolute;
+  inset: 0.5cqw;
+  border: 0.5cqw dashed var(--k1, #d9402f);
+  pointer-events: none;
+}
+.r > .tg {
+  position: absolute;
+  z-index: 1;
+  right: 0.5cqw;
+  bottom: 0.5cqw;
+  padding: 0.3cqw 1.6cqw;
+  background: var(--k2, #c23321);
+  color: #ffffff;
+  font-size: 3.5cqw;
+  font-weight: 700;
+  line-height: 1.5;
+}
+h2 {
+  font-size: 6.6cqw;
+  font-weight: 700;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 4.4cqw;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.hd {
+  display: flex;
+  gap: 4cqw;
+  align-items: center;
+  padding: 0 4cqw;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+}
+.hd b {
+  margin-right: auto;
+  font-size: 4.4cqw;
+}
+.ft {
+  display: flex;
+  align-items: center;
+  padding: 0 4cqw;
+  background: var(--dc-ink, #22252b);
+  color: var(--dc-surface, #ffffff);
 }
 
 .pg {
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto repeat(3, 1fr);
+  grid-template: repeat(3, 1fr) / 1fr 1fr;
 }
-
-.h {
-  grid-column: 1 / -1;
-  height: 9cqw;
+.t {
+  display: grid;
+  align-content: center;
+  padding: 4cqw;
+}
+.t h3 {
+  font-size: 6cqw;
+}
+small {
+  font-size: 6cqw;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.a {
+  background: var(--k3, #dfeccb);
+  color: var(--k4, #24380f);
+}
+.b {
+  background: var(--k5, #ffd9b0);
+  color: var(--k6, #4a2505);
+}
+.c {
+  background: var(--k7, #2b3a40);
+  color: #ffffff;
 }
