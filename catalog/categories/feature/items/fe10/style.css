@@ -1,114 +1,114 @@
-:focus-visible {
-  outline: 2px solid var(--dc-main, #1f3a5f);
-  outline-offset: 2px;
-}
-
 p,
-h1,
 h2,
-h3 {
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
+h3,
 ul,
 ol,
-dl {
+li,
+dl,
+dt,
+dd,
+figure,
+blockquote,
+b,
+small,
+strong {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
 .s {
   box-sizing: border-box;
   width: 100%;
-  color: var(--dc-ink, #22252b);
-  background: var(--dc-surface, #ffffff);
+  padding: 56px 48px;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 18px;
+  line-height: 1.7;
+}
+h2 {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 .s {
-  padding: 40px;
-}
-
-h2 {
-  font-size: 24px;
-  margin-bottom: 24px;
-}
-
-@container (max-width: 559px) {
-  .s {
-    padding: 28px 18px;
-  }
-}
-
-.g {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: stretch;
-  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+  background: var(--k1, #22252b);
+  color: #ffffff;
 }
-
-.b,
-.a {
-  padding: 20px;
-  border-radius: 12px;
+.p .im {
+  height: 270px;
 }
-
-.b {
-  background: color-mix(in srgb, var(--dc-ink, #22252b) 6%, var(--dc-surface, #ffffff));
-  color: var(--dc-mute, #5b5750);
+.b .pic {
+  filter: grayscale(1) brightness(0.8);
 }
-
-.a {
-  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 10%, var(--dc-surface, #ffffff));
-  outline: 2px solid var(--dc-main, #1f3a5f);
+.t {
+  padding: 18px 48px 26px;
 }
-
-.tg {
-  margin-bottom: 10px;
-  font:
-    800 13px / 1 ui-monospace,
-    monospace;
-  letter-spacing: 0.15em;
+.b .t {
+  background: var(--k2, #56657a);
 }
-
-.a .tg {
-  color: var(--dc-main, #1f3a5f);
+.a .t {
+  background: var(--k3, #c04a1e);
 }
-
-ul {
-  display: grid;
-  gap: 8px;
-  font-size: 14px;
-}
-
-li {
-  padding-left: 14px;
-  text-indent: -14px;
-}
-
-li::before {
-  content: "・";
-}
-
-.ar {
-  align-self: center;
-  color: var(--dc-main, #1f3a5f);
-  font-size: 24px;
+small {
+  font-size: 22px;
   font-weight: 700;
 }
-
+strong {
+  display: block;
+  font-size: 120px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+h2 {
+  grid-column: 1 / 3;
+  padding: 26px 48px;
+  font-size: 36px;
+}
 @container (max-width: 559px) {
-  .g {
-    grid-template-columns: 1fr;
+  .s {
+    padding: 32px 20px;
   }
-
-  .ar {
-    justify-self: center;
-    rotate: 90deg;
+  h2 {
+    font-size: 30px;
+  }
+  .s {
+    padding: 0;
+  }
+  .p .im {
+    height: 170px;
+  }
+  .t {
+    padding: 12px 16px 18px;
+  }
+  small {
+    font-size: 18px;
+  }
+  strong {
+    font-size: 68px;
+  }
+  .t p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  h2 {
+    padding: 18px 16px;
+    font-size: 24px;
   }
 }

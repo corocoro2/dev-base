@@ -1,103 +1,103 @@
-:focus-visible {
-  outline: 2px solid var(--dc-main, #1f3a5f);
-  outline-offset: 2px;
-}
-
 p,
-h1,
 h2,
-h3 {
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
+h3,
 ul,
 ol,
-dl {
+li,
+dl,
+dt,
+dd,
+figure,
+blockquote,
+b,
+small,
+strong {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
 .s {
   box-sizing: border-box;
   width: 100%;
-  color: var(--dc-ink, #22252b);
-  background: var(--dc-surface, #ffffff);
+  padding: 56px 48px;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 18px;
+  line-height: 1.7;
+}
+h2 {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 .s {
-  padding: 44px 40px;
-}
-
-h2 {
-  font-size: 26px;
-  margin-bottom: 24px;
-}
-
-.who {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-}
-
-.who small {
-  display: block;
-  color: var(--dc-mute, #5b5750);
-}
-
-.av {
-  flex: none;
   display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--dc-main, #1f3a5f);
-  color: var(--dc-on-main, #ffffff);
+  grid-template-columns: 38% 62%;
+  padding: 0;
+  background: var(--k2, #ffcf57);
+}
+.im {
+  min-height: 430px;
+}
+blockquote {
+  align-self: center;
+  padding: 40px 48px;
+}
+blockquote p {
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-indent: -0.5em;
+}
+footer {
+  margin-top: 26px;
+  font-size: 24px;
   font-weight: 700;
 }
-
+span {
+  display: block;
+  font-size: 18px;
+  font-weight: 400;
+}
 @container (max-width: 559px) {
   .s {
-    padding: 28px 18px;
+    padding: 32px 20px;
   }
-}
-
-.q {
-  max-width: 40em;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.q p {
-  font-size: 22px;
-  line-height: 1.7;
-  font-weight: 700;
-}
-
-.q p::before {
-  content: "“";
-  display: block;
-  font:
-    800 64px / 0.6 ui-serif,
-    serif;
-  color: var(--dc-main, #1f3a5f);
-}
-
-.who {
-  justify-content: center;
-  margin-top: 20px;
-  text-align: left;
-}
-
-@container (max-width: 559px) {
-  .q p {
-    font-size: 17px;
+  h2 {
+    font-size: 30px;
+  }
+  .s {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+  .im {
+    min-height: 0;
+    height: 250px;
+  }
+  blockquote {
+    padding: 26px 20px 30px 30px;
+  }
+  blockquote p {
+    font-size: 33px;
+  }
+  footer {
+    font-size: 20px;
+  }
+  span {
+    font-size: 16px;
   }
 }

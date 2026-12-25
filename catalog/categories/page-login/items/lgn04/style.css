@@ -5,125 +5,149 @@
   height: 100%;
   padding: 0;
   overflow: hidden;
-  background: var(--dc-surface, #ffffff);
-  color: var(--dc-ink, #22252b);
-  font-size: 3.4cqw;
-  line-height: 1.45;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 3.6cqw;
+  line-height: 1.6;
 }
-
 p,
-h1,
 h2,
-h3 {
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+fieldset,
+legend,
+b,
+small,
+table {
   margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
 }
-
-.bt {
-  display: inline-block;
-  padding: 1.4cqw 4cqw;
-  border-radius: 1.4cqw;
-  background: var(--dc-main, #1f3a5f);
-  color: var(--dc-on-main, #ffffff);
-  font-weight: 700;
-}
-
-.pg {
-  display: flex;
-  flex-direction: column;
+.pic {
+  display: block;
+  width: 100%;
   height: 100%;
 }
-
-.fd {
-  display: grid;
-  gap: 1cqw;
-  margin-top: 3cqw;
-  font-size: 2.8cqw;
+.pg {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+.im {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+h2 {
+  font-size: 7.4cqw;
+  font-weight: 700;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 4.8cqw;
+  font-weight: 700;
+  line-height: 1.5;
+}
+label {
+  display: block;
+  font-size: 3.4cqw;
   font-weight: 700;
 }
-
-.in {
+input,
+textarea,
+select {
   display: block;
-  height: 7cqw;
-  border: 1px solid var(--dc-line, #b9b0a4);
-  border-radius: 1.4cqw;
-  background: var(--dc-surface, #ffffff);
+  box-sizing: border-box;
+  width: 100%;
+  height: 11cqw;
+  margin: 0.6cqw 0 2.6cqw;
+  padding: 0 3cqw;
+  border: 1px solid var(--k2, #6d6a64);
+  border-radius: 0;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font: inherit;
+  font-size: 4cqw;
+  font-weight: 400;
 }
-
 .bt {
-  display: block;
-  margin-top: 4cqw;
-  padding: 2cqw;
-  text-align: center;
+  box-sizing: border-box;
+  min-height: 26px;
+  padding: 2.6cqw 5cqw;
+  border: 0;
+  border-radius: 0;
+  background: var(--k1, #22252b);
+  color: #ffffff;
+  font: inherit;
+  font-size: 4.2cqw;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
 }
-
-.sm {
-  margin-top: 3cqw;
-  font-size: 2.6cqw;
-  color: var(--dc-mute, #5b5750);
-  text-align: center;
+.bt:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 0.8cqw solid var(--k3, #e2653b);
+  outline-offset: 0.6cqw;
 }
-
+a {
+  display: inline-block;
+  min-height: 24px;
+  color: inherit;
+}
 .pg {
+  padding: 6cqw 9cqw 0;
+  background: var(--k4, #f7d7cf);
+}
+h2 {
+  font-size: 10cqw;
+}
+.s {
+  display: grid;
+  gap: 2.4cqw;
+  margin: 3cqw 0 2cqw;
+}
+.s button {
+  display: flex;
+  gap: 4cqw;
+  align-items: center;
+  padding: 2cqw 3cqw;
+  border: 0;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font: inherit;
+  font-size: 4.2cqw;
+  font-weight: 700;
+  cursor: pointer;
+}
+.s button:focus-visible {
+  outline: 0.8cqw solid var(--k1, #22252b);
+  outline-offset: 0.6cqw;
+}
+i {
   display: grid;
   place-items: center;
-  background: var(--dc-surface, #ffffff);
+  width: 9cqw;
+  height: 9cqw;
+  border-radius: 50%;
+  background: var(--k);
+  color: #ffffff;
+  font-style: normal;
 }
-
-.cd {
-  width: 64cqw;
-}
-
-.lg {
-  display: flex;
-  font-weight: 700;
-  justify-content: center;
-  margin: 0 0 4cqw;
-  font-size: 4cqw;
-}
-
-h1 {
-  font-size: 4.6cqw;
+.or {
+  margin-bottom: 1cqw;
   text-align: center;
 }
-
-.so {
-  display: grid;
-  gap: 2cqw;
-  margin-top: 4cqw;
-}
-
-.so span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2cqw;
-  height: 7.4cqw;
-  border: 1px solid var(--dc-line, #b9b0a4);
-  border-radius: 1.4cqw;
-  font-size: 2.8cqw;
-  font-weight: 700;
-}
-
-.so span::before {
-  content: "";
-  width: 3.4cqw;
-  height: 3.4cqw;
-  border-radius: 50%;
-  background: var(--dc-soft, #d8cfc3);
-}
-
-.or {
-  display: flex;
-  align-items: center;
-  gap: 2cqw;
-  margin-top: 4cqw;
-  font-size: 2.4cqw;
-  color: var(--dc-mute, #5b5750);
-}
-
-.or::before,
-.or::after {
-  content: "";
-  flex: 1;
-  border-top: 1px solid var(--dc-line, #b9b0a4);
+.bt {
+  width: 100%;
 }

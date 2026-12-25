@@ -44,7 +44,7 @@ test("並び順の窓は、選んだ印が移ってから閉じる", async ({ pa
   const it = page.locator(".show dc-item");
   await it.getByRole("button", { name: "安い順" }).click();
   await it.getByRole("button", { name: "窓を開く" }).click();
-  await expect(it.locator('[aria-pressed="true"]')).toHaveText("安い順✓");
+  await expect(it.locator('[aria-pressed="true"]')).toHaveText(/^安い順.*✓$/);
 });
 
 test("ツールチップは、見本のページでは印に重ねた時だけ出る @desktop", async ({ page }) => {

@@ -5,65 +5,86 @@
   height: 100%;
   padding: 0;
   overflow: hidden;
-  background: var(--dc-surface, #ffffff);
-  color: var(--dc-ink, #22252b);
-  font-size: 3.4cqw;
-  line-height: 1.45;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 3.6cqw;
+  line-height: 1.6;
 }
-
 p,
-h1,
 h2,
-h3 {
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+fieldset,
+legend,
+b,
+small,
+table {
   margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
 }
-
-.pg {
-  display: flex;
-  flex-direction: column;
+.pic {
+  display: block;
+  width: 100%;
   height: 100%;
 }
+.pg {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+.im {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+h2 {
+  font-size: 7.4cqw;
+  font-weight: 700;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 4.8cqw;
+  font-weight: 700;
+  line-height: 1.5;
+}
 
 .pg {
   display: grid;
-  place-items: center;
-  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 35%, var(--dc-surface, #ffffff));
-}
-
-.cd {
-  display: grid;
-  grid-template-columns: auto 1fr;
+  justify-items: center;
+  align-content: center;
   gap: 5cqw;
-  align-items: center;
-  width: 78cqw;
-  padding: 5cqw;
-  border-radius: 2.4cqw;
-  background: var(--dc-surface, #ffffff);
-  box-shadow: 0 2cqw 5cqw rgb(0 0 0 / 0.1);
+  background: var(--k2, #2f8f7f);
+  color: #ffffff;
+  text-align: center;
 }
-
-/* 読み取れる実物のコード。まわりの空き（4セル）を含む大きさ */
 .qr {
-  display: block;
-  width: 26cqw;
-  aspect-ratio: 1;
+  width: 50cqw;
+  height: 50cqw;
 }
-
-h1 {
-  font-size: 4.4cqw;
-}
-
 ol {
-  margin: 2cqw 0 0;
-  padding-left: 4cqw;
-  display: grid;
-  gap: 1cqw;
-  font-size: 2.6cqw;
-  color: var(--dc-mute, #5b5750);
+  display: flex;
+  gap: 4cqw;
+  font-size: 3.3cqw;
+  font-weight: 700;
 }
-
-.al {
-  margin-top: 3cqw;
-  font-size: 2.6cqw;
-  text-decoration: underline;
+li b {
+  display: block;
+  margin: 0 auto 1cqw;
+  width: 8cqw;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--k3, #14574c);
+  font-size: 5cqw;
+  line-height: 8cqw;
+}
+.pg {
+  background: var(--k4, #1f6b5e);
 }
