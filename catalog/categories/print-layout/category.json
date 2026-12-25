@@ -8,7 +8,7 @@
   "definition": "版面と段組み",
   "media": ["print"],
   "renderMode": "sheet",
-  "targetCount": 16,
+  "targetCount": 21,
   "lead": ["pl13", "pl16", "pl14"],
   "guide": {
     "use": ["紙面の余白・段・写真の場所を先に決める"],

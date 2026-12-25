@@ -8,7 +8,7 @@
   "definition": "画面や紙面の区切り方と段組み",
   "media": ["web", "print"],
   "renderMode": "sheet",
-  "targetCount": 14,
+  "targetCount": 19,
   "guide": {
     "use": ["画面や紙面を、見出し・本文・横の欄などに区切る", "幅が変わったときの並び方を決める"],
     "avoid": [

@@ -1,0 +1,11 @@
+{
+  "id": "sc20",
+  "no": 20,
+  "name": "のびる木",
+  "aliases": ["成長", "木", "伸びる", "進捗"],
+  "use": "下へ読むと上に育つ",
+  "trigger": "スクロール",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

@@ -1,0 +1,69 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(230px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+
+.w {
+  background: #ffffff;
+}
+.d {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: var(--k3, #c22f22);
+  color: #ffffff;
+  font-weight: 700;
+}
+.d b {
+  font-size: 60px;
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+}
+nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+  padding: 0 14px;
+  border-top: 1px solid var(--k4, #d5d9dd);
+  font-size: 15px;
+}
+nav b {
+  font-size: 21px;
+}
+[aria-current] {
+  background: var(--k5, #ffe9a8);
+  font-weight: 700;
+}
+nav a:hover {
+  background: var(--k6, #ffd83d);
+}
