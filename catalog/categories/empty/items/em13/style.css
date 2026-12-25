@@ -1,65 +1,80 @@
-p {
+p,
+h3,
+ul,
+ol,
+li,
+small,
+b {
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
-:focus-visible {
-  outline: 2px solid var(--dc-main, #1f3a5f);
-  outline-offset: 2px;
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-
-.e {
+.im {
+  overflow: hidden;
+}
+.c {
   box-sizing: border-box;
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  width: min(300px, 100%);
-  color: var(--dc-ink, #22252b);
-  text-align: center;
-}
-
-.t {
-  font-weight: 700;
-}
-
-.x {
+  width: min(236px, 100%);
+  background: #ffffff;
+  color: var(--k1, #22252b);
   font-size: 13px;
-  color: var(--dc-mute, #5b5750);
+  line-height: 1.6;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
 }
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 38px;
-  padding: 0 16px;
-  border-radius: 8px;
+button {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 8px 14px;
   border: 0;
+  border-radius: 0;
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
   font: inherit;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
-
-.e {
-  padding: 20px 16px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--dc-error, #b3261e) 6%, var(--dc-surface, #ffffff));
+:focus-visible {
+  outline: 3px solid var(--k2, #e2653b);
+  outline-offset: 2px;
 }
 
-.ic {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--dc-error, #b3261e);
-  color: var(--dc-on-error, #ffffff);
-  font-weight: 800;
-  font-size: 20px;
+.c {
+  background: var(--k3, #b3261e);
+  color: #ffffff;
+  text-align: center;
+  box-shadow: none;
 }
-
-.btn {
-  background: var(--dc-surface, #ffffff);
-  color: var(--dc-ink, #22252b);
-  border: 1px solid var(--dc-line, #b9b0a4);
+svg {
+  display: block;
+  width: 100%;
+  height: 112px;
+  margin-top: 8px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.z {
+  stroke: var(--k4, #ffd95e);
+}
+h3 {
+  font-size: 21px;
+  line-height: 1.5;
+}
+p {
+  margin-bottom: 14px;
+}
+button {
+  width: 100%;
+  min-height: 46px;
+  background: var(--k4, #ffd95e);
+  color: var(--k1, #22252b);
+  font-size: 16px;
 }

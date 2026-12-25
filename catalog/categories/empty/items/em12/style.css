@@ -1,81 +1,105 @@
-p {
+p,
+h3,
+ul,
+ol,
+li,
+small,
+b {
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
-:focus-visible {
-  outline: 2px solid var(--dc-main, #1f3a5f);
-  outline-offset: 2px;
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-
-.e {
+.im {
+  overflow: hidden;
+}
+.c {
   box-sizing: border-box;
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  width: min(300px, 100%);
-  color: var(--dc-ink, #22252b);
-  text-align: center;
+  width: min(236px, 100%);
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 13px;
+  line-height: 1.6;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
 }
-
-.t {
-  font-weight: 700;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 38px;
-  padding: 0 16px;
-  border-radius: 8px;
+button {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 8px 14px;
   border: 0;
+  border-radius: 0;
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
   font: inherit;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
-
-.e {
-  justify-items: start;
-  text-align: left;
-  padding: 16px;
-  border: 1px solid var(--dc-line, #b9b0a4);
-  border-radius: 12px;
+:focus-visible {
+  outline: 3px solid var(--k2, #e2653b);
+  outline-offset: 2px;
+}
+.ic {
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-ol {
-  margin: 4px 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 8px;
-  width: 100%;
+.c {
+  background: var(--k3, #fff3dc);
 }
-
+h3 {
+  padding: 14px 16px 8px;
+  font-size: 21px;
+}
 li {
   display: flex;
   gap: 10px;
   align-items: center;
-  font-size: 13px;
+  padding: 5px 16px;
+  font-size: 15px;
 }
-
 li b {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  border: 1.5px solid var(--dc-line, #b9b0a4);
-  font-size: 11px;
+  background: var(--k4, #e7cfa3);
 }
-
-li.dn b {
-  background: var(--dc-ok, #1e6b3a);
-  border-color: var(--dc-ok, #1e6b3a);
-  color: var(--dc-surface, #ffffff);
+.dn b {
+  background: var(--k5, #1e6b3a);
+  color: #ffffff;
 }
-
-li.dn span {
-  color: var(--dc-mute, #5b5750);
-  text-decoration: line-through;
+.dn .ic {
+  width: 18px;
+  height: 18px;
+  stroke-width: 3;
+}
+.on {
+  background: var(--k6, #ffd95e);
+  font-weight: 700;
+}
+.on b {
+  background: var(--k1, #22252b);
+  color: #ffffff;
+}
+.im {
+  height: 74px;
+  margin-top: 10px;
+}
+button {
+  width: 100%;
+  min-height: 46px;
+  font-size: 16px;
 }

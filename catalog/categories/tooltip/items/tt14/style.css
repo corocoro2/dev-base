@@ -1,44 +1,79 @@
-p {
+p,
+h3,
+ul,
+ol,
+li,
+small,
+b {
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(236px, 100%);
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 13px;
+  line-height: 1.6;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+}
+button {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
 :focus-visible {
-  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline: 3px solid var(--k2, #e2653b);
   outline-offset: 2px;
 }
 
-button {
-  font: inherit;
-  cursor: pointer;
+.c {
+  padding: 16px 0 0;
+  box-shadow: none;
+  background: var(--k3, #f4efe4);
 }
-
-.w {
-  position: relative;
-  width: min(280px, 100%);
-  color: var(--dc-ink, #22252b);
-  font-size: 14px;
-  line-height: 1.8;
+.c > p {
+  padding: 0 14px 12px;
+  font-size: 16px;
+  line-height: 1.9;
 }
-
 .term {
-  border: 0;
-  padding: 0;
+  display: inline;
+  min-height: 26px;
+  padding: 0 2px;
+  border-bottom: 3px solid var(--k4, #b3401e);
   background: none;
   color: inherit;
-  text-decoration: underline dotted var(--dc-main, #1f3a5f) 2px;
-  text-underline-offset: 4px;
+  font-size: 18px;
 }
-
 .pop {
-  margin-top: 8px;
-  padding: 10px 12px;
-  border-top: 3px solid var(--dc-main, #1f3a5f);
-  background: var(--dc-surface, #ffffff);
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.14);
-  font-size: 12px;
+  border-top: 5px solid var(--k4, #b3401e);
+  background: #ffffff;
 }
-
+.pop .im {
+  height: 92px;
+}
+.pop p {
+  padding: 10px 14px 12px;
+}
 .pop b {
   display: block;
-  margin-bottom: 2px;
+  font-size: 16px;
 }

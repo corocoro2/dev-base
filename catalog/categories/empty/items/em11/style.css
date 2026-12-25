@@ -1,82 +1,85 @@
-p {
+p,
+h3,
+ul,
+ol,
+li,
+small,
+b {
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
-:focus-visible {
-  outline: 2px solid var(--dc-main, #1f3a5f);
-  outline-offset: 2px;
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-
-.e {
+.im {
+  overflow: hidden;
+}
+.c {
   box-sizing: border-box;
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  width: min(300px, 100%);
-  color: var(--dc-ink, #22252b);
-  text-align: center;
-}
-
-.t {
-  font-weight: 700;
-}
-
-.x {
+  width: min(236px, 100%);
+  background: #ffffff;
+  color: var(--k1, #22252b);
   font-size: 13px;
-  color: var(--dc-mute, #5b5750);
+  line-height: 1.6;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
 }
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 38px;
-  padding: 0 16px;
-  border-radius: 8px;
+button {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 8px 14px;
   border: 0;
+  border-radius: 0;
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
   font: inherit;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
+:focus-visible {
+  outline: 3px solid var(--k2, #e2653b);
+  outline-offset: 2px;
+}
 
-.il {
+.c {
+  padding: 0 0 18px;
+  background: var(--k3, #cfe3e6);
+  color: var(--k4, #14363d);
+  text-align: center;
+  box-shadow: none;
+}
+.p {
   position: relative;
-  width: 120px;
-  height: 80px;
+  height: 150px;
 }
-
-.il i {
+.p > * {
   position: absolute;
-  border-radius: 8px;
-  background: var(--dc-surface, #ffffff);
-  border: 1.5px solid var(--dc-line, #b9b0a4);
+  top: 24px;
+  left: 50%;
+  box-sizing: border-box;
+  width: 136px;
+  height: 104px;
+  margin-left: -68px;
+  border: 7px solid #ffffff;
+  border-bottom-width: 18px;
+  background: var(--k5, #a9c8cd);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+  transform: rotate(-9deg);
 }
-
-.il i:nth-child(1) {
-  left: 10px;
-  top: 14px;
-  width: 70px;
-  height: 56px;
-  transform: rotate(-8deg);
+.p > :nth-child(2) {
+  background: var(--k6, #e9c9a4);
+  transform: rotate(7deg);
 }
-
-.il i:nth-child(2) {
-  left: 40px;
-  top: 6px;
-  width: 70px;
-  height: 56px;
-  transform: rotate(6deg);
-  border-color: var(--dc-main, #1f3a5f);
+.p > .im {
+  transform: rotate(-2deg);
 }
-
-.il i:nth-child(2)::after {
-  content: "";
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  top: 12px;
-  height: 20px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 15%, var(--dc-surface, #ffffff));
+h3 {
+  font-size: 18px;
+  line-height: 1.5;
+}
+p {
+  margin: 2px 0 12px;
 }

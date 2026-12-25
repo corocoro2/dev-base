@@ -1,51 +1,80 @@
-p {
+p,
+h3,
+ul,
+ol,
+li,
+small,
+b {
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(236px, 100%);
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 13px;
+  line-height: 1.6;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+}
+button {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
 :focus-visible {
-  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline: 3px solid var(--k2, #e2653b);
   outline-offset: 2px;
 }
 
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
 .w {
-  display: grid;
-  justify-items: start;
-  gap: 8px;
+  width: min(228px, 100%);
 }
-
 .tip {
   position: relative;
-  padding: 8px 10px;
-  border-radius: 6px;
-  background: var(--dc-ink, #22252b);
-  color: var(--dc-surface, #ffffff);
-  font-size: 12px;
-  max-width: 220px;
+  margin-bottom: 14px;
+  padding: 10px 14px 12px;
+  background: var(--k3, #ffd95e);
+  color: var(--k1, #22252b);
+  font-size: 14px;
+  line-height: 1.5;
 }
-
+.tip b {
+  display: block;
+  font-size: 21px;
+}
 .tip::after {
   content: "";
   position: absolute;
-  left: 24px;
-  bottom: -5px;
-  width: 10px;
-  height: 10px;
-  background: var(--dc-ink, #22252b);
-  transform: rotate(45deg);
+  top: 100%;
+  left: 28px;
+  border: 11px solid #0000;
+  border-bottom: 0;
+  border-top-color: var(--k3, #ffd95e);
 }
-
 .b {
-  min-height: 40px;
-  padding: 0 18px;
-  border: 1px dashed var(--dc-mute, #5b5750);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 40%, var(--dc-surface, #ffffff));
-  color: var(--dc-mute, #5b5750);
-  font-weight: 700;
+  width: 100%;
+  min-height: 56px;
+  border: 3px dashed var(--k4, #6d6a64);
+  background: var(--k5, #efebe3);
+  color: var(--k6, #55514b);
+  font-size: 18px;
   cursor: not-allowed;
 }
