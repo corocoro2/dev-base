@@ -1,0 +1,85 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.w {
+  padding: 14px;
+  background: var(--k3, #efe2cc);
+}
+details {
+  border: 4px solid var(--k1, #22252b);
+  background: var(--k1, #22252b);
+  color: #ffffff;
+}
+details + details {
+  margin-top: 3px;
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 14px;
+  background: var(--k4, #a8231f);
+  font-size: 20px;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+}
+summary::after {
+  content: "あける";
+  font: 700 13px sans-serif;
+}
+[open] > summary::after {
+  content: "ふた";
+}
+ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding-top: 4px;
+}
+li {
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  background: var(--c);
+  color: var(--k1, #22252b);
+  font-size: 15px;
+  font-weight: 700;
+}
