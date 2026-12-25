@@ -1,34 +1,98 @@
-.btn {
-  padding: 16px 28px;
-  font-size: 18px;
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
   border: 0;
-  background: var(--dc-main, #1f3a5f);
-  color: var(--dc-on-main, #ffffff);
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+
+.c {
+  padding: 16px 14px;
+}
+p {
+  font-size: 14px;
+}
+b {
+  font-size: 20px;
+}
+.g {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 8px 0 14px;
+}
+.g span {
+  height: 72px;
+  overflow: hidden;
+  transition:
+    opacity 250ms,
+    transform 250ms;
+}
+.bt {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px 0;
+  overflow: hidden;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: var(--k1, #a3231c);
+  color: #ffffff;
+  font-size: 17px;
   font-weight: 700;
   cursor: pointer;
 }
-
-.btn {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.btn::before {
+.bt::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--dc-deep, #0f2138);
+  background: var(--k2, #55100c);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 200ms;
 }
-.btn:active::before,
-:host([data-demo]) .btn::before {
+.bt:active::before,
+:host([data-demo]) .bt::before {
   transform: none;
   transition: transform 1000ms linear;
 }
-.btn:focus-visible {
+.c:has(.bt:active) .g span,
+:host([data-demo]) .g span {
+  opacity: 0;
+  transform: scale(0.5) rotate(8deg);
+  transition-delay: calc(1000ms + var(--i) * 60ms);
+}
+.bt:focus-visible {
   outline: 2px solid var(--dc-main, #1f3a5f);
   outline-offset: 3px;
 }

@@ -1,62 +1,89 @@
-.w {
-  position: relative;
-  width: 44px;
-  height: 44px;
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
 }
-.w i {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 3px solid transparent;
-  border-top-color: var(--dc-main, #1f3a5f);
-  border-bottom-color: var(--dc-main, #1f3a5f);
-  animation: r 1200ms linear infinite;
+a {
+  color: inherit;
+  text-decoration: none;
 }
-.w i + i {
-  inset: 9px;
-  border-top-color: var(--dc-sub, #8c6f5a);
-  border-bottom-color: var(--dc-sub, #8c6f5a);
-  animation-direction: reverse;
-}
-@keyframes r {
-  to {
-    transform: rotate(1turn);
-  }
-}
-
 .pic {
   display: block;
   width: 100%;
   height: 100%;
 }
 .im {
+  position: relative;
   overflow: hidden;
 }
-p {
-  margin: 0;
-}
-.card {
-  width: min(220px, 100%);
+.c {
   box-sizing: border-box;
+  width: min(228px, 100%);
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
   box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
 }
-.card {
+
+.c {
+  padding: 14px 14px 18px;
+  text-align: center;
+}
+.m {
+  position: relative;
   display: grid;
-  justify-items: center;
-  padding: 30px 12px 20px;
+  place-items: center;
+  background: var(--k1, #edf2f7);
 }
-.cap {
-  margin-top: 20px;
-  font-size: 17px;
+.se {
+  display: block;
+  width: 100%;
+  height: 146px;
+  opacity: 0.6;
+}
+.ar {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  overflow: visible;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 10px #ffffff;
+}
+.ar path {
+  fill: none;
+  stroke: var(--k2, #1f4f86);
+  stroke-width: 6;
+  stroke-linecap: round;
+  transform-origin: 40px 40px;
+  animation: r 1200ms linear infinite;
+}
+.ar .a2 {
+  stroke: var(--k3, #e2653b);
+  animation-direction: reverse;
+  animation-duration: 1800ms;
+}
+.ar .a3 {
+  stroke: var(--k4, #2f8474);
+  animation-duration: 900ms;
+}
+p {
+  margin-top: 14px;
+  font-size: 16px;
   font-weight: 700;
+  line-height: 1.5;
 }
-.sm {
-  margin-top: 2px;
-  color: var(--dc-mute, #5b5750);
-  font-size: 13px;
-}
-.w {
-  scale: 1.3;
+@keyframes r {
+  to {
+    transform: rotate(1turn);
+  }
 }

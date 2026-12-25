@@ -1,32 +1,73 @@
-.f {
-  box-shadow: 0 8px 16px rgb(0 0 0 / 0.15);
-  animation: f 3000ms ease-in-out infinite;
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
 }
-@keyframes f {
-  50% {
-    transform: translateY(-4px);
-  }
+a {
+  color: inherit;
+  text-decoration: none;
 }
-
 .pic {
   display: block;
   width: 100%;
   height: 100%;
 }
 .im {
+  position: relative;
   overflow: hidden;
 }
-p {
-  margin: 0;
-}
-.card {
-  width: min(220px, 100%);
+.c {
   box-sizing: border-box;
+  width: min(228px, 100%);
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
   box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
 }
-.f {
-  height: 150px;
-  overflow: hidden;
+
+.c {
+  padding: 18px 16px 12px;
+  background: var(--k1, #ffe3d3);
+  color: var(--k2, #4a1f16);
+}
+small {
+  font-size: 13px;
+}
+b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.5;
+}
+svg {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  overflow: visible;
+}
+.g {
+  animation: f 3000ms ease-in-out infinite;
+}
+.sh {
+  transform-origin: 100px 119px;
+  animation: s 3000ms ease-in-out infinite;
+}
+@keyframes f {
+  50% {
+    transform: translateY(-11px);
+  }
+}
+@keyframes s {
+  50% {
+    transform: scale(0.76);
+    opacity: 0.55;
+  }
 }

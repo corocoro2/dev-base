@@ -30,20 +30,14 @@ p {
 .b .f {
   height: 100%;
 }
-.b {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-}
 .b i {
-  overflow: hidden;
-  clip-path: inset(0 100% 0 0);
+  --x: calc(var(--n) * 16.667%);
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--x)) 0 var(--x));
   transition: clip-path 360ms cubic-bezier(0.6, 0, 0.2, 1) calc(var(--n) * 60ms);
-}
-.b .f {
-  width: 600%;
-  margin-left: calc(var(--n) * -100%);
 }
 .sw.is-next .b i,
 :host([data-demo]) .sw .b i {
-  clip-path: inset(0 -1px 0 0);
+  clip-path: inset(0 calc(83% - var(--x)) 0 var(--x));
 }

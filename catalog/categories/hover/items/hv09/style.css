@@ -1,33 +1,101 @@
-.go {
-  color: var(--dc-main, #1f3a5f);
-  font-weight: 700;
-  font-size: 24px;
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
 }
-.ar {
-  display: inline-block;
-  width: 1.1em;
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
   overflow: hidden;
-  vertical-align: bottom;
 }
-.ar i {
-  display: inline-block;
-  font-style: normal;
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
 }
-.go:hover .ar i,
-:host([data-demo]) .ar i {
-  animation: x 400ms ease-in-out;
+.ic {
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-@keyframes x {
-  45% {
-    transform: translateX(110%);
-    opacity: 0;
-  }
-  46% {
-    transform: translateX(-110%);
-    opacity: 0;
-  }
-  100% {
-    transform: none;
-    opacity: 1;
-  }
+
+.c {
+  position: relative;
+  display: block;
+}
+.im {
+  height: 124px;
+}
+p {
+  padding: 14px 16px 18px;
+}
+small {
+  color: var(--dc-mute, #5b5750);
+  font-size: 12px;
+}
+b {
+  display: block;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.ro {
+  position: absolute;
+  right: 14px;
+  top: 96px;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+}
+.ro .ic {
+  grid-area: 1 / 1;
+  width: 26px;
+  height: 26px;
+  transition: transform 400ms cubic-bezier(0.6, 0, 0.2, 1);
+}
+.ro .ic + .ic {
+  transform: translateX(-46px);
+}
+.c:hover .ic,
+.c:focus-visible .ic,
+:host([data-demo]) .c.on .ic {
+  transform: translateX(46px);
+}
+.c:hover .ic + .ic,
+.c:focus-visible .ic + .ic,
+:host([data-demo]) .c.on .ic + .ic {
+  transform: none;
+}
+.c:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 3px;
 }

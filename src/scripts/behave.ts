@@ -64,11 +64,36 @@ function dialogClick(e: Event): void {
   closeDialog(dlg);
 }
 
+/** 押して切り替わる部品（チェック・選択・開閉）を、実演で切り替える。見本の CSS は :checked / [open] を見ている */
+function demoState(el: HTMLElement, on: boolean): void {
+  const root = el.shadowRoot;
+  const radios = [...(root?.querySelectorAll<HTMLInputElement>('input[type="radio"]') ?? [])];
+  if (radios.length > 0) {
+    // 選ぶ部品は、入るたびに次へ送る
+    const next = radios[(radios.findIndex((r) => r.checked) + 1) % radios.length];
+    if (on && next) next.checked = true;
+    return;
+  }
+  const box = root?.querySelector<HTMLInputElement>('input[type="checkbox"]');
+  if (box) box.checked = on;
+  const details = root?.querySelector("details");
+  if (details) details.open = on;
+}
+
 export function setupBehave(): void {
+  document.addEventListener("dc-demo", (e) => {
+    const el = e.target as HTMLElement;
+    if (el.dataset.trigger === "クリック") demoState(el, (e as CustomEvent<boolean>).detail);
+  });
   document.addEventListener("click", (e) => {
     const tab = tabOf(e);
     if (tab) select(tab);
     dialogClick(e);
+    // 人が押して切り替えたら、自動の実演はしばらく休む（実演の切り替えでは click は起きない）
+    const pressed = (e.target as Element | null)?.closest<HTMLElement>(
+      'dc-item[data-trigger="クリック"]',
+    );
+    if (pressed) pressed.dataset.hand = String(Date.now());
     // 画面切替の見本：絵を押すか、右下のボタンで進む・戻る
     const btn = (e.target as Element | null)?.closest<HTMLElement>("[data-step]");
     const el = btn

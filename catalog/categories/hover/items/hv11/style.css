@@ -1,31 +1,119 @@
-.bx {
-  position: relative;
-  padding: 18px 34px;
-  font-size: 20px;
-  font-weight: 700;
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
 }
-.bx::before,
-.bx::after {
-  content: "";
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+
+.c {
+  height: 214px;
+  background: var(--k1, #14233a);
+  color: #ffffff;
+}
+.pic {
   position: absolute;
   inset: 0;
-  pointer-events: none;
+  opacity: 0.38;
 }
-.bx::before {
-  border-top: 3px solid var(--dc-main, #1f3a5f);
-  border-bottom: 3px solid var(--dc-main, #1f3a5f);
+p {
+  position: relative;
+  margin: 46px 0 22px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+a {
+  position: relative;
+  display: block;
+  width: max-content;
+  margin: auto;
+  padding: 13px 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+i {
+  position: absolute;
+  background: #ffffff;
+  transition: transform 120ms linear;
+}
+i:nth-child(odd) {
+  left: 0;
+  right: 0;
+  height: 2px;
   transform: scaleX(0);
-  transition: transform 300ms;
 }
-.bx::after {
-  border-left: 3px solid var(--dc-main, #1f3a5f);
-  border-right: 3px solid var(--dc-main, #1f3a5f);
+i:nth-child(even) {
+  top: 0;
+  bottom: 0;
+  width: 2px;
   transform: scaleY(0);
-  transition: transform 300ms 100ms;
 }
-.bx:hover::before,
-.bx:hover::after,
-:host([data-demo]) .bx::before,
-:host([data-demo]) .bx::after {
+i:nth-child(1) {
+  top: 0;
+  transform-origin: left;
+}
+i:nth-child(2) {
+  right: 0;
+  transform-origin: top;
+}
+i:nth-child(3) {
+  bottom: 0;
+  transform-origin: right;
+}
+i:nth-child(4) {
+  left: 0;
+  transform-origin: bottom;
+}
+a:hover i,
+a:focus-visible i,
+:host([data-demo]) a.on i {
   transform: none;
+}
+a:hover i:nth-child(2),
+a:focus-visible i:nth-child(2),
+:host([data-demo]) a.on i:nth-child(2) {
+  transition-delay: 120ms;
+}
+a:hover i:nth-child(3),
+a:focus-visible i:nth-child(3),
+:host([data-demo]) a.on i:nth-child(3) {
+  transition-delay: 240ms;
+}
+a:hover i:nth-child(4),
+a:focus-visible i:nth-child(4),
+:host([data-demo]) a.on i:nth-child(4) {
+  transition-delay: 360ms;
+}
+a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
 }

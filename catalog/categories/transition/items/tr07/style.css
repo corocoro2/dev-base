@@ -1,18 +1,42 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
 .pic {
   display: block;
   width: 100%;
   height: 100%;
 }
-.f {
+.im {
+  position: relative;
   overflow: hidden;
 }
 .sw {
-  position: relative;
-  width: min(250px, 100%);
-  height: 196px;
-  overflow: hidden;
-  background: var(--dc-soft, #d8cfc3);
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
   box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.sw {
+  position: relative;
+  height: 224px;
+  overflow: hidden;
 }
 .a,
 .b {
@@ -20,53 +44,49 @@
   inset: 0;
   box-sizing: border-box;
 }
+
 .a {
-  padding: 12px 14px;
-  background: var(--dc-surface, #ffffff);
-  color: var(--dc-ink, #22252b);
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--k1, #7a1620) 0 14px,
+    var(--k2, #96202c) 14px 26px,
+    var(--k3, #b02c38) 26px 30px,
+    var(--k2, #96202c) 30px 38px
+  );
+  color: var(--k4, #ffe3a3);
 }
-.b {
-  background: var(--dc-main, #1f3a5f);
-  color: var(--dc-on-main, #ffffff);
-}
-p {
-  font-weight: 700;
-  font-size: 16px;
+.a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background: var(--k5, #e0b04a);
 }
 .a p {
-  padding-bottom: 6px;
-  border-bottom: 2px solid var(--dc-ink, #22252b);
-}
-.r {
-  display: grid;
-  grid-template-columns: 52px 1fr;
-  gap: 12px;
-  align-items: center;
-  padding: 5px 0;
-  border-bottom: 1px solid var(--dc-line, #b9b0a4);
-}
-.r .f {
-  height: 36px;
-}
-.b .f {
-  height: 122px;
-}
-.b p {
-  margin: 10px 14px 0;
-  font-size: 18px;
-  line-height: 1.4;
-}
-.b i {
-  display: block;
-  margin: 0 14px;
-  font-style: normal;
-  font-size: 13px;
+  padding: 12px 18px;
+  background: var(--k6, #5c0f18);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
 }
 .b {
+  background: var(--k7, #1b2233);
+  color: #ffffff;
   clip-path: inset(0 100% 0 0);
   transition: clip-path 450ms cubic-bezier(0.6, 0, 0.2, 1);
 }
+b {
+  position: absolute;
+  left: 14px;
+  top: 10px;
+  font-size: 24px;
+}
 .sw.is-next .b,
 :host([data-demo]) .sw .b {
-  clip-path: inset(0 0 0 0);
+  clip-path: inset(0);
 }
