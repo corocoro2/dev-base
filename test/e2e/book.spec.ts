@@ -66,12 +66,14 @@ test.describe("見本帳", () => {
     await expect(page.locator(".fav").first()).toBeHidden();
     await expect(page.getByRole("button", { name: "印刷・PDF にする" })).toBeHidden();
     await expect(page.locator(".card:visible")).toHaveCount(2);
+    await expect(page.locator(".card dc-item:visible")).toHaveCount(2);
   });
 
   for (const scheme of ["light", "dark"] as const)
     test(`アクセシビリティ（${scheme}）`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
       await page.goto("book/#v=1&f=c05.bt04.cd02.hd01.fl03.to01.ld02&d=dm03");
+      await expect(page.locator("[data-pick] [data-later]")).toHaveCount(0);
       const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
       expect(r.violations.map((v) => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
     });

@@ -20,6 +20,8 @@ interface Props {
   group?: string | undefined;
   /** 左の木を出さず、本文を画面の幅いっぱいに使う（狭い画面の「分類」は残す） */
   wide?: boolean;
+  /** 見本の中身を、同じサイトの分類ページから取り寄せる（scripts/fill.ts） */
+  fetches?: boolean;
 }
 const {
   title,
@@ -28,6 +30,7 @@ const {
   current,
   group,
   wide = false,
+  fetches = false,
 } = Astro.props;
 // 外部への通信を一切しない（要件 §9）。インラインの <style> は見本と Astro の小さな CSS のため許可
 const csp = [
@@ -36,7 +39,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'none'",
+  `connect-src ${fetches ? "'self'" : "'none'"}`,
   "base-uri 'self'",
   "form-action 'none'",
 ].join("; ");

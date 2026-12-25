@@ -8,7 +8,7 @@
   "definition": "手順の現在位置",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 17,
+  "targetCount": 20,
   "lead": ["st17", "st15", "st16"],
   "guide": {
     "use": ["申し込みなど、順番のある手順の今の位置を示す"],

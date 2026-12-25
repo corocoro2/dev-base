@@ -3,6 +3,7 @@
 import { matches } from "../lib/search";
 import { nearWords, scoreOf, withoutTail } from "../lib/search-rank";
 import { pickItems } from "./all-items";
+import { fillPicked } from "./fill";
 
 export function setupSearch(): void {
   const root = document.querySelector<HTMLElement>("[data-search]");
@@ -107,6 +108,7 @@ export function setupSearch(): void {
       // 1件ずつ見せるときも、絞った分類だけを対象にする
       n = pickItems(root, (c) => c.hasAttribute("data-pick") && c.closest("section") === only);
     }
+    fillPicked(root);
     if (count)
       count.textContent = !q
         ? ""

@@ -81,6 +81,35 @@ test.describe("言葉で探す", () => {
     await expect(page.locator("#to01")).toBeVisible();
   });
 
+  test("中身は出した見本の分だけ取り寄せる。動きと星も効く @desktop", async ({ page }) => {
+    const got: string[] = [];
+    page.on("request", (r) => {
+      if (r.resourceType() === "fetch") got.push(new URL(r.url()).pathname);
+    });
+    await page.goto("search/");
+    await expect(page.locator("dc-item")).toHaveCount(0);
+    expect(got).toEqual([]);
+
+    await page.goto("search/?q=ld02");
+    await expect(page.locator("#ld02 dc-item[data-playing]")).toBeVisible();
+    expect(await page.locator("#ld02 dc-item").evaluate((e) => !!e.shadowRoot)).toBe(true);
+    expect(new Set(got).size).toBe(got.length); // 1つの分類は1回だけ
+
+    const star = page.locator("#ld02 [data-fav]");
+    await star.click();
+    await expect(star).toHaveAttribute("aria-pressed", "true");
+    await page.reload();
+    await expect(page.locator("#ld02 [data-fav]")).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("取り寄せに失敗しても、名前から見本を開ける @desktop", async ({ page }) => {
+    await page.goto("search/");
+    await page.route("**/motion/loading/", (r) => r.abort());
+    await page.getByRole("searchbox", { name: "探す言葉" }).fill("ld02");
+    await expect(page.locator("#ld02")).toContainText("読み込めませんでした");
+    await expect(page.locator("#ld02 .no a")).toHaveAttribute("href", /motion\/loading\/ld02\/$/);
+  });
+
   test("探した見本を1件ずつ見せられる", async ({ page }) => {
     await page.goto("search/?q=トースト");
     await page.getByRole("button", { name: "1件ずつ見せる" }).click();
@@ -91,6 +120,7 @@ test.describe("言葉で探す", () => {
   test("アクセシビリティ", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("search/?q=カード");
+    await expect(page.locator("#cd01 dc-item")).toBeVisible();
     const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     expect(r.violations.map((v) => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
   });

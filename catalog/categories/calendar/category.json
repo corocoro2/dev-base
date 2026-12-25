@@ -8,7 +8,7 @@
   "definition": "日付を並べて、予定や空きを見せる・選ばせる部品",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 16,
+  "targetCount": 19,
   "lead": ["cl15", "cl16", "cl03"],
   "guide": {
     "use": ["予約や締切など、曜日や並びを見ながら日付を選ぶ", "休みや空きを知らせる"],

@@ -28,7 +28,8 @@ const announce = (text: string) => {
   if (el) el.textContent = text;
 };
 
-function syncStars(list: string[]): void {
+/** 星の状態と件数を、この端末のお気に入りに合わせる */
+export function syncStars(list: string[] = readList(FAV_KEY)): void {
   for (const b of document.querySelectorAll<HTMLElement>("[data-fav]"))
     b.setAttribute("aria-pressed", String(list.includes(b.dataset.fav ?? "")));
   for (const n of document.querySelectorAll<HTMLElement>("[data-fav-count]"))

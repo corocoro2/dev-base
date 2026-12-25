@@ -20,9 +20,11 @@ export function replay(el: HTMLElement): void {
   requestAnimationFrame(() => requestAnimationFrame(() => el.setAttribute("data-playing", "")));
 }
 
+/** 後から差し込んだ見本を、再生の対象に加える（scripts/fill.ts） */
+export let watch: (added: HTMLElement[]) => void = () => {};
+
 export function setupPlayback(doc: Document = document): void {
-  const items = [...doc.querySelectorAll<HTMLElement>("dc-item")];
-  if (items.length === 0) return;
+  const items: HTMLElement[] = [];
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const visible = new Set<HTMLElement>();
   const touching = new Set<HTMLElement>();
@@ -53,45 +55,55 @@ export function setupPlayback(doc: Document = document): void {
     },
     { rootMargin: "160px 0px" },
   );
-  for (const el of items) io.observe(el);
   // 停止を解いたとき、見えている1回だけの見本をここで再生する
   new MutationObserver(update).observe(doc.documentElement, { attributeFilter: ["data-paused"] });
 
-  const demos = items.filter((el) => DEMO_TRIGGERS.has(el.dataset.trigger ?? ""));
-  const scrolls = items.filter((el) => el.dataset.trigger === "スクロール");
-  for (const el of [...demos, ...scrolls]) {
-    const hold = () => {
-      touching.add(el);
-      if (!el.dataset.hand) el.removeAttribute("data-demo");
-    };
-    const release = () => touching.delete(el);
-    el.addEventListener("pointerenter", hold);
-    el.addEventListener("pointerleave", release);
-    el.addEventListener("focusin", hold);
-    el.addEventListener("focusout", release);
-  }
-  if (scrolls.length > 0) {
-    // 枠を往復させる係は、スクロールの見本があるページだけで読む
-    const busy = (el: HTMLElement) => !visible.has(el) || touching.has(el) || paused(doc);
-    void import("./scrollers").then((m) => m.sway(scrolls, busy));
-  }
-  if (demos.length === 0) return;
-  let phase = false;
-  setInterval(() => {
-    phase = !phase;
-    for (const el of demos) {
-      // 手で動かした見本は、触り終えてからもしばらくそのままにする（scripts/behave.ts）
-      if (
-        Date.now() - Number(el.dataset.hand ?? 0) < HAND_MS ||
-        (el.dataset.hand && touching.has(el))
-      )
-        continue;
-      delete el.dataset.hand;
-      const on = phase && visible.has(el) && !touching.has(el) && !paused(doc);
-      // 押して切り替わる部品は scripts/behave.ts が受けて切り替える
-      if (on !== el.hasAttribute("data-demo"))
-        el.dispatchEvent(new CustomEvent("dc-demo", { bubbles: true, detail: on }));
-      el.toggleAttribute("data-demo", on);
+  const demos: HTMLElement[] = [];
+  const demo = () => {
+    let phase = false;
+    setInterval(() => {
+      phase = !phase;
+      for (const el of demos) {
+        // 手で動かした見本は、触り終えてからもしばらくそのままにする（scripts/behave.ts）
+        if (
+          Date.now() - Number(el.dataset.hand ?? 0) < HAND_MS ||
+          (el.dataset.hand && touching.has(el))
+        )
+          continue;
+        delete el.dataset.hand;
+        const on = phase && visible.has(el) && !touching.has(el) && !paused(doc);
+        // 押して切り替わる部品は scripts/behave.ts が受けて切り替える
+        if (on !== el.hasAttribute("data-demo"))
+          el.dispatchEvent(new CustomEvent("dc-demo", { bubbles: true, detail: on }));
+        el.toggleAttribute("data-demo", on);
+      }
+    }, DEMO_MS);
+  };
+
+  watch = (added) => {
+    if (added.length === 0) return;
+    items.push(...added);
+    for (const el of added) io.observe(el);
+    const demoing = added.filter((el) => DEMO_TRIGGERS.has(el.dataset.trigger ?? ""));
+    const scrolls = added.filter((el) => el.dataset.trigger === "スクロール");
+    for (const el of [...demoing, ...scrolls]) {
+      const hold = () => {
+        touching.add(el);
+        if (!el.dataset.hand) el.removeAttribute("data-demo");
+      };
+      const release = () => touching.delete(el);
+      el.addEventListener("pointerenter", hold);
+      el.addEventListener("pointerleave", release);
+      el.addEventListener("focusin", hold);
+      el.addEventListener("focusout", release);
     }
-  }, DEMO_MS);
+    if (scrolls.length > 0) {
+      // 枠を往復させる係は、スクロールの見本があるページだけで読む
+      const busy = (el: HTMLElement) => !visible.has(el) || touching.has(el) || paused(doc);
+      void import("./scrollers").then((m) => m.sway(scrolls, busy));
+    }
+    if (demos.length === 0 && demoing.length > 0) demo();
+    demos.push(...demoing);
+  };
+  watch([...doc.querySelectorAll<HTMLElement>("dc-item")]);
 }

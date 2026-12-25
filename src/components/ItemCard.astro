@@ -28,6 +28,8 @@ interface Props {
   pick?: boolean;
   /** 一覧の先頭で大きく出す */
   lead?: boolean;
+  /** 名前と番号だけを置く。中身は、出すときに scripts/fill.ts が分類のページから取り寄せる */
+  later?: boolean;
   /** 用途を名前のすぐ下に出す（業種の入口では、何に使うかを先に読む） */
   useFirst?: boolean;
 }
@@ -40,6 +42,7 @@ const {
   pick = false,
   lead = false,
   useFirst = false,
+  later = false,
 } = Astro.props;
 const c = catalog();
 const no = itemNumber(c, item);
@@ -57,6 +60,13 @@ const facets = Object.fromEntries(
 );
 ---
 <li class:list={["card", { lead }]} id={item.id} data-for-media={anyMedia ? undefined : media.join(" ")} data-q={q} data-names={names} data-alias={names === undefined ? undefined : [item.name, ...item.aliases].join("|")} {...facets}>
+  {later && (
+    <>
+      <p class="no"><a href={url(`${categoryPath(category)}${item.id}/`)}><b>{item.name}</b> <span class="num">{no}</span></a></p>
+      <div class="wait" data-later={url(categoryPath(category))}></div>
+    </>
+  )}
+  {!later && (<>
   <div class="top">
     <p class="no"><a href={url(`${categoryPath(category)}${item.id}/`)}><b>{item.name}</b> <span class="num">{no}</span></a>{fresh && <span class="new">新着</span>}</p>
     {pick && (
@@ -85,6 +95,7 @@ const facets = Object.fromEntries(
     <Specimen params={item.params} attrs={item.attrs} font={item.font} />
   )}
   {!useFirst && item.use && <p class="use">{item.use}</p>}
+  </>)}
 </li>
 <style>
   .card {
@@ -171,6 +182,23 @@ const facets = Object.fromEntries(
   }
   .no a:hover {
     color: var(--site-accent);
+  }
+  /* 中身が届くまでの場所。届いたあとに下の並びが大きく動かないよう、高さを取っておく */
+  .wait {
+    min-height: 180px;
+    background: var(--site-stage);
+  }
+  .wait[data-failed] {
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    color: var(--site-mute);
+    font-size: 13px;
+  }
+  @media print {
+    .wait {
+      display: none;
+    }
   }
   .use {
     margin: 10px 0 0;

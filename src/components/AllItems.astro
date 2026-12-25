@@ -1,5 +1,6 @@
 ---
 // 全部の見本を分類ごとに並べる（見本帳・言葉で探す）。どれを出すかはスクリプトが data-pick で決める。
+// 中身は、出すと決まったものだけを scripts/fill.ts が分類のページから取り寄せる（全部を埋め込むと10MBになる）。
 // 分類のまとまりは、出ている件数（--n）に応じた幅で横に詰める
 import { catalog, categoriesOf, itemsOf } from "../lib/catalog";
 import { normalizeText } from "../lib/search";
@@ -23,7 +24,7 @@ const sections = c.groups.flatMap((g) =>
         <h2 id={`sec-${cat.id}`} data-reading={searchable ? [cat.name, cat.reading, ...cat.aliases].map(normalizeText).join("|") : undefined}>{cat.name}</h2>
         <ol class="grid" data-mode={cat.renderMode}>
           {items.map((item) => (
-            <ItemCard item={item} category={cat} anyMedia q={searchable ? searchTextOf(c, item, cat) : undefined} names={searchable ? searchNamesOf(item) : undefined} />
+            <ItemCard item={item} category={cat} anyMedia later q={searchable ? searchTextOf(c, item, cat) : undefined} names={searchable ? searchNamesOf(item) : undefined} />
           ))}
         </ol>
       </section>
