@@ -1,0 +1,66 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(240px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.w {
+  aspect-ratio: 1;
+  overflow: hidden;
+  isolation: isolate;
+  background: #ffffff;
+}
+/* 白黒にした写真へ点の格子を「焼き込みカラー」で重ね、上から色を乗せる */
+.i {
+  position: absolute;
+  inset: 0;
+  filter: grayscale(1) contrast(1.5) brightness(1.15);
+}
+.w::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: radial-gradient(circle, #000000 0 1.2px, transparent 2.2px) 0 0 / 6px 6px;
+  opacity: 0.55;
+}
+.w::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: var(--k3, #ffcf33);
+  mix-blend-mode: multiply;
+}

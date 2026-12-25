@@ -1,0 +1,57 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(240px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.w {
+  aspect-ratio: 1;
+}
+/* 枠は下の半分だけに敷き、切り抜いた人物を上へはみ出させる */
+.b {
+  position: absolute;
+  inset: 46% 0 0;
+  background: var(--k3, #ffd83d);
+}
+.c {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 0;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
