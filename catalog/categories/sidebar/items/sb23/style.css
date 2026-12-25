@@ -1,0 +1,106 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(230px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+
+.w {
+  height: 300px;
+  color: #ffffff;
+}
+.sv {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+li {
+  position: absolute;
+}
+li:nth-child(1) {
+  left: 24%;
+  top: 10px;
+}
+li:nth-child(2) {
+  left: 36%;
+  top: 68px;
+}
+li:nth-child(3) {
+  left: 24%;
+  top: 126px;
+}
+li:nth-child(4) {
+  left: 40%;
+  top: 184px;
+}
+li:nth-child(5) {
+  left: 28%;
+  top: 242px;
+}
+a {
+  display: grid;
+  align-items: center;
+  min-height: 48px;
+  padding-right: 12px;
+  font-size: 17px;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+[aria-current] {
+  color: var(--k3, #ffd23f);
+  font-size: 21px;
+}
+a:hover {
+  text-decoration: underline;
+}

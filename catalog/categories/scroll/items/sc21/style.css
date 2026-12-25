@@ -1,0 +1,102 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.sc {
+  position: relative;
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  height: 224px;
+  overflow-y: auto;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.sc:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 3px;
+}
+.st {
+  position: sticky;
+  top: 0;
+  height: 224px;
+  overflow: clip;
+}
+.sv {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sp {
+  height: 480px;
+}
+
+.st > .pic {
+  position: absolute;
+  inset: 0;
+}
+b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8px 0 10px;
+  background: var(--k1, #22252b);
+  color: #ffffff;
+  text-align: center;
+  font-size: 22px;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--k2, #7a1420) 0 10px,
+    var(--k3, #b3202e) 16px 24px,
+    var(--k2, #7a1420) 30px
+  );
+  animation: o linear both;
+  animation-timeline: scroll(nearest block);
+  animation-range: 10% 85%;
+}
+.l {
+  left: 0;
+  transform-origin: 0 0;
+}
+.r {
+  right: 0;
+  transform-origin: 100% 0;
+}
+@keyframes o {
+  to {
+    transform: scaleX(0.07);
+  }
+}
