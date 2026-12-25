@@ -8,7 +8,7 @@
   "definition": "文字や数字が変化する動き",
   "media": ["web"],
   "renderMode": "motion",
-  "targetCount": 20,
+  "targetCount": 24,
   "attributes": [
     {
       "key": "durationMs",

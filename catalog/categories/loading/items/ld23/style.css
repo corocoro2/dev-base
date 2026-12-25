@@ -1,0 +1,110 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.c {
+  text-align: center;
+}
+.v {
+  position: relative;
+  height: 146px;
+  overflow: hidden;
+}
+p {
+  padding: 12px 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.sv {
+  display: block;
+}
+
+.c {
+  background: var(--k1, #22305c);
+  color: #ffffff;
+}
+.s {
+  position: absolute;
+  left: calc(50% - 46px);
+  bottom: 0;
+  width: 92px;
+  height: 72px;
+  background: var(--k2, #8fa0d8);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 90% 100%, 50% 16%, 10% 100%, 0 100%);
+}
+.o {
+  position: absolute;
+  left: calc(50% - 52px);
+  top: 20px;
+  width: 104px;
+  height: 104px;
+  box-sizing: border-box;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  animation: t 9s linear infinite;
+}
+i {
+  position: absolute;
+  left: calc(50% - 1px);
+  bottom: 50%;
+  width: 2px;
+  height: 50px;
+  background: #ffffff;
+  transform: rotate(var(--r));
+  transform-origin: 50% 100%;
+}
+/* 箱は輪と逆に回して、いつも下を向かせる */
+b {
+  position: absolute;
+  left: -10px;
+  top: -9px;
+  width: 22px;
+  height: 18px;
+  border-radius: 4px 4px 10px 10px;
+  background: var(--c);
+  animation: g 9s linear infinite;
+}
+@keyframes t {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes g {
+  from {
+    transform: rotate(calc(0deg - var(--r)));
+  }
+  to {
+    transform: rotate(calc(-360deg - var(--r)));
+  }
+}

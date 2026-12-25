@@ -8,7 +8,7 @@
   "definition": "要素が現れるときの動き",
   "media": ["web"],
   "renderMode": "motion",
-  "targetCount": 20,
+  "targetCount": 24,
   "attributes": [
     {
       "key": "durationMs",
