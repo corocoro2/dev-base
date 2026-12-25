@@ -1,0 +1,92 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(300px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+
+.w {
+  padding: 22px 0 0;
+  background:
+    repeating-linear-gradient(90deg, #ffffff 0 9px, transparent 9px 20px) 5px 7px / 100% 8px
+    no-repeat,
+    repeating-linear-gradient(90deg, #ffffff 0 9px, transparent 9px 20px) 5px 119px / 100% 8px
+    no-repeat,
+    var(--k3, #14161b);
+  color: #ffffff;
+}
+ul {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr 1fr;
+  gap: 5px;
+  height: 90px;
+}
+li a {
+  position: relative;
+  display: block;
+  height: 100%;
+  opacity: 1;
+}
+li b {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  min-width: 24px;
+  background: var(--k3, #14161b);
+  text-align: center;
+  font-size: 14px;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+li [aria-current] {
+  outline: 4px solid var(--k4, #ffd23f);
+  outline-offset: -4px;
+}
+li [aria-current] b {
+  background: var(--k4, #ffd23f);
+  color: var(--k1, #22252b);
+}
+p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  background: var(--k5, #c22f22);
+  font-weight: 700;
+}
+p a {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 0 16px;
+  font-size: 16px;
+}
