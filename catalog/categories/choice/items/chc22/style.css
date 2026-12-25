@@ -1,0 +1,112 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+legend {
+  float: left;
+  width: 100%;
+  box-sizing: border-box;
+}
+.w > div {
+  clear: both;
+}
+label {
+  cursor: pointer;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+label:has(:focus-visible) {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: 2px;
+}
+
+.w {
+  padding: 14px;
+  background: var(--k3, #fff6e6);
+  color: var(--k1, #22252b);
+}
+legend {
+  padding-bottom: 8px;
+  font-size: 22px;
+  font-weight: 700;
+}
+label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding-left: 54px;
+  border-top: 2px solid var(--k1, #22252b);
+}
+label::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  background: var(--k4, #d9d3c4);
+}
+label:has(:checked)::before,
+label:has(:checked) ~ label::before {
+  background: var(--k5, #c22f22);
+}
+label:has(:checked)::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: -6px;
+  width: 34px;
+  height: 12px;
+  background: var(--k1, #22252b);
+}
+label b {
+  font-size: 24px;
+}
+label span {
+  font-size: 16px;
+}
+label:has(:checked) b {
+  color: var(--k6, #a3261c);
+  font-size: 31px;
+}

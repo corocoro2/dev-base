@@ -1,0 +1,90 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 3cqw;
+  line-height: 1.6;
+}
+p,
+h1,
+h2,
+h3,
+ol,
+ul,
+li,
+dl,
+dt,
+dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pg {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+.pic,
+.sv {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+
+.pg {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+h3 {
+  padding: 5cqw 7cqw 4cqw;
+  font-size: 16cqw;
+  line-height: 1.3;
+  white-space: nowrap;
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+}
+ul {
+  flex: 1;
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+  min-height: 0;
+}
+li {
+  display: grid;
+  grid-template-columns: 22cqw 1fr;
+  align-content: center;
+  align-items: end;
+  column-gap: 1cqw;
+  padding: 0 2cqw 0 4cqw;
+  background: var(--d);
+}
+.sv {
+  grid-row: 1 / 3;
+  width: 22cqw;
+  height: 34cqw;
+}
+li b {
+  font-size: 6cqw;
+  white-space: nowrap;
+}
+li span {
+  align-self: start;
+  font-size: 9.5cqw;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.pg > p {
+  padding: 4cqw 7cqw;
+  font-size: 6cqw;
+  font-weight: 700;
+}

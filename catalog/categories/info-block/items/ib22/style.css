@@ -1,0 +1,80 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(300px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+
+.w {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  padding: 16px 10px;
+  background: var(--k3, #2f6b57);
+  color: #ffffff;
+}
+/* 12時間の文字盤に、11時（330度）から8時（600度）までの270度を塗る */
+.k {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: conic-gradient(from 330deg, var(--k4, #ffd23f) 0 270deg, #ffffff 270deg);
+  box-shadow: inset 0 0 0 6px var(--k1, #22252b);
+}
+i {
+  position: absolute;
+  left: calc(50% - 3px);
+  top: 14px;
+  width: 6px;
+  height: 31px;
+  background: var(--k1, #22252b);
+  transform-origin: 50% 90%;
+  rotate: -30deg;
+}
+i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 6px;
+  height: 24px;
+  background: var(--k1, #22252b);
+  transform-origin: 50% 88%;
+  rotate: 270deg;
+}
+b {
+  font-size: 23px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+p {
+  font-size: 13px;
+}
