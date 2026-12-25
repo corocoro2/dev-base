@@ -1,0 +1,132 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 3cqw;
+  line-height: 1.6;
+}
+p,
+h1,
+h2,
+h3,
+ol,
+ul,
+li,
+dl,
+dt,
+dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pg {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+.pic,
+.sv {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+.pg {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 4cqw;
+  padding: 7cqw 5cqw 6cqw;
+}
+.st {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 0;
+  gap: 4cqw;
+}
+.cap {
+  font-size: 5cqw;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.cap small {
+  display: block;
+  font-size: 3.2cqw;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--k2, #4d4a45);
+}
+.k {
+  display: grid;
+  place-content: center;
+  width: 21cqw;
+  aspect-ratio: 148 / 210;
+  outline: 1px dashed var(--k3, #0f3680);
+  color: var(--k3, #0f3680);
+  font-size: 3.4cqw;
+  font-weight: 700;
+  text-align: center;
+  align-self: end;
+}
+
+.v {
+  position: relative;
+  width: 68cqw;
+  aspect-ratio: 240 / 332;
+  margin-top: 8cqw;
+  background: var(--k4, #d9b27c);
+  box-shadow: 0 0.6cqw 2.4cqw rgb(0 0 0 / 0.3);
+}
+.t {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -8.5cqw;
+  height: 8.5cqw;
+  background: var(--k5, #c79d64);
+  clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
+}
+.k {
+  position: absolute;
+  left: 4.2cqw;
+  bottom: 4cqw;
+  box-sizing: border-box;
+  width: 59.5cqw;
+  aspect-ratio: 210 / 297;
+  background: none;
+  font-size: 9cqw;
+}
+.n {
+  position: absolute;
+  left: 8cqw;
+  bottom: 9cqw;
+  font-size: 3cqw;
+  line-height: 1.6;
+}
+.n b {
+  display: block;
+  font-size: 5.4cqw;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+}
+.z {
+  position: absolute;
+  right: 5cqw;
+  top: 5cqw;
+  display: flex;
+  gap: 0.9cqw;
+}
+.z i {
+  width: 3.6cqw;
+  height: 5cqw;
+  box-sizing: border-box;
+  border: 0.45cqw solid var(--k6, #c22f22);
+}
