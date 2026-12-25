@@ -8,7 +8,7 @@
   "definition": "要素に添えて出る短い説明",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 17,
+  "targetCount": 22,
   "lead": ["tt15", "tt16", "tt17"],
   "guide": {
     "use": ["印だけのボタンの名前や、短い補足を添える"],

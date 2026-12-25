@@ -59,7 +59,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     # ブラウザの部品の取得（apt）が遅い日は、それだけで7〜10分かかる。検査の途中で打ち切られないよう長めに取る
-    timeout-minutes: 20
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:

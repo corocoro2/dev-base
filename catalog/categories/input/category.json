@@ -15,7 +15,7 @@
   "definition": "文字や数値を入力する部品",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 18,
+  "targetCount": 23,
   "lead": ["in17", "in16", "in15"],
   "guide": {
     "use": ["名前・住所・数など、決まった選択肢のないものを書いてもらう"],
