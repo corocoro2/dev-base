@@ -49,16 +49,17 @@ a {
 }
 .im {
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
 }
 p {
   flex: 1;
-  padding: 10px 12px;
+  min-width: 0;
+  padding: 10px;
   background: var(--dc-soft, #d8cfc3);
   color: var(--dc-ink, #22252b);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.6;
 }
 .send {
