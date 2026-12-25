@@ -1,0 +1,11 @@
+{
+  "id": "ap26",
+  "no": 26,
+  "name": "広がる扇",
+  "aliases": ["扇子", "和風", "広がる", "祝い"],
+  "use": "和の品や祝いの題",
+  "trigger": "出現",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

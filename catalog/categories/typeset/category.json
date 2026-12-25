@@ -8,7 +8,7 @@
   "definition": "同じ文・同じ幅で、直す前と後を並べた組み方の見本",
   "media": ["web", "print"],
   "renderMode": "snippet",
-  "targetCount": 21,
+  "targetCount": 24,
   "lead": ["jk05", "jk16", "jk18"],
   "guide": {
     "use": ["本文・題・数字の読みにくい所を直す", "Web と紙の両方で、同じ直し方の設定を調べる"],

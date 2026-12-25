@@ -8,7 +8,7 @@
   "definition": "内容の区切りを示す線や図形",
   "media": ["web", "print"],
   "renderMode": "snippet",
-  "targetCount": 25,
+  "targetCount": 28,
   "lead": ["dv18", "dv14", "dv20"],
   "dense": 0.66,
   "guide": {

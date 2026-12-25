@@ -1,0 +1,11 @@
+{
+  "id": "ap25",
+  "no": 25,
+  "name": "雲が晴れて見える山",
+  "aliases": ["雲", "晴れる", "山", "景色"],
+  "use": "旅先や景色の写真",
+  "trigger": "出現",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}
