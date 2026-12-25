@@ -150,7 +150,8 @@ label {
   text-align: left;
 }
 .pg input {
-  height: 9.5cqw;
+  height: 11cqw;
+  min-height: 24px;
   margin-bottom: 2cqw;
 }
 .bt {
