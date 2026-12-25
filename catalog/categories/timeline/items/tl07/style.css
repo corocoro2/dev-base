@@ -1,175 +1,151 @@
-:focus-visible {
-  outline: 2px solid var(--dc-main, #1f3a5f);
-  outline-offset: 2px;
-}
-
 p,
-h1,
 h2,
-h3 {
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
+h3,
 ul,
 ol,
-dl {
+li,
+dl,
+dt,
+dd,
+b,
+small,
+strong {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
 .s {
   box-sizing: border-box;
   width: 100%;
-  color: var(--dc-ink, #22252b);
-  background: var(--dc-surface, #ffffff);
+  padding: 44px 48px;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 19px;
+  line-height: 1.6;
+}
+h2 {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+h3 {
+  font-size: 27px;
+  line-height: 1.4;
+}
+strong {
+  display: block;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 
 .s {
-  padding: 40px;
-}
-
-h2 {
-  font-size: 24px;
-  margin-bottom: 24px;
-}
-
-@container (max-width: 559px) {
-  .s {
-    padding: 28px 18px;
-  }
-}
-
-/* 横一本の線に点を置く年表（スマホでは縦に） */
-ol {
-  position: relative;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: 1fr 210px;
+  padding: 0;
+  background: var(--k2, #7c1f1c);
+  color: #ffffff;
 }
-
-ol::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 31px;
-  height: 2px;
-  background: var(--dc-line, #b9b0a4);
+ol {
+  display: flex;
+  align-self: center;
+  padding: 40px 0 40px 48px;
 }
-
 li {
   position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 22px;
-  text-align: center;
+  flex: 1;
+  padding-top: 44px;
 }
-
+li::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--k3, #ffd95e);
+}
 li::after {
   content: "";
   position: absolute;
-  top: 25px;
-  width: 14px;
-  height: 14px;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: var(--dc-surface, #ffffff);
-  border: 3px solid var(--dc-main, #1f3a5f);
-  box-sizing: border-box;
+  background: var(--k3, #ffd95e);
 }
-
-li:last-child::after {
-  background: var(--dc-main, #1f3a5f);
+strong {
+  font-size: 48px;
 }
-
-time {
-  color: var(--dc-main, #1f3a5f);
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
+h3 {
+  font-size: 22px;
 }
-
-li p {
-  font-size: 13px;
+.im {
+  min-height: 230px;
 }
-
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 @container (max-width: 559px) {
+  .s {
+    padding: 26px 20px;
+    font-size: 17px;
+  }
+  h2 {
+    font-size: 29px;
+  }
+  h3 {
+    font-size: 21px;
+  }
+  .s {
+    grid-template-columns: 1fr 92px;
+    padding: 0;
+  }
   ol {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    padding-left: 24px;
+    display: block;
+    padding: 20px 0 20px 20px;
   }
-
-  ol::before {
-    left: 6px;
-    right: auto;
-    top: 4px;
-    bottom: 4px;
-    width: 2px;
-    height: auto;
-  }
-
   li {
-    grid-template-columns: 56px 1fr;
-    justify-items: start;
+    display: grid;
+    grid-template-columns: 92px 1fr;
     align-items: center;
-    gap: 10px;
-    text-align: left;
+    padding: 6px 0 6px 34px;
   }
-
+  li::before {
+    top: 0;
+    left: 8px;
+    width: 4px;
+    height: 100%;
+  }
+  li:first-child::before {
+    top: 50%;
+    height: 50%;
+  }
+  li:last-child::before {
+    height: 50%;
+  }
   li::after {
-    top: 2px;
-    left: -24px;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    margin-top: -10px;
   }
-}
-
-/* 画面に入ったとき1回だけ動く */
-ol::before {
-  transform-origin: left;
-  animation: growx 1000ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-}
-
-li {
-  animation: pop 400ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-}
-
-li:nth-child(2) {
-  animation-delay: 150ms;
-}
-
-li:nth-child(3) {
-  animation-delay: 300ms;
-}
-
-li:nth-child(4) {
-  animation-delay: 450ms;
-}
-
-li:nth-child(5) {
-  animation-delay: 600ms;
-}
-
-@keyframes growx {
-  from {
-    scale: 0 1;
+  strong {
+    font-size: 34px;
   }
-}
-
-@keyframes pop {
-  from {
-    opacity: 0;
-    scale: 0.9;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ol::before,
-  li {
-    animation: none;
+  h3 {
+    font-size: 18px;
   }
 }
