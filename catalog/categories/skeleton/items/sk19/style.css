@@ -1,0 +1,81 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+.k {
+  display: block;
+  background:
+    linear-gradient(100deg, var(--k3, #a8dcd9) 40%, var(--k4, #d3f0ee) 50%, var(--k3, #a8dcd9) 60%)
+    0 0 / 200% 100%;
+  animation: sk 1.6s linear infinite;
+}
+@keyframes sk {
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k {
+    animation: none;
+  }
+}
+
+.w {
+  padding: 8px 16px;
+  background: #ffffff;
+}
+.w::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 34px;
+  bottom: 34px;
+  width: 8px;
+  background: var(--k3, #a8dcd9);
+}
+.r {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 66px;
+}
+.c {
+  display: grid;
+  gap: 8px;
+}
+.o {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #ffffff;
+}

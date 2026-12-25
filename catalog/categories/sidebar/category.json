@@ -8,7 +8,7 @@
   "definition": "画面の横に置く移動や補助の領域",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 21,
+  "targetCount": 20,
   "lead": ["sb14", "sb07", "sb16"],
   "guide": {
     "use": ["項目が多く、いつも行き来する画面の移動", "記事の目次や関連を横に添える"],

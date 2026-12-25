@@ -1,0 +1,111 @@
+:host {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  padding: 14px 16px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w {
+  width: min(100%, 460px);
+}
+.w > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 0 14px;
+  align-items: center;
+  min-height: 58px;
+  padding: 7px 0;
+  box-sizing: border-box;
+  border-top: 1px solid var(--dc-line, #c9cdd3);
+}
+.w > li:first-child {
+  border-top: 0;
+}
+.n b {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.n small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--dc-mute, #55504a);
+  word-break: auto-phrase;
+}
+.v {
+  min-width: 0;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.t {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  gap: 6px;
+  width: min(170px, 100%);
+  min-height: 46px;
+  padding: 0 9px;
+  border: 2px solid var(--k1, #22252b);
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  cursor: pointer;
+}
+.t b {
+  font-size: 17px;
+}
+.t span {
+  font-size: 12px;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.t:hover {
+  background: var(--k2, #eef1f4);
+}
+.t:focus-visible {
+  outline: 3px solid var(--k3, #1a63d8);
+  outline-offset: 2px;
+}
+.t.few {
+  background: var(--k4, #ffe08a);
+}
+.t.is-on {
+  border-color: var(--dc-main, #1f3a5f);
+  background: var(--dc-main, #1f3a5f);
+  color: var(--dc-on-main, #ffffff);
+}
+.t:disabled {
+  color: var(--k5, #5c6168);
+  cursor: not-allowed;
+}
+.t.full {
+  border-color: var(--k6, #b4b8be);
+  background:
+    linear-gradient(
+      to top right,
+      transparent calc(50% - 1px),
+      var(--k7, #8d929a) 50%,
+      transparent calc(50% + 1px)
+    ),
+    var(--k2, #eef1f4);
+}
+.t.wait {
+  border-style: dashed;
+}
+.t.past {
+  border-color: transparent;
+  background: none;
+  color: var(--dc-mute, #55504a);
+}

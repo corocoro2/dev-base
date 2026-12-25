@@ -1,0 +1,113 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(250px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.w {
+  width: min(220px, 100%);
+  padding: 0 14px 34px;
+  background: linear-gradient(var(--k3, #ffcf33) 0 60%, var(--k3, #ffcf33) 60%);
+  padding-top: 16px;
+}
+.w::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  background:
+    linear-gradient(
+      135deg,
+      var(--k4, #e8ebee) 25%,
+      var(--k5, #b9c0c8) 25% 50%,
+      var(--k4, #e8ebee) 50% 75%,
+      var(--k5, #b9c0c8) 75%
+    )
+    0 0 / 18px 18px;
+  clip-path: polygon(
+    0 24%,
+    8% 0,
+    18% 26%,
+    30% 4%,
+    42% 28%,
+    55% 2%,
+    68% 26%,
+    80% 6%,
+    91% 28%,
+    100% 8%,
+    100% 100%,
+    0 100%
+  );
+}
+.g {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 4px;
+  background: var(--k6, #2f160c);
+}
+button {
+  height: 78px;
+  padding: 9px;
+  background: linear-gradient(
+    135deg,
+    var(--k7, #8a4a2a),
+    var(--k8, #5a2a16) 60%,
+    var(--k9, #42200f)
+  );
+  color: #ffffff;
+}
+span {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: var(--k10, #6b361e);
+  font-size: 21px;
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+}
+button:hover span {
+  background: var(--k11, #7d4326);
+}
+button:active {
+  translate: 4px 4px;
+  rotate: 3deg;
+}
+.g {
+  position: relative;
+  z-index: 0;
+}

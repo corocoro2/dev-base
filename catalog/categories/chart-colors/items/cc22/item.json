@@ -1,0 +1,12 @@
+{
+  "id": "cc22",
+  "no": 22,
+  "name": "野菜の5色",
+  "aliases": ["緑", "赤", "食品", "円グラフ"],
+  "params": {
+    "colors": ["#c9361f", "#f2a51f", "#4f9a3c", "#5b2a6e", "#e9dcb8"]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-25",
+  "use": "食べものの割合"
+}

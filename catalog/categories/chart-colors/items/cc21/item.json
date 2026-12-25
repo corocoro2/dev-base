@@ -1,0 +1,12 @@
+{
+  "id": "cc21",
+  "no": 21,
+  "name": "海の深さの6段",
+  "aliases": ["青", "水深", "濃淡"],
+  "params": {
+    "colors": ["#e3f6f5", "#a9dfe3", "#62bccb", "#2a8fad", "#14638a", "#0a3358"]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-25",
+  "use": "深さや量の大小"
+}

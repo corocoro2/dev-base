@@ -1,0 +1,92 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(250px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.w {
+  width: min(210px, 100%);
+  background: var(--k1, #22252b);
+}
+.w:has(:checked) {
+  background: var(--k3, #ffd98f);
+}
+label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.w:not(:has(:checked)) :is(.g) {
+  opacity: 0;
+}
+.b {
+  fill: var(--k4, #6b7079);
+}
+:checked ~ .sv .b {
+  fill: var(--k5, #ffd83d);
+}
+.w:not(:has(:checked)) path {
+  stroke: var(--k6, #9aa1a8);
+}
+.w:not(:has(:checked)) .g {
+  stroke: none;
+}
+.h {
+  transition: transform 160ms ease;
+}
+label:active .h {
+  transform: translateY(16px);
+}
+label:has(:focus-visible) {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: 2px;
+}

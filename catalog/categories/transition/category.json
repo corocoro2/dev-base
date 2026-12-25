@@ -15,7 +15,7 @@
   "definition": "画面や表示が切り替わるときの動き",
   "media": ["web"],
   "renderMode": "motion",
-  "targetCount": 22,
+  "targetCount": 21,
   "attributes": [
     {
       "key": "durationMs",

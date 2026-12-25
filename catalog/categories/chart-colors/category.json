@@ -8,7 +8,7 @@
   "definition": "系列を見分けるための色の並び",
   "media": ["web", "print"],
   "renderMode": "swatch",
-  "targetCount": 17,
+  "targetCount": 22,
   "guide": {
     "use": ["棒・線・円などの系列を色で見分ける", "地図や表のますを、値の大小で塗り分ける"],
     "avoid": [

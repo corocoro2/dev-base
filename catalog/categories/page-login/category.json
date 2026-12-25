@@ -8,7 +8,7 @@
   "definition": "本人確認の入力ページ",
   "media": ["web"],
   "renderMode": "sheet",
-  "targetCount": 18,
+  "targetCount": 17,
   "lead": ["lgn14", "lgn12", "lgn08"],
   "guide": {
     "use": ["会員だけの画面へ入る前に、本人かを確かめる"],

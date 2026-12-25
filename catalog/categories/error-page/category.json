@@ -8,7 +8,7 @@
   "definition": "失敗や見つからないことを伝える画面",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 19,
+  "targetCount": 18,
   "lead": ["er14", "er11", "er13"],
   "guide": {
     "use": ["ページが無い・混み合っている・権限が無いとき"],
