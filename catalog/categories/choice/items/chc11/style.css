@@ -94,13 +94,13 @@ legend {
   justify-content: center;
 }
 label {
-  padding: 2px 4px;
+  padding: 2px 3px;
   color: var(--dc-soft, #d8cfc3);
 }
 svg {
   display: block;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 40px;
 }
 label:has(:checked),
 label:has(~ label :checked) {

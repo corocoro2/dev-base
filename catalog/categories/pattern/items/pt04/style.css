@@ -1,8 +1,7 @@
 .p {
-  width: min(240px, 100%);
+  width: min(280px, 100%);
   aspect-ratio: 3 / 2;
-  border-radius: 8px;
-  background-color: var(--dc-surface, #ffffff);
-  background-image: repeating-conic-gradient(var(--dc-soft, #d8cfc3) 0 25%, transparent 0 50%);
-  background-size: 24px 24px;
+  background-color: var(--k1, #1d2b24);
+  background-image: repeating-conic-gradient(var(--k2, #3f9168) 0 25%, transparent 0 50%);
+  background-size: 48px 48px;
 }

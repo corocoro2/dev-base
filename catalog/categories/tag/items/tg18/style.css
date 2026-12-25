@@ -52,14 +52,15 @@ button {
 /* アレルギーの表示。入っているものは塗り、無いものは線だけにして斜線を引く */
 ul {
   display: grid;
-  grid-template-columns: repeat(4, 54px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(240px, 100%);
   gap: 8px;
 }
 li {
   position: relative;
   display: grid;
   place-items: center;
-  height: 54px;
+  aspect-ratio: 1;
   box-sizing: border-box;
   border: 2px solid var(--dc-ink, #22252b);
   font-weight: 700;

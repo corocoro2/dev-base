@@ -61,7 +61,7 @@ fieldset {
 }
 .w {
   display: grid;
-  grid-template-columns: 96px 1fr;
+  grid-template-columns: 78px minmax(0, 1fr);
   background: var(--dc-surface, #ffffff);
 }
 .d {
@@ -76,7 +76,7 @@ fieldset {
   font-size: 46px;
 }
 .t {
-  padding: 14px;
+  padding: 14px 10px;
 }
 .t b {
   display: block;

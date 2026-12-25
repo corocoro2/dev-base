@@ -1,15 +1,13 @@
 .p {
-  width: min(240px, 100%);
+  width: min(280px, 100%);
   aspect-ratio: 3 / 2;
-  border-radius: 8px;
-  background-color: var(--dc-surface, #ffffff);
-}
-.p {
+  background-color: var(--k1, #4a2c1d);
   background-image: radial-gradient(
     circle,
-    transparent 5px,
-    var(--dc-soft, #d8cfc3) 5.5px 7px,
-    transparent 7.5px
+    var(--k2, #f2c14e) 0 5px,
+    transparent 5.6px 11px,
+    var(--k3, #e8743b) 11.6px 17px,
+    transparent 17.6px
   );
-  background-size: 22px 22px;
+  background-size: 40px 40px;
 }

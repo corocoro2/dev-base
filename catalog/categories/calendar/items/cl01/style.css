@@ -15,7 +15,8 @@ ul {
 .c {
   box-sizing: border-box;
   width: min(340px, 100%);
-  padding: 16px;
+  /* 細い所では左右を詰め、日付のボタンを 24px 以上に保つ */
+  padding: 16px clamp(4px, (100% - 170px) / 2, 16px);
   border-radius: 14px;
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);

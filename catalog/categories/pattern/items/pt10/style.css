@@ -1,17 +1,16 @@
 .p {
-  width: min(240px, 100%);
+  width: min(280px, 100%);
   aspect-ratio: 3 / 2;
-  border-radius: 8px;
-  background-color: var(--dc-surface, #ffffff);
+  background-color: var(--k1, #f7efdc);
   background-image:
-    linear-gradient(135deg, var(--dc-soft, #d8cfc3) 25%, transparent 25%),
-    linear-gradient(225deg, var(--dc-soft, #d8cfc3) 25%, transparent 25%),
-    linear-gradient(45deg, var(--dc-soft, #d8cfc3) 25%, transparent 25%),
-    linear-gradient(315deg, var(--dc-soft, #d8cfc3) 25%, var(--dc-surface, #ffffff) 25%);
-  background-size: 24px 24px;
+    linear-gradient(135deg, var(--k2, #1f8a8a) 25%, transparent 25%),
+    linear-gradient(225deg, var(--k2, #1f8a8a) 25%, transparent 25%),
+    linear-gradient(45deg, var(--k2, #1f8a8a) 25%, transparent 25%),
+    linear-gradient(315deg, var(--k2, #1f8a8a) 25%, var(--k1, #f7efdc) 25%);
+  background-size: 40px 40px;
   background-position:
-    12px 0,
-    12px 0,
+    20px 0,
+    20px 0,
     0 0,
     0 0;
 }

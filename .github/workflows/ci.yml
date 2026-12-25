@@ -97,7 +97,14 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ matrix.browsers }}
-      - run: pnpm exec playwright install --with-deps ${{ matrix.browsers }}
+      - name: Playwright のブラウザを入れる
+        # まれに配布元の応答待ちで止まったままになる。4分で打ち切り、3回まで入れ直す
+        run: |
+          for i in 1 2 3; do
+            timeout -k 10 240 pnpm exec playwright install --with-deps ${{ matrix.browsers }} && exit 0
+            echo "::warning::ブラウザの導入に失敗（$i 回目）"
+          done
+          exit 1
       - run: pnpm e2e ${{ matrix.projects }}
 
   deploy:

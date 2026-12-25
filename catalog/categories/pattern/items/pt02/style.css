@@ -1,11 +1,10 @@
 .p {
-  width: min(240px, 100%);
+  width: min(280px, 100%);
   aspect-ratio: 3 / 2;
-  border-radius: 8px;
-  background-color: var(--dc-surface, #ffffff);
+  background-color: var(--k1, #fbeed9);
   background-image: repeating-linear-gradient(
     45deg,
-    var(--dc-soft, #d8cfc3) 0 6px,
-    transparent 6px 14px
+    var(--k2, #e4572e) 0 12px,
+    transparent 12px 24px
   );
 }
