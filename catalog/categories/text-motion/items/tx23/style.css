@@ -1,0 +1,84 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.c {
+  overflow: hidden;
+  text-align: center;
+}
+
+.c {
+  background: var(--k1, #7fcbe6);
+}
+h3 {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  height: 150px;
+  padding-top: 34px;
+}
+i {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: -36px;
+  height: 88px;
+  border: 3px solid var(--k2, #22252b);
+  border-top: 0;
+  border-radius: 0 0 50% 50%;
+}
+span {
+  width: 49px;
+  height: 78px;
+  margin-top: var(--y);
+  background: var(--c);
+  color: var(--f);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  font-size: 29px;
+  line-height: 45px;
+  transform-origin: 50% 0;
+  animation: w 1800ms ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -420ms);
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+@keyframes w {
+  from {
+    transform: rotate(-13deg) skewX(-5deg);
+  }
+  to {
+    transform: rotate(13deg) skewX(7deg);
+  }
+}

@@ -1,0 +1,82 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.c {
+  text-align: center;
+}
+.v {
+  position: relative;
+  height: 146px;
+  overflow: hidden;
+}
+p {
+  padding: 12px 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.sv {
+  display: block;
+}
+
+.c {
+  background: var(--k1, #dfeaf2);
+}
+i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 24px;
+  height: 13px;
+  border-radius: 40% 60% 60% 40%;
+  background: var(--k2, #51718a);
+  box-shadow: -7px 0 0 -2px var(--k2, #51718a);
+  transform: rotate(-6deg);
+  opacity: 0;
+  animation: f 3400ms linear infinite;
+  animation-delay: calc(var(--i) * 300ms);
+}
+@keyframes f {
+  0% {
+    opacity: 0;
+  }
+  3%,
+  55% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,96 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.c {
+  text-align: center;
+}
+.v {
+  position: relative;
+  height: 146px;
+  overflow: hidden;
+}
+p {
+  padding: 12px 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.sv {
+  display: block;
+}
+
+.c {
+  background: var(--k1, #ffcf33);
+  color: var(--k2, #22252b);
+}
+.k {
+  position: absolute;
+  left: calc(50% - 55px);
+  top: 20px;
+  box-sizing: border-box;
+  width: 110px;
+  height: 110px;
+  border: 8px solid var(--k2, #22252b);
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--k2, #22252b), var(--k2, #22252b)) 50% 4px / 5px 12px,
+    linear-gradient(var(--k2, #22252b), var(--k2, #22252b)) 50% calc(100% - 4px) / 5px 12px,
+    linear-gradient(var(--k2, #22252b), var(--k2, #22252b)) 4px 50% / 12px 5px,
+    linear-gradient(var(--k2, #22252b), var(--k2, #22252b)) calc(100% - 4px) 50% / 12px 5px,
+    #ffffff;
+  background-repeat: no-repeat;
+}
+i {
+  position: absolute;
+  left: calc(50% - 3px);
+  bottom: 50%;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--k2, #22252b);
+  transform-origin: 50% calc(100% - 3px);
+  animation: t 2400ms linear infinite;
+}
+.h {
+  height: 26px;
+  animation-duration: 28.8s;
+}
+.n {
+  height: 37px;
+  background: var(--k3, #c22f22);
+}
+@keyframes t {
+  to {
+    transform: rotate(360deg);
+  }
+}

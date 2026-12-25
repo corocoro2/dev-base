@@ -1,0 +1,11 @@
+{
+  "id": "ld25",
+  "no": 25,
+  "name": "針が進む時計",
+  "aliases": ["時計", "針", "分", "待つ"],
+  "use": "時間のかかる処理",
+  "trigger": "ループ",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

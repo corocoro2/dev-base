@@ -1,0 +1,123 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+input {
+  position: absolute;
+  opacity: 0;
+}
+.c {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.g {
+  position: relative;
+  display: block;
+  height: 176px;
+  overflow: hidden;
+}
+.t {
+  display: block;
+  padding: 11px 0;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+.sv {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+a:focus-visible,
+.c:has(:focus-visible) {
+  outline: 3px solid var(--dc-main, #1f3a5f);
+  outline-offset: 3px;
+}
+
+.c {
+  background: var(--k1, #28406b);
+}
+.g {
+  perspective: 500px;
+  border-bottom: 10px solid var(--k2, #7a4a2a);
+  box-sizing: border-box;
+}
+.r {
+  position: absolute;
+  left: calc(50% - 52px);
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 146px;
+  background: linear-gradient(var(--k3, #fff3c4), var(--k4, #ffc84a));
+  box-shadow: 0 0 0 7px #ffffff;
+}
+b {
+  color: var(--k5, #5a2f00);
+  font-size: 21px;
+  writing-mode: vertical-rl;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+.d {
+  position: absolute;
+  left: calc(50% - 52px);
+  bottom: 0;
+  width: 104px;
+  height: 146px;
+  background:
+    linear-gradient(var(--k6, #8f2a1c), var(--k6, #8f2a1c)) 50% 16px / 68px 46px no-repeat,
+    linear-gradient(var(--k6, #8f2a1c), var(--k6, #8f2a1c)) 50% 78px / 68px 52px no-repeat,
+    var(--k7, #c2412c);
+  transform-origin: 0 50%;
+  transition: transform 600ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+u {
+  position: absolute;
+  right: 7px;
+  top: 66px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--k8, #ffd23f);
+}
+.t {
+  background: var(--k9, #14233f);
+}
+.c:has(:checked) .d {
+  transform: rotateY(-104deg);
+}

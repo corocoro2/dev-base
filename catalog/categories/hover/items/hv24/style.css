@@ -1,0 +1,83 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+
+.b {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  width: min(228px, 100%);
+  height: 200px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border-bottom: 12px solid var(--k1, #7a4a2a);
+  background: var(--k2, #efe2cc);
+}
+li {
+  flex: 1;
+}
+a {
+  display: grid;
+  place-items: center;
+  height: var(--h);
+  background:
+    linear-gradient(
+      transparent 10px,
+      #ffffff 10px 13px,
+      transparent 13px calc(100% - 13px),
+      #ffffff calc(100% - 13px) calc(100% - 10px),
+      transparent 0
+    ),
+    var(--c);
+  color: var(--f);
+  transition:
+    transform 300ms cubic-bezier(0.3, 1.4, 0.5, 1),
+    box-shadow 300ms;
+}
+b {
+  writing-mode: vertical-rl;
+  font-size: 18px;
+  white-space: nowrap;
+}
+a:hover,
+a:focus-visible,
+:host([data-demo]) .on a {
+  transform: translateY(-30px);
+  box-shadow: 0 30px 0 rgb(0 0 0 / 0.35);
+}
+a:focus-visible {
+  outline: 3px solid var(--k3, #22252b);
+  outline-offset: 2px;
+}

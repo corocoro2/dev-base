@@ -1,0 +1,68 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.w {
+  width: min(200px, 100%);
+  box-sizing: border-box;
+  padding: 12px 12px 10px;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
+}
+.i {
+  height: 170px;
+  overflow: hidden;
+  background: var(--k1, #22252b);
+}
+.i svg {
+  animation: d 1900ms ease-out 150ms both;
+}
+p {
+  padding-top: 9px;
+  text-align: center;
+  font-size: 17px;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+@keyframes d {
+  from {
+    opacity: 0.06;
+    filter: grayscale(1) contrast(0.4) blur(3px);
+  }
+  45% {
+    opacity: 0.6;
+    filter: grayscale(0.8) contrast(0.7) blur(1px);
+  }
+}

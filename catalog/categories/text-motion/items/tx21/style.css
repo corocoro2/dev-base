@@ -1,0 +1,82 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.c {
+  overflow: hidden;
+  text-align: center;
+}
+
+.c {
+  background: var(--k1, #2f6b57);
+  color: var(--k2, #fff3d0);
+}
+h3 {
+  padding: 34px 0 44px;
+  font-size: 38px;
+  line-height: 1.5;
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+}
+span {
+  display: inline-block;
+}
+/* 左上のねじだけで留まった字。落ちて、ゆれて、起きる */
+.x {
+  transform-origin: 12% 20%;
+  animation: x 5s infinite;
+}
+@keyframes x {
+  0%,
+  12% {
+    transform: none;
+  }
+  20% {
+    transform: translate(9px, 11px) rotate(66deg);
+  }
+  27% {
+    transform: translate(9px, 11px) rotate(26deg);
+  }
+  34% {
+    transform: translate(9px, 11px) rotate(52deg);
+  }
+  41%,
+  74% {
+    transform: translate(9px, 11px) rotate(42deg);
+  }
+  84%,
+  100% {
+    transform: none;
+  }
+}

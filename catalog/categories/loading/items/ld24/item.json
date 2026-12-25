@@ -1,0 +1,11 @@
+{
+  "id": "ld24",
+  "no": 24,
+  "name": "満ち欠けする月",
+  "aliases": ["月", "満ち欠け", "夜", "天体"],
+  "use": "夜の静かな画面",
+  "trigger": "ループ",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

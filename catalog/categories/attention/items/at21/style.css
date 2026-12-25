@@ -1,0 +1,79 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.c {
+  background: var(--k1, #22252b);
+  color: #ffffff;
+  text-align: center;
+}
+.l {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  padding: 18px 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--k2, #ffd23f) 0 18px,
+    var(--k1, #22252b) 18px 36px
+  );
+}
+/* 点滅は1秒に1回より遅くして、光の刺激をおさえる */
+i {
+  width: 62px;
+  height: 62px;
+  box-sizing: border-box;
+  border: 7px solid var(--k1, #22252b);
+  border-radius: 50%;
+  background: var(--k3, #ff3b2a);
+  box-shadow: 0 0 0 4px #ffffff;
+  animation: b 2400ms steps(1) infinite;
+}
+i + i {
+  animation-delay: -1200ms;
+}
+b {
+  display: block;
+  padding: 14px 0 17px;
+  font-size: 24px;
+  line-height: 1.4;
+}
+@keyframes b {
+  0% {
+    background-color: var(--k3, #ff3b2a);
+  }
+  50% {
+    background-color: var(--k4, #5a1a16);
+  }
+}

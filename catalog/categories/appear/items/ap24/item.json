@@ -1,0 +1,11 @@
+{
+  "id": "ap24",
+  "no": 24,
+  "name": "棒が順に伸びる",
+  "aliases": ["グラフ", "棒", "伸びる", "実績"],
+  "use": "数字の移り変わり",
+  "trigger": "出現",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "r20",
+  "no": 20,
+  "name": "左だけ丸い",
+  "aliases": ["左角丸", "つまみ"],
+  "params": {
+    "web": 24,
+    "print": 6,
+    "corners": [24, 0, 0, 24]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-25",
+  "use": "右端に付くつまみ"
+}
