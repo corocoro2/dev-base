@@ -1,0 +1,30 @@
+{
+  "id": "gr27",
+  "no": 27,
+  "name": "紙の折り目",
+  "params": {
+    "type": "linear",
+    "angle": 90,
+    "stops": [
+      {
+        "hex": "#f7f1e4",
+        "at": 0
+      },
+      {
+        "hex": "#e2d6bf",
+        "at": 49
+      },
+      {
+        "hex": "#fffaf0",
+        "at": 50
+      },
+      {
+        "hex": "#efe5d2",
+        "at": 100
+      }
+    ]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-25",
+  "use": "紙ものの背景"
+}

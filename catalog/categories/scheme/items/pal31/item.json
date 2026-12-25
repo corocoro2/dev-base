@@ -1,0 +1,14 @@
+{
+  "id": "pal31",
+  "no": 31,
+  "name": "生成りに墨と柿",
+  "params": {
+    "bg": "#f1e8d6",
+    "ink": "#23201c",
+    "main": "#3a3a36",
+    "accent": "#b4481e"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-25",
+  "use": "和の店や器"
+}

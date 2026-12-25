@@ -1,0 +1,21 @@
+.g {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 2px;
+  box-sizing: border-box;
+  width: min(290px, 100%);
+  padding: 12px 2px;
+  background: #ffffff;
+  text-align: center;
+  font-size: 12px;
+  color: var(--k1, #22252b);
+}
+.g div {
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+}
+.g svg {
+  width: 46px;
+  height: 46px;
+}

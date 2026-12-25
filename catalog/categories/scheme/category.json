@@ -8,7 +8,7 @@
   "definition": "背景・文字・主色・差し色の4色をそろえた組",
   "media": ["web", "print"],
   "renderMode": "swatch",
-  "targetCount": 30,
+  "targetCount": 33,
   "related": ["color", "dark-mode"],
   "guide": {
     "use": ["案件の初めに、地・文字・主色・差し色を一度に決める", "複数の案を並べて比べる"],
