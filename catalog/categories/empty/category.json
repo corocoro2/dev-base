@@ -8,7 +8,7 @@
   "definition": "表示する内容が無いときの画面",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 23,
+  "targetCount": 26,
   "lead": ["em16", "em15", "em17"],
   "guide": {
     "use": ["まだ1件も無い、探しても見つからないとき"],

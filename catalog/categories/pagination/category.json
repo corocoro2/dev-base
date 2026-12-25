@@ -8,7 +8,7 @@
   "definition": "複数ページの移動",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 24,
+  "targetCount": 27,
   "lead": ["pg20", "pg16", "pg15"],
   "guide": {
     "use": ["件数の多い一覧を、決まった数ずつ見せる", "記事の前後へ移る"],

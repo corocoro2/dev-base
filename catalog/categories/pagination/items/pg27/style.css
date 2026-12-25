@@ -1,0 +1,67 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+
+.w {
+  overflow: hidden;
+  background: var(--k3, #f3dcaa);
+  color: var(--k1, #22252b);
+}
+li {
+  padding: 12px 18px;
+  border-bottom: 2px dashed var(--k4, #a9844a);
+  font-size: 18px;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+li:last-child {
+  border: 0;
+}
+a {
+  position: relative;
+  display: block;
+}
+a span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  padding: 8px 0;
+  background: var(--k5, #14456b);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+}
+a:hover span {
+  background: var(--k1, #22252b);
+}

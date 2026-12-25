@@ -1,0 +1,107 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+
+.w {
+  padding: 14px 16px 18px;
+  background: var(--k3, #c8402f);
+  color: #ffffff;
+}
+h3 {
+  padding-bottom: 8px;
+  font-size: 21px;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+ol {
+  position: relative;
+  display: grid;
+  gap: 12px;
+}
+li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+}
+li:nth-child(even) {
+  flex-direction: row-reverse;
+}
+i {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  box-sizing: border-box;
+  border: 6px solid var(--k1, #22252b);
+  border-radius: 50%;
+  background: #ffffff;
+}
+/* ひもは、次の穴へ向かう斜めの帯。通した分だけ白くする */
+li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  top: 20px;
+  height: 52px;
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 5px),
+    #ffffff calc(50% - 5px) calc(50% + 5px),
+    transparent calc(50% + 5px)
+  );
+  pointer-events: none;
+}
+li:nth-child(even)::after {
+  transform: scaleX(-1);
+}
+li:nth-child(3)::after {
+  opacity: 0.28;
+}
+b {
+  position: relative;
+  z-index: 1;
+  padding: 1px 10px;
+  background: var(--k1, #22252b);
+  font-size: 16px;
+}
+[aria-current] b {
+  background: var(--k4, #ffd23f);
+  color: var(--k1, #22252b);
+}
+[aria-current] i {
+  background: var(--k4, #ffd23f);
+}
