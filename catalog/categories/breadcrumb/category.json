@@ -8,7 +8,7 @@
   "definition": "現在地までの階層の道筋",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 21,
+  "targetCount": 24,
   "lead": ["bc17", "bc16", "bc08"],
   "guide": {
     "use": ["階層の深いサイトで、今いる場所と戻り先を示す"],

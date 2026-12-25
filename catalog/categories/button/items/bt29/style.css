@@ -1,0 +1,120 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(250px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.w {
+  padding: 52px 14px 16px;
+  background: var(--k3, #ffd9d0);
+}
+label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 104px;
+  box-sizing: border-box;
+  padding: 0 30px 0 0;
+  cursor: pointer;
+  border-radius: 26px 26px 10px 10px;
+  background:
+    linear-gradient(90deg, var(--k1, #22252b) 0 100%) 12px 100% / 24px 6px no-repeat,
+    var(--k4, #1f6f8f);
+  color: #ffffff;
+}
+i {
+  position: absolute;
+  z-index: -1;
+  left: 24px;
+  top: -40px;
+  width: 96px;
+  height: 80px;
+  border-radius: 26px 26px 0 0;
+  background: var(--k5, #ffe6bd);
+  box-shadow: inset 0 0 0 8px var(--k6, #b9702c);
+  transition: transform 200ms;
+}
+b {
+  font-size: 29px;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+u {
+  position: absolute;
+  right: 12px;
+  top: 20px;
+  width: 30px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--k7, #ffd23f);
+  box-shadow: 0 0 0 3px var(--k1, #22252b);
+  transition: transform 200ms;
+}
+label {
+  isolation: isolate;
+}
+label::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--k4, #1f6f8f);
+}
+i {
+  z-index: -2;
+}
+label:hover u {
+  transform: translateY(8px);
+}
+label:has(:checked) u {
+  transform: translateY(54px);
+}
+label:has(:checked) i {
+  transform: translateY(42px);
+}
+label:has(:focus-visible) {
+  outline: 3px solid var(--k1, #22252b);
+  outline-offset: 3px;
+}

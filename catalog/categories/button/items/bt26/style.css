@@ -44,7 +44,10 @@ button {
   position: relative;
   height: 138px;
 }
-.g button {
+.g label {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
   position: absolute;
   inset: 0;
   color: #ffffff;
@@ -68,7 +71,7 @@ button {
 .b:hover {
   background: var(--k6, #9c2117);
 }
-.g [aria-pressed="true"] {
+.g label:has(:checked) {
   background: var(--k7, #ffd23f);
   color: var(--k1, #22252b);
 }
@@ -77,4 +80,15 @@ p {
   text-align: center;
   font-size: 15px;
   font-weight: 700;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.g:has(:focus-visible) {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
 }
