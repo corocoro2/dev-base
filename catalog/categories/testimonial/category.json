@@ -23,7 +23,7 @@
   "definition": "利用者の言葉と名前を見せる区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 21,
+  "targetCount": 24,
   "viewports": true,
   "lead": ["vo14", "vo13", "vo16"],
   "guide": {

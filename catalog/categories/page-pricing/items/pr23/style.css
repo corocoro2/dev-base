@@ -1,0 +1,127 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 3.6cqw;
+  line-height: 1.6;
+}
+p,
+h2,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+fieldset,
+legend,
+b,
+small,
+table {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pg {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+.im {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+h2 {
+  font-size: 7.4cqw;
+  font-weight: 700;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 4.8cqw;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.bt {
+  box-sizing: border-box;
+  min-height: 26px;
+  padding: 2.6cqw 5cqw;
+  border: 0;
+  border-radius: 0;
+  background: var(--k1, #22252b);
+  color: #ffffff;
+  font: inherit;
+  font-size: 4.2cqw;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.bt:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 0.8cqw solid var(--k2, #e2653b);
+  outline-offset: 0.6cqw;
+}
+a {
+  display: inline-block;
+  min-height: 24px;
+  color: inherit;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  background: var(--k3, #dfe9ec);
+}
+h2 {
+  padding: 4cqw 6cqw 0;
+  font-size: 11.5cqw;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+}
+.sv {
+  flex: none;
+  display: block;
+  width: 100%;
+}
+dl {
+  flex: 1;
+  display: grid;
+  padding: 0 6cqw;
+  font-size: 4.6cqw;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 0.5cqw solid var(--k1, #22252b);
+}
+dd {
+  font-size: 5.8cqw;
+  font-weight: 700;
+}
+.pg > p {
+  padding: 2cqw 6cqw;
+  font-size: 3.8cqw;
+}
+.bt {
+  padding: 3.4cqw;
+  font-size: 5cqw;
+}

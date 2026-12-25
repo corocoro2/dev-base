@@ -8,7 +8,7 @@
   "definition": "入力して送信するページ",
   "media": ["web"],
   "renderMode": "sheet",
-  "targetCount": 21,
+  "targetCount": 23,
   "lead": ["fm15", "fm13", "fm08"],
   "guide": {
     "use": ["問い合わせ・申し込み・予約を受ける"],

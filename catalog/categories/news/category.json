@@ -8,7 +8,7 @@
   "definition": "日付つきのお知らせを並べる区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 21,
+  "targetCount": 24,
   "viewports": true,
   "lead": ["nw11", "nw12", "nw06"],
   "guide": {
