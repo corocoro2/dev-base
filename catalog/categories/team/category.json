@@ -8,7 +8,7 @@
   "definition": "人の顔と役割を並べる区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 18,
+  "targetCount": 21,
   "viewports": true,
   "lead": ["tm12", "tm15", "tm16"],
   "guide": {

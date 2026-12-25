@@ -8,7 +8,7 @@
   "definition": "所在地・地図・行き方を見せる区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 17,
+  "targetCount": 20,
   "viewports": true,
   "lead": ["acs09", "acs16", "acs02"],
   "guide": {
