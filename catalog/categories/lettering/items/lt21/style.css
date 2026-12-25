@@ -1,0 +1,54 @@
+:host {
+  display: grid;
+  place-items: stretch;
+  min-height: 190px;
+  padding: 0;
+  overflow: hidden;
+}
+p,
+h3 {
+  margin: 0;
+  font-weight: 400;
+}
+.z {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  padding: 18px 10px;
+  text-align: center;
+}
+.z {
+  background: var(--k1, #8fdcf0);
+}
+h3 {
+  display: flex;
+  color: var(--k2, #c9203e);
+  font-size: 62px;
+  line-height: 1.2;
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+}
+span {
+  position: relative;
+  padding-bottom: 24px;
+}
+/* 字の下から、長さの違うしずくを2本ずつ垂らす */
+span::before,
+span::after {
+  content: "";
+  position: absolute;
+  top: 58px;
+  left: var(--x);
+  width: 9px;
+  height: var(--a);
+  border-radius: 0 0 6px 6px;
+  background: var(--k2, #c9203e);
+}
+span::after {
+  left: calc(100% - var(--x));
+  height: var(--b);
+}

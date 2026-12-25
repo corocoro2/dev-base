@@ -1,0 +1,72 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.b {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-content: center;
+  width: min(280px, 100%);
+  min-height: 190px;
+  padding: 34px 30px;
+  text-align: center;
+  color: var(--k1, #22252b);
+}
+.b svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+h3,
+p {
+  position: relative;
+  margin: 0;
+}
+h3 {
+  font-size: 25px;
+  line-height: 1.4;
+}
+p {
+  margin-top: 4px;
+  font-size: 14px;
+}
+.b {
+  padding: 30px 46px 60px;
+}
+h3 {
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}

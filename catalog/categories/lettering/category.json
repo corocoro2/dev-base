@@ -16,7 +16,7 @@
   "definition": "短い題の文字に、フチ・影・並べ方で形をつけた見本",
   "media": ["web", "print"],
   "renderMode": "snippet",
-  "targetCount": 20,
+  "targetCount": 24,
   "lead": ["lt04", "lt17", "lt02"],
   "dense": 0.52,
   "guide": {
