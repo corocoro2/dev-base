@@ -15,7 +15,7 @@
   "definition": "画面上部の共通の帯",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 17,
+  "targetCount": 22,
   "viewports": true,
   "lead": ["hd16", "hd17", "hd10"],
   "guide": {

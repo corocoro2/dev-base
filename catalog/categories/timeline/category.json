@@ -14,7 +14,7 @@
   "definition": "年表や手順を時間の順に並べる区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 17,
+  "targetCount": 20,
   "viewports": true,
   "lead": ["tl13", "tl16", "tl10"],
   "guide": {

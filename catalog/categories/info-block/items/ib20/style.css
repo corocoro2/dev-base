@@ -1,0 +1,61 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+
+.w {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: var(--k1, #22252b);
+}
+li {
+  background: #ffffff;
+}
+p {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 3px 5px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  background: var(--k1, #22252b);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1;
+}
