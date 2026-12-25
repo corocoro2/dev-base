@@ -1,0 +1,145 @@
+p,
+h2,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+b,
+small,
+strong {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pic,
+.map {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 44px 48px;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 19px;
+  line-height: 1.6;
+}
+h2 {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+h3 {
+  font-size: 27px;
+  line-height: 1.4;
+}
+strong {
+  display: block;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 4px solid var(--k2, #e2653b);
+  outline-offset: 3px;
+}
+
+.s {
+  padding: 36px 48px 0;
+  overflow: hidden;
+  background: var(--k3, #bfe0ea);
+}
+h2 {
+  margin-bottom: 26px;
+}
+.b {
+  margin-right: -48px;
+  padding: 28px 30px 58px;
+  border-radius: 0 0 0 0;
+  border-top-left-radius: 70px;
+  background: linear-gradient(
+    var(--k4, #f4b62e) 0 88%,
+    var(--k5, #c9281e) 88% 95%,
+    var(--k4, #f4b62e) 95%
+  );
+}
+ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  text-align: center;
+}
+.im {
+  height: 190px;
+  border: 9px solid var(--k6, #26303f);
+  border-radius: 18px;
+}
+h3 {
+  margin-top: 12px;
+  font-size: 30px;
+}
+.w {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 60px;
+  height: 62px;
+  border-bottom: 10px solid var(--k6, #26303f);
+}
+i {
+  width: 62px;
+  height: 62px;
+  box-sizing: border-box;
+  border: 12px solid var(--k6, #26303f);
+  border-radius: 50%;
+  background: var(--k7, #9aa6b5);
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 26px 20px;
+    font-size: 17px;
+  }
+  h2 {
+    font-size: 29px;
+  }
+  h3 {
+    font-size: 21px;
+  }
+  .b {
+    margin-right: -20px;
+    padding: 18px 16px 16px;
+    border-top-left-radius: 40px;
+    background: var(--k4, #f4b62e);
+  }
+  ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .im {
+    height: 118px;
+    border-width: 6px;
+  }
+  h3 {
+    margin-top: 6px;
+    font-size: 21px;
+  }
+  .w {
+    height: 40px;
+    padding: 0 20px;
+  }
+  i {
+    width: 40px;
+    height: 40px;
+    border-width: 8px;
+  }
+}

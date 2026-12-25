@@ -8,7 +8,7 @@
   "definition": "題や文を囲む枠",
   "media": ["web", "print"],
   "renderMode": "snippet",
-  "targetCount": 16,
+  "targetCount": 21,
   "lead": ["fr11", "fr10", "fr04"],
   "guide": {
     "use": ["題や注意書きを囲んで、本文と分ける"],
