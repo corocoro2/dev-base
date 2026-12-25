@@ -1,24 +1,105 @@
-.go {
-  padding: 16px 20px;
-  font-size: 17px;
-  white-space: nowrap;
-  background: var(--dc-main, #1f3a5f);
-  color: var(--dc-on-main, #ffffff);
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.ic {
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.c {
+  height: 236px;
+  color: #ffffff;
+  background: var(--k1, #17304a);
+}
+.pic {
+  position: absolute;
+  inset: 0;
+}
+.c::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.15) 50%, rgb(0 0 0 / 0.75));
+}
+p {
+  position: absolute;
+  z-index: 1;
+  left: 16px;
+  top: 18px;
+}
+small {
+  font-size: 13px;
+}
+b {
+  display: block;
+  font-size: 26px;
+  line-height: 1.4;
+}
+a {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  display: grid;
+  justify-items: center;
+  font-size: 14px;
   font-weight: 700;
 }
-.ar {
-  display: inline-block;
+a .ic {
+  width: 32px;
+  height: 32px;
   animation: n 2000ms ease-in-out infinite;
+}
+a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -3px;
 }
 @keyframes n {
   0%,
-  20%,
-  40%,
+  50%,
   100% {
-    transform: none;
+    transform: translateY(-3px);
   }
-  10%,
-  30% {
-    transform: translateX(6px);
+  25% {
+    transform: translateY(8px);
   }
 }

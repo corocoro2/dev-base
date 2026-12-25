@@ -1,60 +1,116 @@
-.bd {
-  display: grid;
-  place-items: center;
-  min-width: 32px;
-  height: 32px;
-  padding: 0 8px;
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
   box-sizing: border-box;
-  border-radius: 16px;
-  background: var(--dc-error, #b3261e);
-  color: var(--dc-on-error, #ffffff);
-  font-weight: 700;
-  font-size: 17px;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.ic {
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.bd {
+ul {
+  padding: 8px 14px;
+}
+li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 0;
+}
+.im {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+p {
+  font-size: 13px;
+}
+b {
+  display: block;
+  font-size: 15px;
+}
+.tb {
+  display: flex;
+  justify-content: space-around;
+  padding: 16px 0 14px;
+  border-top: 1px solid var(--dc-line, #b9b0a4);
+  color: var(--dc-mute, #5b5750);
+}
+.ic {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+.tb span {
+  position: relative;
+  color: var(--dc-main, #1f3a5f);
+}
+.tb i {
+  position: absolute;
+  right: -13px;
+  top: -13px;
+  min-width: 25px;
+  height: 25px;
+  border-radius: 13px;
+  background: var(--k1, #b3261e);
+  color: #ffffff;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 25px;
+  text-align: center;
   animation: h 2600ms ease-out infinite;
 }
 @keyframes h {
   0%,
-  22%,
+  26%,
   100% {
     transform: none;
   }
   8% {
-    transform: translateY(-10px);
+    transform: translateY(-14px);
   }
-  16% {
-    transform: scale(1.15, 0.85);
+  15% {
+    transform: scale(1.2, 0.8);
   }
-}
-
-.ic {
-  width: 1.5em;
-  height: 1.5em;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.kb {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 76px;
-  height: 76px;
-  background: var(--dc-surface, #ffffff);
-  color: var(--dc-ink, #22252b);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
-}
-.kb .ic {
-  width: 40px;
-  height: 40px;
-}
-.kb .bd {
-  position: absolute;
-  top: -12px;
-  right: -12px;
+  20% {
+    transform: translateY(-5px);
+  }
 }

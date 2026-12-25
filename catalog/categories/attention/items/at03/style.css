@@ -1,52 +1,99 @@
-.ic {
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+
+.c {
+  padding: 18px 14px;
+}
+.h {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.h i {
+  flex: none;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: var(--dc-main, #1f3a5f);
-  color: var(--dc-on-main, #ffffff);
+  background: var(--k1, #ffb62e);
+  color: var(--k2, #3b2a12);
+  font-size: 26px;
+  font-style: normal;
   font-weight: 700;
-  font-size: 24px;
   animation: w 500ms ease-in-out both;
+}
+.h b {
+  font-size: 15px;
+  line-height: 1.5;
+}
+ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 14px 0 10px;
+}
+li {
+  padding: 5px 0 7px;
+  border: 2px solid var(--dc-line, #b9b0a4);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+small {
+  display: block;
+  color: var(--dc-mute, #5b5750);
+  font-size: 12px;
+}
+.n {
+  color: var(--dc-mute, #5b5750);
+  font-size: 12px;
 }
 @keyframes w {
   20% {
-    transform: rotate(8deg);
+    transform: rotate(18deg);
   }
   40% {
-    transform: rotate(-8deg);
+    transform: rotate(-16deg);
   }
   60% {
-    transform: rotate(6deg);
+    transform: rotate(11deg);
   }
   80% {
-    transform: rotate(-4deg);
+    transform: rotate(-6deg);
   }
-}
-
-p {
-  margin: 0;
-}
-.no {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 10px;
-  align-items: center;
-  padding: 16px 10px;
-  white-space: nowrap;
-  background: var(--dc-surface, #ffffff);
-  color: var(--dc-ink, #22252b);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
-}
-.no b,
-.no small {
-  display: block;
-}
-.no b {
-  font-size: 15px;
-}
-.no small {
-  color: var(--dc-mute, #5b5750);
-  font-size: 12px;
 }

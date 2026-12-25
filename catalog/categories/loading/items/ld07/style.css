@@ -1,62 +1,96 @@
-.b {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  height: 36px;
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
 }
-.b i {
-  width: 5px;
-  height: 100%;
-  border-radius: 3px;
-  background: var(--dc-main, #1f3a5f);
-  transform: scaleY(0.35);
-  animation: w 1000ms ease-in-out infinite;
-  animation-delay: calc(var(--i) * 100ms - 1000ms);
+a {
+  color: inherit;
+  text-decoration: none;
 }
-@keyframes w {
-  0%,
-  40%,
-  100% {
-    transform: scaleY(0.35);
-  }
-  20% {
-    transform: none;
-  }
-}
-
 .pic {
   display: block;
   width: 100%;
   height: 100%;
 }
 .im {
+  position: relative;
   overflow: hidden;
 }
-p {
-  margin: 0;
-}
-.card {
-  width: min(220px, 100%);
+.c {
   box-sizing: border-box;
+  width: min(228px, 100%);
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
   box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
 }
-.card {
+.ic {
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.c {
   display: grid;
   justify-items: center;
-  padding: 30px 12px 20px;
+  gap: 18px;
+  padding: 24px 12px 20px;
+  background: var(--k1, #201a3d);
+  color: #ffffff;
 }
-.cap {
-  margin-top: 20px;
-  font-size: 17px;
+p {
+  font-size: 15px;
   font-weight: 700;
 }
-.sm {
-  margin-top: 2px;
-  color: var(--dc-mute, #5b5750);
-  font-size: 13px;
-}
 .b {
-  scale: 1.3;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 76px;
+}
+.b i {
+  width: 7px;
+  height: calc(var(--h) * 76px);
+  border-radius: 4px;
+  background: var(--k2, #ff9b7a);
+  animation: v 700ms ease-in-out infinite alternate;
+  animation-delay: calc(var(--t) * 7);
+}
+.b i:nth-child(3n) {
+  background: var(--k3, #ffd35c);
+}
+.b i:nth-child(3n + 1) {
+  background: var(--k4, #7fd0c0);
+}
+.mi {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--k1, #201a3d);
+}
+.mi .ic {
+  width: 30px;
+  height: 30px;
+}
+@keyframes v {
+  from {
+    transform: scaleY(0.25);
+  }
 }

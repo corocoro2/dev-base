@@ -1,22 +1,74 @@
-.g {
-  font-size: 42px;
-  line-height: 1.4;
-  font-weight: 700;
-  color: var(--dc-main, #1f3a5f);
-  background:
-    linear-gradient(90deg, var(--dc-main, #1f3a5f), var(--dc-sub, #8c6f5a), var(--dc-main, #1f3a5f))
-    0 0 / 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: f 3000ms linear infinite;
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
 }
-@keyframes f {
-  to {
-    background-position: -200% 0;
-  }
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
 }
 
+.c {
+  padding-bottom: 18px;
+  background: var(--k1, #161a3a);
+  color: #ffffff;
+  text-align: center;
+}
+.ln {
+  display: block;
+  width: 100%;
+  height: 62px;
+}
+b {
+  display: block;
+  padding: 8px 0 6px;
+  color: transparent;
+  font-size: 60px;
+  line-height: 1.2;
+  background:
+    linear-gradient(
+      100deg,
+      var(--k2, #ffd35c),
+      var(--k3, #ff8f6b) 25%,
+      var(--k4, #f7a8d8) 50%,
+      var(--k5, #8fd6ff) 75%,
+      var(--k2, #ffd35c)
+    )
+    0 0 / 300% 100%;
+  background-clip: text;
+  animation: g 3000ms linear infinite;
+}
 p {
-  margin: 0;
+  font-size: 13px;
+}
+@keyframes g {
+  to {
+    background-position: 150% 0;
+  }
 }

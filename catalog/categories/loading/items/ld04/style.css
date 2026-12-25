@@ -1,20 +1,87 @@
-.c {
-  position: relative;
-  width: 44px;
-  height: 44px;
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
 }
-.c i {
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+
+.c {
+  background: var(--k1, #10141f);
+  color: #ffffff;
+}
+.im {
+  height: 164px;
+}
+.im .pic {
+  opacity: 0.45;
+}
+.sp {
   position: absolute;
-  left: 20.5px;
-  top: 0;
-  width: 3px;
-  height: 11px;
-  border-radius: 2px;
-  background: var(--dc-main, #1f3a5f);
-  transform-origin: 1.5px 22px;
+  left: 50%;
+  top: 50%;
+}
+.sp i {
+  position: absolute;
+  left: -3px;
+  top: -32px;
+  width: 6px;
+  height: 17px;
+  border-radius: 3px;
+  background: #ffffff;
   transform: rotate(calc(var(--i) * 30deg));
+  transform-origin: 3px 32px;
   animation: f 1200ms linear infinite;
   animation-delay: calc(var(--i) * 100ms - 1200ms);
+}
+p {
+  position: relative;
+  padding: 15px 14px 14px;
+}
+p::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 0;
+  height: 4px;
+  background: var(--k2, #4b5468);
+}
+b {
+  display: block;
+  font-size: 16px;
+}
+span {
+  color: var(--k3, #c3cbdc);
+  font-size: 13px;
 }
 @keyframes f {
   from {
@@ -23,39 +90,4 @@
   to {
     opacity: 0.15;
   }
-}
-
-.pic {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.im {
-  overflow: hidden;
-}
-p {
-  margin: 0;
-}
-.card {
-  width: min(220px, 100%);
-  box-sizing: border-box;
-  background: var(--dc-surface, #ffffff);
-  color: var(--dc-ink, #22252b);
-  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
-}
-.ph {
-  position: relative;
-  height: 138px;
-}
-.ov {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: color-mix(in srgb, var(--dc-surface, #ffffff) 82%, transparent);
-}
-.cap {
-  padding: 11px 14px 12px;
-  font-size: 14px;
-  font-weight: 700;
 }
