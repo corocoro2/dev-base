@@ -1,0 +1,31 @@
+.art {
+  display: block;
+  width: min(420px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.art :where([class]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.au {
+  animation: au 7s ease-in-out infinite alternate;
+}
+.av {
+  animation: au 5s ease-in-out infinite alternate-reverse;
+}
+@keyframes au {
+  from {
+    transform: translate(-10px, -6px) scale(1.06, 0.92);
+  }
+  to {
+    transform: translate(10px, 6px) scale(1.06, 1.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .au,
+  .av {
+    animation: none;
+  }
+}

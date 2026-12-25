@@ -8,7 +8,7 @@
   "definition": "2色以上が連続して変化する塗り",
   "media": ["web", "print"],
   "renderMode": "swatch",
-  "targetCount": 24,
+  "targetCount": 28,
   "guide": {
     "use": ["広い面に変化をつける", "写真の上に文字を載せるとき、文字の側だけ地を暗くする"],
     "avoid": [

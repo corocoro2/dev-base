@@ -1,0 +1,30 @@
+{
+  "id": "gr25",
+  "no": 25,
+  "name": "オーロラの夜",
+  "params": {
+    "type": "linear",
+    "angle": 180,
+    "stops": [
+      {
+        "hex": "#12183f",
+        "at": 0
+      },
+      {
+        "hex": "#1f6f7a",
+        "at": 45
+      },
+      {
+        "hex": "#7fe0a0",
+        "at": 70
+      },
+      {
+        "hex": "#1a2350",
+        "at": 100
+      }
+    ]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-25",
+  "use": "星や冬の題"
+}

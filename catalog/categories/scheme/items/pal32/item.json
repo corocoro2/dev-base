@@ -1,0 +1,14 @@
+{
+  "id": "pal32",
+  "no": 32,
+  "name": "黒に桃と水色",
+  "params": {
+    "bg": "#15131f",
+    "ink": "#f4f0ff",
+    "main": "#ff8ab8",
+    "accent": "#6fd6e8"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-25",
+  "use": "夜の音楽や催し"
+}

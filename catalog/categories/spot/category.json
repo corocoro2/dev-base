@@ -17,7 +17,7 @@
   "definition": "物を1つだけ描いた、色つきの絵",
   "media": ["web", "print"],
   "renderMode": "snippet",
-  "targetCount": 40,
+  "targetCount": 48,
   "lead": ["so08", "so05", "so22"],
   "dense": 0.66,
   "guide": {

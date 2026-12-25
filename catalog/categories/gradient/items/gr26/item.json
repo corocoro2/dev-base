@@ -1,0 +1,34 @@
+{
+  "id": "gr26",
+  "no": 26,
+  "name": "すいかの切り口",
+  "params": {
+    "type": "linear",
+    "angle": 180,
+    "stops": [
+      {
+        "hex": "#e23a45",
+        "at": 0
+      },
+      {
+        "hex": "#f0606a",
+        "at": 62
+      },
+      {
+        "hex": "#fbe9e0",
+        "at": 74
+      },
+      {
+        "hex": "#3f9a4a",
+        "at": 84
+      },
+      {
+        "hex": "#1d5a2e",
+        "at": 100
+      }
+    ]
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-25",
+  "use": "夏の売り出し"
+}

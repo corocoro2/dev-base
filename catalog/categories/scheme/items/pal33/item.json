@@ -1,0 +1,14 @@
+{
+  "id": "pal33",
+  "no": 33,
+  "name": "若竹に紺と朱",
+  "params": {
+    "bg": "#d9ecc9",
+    "ink": "#17263a",
+    "main": "#1f3f73",
+    "accent": "#b0341c"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-25",
+  "use": "野菜や市場"
+}
