@@ -29,7 +29,9 @@ test.describe("見本の幅を変えて見る", () => {
     await page.goto("section/news/nw01/");
     const show = await page.locator(".show").boundingBox();
     expect(show?.width).toBeGreaterThan(900);
-    await expect(page.locator("#html-nw01")).toContainText(/\n( +)<li class="k1">\n\1 {2}<a href="#sample">/);
+    await expect(page.locator("#html-nw01")).toContainText(
+      /\n( +)<li class="k1">\n\1 {2}<a href="#sample">/,
+    );
   });
 
   test("色や動きの見本には出さない", async ({ page }) => {
