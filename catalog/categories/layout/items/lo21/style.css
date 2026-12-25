@@ -1,0 +1,70 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 3cqw;
+  line-height: 1.6;
+}
+p,
+h1,
+h2,
+h3,
+ol,
+ul,
+li,
+dl,
+dt,
+dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pg {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+.pic,
+.sv {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+
+.pg {
+  background: var(--k2, #f3e6cf);
+}
+b {
+  position: absolute;
+  font-size: 4.4cqw;
+  line-height: 1.5;
+}
+.c1 {
+  left: 4cqw;
+  top: 3cqw;
+}
+.c2 {
+  right: 4cqw;
+  top: 3cqw;
+}
+.c3 {
+  left: 4cqw;
+  bottom: 3cqw;
+}
+.c4 {
+  right: 4cqw;
+  bottom: 3cqw;
+}
+.m {
+  position: absolute;
+  inset: 11cqw 18cqw;
+}

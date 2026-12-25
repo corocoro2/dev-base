@@ -1,0 +1,97 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.sw {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.sw {
+  position: relative;
+  height: 224px;
+  overflow: hidden;
+}
+.a,
+.b {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+}
+
+.a {
+  background: var(--k1, #7a2f22);
+  color: var(--k2, #ffd98a);
+  text-align: center;
+}
+.a b {
+  display: block;
+  padding-top: 20px;
+  font-size: 24px;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+}
+i {
+  position: absolute;
+  left: calc(50% - 42px);
+  top: 74px;
+  width: 84px;
+  height: 116px;
+  border-radius: 42px;
+  background: var(--k3, #d9a441);
+}
+/* 鍵穴の形の切り抜きを、同じ点の数のまま枠の外まで広げる */
+.b {
+  clip-path: polygon(
+    50% 41%,
+    55% 43%,
+    57% 49%,
+    54.500% 55%,
+    58% 78%,
+    42% 78%,
+    45.500% 55%,
+    43% 49%,
+    45% 43%
+  );
+  transition: clip-path 800ms cubic-bezier(0.7, 0, 0.3, 1);
+}
+.sw.is-next .b,
+:host([data-demo]) .sw .b {
+  clip-path: polygon(
+    50% -160%,
+    260% -80%,
+    300% 50%,
+    220% 120%,
+    260% 400%,
+    -160% 400%,
+    -120% 120%,
+    -200% 50%,
+    -160% -80%
+  );
+}
