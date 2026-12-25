@@ -1,10 +1,72 @@
-.sw {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+
+.c {
+  display: block;
   cursor: pointer;
 }
-.sw input {
+.im {
+  display: block;
+  height: 146px;
+}
+.im i {
+  position: absolute;
+  inset: 0;
+  background: var(--k1, #0d1836);
+  opacity: 0.78;
+  transition: opacity 400ms;
+}
+.r {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+}
+b,
+small {
+  display: block;
+}
+b {
+  font-size: 16px;
+}
+small {
+  color: var(--dc-mute, #5b5750);
+  font-size: 12px;
+}
+input {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -14,48 +76,34 @@
 .tr {
   position: relative;
   flex: none;
-  width: 54px;
-  height: 30px;
-  border-radius: 15px;
+  width: 62px;
+  height: 34px;
+  border-radius: 17px;
   background: var(--dc-sub, #8c6f5a);
   transition: background-color 250ms;
 }
 .tr::before {
   content: "";
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--dc-surface, #ffffff);
-  transition: transform 250ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  left: 4px;
+  top: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  transition: transform 300ms cubic-bezier(0.3, 1.5, 0.5, 1);
 }
-.sw:has(:checked) .tr {
-  background: var(--dc-main, #1f3a5f);
+.c:has(:checked) .im i {
+  opacity: 0;
 }
-.sw:has(:checked) .tr::before {
-  transform: translateX(24px);
+.c:has(:checked) .tr {
+  background: var(--dc-ok, #1e6b3a);
 }
-.sw:has(:focus-visible) .tr {
+.c:has(:checked) .tr::before {
+  transform: translateX(28px);
+}
+.c:has(:focus-visible) {
   outline: 2px solid var(--dc-main, #1f3a5f);
-  outline-offset: 2px;
-}
-
-.sw {
-  padding: 14px 16px;
-  background: var(--dc-surface, #ffffff);
-  color: var(--dc-ink, #22252b);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
-}
-.n b,
-.n small {
-  display: block;
-}
-.n b {
-  font-size: 17px;
-}
-.n small {
-  color: var(--dc-mute, #5b5750);
-  font-size: 12px;
+  outline-offset: 3px;
 }

@@ -90,3 +90,26 @@ test.describe("動きの見本の再生方法 @xbrowser", () => {
     await ctx.close();
   });
 });
+
+test("押して切り替わる見本も、一覧で自動で実演する @desktop", async ({ page }) => {
+  await page.goto("motion/click/");
+  const state = (id: string, sel: string, prop: "checked" | "open") =>
+    page.evaluate(
+      ([id, sel, prop]) => {
+        const root = document.querySelector(`dc-item[data-id="${id}"]`)?.shadowRoot;
+        return Boolean(Reflect.get(root?.querySelector(sel) ?? {}, prop));
+      },
+      [id, sel, prop] as const,
+    );
+  await page.locator('dc-item[data-id="ck07"]').scrollIntoViewIfNeeded();
+  await expect.poll(() => state("ck07", "input", "checked"), { timeout: 8000 }).toBe(true);
+  await expect.poll(() => state("ck07", "input", "checked"), { timeout: 8000 }).toBe(false);
+  await page.locator('dc-item[data-id="ck12"]').scrollIntoViewIfNeeded();
+  await expect.poll(() => state("ck12", "details", "open"), { timeout: 8000 }).toBe(true);
+  // 人が押したあとは、しばらくそのまま
+  await page.locator('dc-item[data-id="ck14"] .mb').click();
+  const now = await state("ck14", "input", "checked");
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(3600);
+  expect(await state("ck14", "input", "checked")).toBe(now);
+});

@@ -1,41 +1,93 @@
-.btn {
-  padding: 16px 28px;
-  font-size: 18px;
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
   border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+
+.im {
+  height: 112px;
+}
+.b {
+  padding: 12px 14px 16px;
+}
+p {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+b {
+  display: block;
+  font-size: 17px;
+}
+.bt {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 15px 0;
+  border: 0;
+  border-radius: 0;
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
+  font-size: 17px;
   font-weight: 700;
   cursor: pointer;
 }
-
-.btn {
+.bt:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 3px;
+}
+.bt {
   position: relative;
   overflow: hidden;
   isolation: isolate;
 }
-.btn::after {
+.bt::after {
   content: "";
   position: absolute;
-  left: 50%;
+  left: 34%;
   top: 50%;
   z-index: -1;
-  width: 220%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
+  width: 300px;
+  height: 300px;
+  margin: -150px 0 0 -150px;
   border-radius: 50%;
   background: var(--dc-on-main, #ffffff);
   opacity: 0;
   transition:
-    transform 450ms ease-out,
-    opacity 450ms ease-out;
+    transform 600ms ease-out,
+    opacity 900ms ease-out;
 }
-.btn:active::after,
-:host([data-demo]) .btn::after {
+.bt:active::after,
+:host([data-demo]) .bt::after {
   transform: scale(0);
-  opacity: 0.35;
+  opacity: 0.45;
   transition-duration: 0s;
-}
-.btn:focus-visible {
-  outline: 2px solid var(--dc-main, #1f3a5f);
-  outline-offset: 3px;
 }

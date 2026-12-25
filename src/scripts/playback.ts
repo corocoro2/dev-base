@@ -97,6 +97,9 @@ export function setupPlayback(doc: Document = document): void {
         continue;
       delete el.dataset.hand;
       const on = phase && visible.has(el) && !touching.has(el) && !paused(doc);
+      // 押して切り替わる部品は scripts/behave.ts が受けて切り替える
+      if (on !== el.hasAttribute("data-demo"))
+        el.dispatchEvent(new CustomEvent("dc-demo", { bubbles: true, detail: on }));
       el.toggleAttribute("data-demo", on);
     }
   }, DEMO_MS);
