@@ -11,6 +11,8 @@ export function setupBook(): void {
   const ids = new Set(fromUrl ? shared?.favorites : readList(FAV_KEY));
 
   const count = pickItems(book, (card) => ids.has(card.id));
+  // 印刷でも抜けないよう、選ばれた見本は全部すぐに入れる
+  if (count > 0) void import("./fill").then((m) => m.fillPicked(book, true));
 
   const set = (sel: string, text: string) => {
     const el = book.querySelector(sel);

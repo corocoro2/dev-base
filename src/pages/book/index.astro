@@ -9,7 +9,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { tool } from "../../lib/tools";
 import { url } from "../../lib/url";
 ---
-<BaseLayout title="見本帳" description="選ばれた見本を実物で並べて見せるページ">
+<BaseLayout fetches title="見本帳" description="選ばれた見本を実物で並べて見せるページ">
   <div class="book" data-book>
     <Band g="print" title="見本帳" icon={tool("book").icon} focusable>
       <p class="from" data-book-from slot="crumb">お気に入り</p>

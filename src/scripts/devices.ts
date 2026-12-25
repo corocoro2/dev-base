@@ -1,7 +1,7 @@
 // PC・スマホの2つの幅の枠（components/render/Devices）を、カードの幅に合わせて縮める。
 // zoom なので、見本の中は本来の幅（1024px・375px）のまま組まれる
-export function setupDevices(): void {
-  const vps = document.querySelectorAll<HTMLElement>("[data-devs] .vp");
+export function setupDevices(root: ParentNode = document): void {
+  const vps = root.querySelectorAll<HTMLElement>("[data-devs] .vp");
   if (vps.length === 0) return;
   // @made:devices
   const scaleTo = (vp: HTMLElement) => {
