@@ -1,0 +1,81 @@
+/* 台の上に実物の縦横比で紙を置く。紙の中の大きさは、紙の幅を100として決める */
+:host {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  min-height: 230px;
+  padding: 16px;
+  overflow: hidden;
+}
+p,
+h3,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 400;
+}
+small {
+  font-size: 0.6em;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.s {
+  container-type: inline-size;
+  position: relative;
+  width: min(44cqw, 190px);
+  aspect-ratio: 100 / 210;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.22);
+  font-family: system-ui, sans-serif;
+}
+.i {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--k1, #22252b);
+}
+.i > * {
+  position: absolute;
+}
+.a {
+  left: 9cqw;
+  top: 146cqw;
+  font:
+    700 15cqw / 1.35 "Kaisei Decol",
+    "Shippori Mincho",
+    serif;
+  color: var(--k1, #22252b);
+  white-space: nowrap;
+}
+.b {
+  left: 58cqw;
+  top: 150cqw;
+  font:
+    700 6.4cqw / 1.35 system-ui,
+    sans-serif;
+  color: var(--k1, #22252b);
+  white-space: nowrap;
+}
+.c {
+  left: 9cqw;
+  top: 188cqw;
+  font:
+    400 10cqw / 1.25 "Dela Gothic One",
+    system-ui,
+    sans-serif;
+  color: var(--k2, #1f3f8f);
+  white-space: nowrap;
+}
+.d {
+  left: 58cqw;
+  top: 161cqw;
+  font:
+    700 6.4cqw / 1.35 system-ui,
+    sans-serif;
+  color: var(--k1, #22252b);
+  white-space: nowrap;
+}
