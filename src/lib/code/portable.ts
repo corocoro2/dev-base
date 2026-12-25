@@ -67,6 +67,12 @@ function renameMotion(text: string, names: string[], id: string): string {
   );
 }
 
+/** 2つの見本を同じページに貼っても、選択肢の組が混ざらないよう name に番号を付ける */
+const renameRadios = (html: string, id: string): string =>
+  html.replace(/<input\b[^>]*\btype="radio"[^>]*>/g, (tag) =>
+    tag.replace(/\bname="([^"]*)"/, `name="${id}-$1"`),
+  );
+
 const isAt = (r: Rule, name: string) => r.head.startsWith(`@${name}`);
 
 /** 入れ子に置く規則の書き方。:host は外枠そのもの（&） */
@@ -117,7 +123,8 @@ export function portable({ id, css, html, ratio, wide }: PortableInput): Portabl
   const decls = [...base.filter((d) => !props.has(d.split(":")[0] ?? "")), ...host].join("\n");
   const still =
     frames.length > 0 &&
-    !/prefers-reduced-motion/.test(css) &&
+    // 見本が自分で動きを止めていれば足さない。transition だけ止めている見本には要る
+    !rest.some((r) => /prefers-reduced-motion/.test(r.head) && /\banimation/.test(r.body ?? "")) &&
     "@media (prefers-reduced-motion: reduce) {\n  &,\n  *,\n  *::before,\n  *::after {\n    animation: none !important;\n  }\n}";
 
   const blocks = [
@@ -139,7 +146,8 @@ export function portable({ id, css, html, ratio, wide }: PortableInput): Portabl
       (r, i) => `@keyframes dc-${id}-${names[i]} {\n${indent(dedent(r.body ?? ""))}\n}`,
     ),
   ];
-  const body = boxed ? `<div class="dc-in">${html.trim()}</div>` : html.trim();
+  const marked = renameRadios(html.trim(), id);
+  const body = boxed ? `<div class="dc-in">${marked}</div>` : marked;
   return {
     css: renameMotion(blocks.filter(Boolean).join("\n"), names, id),
     html: formatHtml(renameMotion(`<div class="dc-${id}">${body}</div>`, names, id)),
