@@ -1,175 +1,163 @@
-:focus-visible {
-  outline: 2px solid var(--dc-main, #1f3a5f);
-  outline-offset: 2px;
-}
-
 p,
-h1,
 h2,
-h3 {
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
+h3,
 ul,
 ol,
-dl {
+li,
+dl,
+dt,
+dd,
+b,
+small,
+strong {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
 .s {
   box-sizing: border-box;
   width: 100%;
-  color: var(--dc-ink, #22252b);
-  background: var(--dc-surface, #ffffff);
+  padding: 44px 48px;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 19px;
+  line-height: 1.6;
+}
+h2 {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+h3 {
+  font-size: 27px;
+  line-height: 1.4;
+}
+strong {
+  display: block;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.ic {
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .s {
-  padding: 40px;
+  background: var(--k2, #ffcf57);
 }
-
 h2 {
-  font-size: 24px;
-  margin-bottom: 24px;
+  font-size: 56px;
 }
-
-@container (max-width: 559px) {
-  .s {
-    padding: 28px 18px;
-  }
-}
-
-.hd {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 4px 16px;
-  margin-bottom: 24px;
-}
-
-.hd h2 {
-  margin: 0;
-}
-
-.hd p {
-  color: var(--dc-mute, #5b5750);
-  font-size: 13px;
-}
-
-/* 済んだところまで線を塗り、いまの段階に輪を付ける */
 ol {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-}
-
-li {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 4px;
+  margin-top: 28px;
   text-align: center;
 }
-
+li {
+  position: relative;
+}
 li + li::before {
   content: "";
   position: absolute;
-  top: 9px;
-  right: 50%;
+  top: 46px;
+  left: -50%;
   width: 100%;
-  height: 4px;
-  background: var(--dc-soft, #d8cfc3);
+  height: 10px;
+  background: var(--k1, #22252b);
 }
-
-li.dn + li::before {
-  background: var(--dc-main, #1f3a5f);
+li:last-child::before {
+  background: #ffffff;
 }
-
-.mk {
+i {
+  display: grid;
   position: relative;
-  width: 22px;
-  height: 22px;
-  box-sizing: border-box;
+  z-index: 1;
+  place-items: center;
+  width: 102px;
+  height: 102px;
+  margin: 0 auto 10px;
   border-radius: 50%;
-  border: 3px solid var(--dc-soft, #d8cfc3);
-  background: var(--dc-surface, #ffffff);
-  margin-bottom: 6px;
+  background: var(--k1, #22252b);
+  color: #ffffff;
 }
-
-.dn .mk {
-  border-color: var(--dc-main, #1f3a5f);
-  background: var(--dc-main, #1f3a5f);
+.ic {
+  width: 56px;
+  height: 56px;
 }
-
-.now .mk {
-  border-color: var(--dc-main, #1f3a5f);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--dc-main, #1f3a5f) 20%, transparent);
+.now i {
+  background: var(--k3, #c2311c);
+  box-shadow: 0 0 0 10px var(--k4, #ffe9ad);
 }
-
-.t {
-  font-weight: 700;
-  font-size: 14px;
+li:last-child i {
+  background: #ffffff;
+  color: var(--k1, #22252b);
 }
-
-.now .t {
-  color: var(--dc-main, #1f3a5f);
-}
-
-.d {
-  color: var(--dc-mute, #5b5750);
-  font-size: 11px;
-}
-
-.msg {
-  margin-top: 22px;
-  padding: 12px 14px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--dc-main, #1f3a5f) 8%, var(--dc-surface, #ffffff));
-  font-size: 14px;
-}
-
-code {
-  font-family: ui-monospace, monospace;
-}
-
 @container (max-width: 559px) {
-  .t {
-    font-size: 12px;
+  .s {
+    padding: 26px 20px;
+    font-size: 17px;
   }
-}
-
-/* 画面に入ったとき1回だけ動く */
-li {
-  animation: left 450ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-}
-
-li:nth-child(2) {
-  animation-delay: 150ms;
-}
-
-li:nth-child(3) {
-  animation-delay: 300ms;
-}
-
-li:nth-child(4) {
-  animation-delay: 450ms;
-}
-
-@keyframes left {
-  from {
-    opacity: 0;
-    translate: -20px 0;
+  h2 {
+    font-size: 29px;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
+  h3 {
+    font-size: 21px;
+  }
+  h2 {
+    font-size: 31px;
+  }
+  ol {
+    display: block;
+    margin-top: 16px;
+    text-align: left;
+  }
   li {
-    animation: none;
+    display: grid;
+    grid-template-columns: 58px 1fr;
+    column-gap: 18px;
+    align-items: center;
+    padding: 8px 0;
+  }
+  li + li::before {
+    top: -50%;
+    left: 26px;
+    width: 6px;
+    height: 100%;
+  }
+  i {
+    grid-row: 1 / 3;
+    width: 58px;
+    height: 58px;
+    margin: 0;
+  }
+  .ic {
+    width: 32px;
+    height: 32px;
+  }
+  .now i {
+    box-shadow: 0 0 0 6px var(--k4, #ffe9ad);
+  }
+  h3 {
+    align-self: end;
+    line-height: 1.3;
+  }
+  p {
+    align-self: start;
+    font-size: 15px;
   }
 }
