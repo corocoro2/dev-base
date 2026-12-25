@@ -1,0 +1,187 @@
+p,
+h2,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+b,
+small,
+strong {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pic,
+.map {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 44px 48px;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 19px;
+  line-height: 1.6;
+}
+h2 {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+h3 {
+  font-size: 27px;
+  line-height: 1.4;
+}
+strong {
+  display: block;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 4px solid var(--k2, #e2653b);
+  outline-offset: 3px;
+}
+
+.s {
+  padding: 0;
+  background: var(--k3, #8a5a34);
+}
+.b {
+  position: relative;
+  height: 590px;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--k4, #9a683c) 0 126px,
+    var(--k5, #7f5130) 126px 129px
+  );
+}
+figure {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px 12px 6px;
+  background: #ffffff;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.4);
+  rotate: var(--r);
+}
+.im {
+  height: 190px;
+}
+figcaption {
+  font-size: 20px;
+  line-height: 1.8;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+.k0 {
+  left: 40px;
+  top: 36px;
+  width: 290px;
+}
+.k1 {
+  left: 350px;
+  top: 60px;
+  width: 340px;
+}
+.k1 .im {
+  height: 240px;
+}
+.k2 {
+  left: 44px;
+  top: 312px;
+  width: 280px;
+}
+.k3 {
+  right: 36px;
+  top: 30px;
+  width: 270px;
+}
+.k4 {
+  right: 60px;
+  top: 290px;
+  width: 280px;
+}
+h2 {
+  position: absolute;
+  left: 400px;
+  bottom: 34px;
+  padding: 8px 24px 12px;
+  background: var(--k6, #ffe98a);
+  font-size: 40px;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 26px 20px;
+    font-size: 17px;
+  }
+  h2 {
+    font-size: 29px;
+  }
+  h3 {
+    font-size: 21px;
+  }
+  .s {
+    padding: 0;
+  }
+  .b {
+    height: 670px;
+  }
+  .im {
+    height: 110px;
+  }
+  figcaption {
+    font-size: 15px;
+  }
+  figure {
+    padding: 7px 7px 2px;
+  }
+  .k0 {
+    left: 14px;
+    top: 18px;
+    width: 176px;
+  }
+  .k1 {
+    left: 150px;
+    top: 170px;
+    width: 210px;
+  }
+  .k1 .im {
+    height: 140px;
+  }
+  .k2 {
+    left: 14px;
+    top: 372px;
+    width: 166px;
+  }
+  .k3 {
+    right: 12px;
+    top: 26px;
+    width: 160px;
+  }
+  .k4 {
+    right: 14px;
+    top: 400px;
+    width: 164px;
+  }
+  h2 {
+    left: 18px;
+    bottom: 20px;
+    font-size: 26px;
+  }
+}

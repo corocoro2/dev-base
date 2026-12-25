@@ -1,0 +1,166 @@
+p,
+h2,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+b,
+small,
+strong {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pic,
+.map {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 44px 48px;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 19px;
+  line-height: 1.6;
+}
+h2 {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+h3 {
+  font-size: 27px;
+  line-height: 1.4;
+}
+strong {
+  display: block;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 4px solid var(--k2, #e2653b);
+  outline-offset: 3px;
+}
+
+.s {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 40px;
+  padding: 0 48px;
+  background: var(--k3, #efe2c8);
+}
+h2 {
+  align-self: center;
+  font-size: 66px;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+}
+ol {
+  position: relative;
+  height: 520px;
+}
+ol::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  background: linear-gradient(
+    90deg,
+    var(--k4, #a8703c),
+    var(--k5, #d9a05a) 22%,
+    var(--k6, #c98a48) 60%,
+    var(--k7, #9a6232)
+  );
+}
+li {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--y);
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 26px;
+  align-items: center;
+}
+li::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  width: 130px;
+  height: 6px;
+  background: var(--k8, #3a1f0e);
+}
+b {
+  grid-column: 2;
+  font-size: 40px;
+  line-height: 1.2;
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+}
+span {
+  grid-column: 2;
+  margin-top: -26px;
+  font-size: 24px;
+  font-weight: 700;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 26px 20px;
+    font-size: 17px;
+  }
+  h2 {
+    font-size: 29px;
+  }
+  h3 {
+    font-size: 21px;
+  }
+  .s {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 20px 20px 0;
+  }
+  h2 {
+    font-size: 34px;
+    margin-bottom: 14px;
+  }
+  h2 br {
+    display: none;
+  }
+  ol {
+    height: 400px;
+  }
+  ol::before {
+    width: 66px;
+  }
+  li {
+    grid-template-columns: 74px 1fr;
+    gap: 0 14px;
+  }
+  li::before {
+    left: 12px;
+    width: 68px;
+  }
+  b {
+    font-size: 27px;
+  }
+  span {
+    margin: 0;
+    font-size: 18px;
+  }
+}
