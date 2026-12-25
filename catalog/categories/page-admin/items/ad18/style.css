@@ -1,0 +1,153 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 3.6cqw;
+  line-height: 1.6;
+}
+p,
+h2,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+fieldset,
+legend,
+b,
+small,
+table {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pg {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+.im {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+h2 {
+  font-size: 7.4cqw;
+  font-weight: 700;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 4.8cqw;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.bt {
+  box-sizing: border-box;
+  min-height: 26px;
+  padding: 2.6cqw 5cqw;
+  border: 0;
+  border-radius: 0;
+  background: var(--k2, #0f5f8a);
+  color: #ffffff;
+  font: inherit;
+  font-size: 4.2cqw;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.bt:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 0.8cqw solid var(--k3, #e2653b);
+  outline-offset: 0.6cqw;
+}
+a {
+  display: inline-block;
+  min-height: 24px;
+  color: inherit;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  background: var(--k4, #0c2233);
+  color: #ffffff;
+}
+h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4cqw 5cqw;
+  font-size: 7cqw;
+}
+h2 b {
+  padding: 1cqw 3cqw;
+  background: var(--k5, #ffd83d);
+  color: var(--k1, #22252b);
+  font-size: 4.4cqw;
+}
+ul {
+  flex: 1;
+  display: grid;
+  grid-template: repeat(3, 1fr) / 1fr 1fr;
+  gap: 2.4cqw;
+  min-height: 0;
+  padding: 0 5cqw;
+}
+li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  min-height: 0;
+  padding: 2cqw 3cqw;
+  border: 0.6cqw solid var(--k6, #7fa3b8);
+  border-top: 0;
+  overflow: hidden;
+  background: linear-gradient(to top, var(--k7, #14689a) var(--h), transparent var(--h));
+}
+.x {
+  border-color: var(--k5, #ffd83d);
+  background: linear-gradient(to top, var(--k8, #b3301c) var(--h), transparent var(--h));
+}
+.w {
+  position: absolute;
+  left: 7%;
+  top: 38%;
+  width: 36%;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+li h3 {
+  font-size: 4.6cqw;
+}
+li strong {
+  font-size: 7cqw;
+  line-height: 1.2;
+}
+.pg > p {
+  margin-top: 3cqw;
+  padding: 3cqw 5cqw;
+  background: var(--k5, #ffd83d);
+  color: var(--k1, #22252b);
+  font-size: 3.7cqw;
+  font-weight: 700;
+}

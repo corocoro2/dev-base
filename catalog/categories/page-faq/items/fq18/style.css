@@ -1,0 +1,134 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 3.6cqw;
+  line-height: 1.6;
+}
+p,
+h2,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+fieldset,
+legend,
+b,
+small,
+table {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pg {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+.im {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+h2 {
+  font-size: 7.4cqw;
+  font-weight: 700;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 4.8cqw;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.pg {
+  display: flex;
+  flex-direction: column;
+  padding: 6cqw 6cqw 0;
+  background: var(--k2, #cfe9e2);
+}
+.b {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 5cqw;
+  background: #ffffff;
+  clip-path: polygon(0 0, 88% 0, 100% 7%, 100% 100%, 0 100%);
+}
+h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-right: 8cqw;
+  border-bottom: 0.8cqw solid var(--k3, #0f7560);
+  color: var(--k3, #0f7560);
+  font-size: 9cqw;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+}
+small {
+  font-size: 3.6cqw;
+}
+.q {
+  padding: 3cqw 0;
+  font-size: 9cqw;
+  font-weight: 700;
+  line-height: 1.3;
+}
+ol {
+  flex: 1;
+  display: grid;
+}
+li {
+  display: grid;
+  grid-template-columns: 15cqw 1fr;
+  align-items: center;
+  gap: 3cqw;
+  font-size: 4.4cqw;
+  font-weight: 700;
+  line-height: 1.45;
+}
+li b {
+  display: grid;
+  place-items: center;
+  width: 13cqw;
+  height: 13cqw;
+  border-radius: 50%;
+  background: var(--k4, #ffd83d);
+  font-size: 7cqw;
+}
+li:nth-child(2) b {
+  background: var(--k5, #8fd0ea);
+}
+li:nth-child(3) b {
+  background: var(--k6, #22315c);
+  color: #ffffff;
+}
+.n {
+  padding: 2.4cqw 3cqw;
+  background: var(--k7, #b3202c);
+  color: #ffffff;
+  font-size: 4.2cqw;
+  font-weight: 700;
+}
+.t {
+  padding: 4cqw 0;
+  text-align: center;
+  font-size: 4.2cqw;
+}
