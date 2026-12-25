@@ -1,0 +1,90 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(290px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+
+.w {
+  padding: 18px 16px;
+  background: var(--k3, #fdfaf2);
+}
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 12px;
+}
+li {
+  rotate: var(--r);
+}
+span {
+  display: block;
+  padding: 7px 20px;
+  font-size: 18px;
+  font-weight: 700;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - 5px) 14%,
+    100% 28%,
+    calc(100% - 5px) 42%,
+    100% 56%,
+    calc(100% - 5px) 70%,
+    100% 84%,
+    calc(100% - 5px) 100%,
+    5px 100%,
+    0 84%,
+    5px 70%,
+    0 56%,
+    5px 42%,
+    0 28%,
+    5px 14%
+  );
+}
+.a {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--k4, #ffd1dc) 0 8px,
+    var(--k5, #ffe3ea) 8px 16px
+  );
+}
+.b {
+  background: var(--k6, #a9d68c);
+}
+.c {
+  background:
+    radial-gradient(circle, #ffffff 0 2.5px, transparent 3px) 0 0 / 14px 14px var(--k7, #ffcf6b);
+}
+.d {
+  background: repeating-linear-gradient(
+    0deg,
+    var(--k8, #b9e0f0) 0 6px,
+    var(--k9, #d6eef7) 6px 12px
+  );
+}
