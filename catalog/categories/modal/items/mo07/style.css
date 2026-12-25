@@ -70,7 +70,7 @@ h3 {
 }
 button {
   box-sizing: border-box;
-  min-height: 13cqw;
+  min-height: max(13cqw, 26px);
   padding: 2cqw 4cqw;
   border: 0;
   border-radius: 0;
@@ -103,7 +103,7 @@ input:focus-visible {
   z-index: 1;
   top: 0;
   right: 0;
-  width: 13cqw;
+  width: max(13cqw, 26px);
   padding: 3.4cqw;
   background: #ffffff;
 }

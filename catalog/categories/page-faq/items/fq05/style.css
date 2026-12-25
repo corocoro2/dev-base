@@ -57,6 +57,7 @@ h3 {
 }
 .bt {
   box-sizing: border-box;
+  min-height: 26px;
   padding: 2.6cqw 5cqw;
   border: 0;
   border-radius: 0;
@@ -78,6 +79,8 @@ summary:focus-visible {
   outline-offset: 0.6cqw;
 }
 a {
+  display: inline-block;
+  min-height: 24px;
   color: inherit;
 }
 
