@@ -19,7 +19,8 @@ summary::-webkit-details-marker {
   display: none;
 }
 .w {
-  padding: 20px;
+  min-width: 0;
+  padding: 18px;
 }
 .q {
   font-size: 18px;
@@ -34,7 +35,7 @@ summary {
   justify-content: space-between;
   align-items: center;
   min-height: 48px;
-  padding: 0 16px;
+  padding: 0 12px;
   border: 2px solid var(--dc-main, #1f3a5f);
   font-weight: 700;
 }
@@ -60,8 +61,8 @@ summary:hover {
   translate: 0 2px;
 }
 .n {
-  margin-left: 16px;
-  padding: 16px 0 6px 16px;
+  margin-left: 8px;
+  padding: 16px 0 6px 12px;
   border-left: 2px solid var(--dc-main, #1f3a5f);
 }
 .n .q {
@@ -69,7 +70,7 @@ summary:hover {
   margin-bottom: 0;
 }
 .a {
-  padding: 14px 0 8px 16px;
+  padding: 14px 0 8px 10px;
   font-size: 15px;
   line-height: 1.8;
 }

@@ -24,9 +24,9 @@ h3 {
 }
 h3 {
   display: flex;
-  gap: 6px;
+  gap: 5px;
   font:
-    400 36px / 1 "Dela Gothic One",
+    400 33px / 1 "Dela Gothic One",
     system-ui,
     sans-serif;
   color: #ffffff;
@@ -34,8 +34,8 @@ h3 {
 h3 span {
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 66px;
+  width: 48px;
+  height: 60px;
   background: var(--c1, #c8372d);
 }
 h3 span:nth-child(2n) {

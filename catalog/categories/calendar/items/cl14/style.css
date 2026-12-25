@@ -28,21 +28,22 @@ ul {
   background: var(--dc-surface, #ffffff);
 }
 .c {
+  min-width: 0;
   padding: 0;
 }
 h3 {
-  padding: 16px 20px;
+  padding: 16px;
   background: var(--dc-ok, #1e6b3a);
   color: var(--dc-surface, #ffffff);
   font-size: 18px;
 }
 li {
   display: grid;
-  grid-template-columns: 44px 34px 1fr auto;
-  gap: 12px;
+  grid-template-columns: 26px 28px minmax(0, 1fr) auto;
+  gap: 10px;
   align-items: center;
   min-height: 52px;
-  padding: 0 20px;
+  padding: 0 16px;
   border-bottom: 1px solid var(--dc-soft, #d8cfc3);
   font-size: 15px;
 }
@@ -68,6 +69,6 @@ li small {
   font-weight: 700;
 }
 .x {
-  padding: 12px 20px 16px;
+  padding: 12px 16px 16px;
   font-size: 14px;
 }

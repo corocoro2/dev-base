@@ -58,6 +58,7 @@ fieldset {
 .w {
   box-sizing: border-box;
   width: min(280px, 100%);
+  min-width: 0;
 }
 ol {
   display: flex;

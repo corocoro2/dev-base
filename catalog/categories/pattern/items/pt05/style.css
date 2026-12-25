@@ -1,9 +1,8 @@
 .p {
-  width: min(240px, 100%);
+  width: min(280px, 100%);
   aspect-ratio: 3 / 2;
-  border-radius: 8px;
-  background-color: var(--dc-surface, #ffffff);
+  background-color: var(--k1, #f0b93a);
   background-image:
-    repeating-linear-gradient(45deg, var(--dc-soft, #d8cfc3) 0 2px, transparent 2px 12px),
-    repeating-linear-gradient(-45deg, var(--dc-soft, #d8cfc3) 0 2px, transparent 2px 12px);
+    repeating-linear-gradient(45deg, var(--k2, #7a3e12) 0 3px, transparent 3px 20px),
+    repeating-linear-gradient(-45deg, var(--k2, #7a3e12) 0 3px, transparent 3px 20px);
 }

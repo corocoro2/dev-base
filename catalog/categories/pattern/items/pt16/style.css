@@ -1,20 +1,19 @@
 .p {
-  width: min(240px, 100%);
+  /* 2段で1組。縦の目地は、段ごとに半分ずらす */
+  --m: var(--k1, #ecd9c2);
+  width: min(280px, 100%);
   aspect-ratio: 3 / 2;
-  border-radius: 8px;
-  background-color: var(--dc-surface, #ffffff);
-}
-.p {
+  background-color: var(--k2, #b2502f);
   background-image:
-    conic-gradient(from 270deg at 2px 12px, var(--dc-line, #b9b0a4) 0 90deg, transparent 0),
-    conic-gradient(from 270deg at 2px 12px, var(--dc-line, #b9b0a4) 0 90deg, transparent 0),
-    linear-gradient(transparent 10px, var(--dc-line, #b9b0a4) 10px 12px);
+    repeating-linear-gradient(var(--m) 0 3px, transparent 3px 20px),
+    conic-gradient(from 270deg at 3px 20px, var(--m) 0 90deg, transparent 0),
+    conic-gradient(from 270deg at 3px 20px, var(--m) 0 90deg, transparent 0);
   background-size:
-    28px 24px,
-    28px 24px,
-    100% 12px;
+    100% 40px,
+    44px 40px,
+    44px 40px;
   background-position:
     0 0,
-    14px 12px,
-    0 0;
+    0 0,
+    22px 20px;
 }

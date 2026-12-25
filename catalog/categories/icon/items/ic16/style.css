@@ -1,14 +1,15 @@
 /* 手描きの矢印と丸。写真や図に書き足して、目を向けてほしい所を指す */
 .g {
+  width: 100%;
   display: grid;
-  grid-template-columns: repeat(3, 72px);
+  grid-template-columns: repeat(3, minmax(0, 72px));
   gap: 14px;
   justify-content: center;
   color: var(--dc-error, #b3261e);
 }
 svg {
-  width: 72px;
-  height: 56px;
+  width: 100%;
+  height: auto;
   fill: none;
   stroke: currentColor;
   stroke-width: 3.5;

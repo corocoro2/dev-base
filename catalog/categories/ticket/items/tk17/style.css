@@ -52,7 +52,7 @@ button {
 /* 映画の夜の招待。封筒から券が半分のぞく */
 .w {
   position: relative;
-  width: 250px;
+  width: min(250px, 100%);
   height: 200px;
 }
 .c {
@@ -69,7 +69,7 @@ button {
 }
 .c b {
   display: block;
-  font-size: 23px;
+  font-size: 22px;
   line-height: 1.25;
 }
 .e {

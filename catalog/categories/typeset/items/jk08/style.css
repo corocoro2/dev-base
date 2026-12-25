@@ -81,7 +81,8 @@ dd {
   }
 }
 .b p {
-  width: 13.4em;
+  width: 12.4em;
+  max-width: 100%;
   outline: 1px dashed var(--dc-line, #b9b0a4);
 }
 .ok .b p {

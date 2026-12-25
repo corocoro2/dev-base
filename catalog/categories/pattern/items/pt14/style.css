@@ -1,20 +1,14 @@
 .p {
-  width: min(240px, 100%);
+  /* 下に縦横の棒、上に地の色の格子。格子が棒の先を切って、十字だけが残る */
+  --g: var(--k1, #e2d8f2);
+  --c: var(--k2, #6b4fa0);
+  width: min(280px, 100%);
   aspect-ratio: 3 / 2;
-  border-radius: 8px;
-  background-color: var(--dc-surface, #ffffff);
-}
-.p {
-  position: relative;
-  overflow: hidden;
-}
-.p::before {
-  content: "";
-  position: absolute;
-  inset: 0;
+  background-color: var(--g);
   background-image:
-    linear-gradient(90deg, transparent 11px, var(--dc-soft, #d8cfc3) 11px 13px, transparent 13px),
-    linear-gradient(transparent 11px, var(--dc-soft, #d8cfc3) 11px 13px, transparent 13px);
-  background-size: 24px 24px;
-  mask: radial-gradient(circle, #000 7px, transparent 7.5px) 0 0 / 24px 24px;
+    linear-gradient(var(--g) 8px, transparent 8px 32px, var(--g) 32px),
+    linear-gradient(90deg, var(--g) 8px, transparent 8px 32px, var(--g) 32px),
+    linear-gradient(transparent 16px, var(--c) 16px 24px, transparent 24px),
+    linear-gradient(90deg, transparent 16px, var(--c) 16px 24px, transparent 24px);
+  background-size: 40px 40px;
 }
