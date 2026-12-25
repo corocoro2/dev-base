@@ -1,76 +1,103 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
 .pic {
   display: block;
   width: 100%;
   height: 100%;
 }
-.f {
+.im {
+  position: relative;
   overflow: hidden;
 }
 .sc {
   position: relative;
-  width: min(250px, 100%);
-  height: 196px;
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  height: 224px;
   overflow-y: auto;
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
   box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
 }
-.it {
-  display: grid;
-  grid-template-columns: 66px 1fr;
-  gap: 10px;
-  word-break: normal;
-  align-items: center;
-  margin: 10px 12px;
-  background: var(--dc-surface, #ffffff);
+.sc:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 3px;
 }
-.it .f {
-  height: 52px;
+
+.sc {
+  overflow-x: hidden;
 }
-.it b,
-.it small {
-  display: block;
-}
-small {
-  color: var(--dc-mute, #5b5750);
-  font-size: 13px;
-}
-.sp {
-  height: 80px;
-}
-.h {
-  display: grid;
-  align-content: center;
-  box-sizing: border-box;
-  padding: 0 12px;
+h3 {
+  padding: 18px 0 4px;
   font-size: 21px;
-  font-weight: 800;
+  font-weight: 700;
+  text-align: center;
 }
-.it {
-  animation: sc11 linear both;
+ol {
+  position: relative;
+  margin: 0;
+  padding: 8px 12px 24px;
+  list-style: none;
+}
+ol::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1.5px);
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--dc-soft, #d8cfc3);
+}
+li {
+  position: relative;
+  box-sizing: border-box;
+  width: calc(50% - 8px);
+  margin-top: 8px;
+  padding: 9px 8px;
+  background: var(--k1, #2f6f78);
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 1.5;
+  animation: l linear both;
   animation-timeline: view();
-  animation-range: entry 0% cover 35%;
+  animation-range: entry 0% cover 36%;
 }
-.it:nth-child(even) {
-  animation-name: sc11b;
+li:nth-child(even) {
+  margin-left: auto;
+  background: var(--k2, #b3541e);
+  animation-name: r;
 }
-@keyframes sc11 {
+b {
+  display: block;
+  font-size: 21px;
+  line-height: 1.3;
+}
+@keyframes l {
   from {
     opacity: 0;
-    transform: translateX(-40px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    transform: translateX(-90px);
   }
 }
-@keyframes sc11b {
+@keyframes r {
   from {
     opacity: 0;
-    transform: translateX(40px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    transform: translateX(90px);
   }
 }

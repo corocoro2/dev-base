@@ -113,3 +113,14 @@ test("押して切り替わる見本も、一覧で自動で実演する @deskto
   await page.waitForTimeout(3600);
   expect(await state("ck14", "input", "checked")).toBe(now);
 });
+
+test("横に送る見本も、自動で横へ動く @desktop", async ({ page }) => {
+  await page.goto("motion/scroll/");
+  const box = page.locator('dc-item[data-id="sc08"]');
+  await box.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => box.evaluate((e) => e.shadowRoot?.querySelector("[data-scroller]")?.scrollLeft), {
+      timeout: 8000,
+    })
+    .toBeGreaterThan(20);
+});

@@ -75,7 +75,7 @@ test.describe("見本の詳細", () => {
     await page.getByRole("button", { name: "コピー" }).last().click();
     await expect(page.locator("#announce")).toHaveText("コピーしました");
     const text = await page.evaluate(() => navigator.clipboard.readText());
-    expect(text).toContain(".btn");
+    expect(text).toContain("button");
     // 実演用の指定は持ち帰らない
     expect(text).not.toContain("data-demo");
   });

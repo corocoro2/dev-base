@@ -1,68 +1,92 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
 .pic {
   display: block;
   width: 100%;
   height: 100%;
 }
-.f {
+.im {
+  position: relative;
   overflow: hidden;
 }
 .sc {
   position: relative;
-  width: min(250px, 100%);
-  height: 196px;
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  height: 224px;
   overflow-y: auto;
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
   box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
 }
-.it {
-  display: grid;
-  grid-template-columns: 66px 1fr;
-  gap: 10px;
-  word-break: normal;
-  align-items: center;
-  margin: 10px 12px;
-  background: var(--dc-surface, #ffffff);
+.sc:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 3px;
 }
-.it .f {
-  height: 52px;
-}
-.it b,
-.it small {
-  display: block;
-}
-small {
-  color: var(--dc-mute, #5b5750);
-  font-size: 13px;
-}
-.sp {
-  height: 80px;
-}
-.h {
-  display: grid;
-  align-content: center;
-  box-sizing: border-box;
-  padding: 0 12px;
-  font-size: 21px;
-  font-weight: 800;
-}
+
 .hd {
   position: sticky;
-  top: 0;
   z-index: 1;
-  padding: 14px 12px;
-  font-weight: 700;
-  font-size: 18px;
-  background: var(--dc-surface, #ffffff);
-  animation: sc04 linear both;
+  top: -58px;
+  height: 112px;
+  background: var(--k1, #7d2331);
+  color: #ffffff;
+  animation: k linear both;
   animation-timeline: scroll(nearest block);
-  animation-range: 0 60px;
+  animation-range: 0 58px;
 }
-@keyframes sc04 {
+.hd b {
+  position: absolute;
+  left: 16px;
+  bottom: 7px;
+  font-size: 33px;
+  line-height: 1.2;
+  transform-origin: 0 100%;
+  animation: h linear both;
+  animation-timeline: scroll(nearest block);
+  animation-range: 0 58px;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+dt,
+dd {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--dc-line, #b9b0a4);
+  font-size: 14px;
+}
+dt {
+  padding-left: 14px;
+  font-weight: 700;
+}
+dd {
+  padding-right: 14px;
+}
+@keyframes h {
   to {
-    padding-block: 6px;
-    background-color: var(--dc-main, #1f3a5f);
-    color: var(--dc-on-main, #ffffff);
-    box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+    transform: translateY(-6px) scale(0.6);
+  }
+}
+@keyframes k {
+  to {
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
   }
 }

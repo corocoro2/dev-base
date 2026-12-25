@@ -38,7 +38,7 @@ p {
   inset: 0 auto 0 0;
   width: 34%;
   background: var(--dc-hl, #f5d77a);
-  transform: translateX(-110%) skewX(-8deg);
+  transform: translateX(-140%) skewX(-8deg);
   transition: transform 640ms cubic-bezier(0.7, 0, 0.2, 1);
 }
 .sw.is-next .b,

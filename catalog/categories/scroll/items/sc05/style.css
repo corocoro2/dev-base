@@ -1,74 +1,85 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
 .pic {
   display: block;
   width: 100%;
   height: 100%;
 }
-.f {
+.im {
+  position: relative;
   overflow: hidden;
 }
 .sc {
   position: relative;
-  width: min(250px, 100%);
-  height: 196px;
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  height: 224px;
   overflow-y: auto;
   background: var(--dc-surface, #ffffff);
   color: var(--dc-ink, #22252b);
   box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
 }
-.it {
-  display: grid;
-  grid-template-columns: 66px 1fr;
-  gap: 10px;
-  word-break: normal;
-  align-items: center;
-  margin: 10px 12px;
-  background: var(--dc-surface, #ffffff);
+.sc:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 3px;
 }
-.it .f {
-  height: 52px;
+
+.sc {
+  overflow-x: hidden;
 }
-.it b,
-.it small {
-  display: block;
-}
-small {
-  color: var(--dc-mute, #5b5750);
-  font-size: 13px;
-}
-.sp {
-  height: 80px;
-}
-.h {
-  display: grid;
-  align-content: center;
-  box-sizing: border-box;
-  padding: 0 12px;
-  font-size: 21px;
-  font-weight: 800;
+h3 {
+  padding: 26px 16px 20px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5;
 }
 .rw {
   display: flex;
   gap: 8px;
   width: max-content;
-  margin: 40px 0;
-  animation: sc05 linear both;
-  animation-timeline: view();
+  margin-bottom: 8px;
 }
-.rw .f {
-  width: 116px;
-  height: 88px;
+.im {
+  width: 118px;
+  height: 86px;
 }
-@keyframes sc05 {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+.r1 {
+  animation: l linear both;
+  animation-timeline: scroll(nearest block);
 }
-
-.tx {
-  padding: 0 12px;
+.r2 {
+  animation: r linear both;
+  animation-timeline: scroll(nearest block);
+}
+p {
+  padding: 18px 16px 34px;
   font-size: 14px;
   line-height: 1.8;
+}
+@keyframes l {
+  to {
+    transform: translateX(-52%);
+  }
+}
+@keyframes r {
+  from {
+    transform: translateX(-52%);
+  }
 }

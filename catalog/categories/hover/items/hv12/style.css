@@ -37,13 +37,13 @@ a {
 .k {
   display: block;
   box-sizing: border-box;
-  width: min(208px, 100%);
-  padding: 18px 18px 20px;
+  width: min(208px, calc(100% - 14px));
+  padding: 16px 14px 18px;
   border: 3px solid var(--k1, #1c1b22);
   background: var(--k2, #ffd35c);
   color: var(--k1, #1c1b22);
-  box-shadow: 9px 9px 0 var(--k1, #1c1b22);
-  translate: -4px -4px;
+  box-shadow: 8px 8px 0 var(--k1, #1c1b22);
+  translate: -2px -4px;
   transition:
     transform 160ms cubic-bezier(0.3, 0, 0.2, 1),
     box-shadow 160ms cubic-bezier(0.3, 0, 0.2, 1);
@@ -59,9 +59,8 @@ small {
 b {
   display: block;
   margin: 8px 0 2px;
-  font-size: 48px;
+  font-size: 44px;
   line-height: 1.2;
-  letter-spacing: 0.04em;
 }
 span {
   font-size: 15px;
@@ -70,7 +69,7 @@ span {
 .k:hover,
 .k:focus-visible,
 :host([data-demo]) .k.on {
-  transform: translate(9px, 9px);
+  transform: translate(8px, 8px);
   box-shadow: 0 0 0 var(--k1, #1c1b22);
 }
 .k:focus-visible {

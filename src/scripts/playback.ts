@@ -9,7 +9,6 @@ export const MAX_PLAYING = 12;
 export const DEMO_MS = 1600;
 /** 手で切り替えた見本を、自動の実演に戻すまでの時間 */
 export const HAND_MS = 8000;
-export const SCROLL_PERIOD_MS = 6000;
 const DEMO_TRIGGERS = new Set(["ホバー", "クリック", "画面切替"]);
 
 const paused = (doc: Document) => doc.documentElement.hasAttribute("data-paused");
@@ -72,17 +71,9 @@ export function setupPlayback(doc: Document = document): void {
     el.addEventListener("focusout", release);
   }
   if (scrolls.length > 0) {
-    const tick = (now: number) => {
-      // 0 → 1 → 0 をなめらかに往復する
-      const pos = (1 - Math.cos((2 * Math.PI * (now % SCROLL_PERIOD_MS)) / SCROLL_PERIOD_MS)) / 2;
-      for (const el of scrolls) {
-        if (!visible.has(el) || touching.has(el) || paused(doc)) continue;
-        const sc = el.shadowRoot?.querySelector<HTMLElement>("[data-scroller]");
-        if (sc) sc.scrollTop = pos * (sc.scrollHeight - sc.clientHeight);
-      }
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+    // 枠を往復させる係は、スクロールの見本があるページだけで読む
+    const busy = (el: HTMLElement) => !visible.has(el) || touching.has(el) || paused(doc);
+    void import("./scrollers").then((m) => m.sway(scrolls, busy));
   }
   if (demos.length === 0) return;
   let phase = false;
