@@ -8,7 +8,7 @@
   "definition": "1件の情報を見るページ",
   "media": ["web"],
   "renderMode": "sheet",
-  "targetCount": 19,
+  "targetCount": 22,
   "lead": ["dt14", "dt12", "dt07"],
   "guide": {
     "use": ["商品・記事・物件など、1件の情報を見せる"],

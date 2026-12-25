@@ -1,0 +1,21 @@
+{
+  "id": "dm20",
+  "no": 20,
+  "name": "白とれんが色",
+  "aliases": ["赤茶", "レンガ", "あたたかい"],
+  "params": {
+    "light": {
+      "bg": "#ffffff",
+      "ink": "#2a1a14",
+      "main": "#9a3a1f"
+    },
+    "dark": {
+      "bg": "#1d1310",
+      "ink": "#f3e6df",
+      "main": "#f0916d"
+    }
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-25",
+  "use": "料理や工芸"
+}

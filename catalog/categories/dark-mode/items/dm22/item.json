@@ -1,0 +1,21 @@
+{
+  "id": "dm22",
+  "no": 22,
+  "name": "灰みの桃と葡萄",
+  "aliases": ["ピンク", "紫", "ぶどう"],
+  "params": {
+    "light": {
+      "bg": "#f8eef0",
+      "ink": "#33202b",
+      "main": "#8a2f5f"
+    },
+    "dark": {
+      "bg": "#21141d",
+      "ink": "#f4e4ec",
+      "main": "#ee9cc4"
+    }
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-25",
+  "use": "美容や化粧品"
+}

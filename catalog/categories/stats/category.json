@@ -14,7 +14,7 @@
   "definition": "実績や規模を数字で見せる区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 19,
+  "targetCount": 22,
   "viewports": true,
   "lead": ["nu14", "nu16", "nu10"],
   "guide": {

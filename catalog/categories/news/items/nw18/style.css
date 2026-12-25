@@ -1,0 +1,140 @@
+p,
+h2,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+b,
+small,
+strong {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pic,
+.map {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 44px 48px;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 19px;
+  line-height: 1.6;
+}
+h2 {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+h3 {
+  font-size: 27px;
+  line-height: 1.4;
+}
+strong {
+  display: block;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 4px solid var(--k2, #e2653b);
+  outline-offset: 3px;
+}
+
+.s {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 40px;
+  align-items: center;
+  background: var(--k3, #c22f22);
+  color: #ffffff;
+}
+h2 {
+  font-size: 54px;
+  white-space: nowrap;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+ul {
+  display: grid;
+  gap: 16px;
+}
+li {
+  rotate: var(--r);
+}
+a {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 24px 130px 22px 30px;
+  background: var(--c);
+  color: var(--k1, #22252b);
+  box-shadow: 0 5px 12px rgb(0 0 0 / 0.3);
+}
+a b {
+  font-size: 30px;
+  line-height: 1.4;
+}
+.st {
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  box-sizing: border-box;
+  border: 4px dotted var(--k4, #a3261c);
+  border-radius: 50%;
+  color: var(--k4, #a3261c);
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 700;
+  rotate: 8deg;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 26px 20px;
+    font-size: 17px;
+  }
+  h2 {
+    font-size: 29px;
+  }
+  h3 {
+    font-size: 21px;
+  }
+  .s {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  h2 {
+    font-size: 34px;
+  }
+  a {
+    padding: 16px 88px 14px 16px;
+  }
+  a b {
+    font-size: 21px;
+  }
+  .st {
+    right: 10px;
+    top: 12px;
+    width: 66px;
+    height: 66px;
+    font-size: 17px;
+  }
+}

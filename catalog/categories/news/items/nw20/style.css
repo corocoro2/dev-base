@@ -1,0 +1,151 @@
+p,
+h2,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+b,
+small,
+strong {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pic,
+.map {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  overflow: hidden;
+}
+.s {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 44px 48px;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 19px;
+  line-height: 1.6;
+}
+h2 {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+h3 {
+  font-size: 27px;
+  line-height: 1.4;
+}
+strong {
+  display: block;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 4px solid var(--k2, #e2653b);
+  outline-offset: 3px;
+}
+
+.s {
+  display: grid;
+  grid-template: 1fr 1fr / 1.9fr 1fr;
+  min-height: 520px;
+  padding: 0;
+}
+.m {
+  position: relative;
+  grid-row: 1 / 3;
+}
+.m .im {
+  position: absolute;
+  inset: 0;
+}
+.m h2 {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 18px 36px 20px 48px;
+  background: var(--k3, #14459c);
+  color: #ffffff;
+  font-size: 88px;
+  line-height: 1.2;
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+}
+.m p {
+  position: absolute;
+  left: 48px;
+  top: 34px;
+  padding: 4px 16px;
+  background: #ffffff;
+  font-size: 26px;
+  font-weight: 700;
+}
+.a,
+.c {
+  padding: 34px 32px;
+}
+.a {
+  background: var(--k4, #ffd83d);
+}
+.c {
+  background: var(--k5, #8fd0ea);
+}
+.a p,
+.c p {
+  font-size: 22px;
+  font-weight: 700;
+}
+h3 {
+  margin-top: 8px;
+  font-size: 33px;
+}
+@container (max-width: 559px) {
+  .s {
+    padding: 26px 20px;
+    font-size: 17px;
+  }
+  h2 {
+    font-size: 29px;
+  }
+  h3 {
+    font-size: 21px;
+  }
+  .s {
+    grid-template: 300px auto / 1fr 1fr;
+    min-height: 0;
+    padding: 0;
+  }
+  .m {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .m h2 {
+    padding: 10px 20px 12px;
+    font-size: 44px;
+  }
+  .m p {
+    left: 20px;
+    top: 18px;
+    font-size: 19px;
+  }
+  .a,
+  .c {
+    padding: 18px 14px 20px;
+  }
+  .a p,
+  .c p {
+    font-size: 17px;
+  }
+  h3 {
+    font-size: 20px;
+  }
+}
