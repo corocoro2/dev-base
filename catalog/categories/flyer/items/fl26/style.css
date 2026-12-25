@@ -1,0 +1,64 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+}
+p,
+h3 {
+  margin: 0;
+  font-weight: 400;
+}
+.sv {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.i {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.i > p,
+.i > h3 {
+  position: absolute;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.a {
+  left: 7cqw;
+  top: 6cqw;
+  font-size: 14.5cqw;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+  color: var(--k1, #22252b);
+}
+.b {
+  left: 5cqw;
+  top: 62cqw;
+  font-size: 11cqw;
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+  color: var(--k1, #22252b);
+}
+.c {
+  left: 36.5cqw;
+  top: 82cqw;
+  font-size: 8.6cqw;
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+  color: var(--k1, #22252b);
+}
+.d {
+  left: 70cqw;
+  top: 102cqw;
+  font-size: 11cqw;
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+  color: var(--k1, #22252b);
+}

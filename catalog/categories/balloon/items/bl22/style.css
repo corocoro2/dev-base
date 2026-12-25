@@ -1,0 +1,54 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+
+.w {
+  padding: 16px 14px;
+  background: var(--k3, #ffe9a8);
+  color: var(--k1, #22252b);
+}
+p {
+  width: fit-content;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.a {
+  border-radius: 18px 18px 18px 0;
+  background: #ffffff;
+}
+.b {
+  margin-left: auto;
+  border-radius: 18px 18px 0;
+  background: var(--k4, #14459c);
+  color: #ffffff;
+}

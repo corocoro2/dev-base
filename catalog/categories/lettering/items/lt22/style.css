@@ -1,0 +1,62 @@
+:host {
+  display: grid;
+  place-items: stretch;
+  min-height: 190px;
+  padding: 0;
+  overflow: hidden;
+}
+p,
+h3 {
+  margin: 0;
+  font-weight: 400;
+}
+.z {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  padding: 18px 10px;
+  text-align: center;
+}
+.z {
+  background: var(--k1, #cdb99a);
+}
+h3 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: 210px;
+}
+span {
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  height: 62px;
+  padding: 0 5px;
+  background: var(--b);
+  color: var(--c);
+  box-shadow: 2px 3px 4px rgb(0 0 0 / 0.35);
+  rotate: var(--r);
+  font-size: 44px;
+  line-height: 1;
+  clip-path: polygon(3% 5%, 98% 0, 100% 94%, 0 100%);
+}
+.t0 {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+}
+.t1 {
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+}
+.t2 {
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+.t3 {
+  font-weight: 800;
+}
