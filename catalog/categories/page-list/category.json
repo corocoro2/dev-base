@@ -8,7 +8,7 @@
   "definition": "項目を並べて探すページ",
   "media": ["web"],
   "renderMode": "sheet",
-  "targetCount": 23,
+  "targetCount": 25,
   "lead": ["ls15", "ls12", "ls11"],
   "guide": {
     "use": ["品物・記事・物件などを並べて、選んでもらう"],

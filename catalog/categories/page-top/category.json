@@ -16,7 +16,7 @@
   "definition": "サイトの入口のページ",
   "media": ["web"],
   "renderMode": "sheet",
-  "targetCount": 23,
+  "targetCount": 25,
   "lead": ["tp15", "tp13", "tp06"],
   "guide": {
     "use": ["初めて来た人に、何の店・何のサービスかを伝える"],

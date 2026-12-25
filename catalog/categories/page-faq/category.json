@@ -8,7 +8,7 @@
   "definition": "よくある質問のページ",
   "media": ["web"],
   "renderMode": "sheet",
-  "targetCount": 21,
+  "targetCount": 23,
   "lead": ["fq13", "fq15", "fq10"],
   "guide": {
     "use": ["同じ問い合わせが何度も来るとき"],

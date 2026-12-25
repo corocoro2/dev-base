@@ -8,7 +8,7 @@
   "definition": "データを管理する画面",
   "media": ["web"],
   "renderMode": "sheet",
-  "targetCount": 21,
+  "targetCount": 23,
   "lead": ["ad14", "ad11", "ad13"],
   "guide": {
     "use": ["件数・売上・予約などを、毎日見て操作する"],

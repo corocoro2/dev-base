@@ -1,0 +1,186 @@
+:host {
+  container-type: inline-size;
+  display: block;
+  place-items: normal;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 3.6cqw;
+  line-height: 1.6;
+}
+p,
+h2,
+h3,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+fieldset,
+legend,
+b,
+small,
+table {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pg {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+}
+.im {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+h2 {
+  font-size: 7.4cqw;
+  font-weight: 700;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 4.8cqw;
+  font-weight: 700;
+  line-height: 1.5;
+}
+label {
+  display: block;
+  font-size: 3.4cqw;
+  font-weight: 700;
+}
+input,
+textarea,
+select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 11cqw;
+  margin: 0.6cqw 0 2.6cqw;
+  padding: 0 3cqw;
+  border: 1px solid var(--k2, #6d6a64);
+  border-radius: 0;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font: inherit;
+  font-size: 4cqw;
+  font-weight: 400;
+}
+.bt {
+  box-sizing: border-box;
+  min-height: 26px;
+  padding: 2.6cqw 5cqw;
+  border: 0;
+  border-radius: 0;
+  background: var(--k3, #ffd23f);
+  color: var(--k1, #22252b);
+  font: inherit;
+  font-size: 4.2cqw;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.bt:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 0.8cqw solid var(--k4, #e2653b);
+  outline-offset: 0.6cqw;
+}
+a {
+  display: inline-block;
+  min-height: 24px;
+  color: inherit;
+}
+.pg {
+  display: flex;
+  flex-direction: column;
+  padding: 5cqw 6cqw;
+  background: linear-gradient(
+    var(--k5, #bfe6f2) 0 27cqw,
+    var(--k6, #1f7fb8) 27cqw 74cqw,
+    var(--k7, #14569c) 74cqw
+  );
+}
+h2 {
+  font-size: 11cqw;
+  line-height: 1.25;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+.b {
+  position: relative;
+  flex: 1;
+  display: flex;
+  margin: 15cqw 4cqw 3cqw;
+  padding: 5cqw 6cqw 4cqw;
+  border: 1cqw solid #ffffff;
+  border-radius: 13cqw 13cqw 6cqw 6cqw;
+  background: var(--k8, #cdeee0);
+  rotate: -3deg;
+}
+.b::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 9cqw);
+  top: -9cqw;
+  width: 18cqw;
+  height: 9cqw;
+  box-sizing: border-box;
+  border: solid #ffffff;
+  border-width: 0 1cqw;
+  background: var(--k8, #cdeee0);
+}
+i {
+  position: absolute;
+  left: calc(50% - 7cqw);
+  top: -13cqw;
+  width: 14cqw;
+  height: 9cqw;
+  background: var(--k9, #a9713c);
+}
+.b label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+textarea {
+  flex: 1;
+  min-height: 0;
+  padding: 2cqw 3cqw;
+  border: 0;
+  background: repeating-linear-gradient(
+    var(--k10, #fffdf4) 0 7.4cqw,
+    var(--k11, #c9b48a) 7.4cqw 7.8cqw
+  );
+  font-size: 4.4cqw;
+  line-height: 7.8cqw;
+  resize: none;
+}
+textarea {
+  margin: 1cqw 0 0;
+  padding-top: 0;
+}
+.n {
+  color: #ffffff;
+}
+.pg input {
+  margin-bottom: 3cqw;
+  border: 0;
+}
+.bt {
+  font-size: 5.4cqw;
+}
