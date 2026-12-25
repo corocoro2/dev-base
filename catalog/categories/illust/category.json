@@ -8,7 +8,7 @@
   "definition": "場面を1枚に描き、一部だけを動かし続ける絵",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 17,
+  "targetCount": 21,
   "lead": ["il05", "il15", "il12"],
   "dense": 0.66,
   "guide": {

@@ -1,0 +1,39 @@
+.art {
+  display: block;
+  width: min(420px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.art :where([class]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sa {
+  transform-box: view-box;
+  animation: fall 14s linear infinite;
+}
+.sb {
+  transform-box: view-box;
+  animation: fall 9s linear infinite;
+}
+.wi {
+  animation: glow 3s ease-in-out infinite alternate;
+}
+@keyframes fall {
+  to {
+    transform: translateY(300px);
+  }
+}
+@keyframes glow {
+  to {
+    opacity: 0.65;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sa,
+  .sb,
+  .wi {
+    animation: none;
+  }
+}

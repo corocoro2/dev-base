@@ -1,0 +1,61 @@
+.art {
+  display: block;
+  width: min(420px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.art :where([class]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.le {
+  transform-origin: 50% 100%;
+  animation: sway 4s ease-in-out infinite alternate;
+}
+.l2 {
+  animation-delay: -1.5s;
+}
+.l3 {
+  animation-delay: -3s;
+}
+.su {
+  animation: su 5s ease-in-out infinite alternate;
+}
+.bf {
+  animation: bf 7s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+@keyframes su {
+  to {
+    transform: scale(1.15);
+  }
+}
+@keyframes bf {
+  0% {
+    transform: none;
+  }
+  40% {
+    transform: translate(60px, -30px) rotate(12deg);
+  }
+  70% {
+    transform: translate(110px, 14px) rotate(-8deg);
+  }
+  100% {
+    transform: translate(150px, -16px) rotate(6deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bf,
+  .le,
+  .su {
+    animation: none;
+  }
+}

@@ -8,7 +8,7 @@
   "definition": "名刺や店のカードなど、手のひら大の紙のひな形",
   "media": ["print"],
   "renderMode": "snippet",
-  "targetCount": 16,
+  "targetCount": 22,
   "lead": ["nc08", "nc09", "nc05"],
   "guide": {
     "use": ["名前や店の場所を、手渡しする", "会員証・ポイントカード・次の予約を書く紙"],
