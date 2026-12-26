@@ -17,7 +17,7 @@
   "definition": "画面に重ねて操作を求める窓",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 28,
+  "targetCount": 32,
   "lead": ["mo15", "mo17", "mo12"],
   "guide": {
     "use": [

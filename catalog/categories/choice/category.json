@@ -18,7 +18,7 @@
   "definition": "選択肢から選ぶ部品",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 35,
+  "targetCount": 40,
   "lead": ["chc15", "chc16", "chc17"],
   "guide": {
     "use": ["決まった選択肢から1つ、またはいくつか選ぶ", "設定を入れる・切る"],

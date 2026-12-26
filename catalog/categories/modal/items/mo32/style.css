@@ -1,0 +1,83 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.w {
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  color: var(--k1, #22252b);
+  text-align: center;
+}
+h3 {
+  padding: 16px 0;
+  font-size: 20px;
+}
+.g {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.g button {
+  min-height: 168px;
+  padding: 0;
+  background: var(--k3, #1f6b43);
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1.7;
+  transition: background-color 200ms;
+}
+.g button + button {
+  background: var(--k4, #14609c);
+}
+.g b {
+  display: block;
+  font-size: 62px;
+  line-height: 1.4;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+}
+.g button:hover {
+  background: var(--k1, #22252b);
+}
+.n {
+  width: 100%;
+  min-height: 50px;
+  background: none;
+  font-size: 15px;
+  font-weight: 700;
+}
