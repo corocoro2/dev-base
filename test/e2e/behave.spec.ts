@@ -29,7 +29,7 @@ test("画面切替は、動きを減らす設定でも、押せば進んで戻�
 
 test("見せるモードで、紙面の見本と用途の文字が重ならない", async ({ page }) => {
   await page.goto("print/flyer/");
-  await page.getByRole("button", { name: "見せる" }).first().click();
+  await page.getByRole("button", { name: "見せる", exact: true }).first().click();
   const on = page.locator(".card[data-on]");
   for (let i = 0; i < 4; i++) {
     const a = await on.locator(".stage").boundingBox();
