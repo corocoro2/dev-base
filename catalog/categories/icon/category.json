@@ -8,7 +8,7 @@
   "definition": "意味を表す小さな図形",
   "media": ["web", "print"],
   "renderMode": "snippet",
-  "targetCount": 27,
+  "targetCount": 32,
   "lead": ["ic14", "ic13", "ic20"],
   "dense": 0.49,
   "guide": {
