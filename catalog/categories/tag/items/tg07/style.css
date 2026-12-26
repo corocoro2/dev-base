@@ -59,13 +59,27 @@ fieldset {
   box-sizing: border-box;
   width: min(280px, 100%);
 }
-ul {
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+label {
+  cursor: pointer;
+}
+label:has(:focus-visible) {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: 2px;
+}
+.w fieldset {
   display: flex;
   align-items: end;
   gap: 18px;
   border-bottom: 2px solid var(--dc-ink, #22252b);
 }
-button {
+.w label {
   display: block;
   min-width: 50px;
   padding: 0 0 8px;
@@ -83,14 +97,14 @@ b {
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
-[aria-pressed="true"] {
+.w label:has(:checked) {
   border-color: var(--dc-main, #1f3a5f);
   color: var(--dc-ink, #22252b);
   font-weight: 700;
 }
-[aria-pressed="true"] b {
+label:has(:checked) b {
   font-size: 36px;
 }
-button:hover {
+.w label:hover {
   color: var(--dc-ink, #22252b);
 }

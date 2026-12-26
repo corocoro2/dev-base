@@ -70,7 +70,22 @@ fieldset {
   display: grid;
   gap: 8px;
 }
-button {
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+label {
+  cursor: pointer;
+}
+label:has(:focus-visible) {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: 2px;
+}
+button,
+.on {
   display: grid;
   place-items: center;
   width: 44px;
@@ -82,10 +97,10 @@ button {
   color: var(--dc-ink, #22252b);
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
 }
-.on {
+.on:has(:checked) {
   color: var(--dc-error, #b3261e);
 }
-.on .ic {
+.on:has(:checked) .ic {
   fill: currentColor;
 }
 .n {
@@ -97,6 +112,7 @@ button {
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
 }
-button:hover {
+button:hover,
+.on:hover {
   transform: scale(1.08);
 }
