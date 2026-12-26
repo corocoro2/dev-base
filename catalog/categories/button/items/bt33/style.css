@@ -1,0 +1,70 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(250px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.w {
+  padding: 22px 16px;
+  background: var(--k3, #f7b9cc);
+}
+/* 上下のふちを、同じ大きさの丸でくり返して波形にする */
+button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 82px;
+  padding: 0;
+  background:
+    radial-gradient(circle at 50% 100%, var(--k4, #d9a05a) 9px, transparent 10px) 0 0 / 20px 11px
+    round no-repeat,
+    radial-gradient(circle at 50% 0, var(--k4, #d9a05a) 9px, transparent 10px) 0 100% / 20px 11px
+    round no-repeat,
+    linear-gradient(var(--k4, #d9a05a), var(--k4, #d9a05a)) 0 50% / 100% 62px no-repeat;
+  color: var(--k5, #3a1f0c);
+  font-size: 20px;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+b {
+  padding: 7px 12px;
+  border: 2px dashed var(--k6, #8a5420);
+}
+button:hover b {
+  background: var(--k7, #ffe6bd);
+}
+button:active {
+  transform: scale(0.95);
+}

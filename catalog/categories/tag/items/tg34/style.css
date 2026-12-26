@@ -1,0 +1,62 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(290px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+
+.w {
+  padding: 14px 10px;
+  background: #ffffff;
+}
+ul {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+li {
+  position: relative;
+  width: 98px;
+}
+li:nth-child(1) {
+  transform: rotate(-8deg);
+}
+li b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  color: var(--f);
+  font-size: 19px;
+  line-height: 1.25;
+  text-align: center;
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+}
