@@ -44,10 +44,31 @@ describe("ヒアリングの答え", () => {
   it("条件つきの質問は、その答えのときだけ聞く", () => {
     expect(asks(q("pain"), {})).toBe(false);
     expect(asks(q("pain"), { kind: { s: "d", v: ["renew"] } })).toBe(true);
-    expect(asks(q("pricing"), { pages: { s: "d", v: ["price=n"] } })).toBe(false);
-    expect(asks(q("pricing"), { pages: { s: "d", v: ["price=y"] } })).toBe(true);
-    expect(asks(q("pricing"), { pages: { s: "n" } })).toBe(false);
-    expect(asks(q("moves"), { motion: { s: "d", v: ["high"] } })).toBe(true);
+    const sorts = { id: "x", when: { q: "pages", any: ["price"] } };
+    expect(asks(sorts, { pages: { s: "d", v: ["price=n"] } })).toBe(false);
+    expect(asks(sorts, { pages: { s: "d", v: ["price=y"] } })).toBe(true);
+    expect(asks(sorts, { pages: { s: "n" } })).toBe(false);
+  });
+
+  it("作り直すときは、引き継ぐもので聞いたこと（ロゴ・写真・文章）をもう一度聞かない", () => {
+    const renew = { kind: { s: "d" as const, v: ["renew"] } };
+    for (const id of ["logo", "photo", "copy"]) {
+      expect(asks(q(id), renew), id).toBe(false);
+      expect(asks(q(id), { kind: { s: "d", v: ["new"] } }), id).toBe(true);
+    }
+    expect(asks(q("keep"), renew)).toBe(true);
+  });
+
+  it("どちらの場合も、聞くのは 12 問まで", () => {
+    for (const v of ["new", "renew"]) {
+      const n = web.questions.filter((x) => asks(x, { kind: { s: "d", v: [v] } })).length;
+      expect(n, v).toBeLessThanOrEqual(12);
+    }
+  });
+
+  it("もう聞かない質問は、前に送った URL に答えがあるときだけ、まとめに出す", () => {
+    expect(asks(q("header"), {})).toBe(false);
+    expect(asks(q("header"), { header: { s: "d", v: ["hd01"] } })).toBe(true);
   });
 
   it("数えるのは聞く質問だけ", () => {

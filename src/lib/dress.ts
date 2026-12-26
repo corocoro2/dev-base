@@ -2,9 +2,8 @@
 // 値はビルド時に計算し、ボタンの data 属性に入れて配る（ブラウザでは代入するだけ）
 import type { Catalog } from "./catalog";
 import { adjustForContrast, contrast, normalizeHex, oklch, WCAG } from "./color";
-import { mixOklab } from "./color/wcag";
+import { mixOklab, onColor } from "./color/wcag";
 import { DRESS_ROLES } from "./dress-pack";
-import { onColor } from "./preview";
 
 export { DRESS_ROLES, unpackDress } from "./dress-pack";
 

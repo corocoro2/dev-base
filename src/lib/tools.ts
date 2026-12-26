@@ -10,6 +10,12 @@ export interface Tool {
 export const TOOLS: readonly Tool[] = [
   { id: "hearing", label: "ヒアリング", icon: "M3 3h10v7H7l-3 3v-3H3zM6 6.5h4", g: "status" },
   {
+    id: "build",
+    label: "組み立てる",
+    icon: "M2 2h12v3H2zM2 7h7v7H2zM11 7h3v3h-3zM11 12h3v2h-3z",
+    g: "page",
+  },
+  {
     id: "search",
     label: "言葉で探す",
     icon: "M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM10.5 10.5 14 14",

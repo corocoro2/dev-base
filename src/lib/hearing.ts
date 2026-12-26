@@ -2,7 +2,8 @@
 // 質問・選択肢の ID は URL に入るので、変えない・消さない（使わなくなったら retired にする）
 // URL に入れるのは用途・質問 ID・選択肢 ID・見本 ID だけ。自由記述は端末の中だけに置く
 
-export type Kind = "one" | "many" | "each" | "items" | "text";
+/** build：組み立てる画面へ送る（形・色・動きは、言葉ではなくページを見ながら決める） */
+export type Kind = "one" | "many" | "each" | "items" | "text" | "build";
 
 export interface Option {
   id: string;
@@ -23,8 +24,12 @@ export interface Question {
   categories?: string[];
   /** この答えのときだけ聞く（one/many はどれかを選んだ、each はどれかを「必要」にした） */
   when?: { q: string; any: string[] };
-  /** 「まず6問」で聞く（これだけで、たたき台を作り始められるもの） */
+  /** この答えのときは聞かない（ほかの質問の中で、もう聞いているとき） */
+  unless?: { q: string; any: string[] };
+  /** 「まず」の数問で聞く（これだけで、たたき台を作り始められるもの） */
   first?: boolean;
+  /** もう聞かない質問。前に送った URL の答えを、まとめに出すためだけに残す */
+  retired?: boolean;
 }
 
 export interface Purpose {
@@ -46,7 +51,7 @@ export const PURPOSES: Purpose[] = [
     id: "web",
     name: "ホームページ",
     lead: "新しく作る・作り直す前に、決めておくと進めやすいことを順に聞きます。",
-    stages: ["前提", "見た目", "構成", "動き", "機能", "素材", "運用"],
+    stages: ["前提", "構成", "見た目", "動き", "機能", "素材", "運用"],
     questions: [
       {
         id: "kind",
@@ -79,6 +84,7 @@ export const PURPOSES: Purpose[] = [
         stage: "前提",
         q: "主に見る人の年代は（いくつでも）",
         help: "文字の大きさや、動きの量を決める手がかりになります。",
+        retired: true,
         kind: "many",
         options: o("10:10代|20:20〜30代|40:40〜50代|60:60代以上"),
       },
@@ -94,48 +100,11 @@ export const PURPOSES: Purpose[] = [
         id: "keep",
         stage: "前提",
         q: "今のサイトから引き継ぐものは",
+        help: "引き継がないものは、新しく用意します。",
+        memo: "引き継がないものは、誰がいつまでに用意するかを確認する。",
         kind: "each",
         options: o("logo:ロゴ|color:色|photo:写真|text:文章|domain:ドメイン（アドレス）"),
         when: { q: "kind", any: ["renew"] },
-      },
-      {
-        id: "logo",
-        stage: "見た目",
-        q: "ロゴはありますか",
-        kind: "one",
-        options: o("have:ある|make:これから作る|none:使わない"),
-      },
-      {
-        id: "color",
-        first: true,
-        stage: "見た目",
-        q: "メインにしたい色は",
-        help: "近いものを選んでください。あとから配色案（7色の組）にできます。",
-        memo: "ロゴがあるならロゴの色から。紙にも使うなら、鮮やかすぎる色は印刷でくすむことを伝える。",
-        kind: "items",
-        categories: ["color"],
-      },
-      {
-        id: "dark",
-        stage: "見た目",
-        q: "暗い表示（ダークモード）にも合わせますか",
-        kind: "one",
-        options: o("yes:合わせる|no:合わせない"),
-      },
-      {
-        id: "font",
-        stage: "見た目",
-        q: "文字の雰囲気に近いものは",
-        help: "見出しと本文で別々に選んでもかまいません。",
-        kind: "items",
-        categories: ["font"],
-      },
-      {
-        id: "shape",
-        stage: "見た目",
-        q: "角の丸みと影の強さは",
-        kind: "items",
-        categories: ["radius", "shadow"],
       },
       {
         id: "pages",
@@ -150,42 +119,99 @@ export const PURPOSES: Purpose[] = [
         ),
       },
       {
+        id: "look",
+        first: true,
+        stage: "見た目",
+        q: "ページを組み立ててみてください",
+        help: "形・色・書体・動きは、できあがりを見ながら選べます。店の名前や写真も入れられます。",
+        memo: "一緒に触るときは、近い業種から始めて、いちばん上（ヒーロー）と色から替えてもらう。",
+        kind: "build",
+      },
+      {
+        id: "logo",
+        stage: "見た目",
+        q: "ロゴはありますか",
+        kind: "one",
+        options: o("have:ある|make:これから作る|none:使わない"),
+        unless: { q: "kind", any: ["renew"] },
+      },
+      {
+        id: "color",
+        stage: "見た目",
+        q: "メインにしたい色は",
+        help: "近いものを選んでください。あとから配色案（7色の組）にできます。",
+        memo: "ロゴがあるならロゴの色から。紙にも使うなら、鮮やかすぎる色は印刷でくすむことを伝える。",
+        retired: true,
+        kind: "items",
+        categories: ["color"],
+      },
+      {
+        id: "dark",
+        stage: "見た目",
+        q: "暗い表示（ダークモード）にも合わせますか",
+        retired: true,
+        kind: "one",
+        options: o("yes:合わせる|no:合わせない"),
+      },
+      {
+        id: "font",
+        stage: "見た目",
+        q: "文字の雰囲気に近いものは",
+        help: "見出しと本文で別々に選んでもかまいません。",
+        retired: true,
+        kind: "items",
+        categories: ["font"],
+      },
+      {
+        id: "shape",
+        stage: "見た目",
+        q: "角の丸みと影の強さは",
+        retired: true,
+        kind: "items",
+        categories: ["radius", "shadow"],
+      },
+      {
         id: "header",
-        stage: "構成",
+        stage: "見た目",
         q: "ヘッダー（上の帯）の形は",
         help: "PC とスマホの両方の形を見て選べます。",
+        retired: true,
         kind: "items",
         categories: ["header", "menu"],
       },
       {
         id: "toppage",
-        stage: "構成",
+        stage: "見た目",
         q: "トップページの形は",
+        retired: true,
         kind: "items",
         categories: ["page-top"],
         when: { q: "pages", any: ["top"] },
       },
       {
         id: "pricing",
-        stage: "構成",
+        stage: "見た目",
         q: "料金表の形は",
+        retired: true,
         kind: "items",
         categories: ["page-pricing"],
         when: { q: "pages", any: ["price"] },
       },
       {
         id: "faqform",
-        stage: "構成",
+        stage: "見た目",
         q: "よくある質問の並べ方は",
+        retired: true,
         kind: "items",
         categories: ["page-faq"],
         when: { q: "pages", any: ["faq"] },
       },
       {
         id: "form",
-        stage: "構成",
+        stage: "見た目",
         q: "お問い合わせフォームの形は",
         memo: "入力項目（名前・電話など）は、必須かどうかまで確認する。",
+        retired: true,
         kind: "items",
         categories: ["page-form"],
         when: { q: "pages", any: ["contact"] },
@@ -194,6 +220,7 @@ export const PURPOSES: Purpose[] = [
         id: "motion",
         stage: "動き",
         q: "動きの量は",
+        retired: true,
         kind: "one",
         options: o("low:控えめ|mid:ふつう|high:多め"),
       },
@@ -201,6 +228,7 @@ export const PURPOSES: Purpose[] = [
         id: "moves",
         stage: "動き",
         q: "使いたい動きは",
+        retired: true,
         kind: "items",
         categories: ["appear", "hover", "scroll"],
         when: { q: "motion", any: ["mid", "high"] },
@@ -221,6 +249,7 @@ export const PURPOSES: Purpose[] = [
         q: "写真はどうしますか",
         kind: "one",
         options: o("give:用意してある|shoot:撮影する|stock:素材を使う"),
+        unless: { q: "kind", any: ["renew"] },
       },
       {
         id: "copy",
@@ -228,6 +257,7 @@ export const PURPOSES: Purpose[] = [
         q: "文章はどうしますか",
         kind: "one",
         options: o("give:用意する|ask:作成を頼む"),
+        unless: { q: "kind", any: ["renew"] },
       },
       {
         id: "update",
@@ -287,7 +317,14 @@ export const PURPOSES: Purpose[] = [
         kind: "items",
         categories: ["paper-size"],
       },
-      { id: "dir", stage: "紙", q: "向きは", kind: "one", options: o("tall:縦|wide:横") },
+      {
+        id: "dir",
+        stage: "紙",
+        q: "向きは",
+        retired: true,
+        kind: "one",
+        options: o("tall:縦|wide:横"),
+      },
       {
         id: "side",
         stage: "紙",
@@ -323,6 +360,7 @@ export const PURPOSES: Purpose[] = [
         id: "font",
         stage: "見た目",
         q: "文字の雰囲気に近いものは",
+        retired: true,
         kind: "items",
         categories: ["font"],
       },
@@ -386,12 +424,19 @@ export function eachOf(a: Answer | undefined): Record<string, string> {
 }
 
 /** 今の答えで、この質問を聞くか */
-export function asks(q: Question, answers: Answers): boolean {
-  if (!q.when) return true;
-  const a = answers[q.when.q];
-  if (a?.s !== "d") return false;
-  const each = eachOf(a);
-  return q.when.any.some((x) => a.v?.includes(x) || each[x] === "y");
+export function asks(
+  q: Pick<Question, "id" | "when" | "unless" | "retired">,
+  answers: Answers,
+): boolean {
+  const said = (c: { q: string; any: string[] }) => {
+    const a = answers[c.q];
+    if (a?.s !== "d") return false;
+    const each = eachOf(a);
+    return c.any.some((x) => a.v?.includes(x) || each[x] === "y");
+  };
+  if (q.retired) return Boolean(answers[q.id]);
+  if (q.unless && said(q.unless)) return false;
+  return q.when ? said(q.when) : true;
 }
 
 export type State = "d" | "l" | "n" | "todo";
