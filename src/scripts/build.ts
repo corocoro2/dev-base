@@ -251,18 +251,111 @@ export async function setupBuild(): Promise<void> {
   /** 見出し：文字と改行だけでできているもの（飾りの入った見出しは、ほかの言葉と同じに扱う） */
   const headOf = (shadow: ShadowRoot): HTMLElement | null => {
     const el = shadow.querySelector<HTMLElement>("h1:not(.vh,.sr),h2:not(.vh,.sr)");
-    if (!el || el.hasAttribute("aria-label")) return null;
+    if (!el) return null;
+    if (layers(el)) return el;
+    if (el.hasAttribute("aria-label")) return null;
     return [...el.childNodes].every((n) => n.nodeType === 3 || n.nodeName === "BR") ? el : null;
   };
+  /** 同じ言葉をずらして重ねた見出し。どの層にも同じ言葉を入れる */
+  const layers = (el: HTMLElement): HTMLElement[] | null => {
+    const all = [...el.children] as HTMLElement[];
+    return all.length > 1 &&
+      all.length === el.childNodes.length &&
+      all.every((x) => x.tagName === "SPAN" && x.textContent === all[0]?.textContent)
+      ? all
+      : null;
+  };
   const lines = (el: HTMLElement) =>
-    [...el.childNodes].map((n) => (n.nodeName === "BR" ? "\n" : (n.textContent ?? ""))).join("");
+    [...(layers(el)?.[0] ?? el).childNodes]
+      .map((n) => (n.nodeName === "BR" ? "\n" : (n.textContent ?? "")))
+      .join("");
   const NAME = ".lg,.logo,.brand";
+  /** 入れた言葉の、もとの中身。文字の大きさを決めるときに比べる */
+  const was = new WeakMap<HTMLElement, Node[]>();
+  const inside = (nodes: Node[]) =>
+    nodes.flatMap((n) => {
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      // 書体の上下の空きは、文字が無いので除く
+      return [...range.getClientRects()].map((b) => ({
+        l: b.left,
+        r: b.right,
+        t: b.top + b.height * 0.18,
+        b: b.bottom - b.height * 0.18,
+      }));
+    });
+  /** ほかの文字への重なりと、区画からのはみ出しの数 */
+  const trouble = (el: HTMLElement, shadow: ShadowRoot, host: HTMLElement) => {
+    const mine = inside([el]);
+    const box = host.getBoundingClientRect();
+    const edge = box.width * 0.025;
+    const others = units(shadow).filter((t) => !el.contains(t));
+    const rects = others.flatMap((t) => {
+      const press = t.parentElement?.closest("a,button")?.getBoundingClientRect();
+      return press
+        ? [{ l: press.left, r: press.right, t: press.top, b: press.bottom }]
+        : inside([t]);
+    });
+    const hits = rects.filter((o) =>
+      mine.some((m) => m.l < o.r - 1 && m.r > o.l + 1 && m.t < o.b - 1 && m.b > o.t + 1),
+    ).length;
+    const out = mine.filter(
+      (m) =>
+        m.l < box.left + edge ||
+        m.r > box.right - edge ||
+        m.b > box.bottom + 1 ||
+        m.t < box.top - 1,
+    ).length;
+    return { hits, out };
+  };
+  /** 長い言葉を入れても重ならず、はみ出さない所まで、文字を小さくする */
+  const fitIn = (item: HTMLElement) => {
+    const shadow = item.shadowRoot;
+    for (const el of shadow?.querySelectorAll<HTMLElement>("[data-mine]") ?? []) {
+      const orig = was.get(el);
+      if (!shadow || !orig) continue;
+      el.style.removeProperty("font-size");
+      const now = [...el.childNodes];
+      el.replaceChildren(...orig.map((n) => n.cloneNode(true)));
+      const before = trouble(el, shadow, item);
+      const tall = el.getBoundingClientRect().height;
+      el.replaceChildren(...now);
+      const cs = getComputedStyle(el);
+      const size = Number.parseFloat(cs.fontSize);
+      // 見出しだけで区画が伸びすぎないよう、もとの高さの1.6倍までにする
+      const limit = cs.writingMode === "horizontal-tb" ? Math.max(tall, 1) * 1.6 : Infinity;
+      for (let f = 1; f > 0.3; f *= 0.92) {
+        if (f < 1) el.style.fontSize = `${size * f}px`;
+        const t = trouble(el, shadow, item);
+        if (
+          t.hits <= before.hits &&
+          t.out <= before.out &&
+          el.getBoundingClientRect().height <= limit
+        )
+          break;
+      }
+    }
+  };
+  const fit = () => {
+    for (const el of root.querySelectorAll<HTMLElement>("[data-b-page] dc-item, .b-card dc-item"))
+      fitIn(el);
+  };
+  const own = (el: HTMLElement) => {
+    was.set(
+      el,
+      [...el.childNodes].map((n) => n.cloneNode(true)),
+    );
+    el.dataset.mine = "";
+  };
   const fill = (el: HTMLElement, k: string, it: Piece) => {
     const shadow = el.shadowRoot;
     if (!shadow) return;
     if (words.name && (k === "header" || k === "footer")) {
       for (const x of shadow.querySelectorAll<HTMLElement>(NAME))
-        if (!x.children.length && x.textContent?.trim()) x.textContent = words.name;
+        if (!x.children.length && x.textContent?.trim()) {
+          own(x);
+          x.textContent = words.name;
+        }
       for (const t of units(shadow)) {
         const year = /^(\s*©\s*(?:\d{4}\s+)?)\S/.exec(t.data);
         if (year) t.data = `${year[1]}${words.name}`;
@@ -270,10 +363,14 @@ export async function setupBuild(): Promise<void> {
     }
     const head = headOf(shadow);
     const mine = words.heads[k];
-    if (head && mine)
-      head.replaceChildren(
-        ...mine.split("\n").flatMap((l, i) => (i ? [document.createElement("br"), l] : [l])),
-      );
+    if (head && mine) {
+      own(head);
+      if (head.hasAttribute("aria-label")) head.setAttribute("aria-label", mine.replace(/\n/g, ""));
+      for (const x of layers(head) ?? [head])
+        x.replaceChildren(
+          ...mine.split("\n").flatMap((l, i) => (i ? [document.createElement("br"), l] : [l])),
+        );
+    }
     const swap = words.texts[it.id];
     if (swap)
       for (const t of units(shadow)) {
@@ -309,7 +406,10 @@ export async function setupBuild(): Promise<void> {
     page.style.width = `${w}px`;
     const z = Math.min(full() && view() === "pc" ? 2 : 1, scroller.clientWidth / w);
     page.style.zoom = String(z);
+    fit();
   };
+  // 書体が届くと文字の幅が変わる
+  document.fonts.addEventListener("loadingdone", () => fit());
   const seen = new Set<string>();
   /** 選んだ動きで、区画を出す */
   const enter = (k: string, kind: MotionId = motionOf(picks())) => {
@@ -367,8 +467,11 @@ export async function setupBuild(): Promise<void> {
   };
 
   let turn = 0;
+  /** 入れ直しが要る描き直しを、次の操作が追い越しても忘れない */
+  let refill = false;
   const render = async (opt: { fresh?: string; again?: boolean } = {}) => {
     const mine = ++turn;
+    refill ||= Boolean(opt.again);
     const keys = order();
     let css: string;
     let list: (Piece | undefined)[];
@@ -409,12 +512,13 @@ export async function setupBuild(): Promise<void> {
         io.observe(el);
         mount(item, it, css, k);
         fill(item, k, it);
-      } else if (m.piece !== it || opt.again) {
+      } else if (m.piece !== it || refill) {
         m.piece = it;
         mount(m.item, it, css, k);
         fill(m.item, k, it);
       } else paint(m.item, it);
     });
+    refill = false;
     const now = keys.flatMap((k) => made.get(k)?.el ?? []);
     if (now.some((el, i) => page.children[i] !== el) || page.children.length !== now.length)
       page.replaceChildren(...now);
@@ -422,6 +526,10 @@ export async function setupBuild(): Promise<void> {
     rescale();
     mark();
     arm();
+    // ページが組み上がる前に「言葉と写真」を開いていたら、足りない欄を足す（入力中の欄は残す）
+    const box = $('[data-b-panel="words"]');
+    if (tab === "words" && box.children.length === WORDS_HEAD)
+      box.append(...wordsPanel().slice(WORDS_HEAD));
     if (opt.fresh) {
       reveal(opt.fresh);
       enter(opt.fresh, motionOf(picks()) === "none" ? "fade" : undefined);
@@ -493,6 +601,7 @@ export async function setupBuild(): Promise<void> {
       (win as HTMLElement & { fillIn?: () => void }).fillIn = () => {
         mount(item, it, css, part);
         fill(item, part, it);
+        fitIn(item);
         const z = win.clientWidth / w;
         item.style.zoom = String(z || 0.3);
       };
@@ -554,6 +663,8 @@ export async function setupBuild(): Promise<void> {
     ];
   };
 
+  /** 見本が届く前から出せる欄の数（名前・区画の一覧・区画の名前） */
+  const WORDS_HEAD = 3;
   const wordsPanel = (): Node[] => {
     const field = (label: string, input: HTMLElement) =>
       h("label", { class: "b-field" }, h("span", {}, label), input);

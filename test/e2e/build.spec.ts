@@ -61,6 +61,18 @@ test("名前・見出し・写真を入れると載り、URL には入らない"
   await page.getByRole("tab", { name: "形" }).click();
   await page.locator("[data-b-use]").nth(1).click();
   await expect(hero).toContainText("パンがあります");
+  // 同じ言葉を重ねた題字にも、どの層にも入る
+  await page.locator('[data-b-use="hr24"]').click();
+  await expect(hero.locator("h2 > span").first()).toContainText("パンがあります");
+  await expect(hero.locator("h2 > span").last()).toContainText("パンがあります");
+  // 長い見出しでも、下の説明に重ならない
+  const gap = () =>
+    hero.evaluate((el) => {
+      const q = (s: string) => el.shadowRoot?.querySelector(s)?.getBoundingClientRect();
+      const [a, b] = [q("h2 > span:last-child"), q("p")];
+      return a && b ? b.top - (a.bottom - a.height * 0.18) : -1;
+    });
+  await expect.poll(gap).toBeGreaterThan(-4);
   await page.getByRole("tab", { name: "渡す" }).click();
   await page.getByRole("button", { name: "URLをコピー" }).click();
   const link = await page.locator("[data-b-link]").inputValue();
@@ -74,6 +86,22 @@ test("名前・見出し・写真を入れると載り、URL には入らない"
   await expect(other.locator('[data-b-part="hero"] > dc-item')).toBeVisible();
   await expect(other.locator("[data-b-page]")).not.toContainText("ひなた製パン");
   await other.close();
+});
+
+test("回線が遅く、ページが出る前に言葉の欄を開いても、あとから欄がそろう", async ({ page }) => {
+  await page.route("**/build/data/**", async (route) => {
+    await new Promise((ok) => setTimeout(ok, 1200));
+    await route.continue();
+  });
+  await page.goto("build/");
+  await page.getByRole("button", { name: /^町のパン屋/ }).click();
+  await page.getByRole("tab", { name: "言葉と写真" }).click();
+  const name = page.getByLabel("お店・会社の名前");
+  await name.fill("ひなた製パン");
+  await expect(page.getByLabel("見出し（改行できます）")).toBeVisible();
+  await expect(name).toBeFocused();
+  await expect(name).toHaveValue("ひなた製パン");
+  await expect(page.locator('[data-b-part="header"] > dc-item')).toContainText("ひなた製パン");
 });
 
 test("案を分けて残し、大きく見ると中の部品に触れる", async ({ page }) => {
