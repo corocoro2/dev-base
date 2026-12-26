@@ -1,0 +1,116 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+legend {
+  float: left;
+  width: 100%;
+  box-sizing: border-box;
+}
+.w > div {
+  clear: both;
+}
+label {
+  cursor: pointer;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+label:has(:focus-visible) {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: 2px;
+}
+
+.w {
+  padding: 20px 16px 24px;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  text-align: center;
+}
+p {
+  margin-bottom: 14px;
+  font-size: 17px;
+  font-weight: 700;
+}
+label {
+  position: relative;
+  display: block;
+  width: 176px;
+  height: 80px;
+  margin: 0 auto;
+  border-radius: 40px;
+  background:
+    radial-gradient(ellipse at 74% 100%, #ffffff 24px, transparent 25px),
+    radial-gradient(ellipse at 56% 104%, #ffffff 17px, transparent 18px), var(--k3, #6fbfe0);
+  transition: background-color 300ms;
+}
+i {
+  position: absolute;
+  left: 9px;
+  top: 9px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--k4, #ffb01f);
+  box-shadow: 0 0 0 6px rgb(255 255 255 / 0.35);
+  transition: transform 300ms ease;
+}
+label:has(:checked) {
+  background:
+    radial-gradient(circle at 34px 24px, #ffffff 2px, transparent 3px),
+    radial-gradient(circle at 62px 52px, #ffffff 2.5px, transparent 3.5px),
+    radial-gradient(circle at 86px 20px, #ffffff 1.5px, transparent 2.5px), var(--k5, #1a2350);
+}
+label:has(:checked) i {
+  transform: translateX(96px);
+  background:
+    radial-gradient(circle at 20px 18px, var(--k6, #c9b56a) 6px, transparent 7px),
+    radial-gradient(circle at 42px 40px, var(--k6, #c9b56a) 8px, transparent 9px),
+    var(--k7, #ffe9a0);
+}

@@ -1,0 +1,97 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+input {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+input::placeholder {
+  color: var(--k3, #5b5750);
+}
+
+.w {
+  padding: 16px;
+  background: var(--k4, #b98a5a);
+  color: var(--k1, #22252b);
+}
+.l {
+  font-size: 19px;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+.g {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+.g span {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 52px;
+  padding: 0 4px 0 12px;
+  background: var(--c);
+  box-shadow: 0 4px 5px rgb(0 0 0 / 0.3);
+  font-size: 18px;
+  font-weight: 700;
+  transform: rotate(var(--r));
+}
+.g button {
+  min-width: 30px;
+  min-height: 40px;
+  padding: 0;
+  font-size: 19px;
+}
+.g button:hover {
+  color: var(--k5, #b3202c);
+}
+.g input {
+  width: 92px;
+  min-height: 52px;
+  padding: 0 12px;
+  border: 2px dashed var(--k1, #22252b);
+  background: var(--k6, #f3e3cd);
+  font-size: 18px;
+}

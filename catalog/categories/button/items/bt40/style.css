@@ -1,0 +1,76 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(250px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.w {
+  padding: 24px 10px;
+  background: #ffffff;
+}
+button {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  width: 100%;
+  min-height: 64px;
+  padding: 0;
+  background: var(--k1, #22252b);
+  color: #ffffff;
+}
+span,
+b {
+  display: grid;
+  place-content: center;
+}
+span {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+small {
+  font-size: 12px;
+  font-weight: 400;
+}
+b {
+  background: var(--k3, #c9361d);
+  font-size: 18px;
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%);
+}
+button:hover b {
+  background: var(--k4, #9c2413);
+}
+button:active {
+  transform: scale(0.98);
+}

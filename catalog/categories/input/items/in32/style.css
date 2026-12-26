@@ -1,0 +1,101 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+input {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+input::placeholder {
+  color: var(--k3, #5b5750);
+}
+
+.w {
+  padding: 14px;
+  background: var(--k4, #d9d2c4);
+}
+.w > input {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 12px;
+  background: var(--k5, #b7c9a8);
+  box-shadow: inset 0 3px 5px rgb(0 0 0 / 0.35);
+  color: var(--k1, #22252b);
+  font: 700 30px monospace;
+  text-align: right;
+}
+.g {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+.g button {
+  min-height: 40px;
+  padding: 0;
+  border-radius: 5px;
+  background: var(--k1, #22252b);
+  box-shadow: 0 3px 0 #000000;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+}
+.g button:nth-child(4n) {
+  background: var(--k6, #a8481c);
+}
+.g button:nth-child(15) {
+  background: #ffffff;
+  color: var(--k1, #22252b);
+}
+.g button:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 #000000;
+}

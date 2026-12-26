@@ -1,0 +1,80 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(250px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.w {
+  padding: 24px 22px;
+  background: var(--k3, #bfe3ef);
+}
+button {
+  display: block;
+  width: 100%;
+  padding: 0 0 18px 0;
+  background: linear-gradient(var(--k4, #9c2117), var(--k4, #9c2117)) 0 100% / 100% 30px no-repeat;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 16px) 0,
+    100% 18px,
+    100% 100%,
+    16px 100%,
+    0 calc(100% - 18px)
+  );
+}
+span {
+  display: grid;
+  place-items: center;
+  min-height: 66px;
+  margin-right: 16px;
+  background: var(--k5, #e2492f);
+  color: #ffffff;
+  font-size: 27px;
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+}
+button {
+  background: linear-gradient(
+    90deg,
+    var(--k4, #9c2117) calc(100% - 16px),
+    var(--k6, #7a150d) calc(100% - 16px)
+  );
+}
+button:hover span {
+  background: var(--k7, #b8301c);
+}
+button:active {
+  transform: translateY(5px);
+}

@@ -1,0 +1,73 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(250px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.w {
+  padding: 24px 12px;
+  background: var(--k3, #eef0f7);
+}
+button {
+  display: grid;
+  width: 100%;
+  padding: 12px 0 0;
+  background: var(--k4, #4a3a9c);
+  color: #ffffff;
+}
+b {
+  font-size: 19px;
+}
+small {
+  padding-bottom: 9px;
+  font-size: 13px;
+}
+/* 下の帯は、5つに区切ったうちの3つを塗る */
+u {
+  height: 12px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(20% - 3px),
+      var(--k4, #4a3a9c) calc(20% - 3px) 20%
+    ),
+    linear-gradient(90deg, var(--k5, #ffd23f) 60%, var(--k6, #8f84cf) 60%);
+}
+button:hover {
+  background: var(--k7, #33267a);
+}
+button:active u {
+  background: var(--k5, #ffd23f);
+}

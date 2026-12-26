@@ -8,7 +8,7 @@
   "definition": "押して操作を実行する部品",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 29,
+  "targetCount": 49,
   "lead": ["bt17", "bt15", "bt16"],
   "dense": 0.59,
   "guide": {

@@ -1,0 +1,75 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(250px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.w {
+  display: grid;
+  place-items: center;
+  padding: 22px 12px;
+  background: var(--k3, #3a2a24);
+}
+button {
+  display: grid;
+  place-content: center;
+  width: 168px;
+  height: 112px;
+  padding: 0;
+  border-radius: 48% 52% 46% 54% / 62% 60% 40% 38%;
+  background: radial-gradient(ellipse at 38% 26%, #ffffff 30%, var(--k4, #efe2cc) 90%);
+  box-shadow:
+    0 9px 0 var(--k5, #c9a673),
+    0 14px 14px rgb(0 0 0 / 0.5);
+  color: var(--k1, #22252b);
+  transition:
+    transform 160ms,
+    border-radius 160ms;
+}
+b {
+  font-size: 20px;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+small {
+  font-size: 15px;
+  font-weight: 700;
+}
+button:hover {
+  border-radius: 54% 46% 52% 48% / 56% 66% 34% 44%;
+}
+button:active {
+  transform: scale(1.08, 0.82) translateY(8px);
+}
