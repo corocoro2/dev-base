@@ -1,0 +1,78 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.w {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  background: var(--k3, #4a2f9c);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.32);
+}
+.v {
+  display: grid;
+  place-items: center;
+  background: var(--k4, #b6ff6a);
+  color: var(--k1, #22252b);
+  font-size: 27px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+}
+.w > div {
+  padding: 12px 12px 14px 4px;
+}
+.w > div b {
+  font-size: 16px;
+}
+p {
+  font-size: 13px;
+}
+button {
+  min-height: 38px;
+  margin-top: 8px;
+  padding: 0 14px;
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  font-size: 14px;
+  font-weight: 700;
+}
+button:hover {
+  background: var(--k4, #b6ff6a);
+}

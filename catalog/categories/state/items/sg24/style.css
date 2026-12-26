@@ -1,0 +1,120 @@
+:host {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  padding: 14px 16px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w {
+  width: min(100%, 460px);
+}
+.w > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 0 14px;
+  align-items: center;
+  min-height: 58px;
+  padding: 7px 0;
+  box-sizing: border-box;
+  border-top: 1px solid var(--dc-line, #c9cdd3);
+}
+.w > li:first-child {
+  border-top: 0;
+}
+.n b {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.n small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--dc-mute, #55504a);
+  word-break: auto-phrase;
+}
+.v {
+  min-width: 0;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.t {
+  display: grid;
+  grid-template-columns: 1fr 34px;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 150px;
+  min-height: 40px;
+  border: 1px solid var(--dc-mute, #55504a);
+  background: #ffffff;
+  color: var(--k1, #22252b);
+}
+.t input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 0 0 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.t input::placeholder {
+  color: var(--k2, #5f646c);
+}
+.t input:focus {
+  outline: none;
+}
+.t .sv {
+  width: 20px;
+}
+.is-on,
+.t:focus-within {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+}
+.l {
+  max-width: 148px;
+  margin: 3px 0 0;
+  padding: 0;
+  border: 1px solid var(--dc-mute, #55504a);
+  list-style: none;
+}
+.l li {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.l {
+  background: #ffffff;
+  color: var(--k1, #22252b);
+}
+.l li:first-child {
+  background: var(--k3, #e4e8ed);
+}
+.is-load .sv {
+  visibility: hidden;
+}
+.is-load b {
+  height: 6px;
+  margin-right: 8px;
+  background: radial-gradient(circle, var(--k1, #22252b) 2.5px, transparent 3px) 0 0 / 9px 6px;
+}
+.t:has(:disabled) {
+  background: var(--k4, #e2e4e7);
+  color: var(--k5, #6d727a);
+}
+.m {
+  padding-top: 3px;
+  font-size: 12px;
+}

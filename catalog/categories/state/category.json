@@ -8,7 +8,7 @@
   "definition": "重ねた時・押した時・使えない時など、1つの部品の見た目を並べた表",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 22,
+  "targetCount": 26,
   "lead": ["sg05", "sg14", "sg08"],
   "related": ["button", "input", "choice", "hover", "click"],
   "guide": {

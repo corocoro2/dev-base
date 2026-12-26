@@ -1,0 +1,70 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.w {
+  padding: 16px 22px;
+  box-shadow:
+    inset 22px 0 0 var(--k1, #22252b),
+    inset -22px 0 0 var(--k1, #22252b);
+  background: var(--k3, #c22f22);
+  color: #ffffff;
+}
+summary {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  background: linear-gradient(
+    var(--k4, #b3261c),
+    var(--k5, #8a1a14) 48%,
+    var(--k6, #6b100c) 50%,
+    var(--k7, #a3201c)
+  );
+  font-size: 17px;
+  font-weight: 700;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%, 7px 50%);
+}
+details p {
+  padding: 14px 16px;
+  background: repeating-linear-gradient(var(--k8, #fff4e2) 0 26px, var(--k9, #f0dfc4) 26px 28px);
+  color: var(--k1, #22252b);
+  font-size: 15px;
+  line-height: 28px;
+  font-weight: 700;
+}
