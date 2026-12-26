@@ -22,7 +22,7 @@
   "definition": "ページの最初に置く大きな見出しの区画",
   "media": ["web"],
   "renderMode": "snippet",
-  "targetCount": 25,
+  "targetCount": 27,
   "viewports": true,
   "lead": ["hr02", "hr13", "hr10"],
   "guide": {
