@@ -1,0 +1,11 @@
+{
+  "id": "hv29",
+  "no": 29,
+  "name": "傘がぱっと開く",
+  "aliases": ["傘", "雨", "天気", "梅雨"],
+  "use": "雨の日の案内や天気",
+  "trigger": "ホバー",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

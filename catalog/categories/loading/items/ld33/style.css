@@ -1,0 +1,86 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.c {
+  text-align: center;
+}
+.v {
+  position: relative;
+  height: 146px;
+  overflow: hidden;
+}
+p {
+  padding: 12px 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.sv {
+  display: block;
+}
+.sv {
+  width: 100%;
+  height: 100%;
+}
+
+.c {
+  background: #ffffff;
+  color: var(--k1, #22252b);
+}
+.q {
+  animation: cq 2600ms ease-in-out infinite;
+}
+@keyframes cq {
+  0%,
+  12% {
+    transform: translateY(-14px);
+    opacity: 1;
+  }
+  62%,
+  84% {
+    transform: translateY(20px);
+    opacity: 1;
+  }
+  96% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  97% {
+    transform: translateY(-34px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(-14px);
+  }
+}

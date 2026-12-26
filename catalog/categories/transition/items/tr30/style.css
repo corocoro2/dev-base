@@ -1,0 +1,87 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.sw {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.sw {
+  position: relative;
+  height: 224px;
+  overflow: hidden;
+}
+.a,
+.b {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+}
+
+.n {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 6px;
+  padding: 8px 14px 12px;
+  background: var(--k1, #f4efe2);
+  color: var(--k2, #22252b);
+  transform: rotate(-740deg) scale(0);
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+strong {
+  border-bottom: 4px double var(--k2, #22252b);
+  font-size: 40px;
+  line-height: 1.35;
+  letter-spacing: 0.3em;
+  text-align: center;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+}
+.n > div {
+  min-height: 0;
+  overflow: hidden;
+  filter: grayscale(1);
+}
+.n .pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+p {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.sw.is-next .n,
+:host([data-demo]) .sw .n {
+  transform: none;
+}

@@ -1,0 +1,86 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.c {
+  overflow: hidden;
+}
+.v {
+  height: 146px;
+}
+.sv {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+a {
+  display: block;
+  padding: 13px 0;
+  background: var(--k1, #22252b);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -7px;
+}
+
+.q {
+  transform-origin: 114px 74px;
+  animation: rp 1800ms linear infinite;
+}
+@keyframes rp {
+  0% {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+  25% {
+    transform: scaleX(0.05);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scaleX(-1);
+    opacity: 0.9;
+  }
+  75% {
+    transform: scaleX(-0.05);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+}

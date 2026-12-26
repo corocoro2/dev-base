@@ -1,0 +1,146 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.sc {
+  position: relative;
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  height: 224px;
+  overflow-y: auto;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.sc:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 3px;
+}
+.st {
+  position: sticky;
+  top: 0;
+  height: 224px;
+  overflow: clip;
+}
+.sv {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sp {
+  height: 480px;
+}
+
+.a,
+.b,
+.d,
+.e {
+  animation: pr linear both;
+  animation-timeline: scroll(nearest block);
+  animation-range: 4% 22%;
+}
+.b {
+  animation-range: 28% 46%;
+}
+.d {
+  animation-range: 52% 70%;
+}
+.e {
+  animation-range: 76% 94%;
+}
+b {
+  position: absolute;
+  left: 24px;
+  bottom: 6px;
+  color: var(--k1, #22252b);
+  font-size: 19px;
+  animation: ps linear both;
+  animation-timeline: scroll(nearest block);
+}
+.t1 {
+  animation-name: pt;
+}
+.t2 {
+  animation-name: pv;
+}
+.t3 {
+  animation-name: pw;
+}
+@keyframes pr {
+  from {
+    opacity: 0;
+    transform: translate(-14px, -10px);
+  }
+}
+@keyframes ps {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  27%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes pt {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  27%,
+  48% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes pv {
+  0%,
+  48% {
+    opacity: 0;
+  }
+  51%,
+  72% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes pw {
+  0%,
+  72% {
+    opacity: 0;
+  }
+  75%,
+  100% {
+    opacity: 1;
+  }
+}
