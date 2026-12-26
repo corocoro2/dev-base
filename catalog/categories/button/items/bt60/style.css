@@ -1,0 +1,68 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(250px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.w {
+  padding: 24px 14px;
+  background: var(--k3, #101317);
+}
+/* 角だけに出る線。乗せると、辺がつながる */
+button {
+  width: 100%;
+  min-height: 74px;
+  background:
+    linear-gradient(#ffffff, #ffffff) 0 0 / var(--n) 3px,
+    linear-gradient(#ffffff, #ffffff) 0 0 / 3px var(--n),
+    linear-gradient(#ffffff, #ffffff) 100% 0 / var(--n) 3px,
+    linear-gradient(#ffffff, #ffffff) 100% 0 / 3px var(--n),
+    linear-gradient(#ffffff, #ffffff) 0 100% / var(--n) 3px,
+    linear-gradient(#ffffff, #ffffff) 0 100% / 3px var(--n),
+    linear-gradient(#ffffff, #ffffff) 100% 100% / var(--n) 3px,
+    linear-gradient(#ffffff, #ffffff) 100% 100% / 3px var(--n);
+  background-repeat: no-repeat;
+  --n: 20px;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+  transition: background-size 260ms;
+}
+button:hover {
+  --n: 100%;
+}
+button:active {
+  color: var(--k4, #ffd23f);
+}

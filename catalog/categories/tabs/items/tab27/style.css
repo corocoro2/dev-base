@@ -1,0 +1,92 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+[role="tabpanel"][hidden] {
+  display: none;
+}
+
+.w {
+  background: var(--k3, #ffe9e2);
+  color: var(--k1, #22252b);
+  text-align: center;
+}
+[role="tablist"] {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+[role="tab"] {
+  min-height: 50px;
+  padding: 0;
+  border-bottom: 4px solid var(--k4, #b3202c);
+  font-size: 18px;
+  font-weight: 700;
+}
+[aria-selected="true"] {
+  background: var(--k4, #b3202c);
+  color: #ffffff;
+}
+[role="tabpanel"] {
+  padding: 16px 14px 18px;
+}
+/* 残りは皮の色、選んだ1切れは実の色 */
+.c {
+  width: 118px;
+  height: 118px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 53px, var(--k4, #b3202c) 54px),
+    conic-gradient(var(--k5, #fff4cf) var(--p), var(--k6, #e58a7a) var(--p));
+}
+h3 {
+  font-size: 24px;
+  line-height: 1.4;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+[role="tabpanel"] p {
+  font-size: 15px;
+}

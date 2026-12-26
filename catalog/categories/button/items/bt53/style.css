@@ -1,0 +1,68 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(250px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.w {
+  padding: 14px 8px;
+  background: var(--k3, #f3ead9);
+}
+button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 116px;
+  padding: 0;
+  background:
+    radial-gradient(circle at 26% 50%, var(--k4, #e58a9a) 52px, transparent 53px),
+    radial-gradient(circle at 74% 50%, var(--k5, #8fb06a) 52px, transparent 53px),
+    radial-gradient(circle at 50% 50%, var(--k6, #fffdf4) 57px, transparent 58px), none;
+  color: var(--k1, #22252b);
+}
+b {
+  padding: 5px 12px;
+  background: var(--k6, #fffdf4);
+  font-size: 21px;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+}
+button:hover b {
+  background: var(--k1, #22252b);
+  color: #ffffff;
+}
+button:active {
+  transform: scale(0.96);
+}
