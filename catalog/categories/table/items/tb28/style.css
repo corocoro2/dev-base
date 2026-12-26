@@ -1,0 +1,80 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(320px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+caption {
+  text-align: left;
+  font-weight: 700;
+}
+
+.w {
+  background: var(--k3, #fff4e2);
+  color: var(--k1, #22252b);
+}
+caption {
+  padding: 10px 14px 4px;
+  font-size: 22px;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+}
+tr:first-of-type th {
+  padding: 4px 6px;
+  border-bottom: 3px solid var(--k4, #c22f22);
+  font-size: 13px;
+  text-align: left;
+}
+tr th:first-child {
+  padding-left: 14px;
+}
+th,
+td {
+  height: 44px;
+  padding: 0 3px;
+  border-bottom: 1px solid var(--k5, #c9a673);
+  font-size: 15px;
+  text-align: left;
+}
+tr:first-of-type th {
+  height: auto;
+}
+th {
+  white-space: nowrap;
+}
+td:nth-child(2) {
+  font-weight: 700;
+}
+td:nth-child(3) {
+  font-size: 12px;
+}

@@ -1,0 +1,99 @@
+:host {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  padding: 14px 16px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+}
+p,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w {
+  width: min(100%, 460px);
+}
+.w > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 0 14px;
+  align-items: center;
+  min-height: 58px;
+  padding: 7px 0;
+  box-sizing: border-box;
+  border-top: 1px solid var(--dc-line, #c9cdd3);
+}
+.w > li:first-child {
+  border-top: 0;
+}
+.n b {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.n small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--dc-mute, #55504a);
+  word-break: auto-phrase;
+}
+.v {
+  min-width: 0;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.t {
+  position: relative;
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 160px;
+  padding: 7px 10px 9px;
+  border: 1px solid var(--dc-line, #c4c9cf);
+  background: #ffffff;
+  color: var(--k1, #22252b);
+  line-height: 1.5;
+}
+.t b {
+  font-size: 14px;
+}
+.t small {
+  font-size: 12px;
+}
+.t i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--dc-main, #1f3a5f);
+}
+.is-ok small {
+  color: var(--k2, #1f6b43);
+  font-weight: 700;
+}
+.is-err {
+  border: 2px solid var(--dc-error, #b3261e);
+}
+.t button {
+  min-height: 32px;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: var(--k1, #22252b);
+  color: #ffffff;
+  font: 700 13px sans-serif;
+  cursor: pointer;
+}
+.is-no {
+  background: var(--k3, #eceef0);
+}
+.is-no b {
+  text-decoration: line-through;
+}

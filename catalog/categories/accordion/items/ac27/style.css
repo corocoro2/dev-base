@@ -1,0 +1,79 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.w {
+  display: grid;
+  gap: 14px;
+  padding: 18px 12px;
+  background: var(--k3, #7a2f22);
+  color: var(--k1, #22252b);
+}
+summary {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: 4px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--k1, #22252b) 10px,
+      transparent 10px calc(100% - 10px),
+      var(--k1, #22252b) calc(100% - 10px)
+    ),
+    linear-gradient(var(--k4, #c9a65a), var(--k5, #f3dfa8) 45%, var(--k6, #a8823a));
+  font-size: 19px;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+}
+.b {
+  margin: 0 14px;
+  padding: 16px 16px 18px;
+  border-bottom: 10px solid var(--k4, #c9a65a);
+  background: var(--k7, #fff8e6);
+}
+.b p {
+  font-size: 16px;
+  line-height: 1.9;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+}
+summary:hover {
+  color: var(--k8, #7a1a10);
+}

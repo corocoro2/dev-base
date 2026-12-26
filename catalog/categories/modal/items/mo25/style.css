@@ -1,0 +1,82 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.w {
+  background: var(--k1, #22252b);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.4);
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 118px;
+}
+.t {
+  padding: 14px 18px 18px;
+}
+h3 {
+  font-size: 26px;
+  line-height: 1.5;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+}
+p {
+  font-size: 14px;
+}
+.g {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+.g button {
+  min-height: 50px;
+  padding: 0;
+  background: var(--k3, #ffd23f);
+  color: var(--k1, #22252b);
+  font-size: 17px;
+  font-weight: 700;
+}
+.g button + button {
+  background: none;
+  box-shadow: inset 0 0 0 2px #ffffff;
+  color: #ffffff;
+  font-size: 15px;
+}
