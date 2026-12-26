@@ -1,0 +1,119 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.sc {
+  position: relative;
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  height: 224px;
+  overflow-y: auto;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.sc:focus-visible {
+  outline: 2px solid var(--dc-main, #1f3a5f);
+  outline-offset: 3px;
+}
+.st {
+  position: sticky;
+  top: 0;
+  height: 224px;
+  overflow: clip;
+}
+.sv {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sp {
+  height: 480px;
+}
+
+.l,
+.r {
+  animation: bl linear both;
+  animation-timeline: scroll(nearest block);
+  animation-range: 4% 52%;
+}
+.l {
+  transform-origin: 34px 124px;
+}
+.r {
+  transform-origin: 194px 124px;
+  animation-name: bb;
+}
+.p,
+.w {
+  animation: wp linear both;
+  animation-timeline: scroll(nearest block);
+  animation-range: 56% 88%;
+}
+.w {
+  animation-name: ww;
+}
+b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  color: #ffffff;
+  font-size: 25px;
+  text-align: center;
+  text-shadow: 0 0 6px var(--k1, #14456b);
+  animation: wt linear both;
+  animation-timeline: scroll(nearest block);
+  animation-range: 86% 96%;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+@keyframes bl {
+  from {
+    transform: rotate(-84deg);
+  }
+}
+@keyframes bb {
+  from {
+    transform: rotate(84deg);
+  }
+}
+@keyframes wp {
+  to {
+    transform: translateX(72px);
+  }
+}
+@keyframes ww {
+  to {
+    transform: translateX(-72px);
+  }
+}
+@keyframes wt {
+  from {
+    opacity: 0;
+  }
+}

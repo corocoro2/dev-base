@@ -1,0 +1,11 @@
+{
+  "id": "at25",
+  "no": 25,
+  "name": "鳴って踊る黒電話",
+  "aliases": ["黒電話", "着信", "受話器", "鳴る"],
+  "use": "電話の受付",
+  "trigger": "ループ",
+  "posterAt": 0.5,
+  "createdBy": "human",
+  "addedAt": "2026-12-25"
+}

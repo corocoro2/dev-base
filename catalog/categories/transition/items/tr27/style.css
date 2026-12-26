@@ -1,0 +1,113 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.sw {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.sw {
+  position: relative;
+  height: 224px;
+  overflow: hidden;
+}
+.a,
+.b {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+}
+
+.t {
+  position: absolute;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 62%;
+  height: 100%;
+  background: var(--k1, #e2492f);
+  color: #ffffff;
+  transition: transform 700ms cubic-bezier(0.5, 0, 0.3, 1);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    97% 10%,
+    100% 20%,
+    97% 30%,
+    100% 40%,
+    97% 50%,
+    100% 60%,
+    97% 70%,
+    100% 80%,
+    97% 90%,
+    100% 100%,
+    0 100%
+  );
+}
+.l {
+  left: 0;
+  transform-origin: 0 100%;
+}
+.r {
+  right: 0;
+  width: 40%;
+  background: var(--k2, #ffd23f);
+  clip-path: polygon(
+    5% 0,
+    100% 0,
+    100% 100%,
+    5% 100%,
+    0 90%,
+    5% 80%,
+    0 70%,
+    5% 60%,
+    0 50%,
+    5% 40%,
+    0 30%,
+    5% 20%,
+    0 10%
+  );
+  color: var(--k3, #22252b);
+  transform-origin: 100% 100%;
+}
+b {
+  font-size: 46px;
+  line-height: 1.4;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+.sw.is-next .l,
+:host([data-demo]) .sw .l {
+  transform: translate(-108%, 20%) rotate(-24deg);
+}
+.sw.is-next .r,
+:host([data-demo]) .sw .r {
+  transform: translate(112%, 30%) rotate(30deg);
+}

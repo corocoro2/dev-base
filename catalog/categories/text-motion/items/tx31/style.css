@@ -1,0 +1,130 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.c {
+  overflow: hidden;
+  text-align: center;
+}
+
+.c {
+  position: relative;
+  height: 210px;
+  background: var(--k1, #7a1f3c);
+}
+i {
+  position: absolute;
+  left: calc(50% - 42px);
+  top: 14px;
+  width: 42px;
+  height: 84px;
+  border-radius: 42px 0 0 42px;
+  background: linear-gradient(90deg, var(--k2, #ffe9a8), var(--k3, #e0a01f));
+  transform-origin: 100% 0;
+  animation: kl 3600ms infinite;
+}
+.r {
+  left: 50%;
+  border-radius: 0 42px 42px 0;
+  background: linear-gradient(90deg, var(--k3, #e0a01f), var(--k4, #c27a0a));
+  transform-origin: 0 0;
+  animation-name: kr;
+}
+h3 {
+  position: absolute;
+  left: calc(50% - 26px);
+  top: 26px;
+  width: 52px;
+  height: 166px;
+  overflow: hidden;
+}
+span {
+  display: grid;
+  place-items: center;
+  height: 166px;
+  background: #ffffff;
+  color: var(--k5, #b3201a);
+  font-size: 40px;
+  line-height: 1.2;
+  writing-mode: vertical-rl;
+  animation: ks 3600ms cubic-bezier(0.3, 0.8, 0.3, 1) infinite;
+  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  font-weight: 700;
+}
+@keyframes kl {
+  0%,
+  12% {
+    transform: none;
+  }
+  20% {
+    transform: rotate(86deg);
+  }
+  26%,
+  90% {
+    transform: rotate(74deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes kr {
+  0%,
+  12% {
+    transform: none;
+  }
+  20% {
+    transform: rotate(-86deg);
+  }
+  26%,
+  90% {
+    transform: rotate(-74deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes ks {
+  0%,
+  14% {
+    transform: translateY(-101%);
+  }
+  32%,
+  88% {
+    transform: none;
+  }
+  97%,
+  100% {
+    transform: translateY(-101%);
+  }
+}

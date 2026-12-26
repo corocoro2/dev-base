@@ -1,0 +1,84 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.c {
+  text-align: center;
+}
+.v {
+  position: relative;
+  height: 146px;
+  overflow: hidden;
+}
+p {
+  padding: 12px 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.sv {
+  display: block;
+}
+.sv {
+  width: 100%;
+  height: 100%;
+}
+
+.c {
+  background: var(--k1, #3a2135);
+  color: #ffffff;
+}
+.w {
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+  animation: bw 640ms ease-in-out var(--d) infinite alternate;
+}
+.q {
+  animation: bq 3s ease-in-out infinite alternate;
+}
+@keyframes bw {
+  from {
+    transform: scaleY(1.1);
+  }
+  to {
+    transform: scaleY(-0.5);
+  }
+}
+@keyframes bq {
+  from {
+    transform: translate(-10px, 6px);
+  }
+  to {
+    transform: translate(10px, -6px);
+  }
+}

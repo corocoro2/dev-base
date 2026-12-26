@@ -1,0 +1,89 @@
+p,
+h3,
+ul,
+li,
+dl,
+dd,
+dt,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.im {
+  position: relative;
+  overflow: hidden;
+}
+.c {
+  box-sizing: border-box;
+  width: min(228px, 100%);
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.16);
+}
+.c {
+  text-align: center;
+}
+.v {
+  position: relative;
+  height: 146px;
+  overflow: hidden;
+}
+p {
+  padding: 12px 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.sv {
+  display: block;
+}
+
+.c {
+  background: var(--k1, #f3e2c4);
+  color: var(--k2, #22252b);
+}
+u {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  height: 26px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--k3, #59636e) 0 17px,
+    var(--k2, #22252b) 17px 19px
+  );
+}
+.b {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+i {
+  position: absolute;
+  left: -76px;
+  bottom: 34px;
+  width: 76px;
+  animation: sr 4500ms linear infinite;
+  animation-delay: calc(var(--k) * -1500ms);
+}
+.sv {
+  width: 100%;
+}
+@keyframes sr {
+  to {
+    transform: translateX(330px);
+  }
+}
