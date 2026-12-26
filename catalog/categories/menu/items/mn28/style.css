@@ -1,0 +1,76 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+
+.w {
+  background: #ffffff;
+  color: var(--k1, #22252b);
+}
+.b {
+  position: relative;
+  display: block;
+  padding: 18px 18px 22px;
+  background: var(--k3, #c22f22);
+  color: #ffffff;
+  font-size: 54px;
+  line-height: 1.2;
+  font-family: "Dela Gothic One", system-ui, sans-serif;
+  font-weight: 400;
+}
+i {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  font: 700 34px sans-serif;
+  transition: transform 240ms;
+}
+.b:hover i {
+  transform: translateX(8px);
+}
+ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+li a {
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  font-size: 16px;
+  font-weight: 700;
+}
+li + li {
+  border-left: 1px solid var(--k1, #22252b);
+}
+li a:hover {
+  background: var(--k1, #22252b);
+  color: #ffffff;
+}

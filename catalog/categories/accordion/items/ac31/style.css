@@ -1,0 +1,78 @@
+p,
+h3,
+ul,
+ol,
+li,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:host {
+  font-size: 14px;
+  color: var(--k1, #22252b);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--k2, #1a63d8);
+  outline-offset: -3px;
+}
+.w {
+  position: relative;
+  box-sizing: border-box;
+  width: min(280px, 100%);
+  line-height: 1.6;
+}
+.sv {
+  display: block;
+  width: 100%;
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.w {
+  padding: 12px;
+  background: var(--k3, #b5562e);
+  color: var(--k1, #22252b);
+}
+details {
+  border: 6px solid #ffffff;
+  background: #ffffff;
+}
+details + details {
+  margin-top: 10px;
+}
+summary {
+  min-height: 52px;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(#ffffff, #ffffff) 50% 0 / 6px 100% no-repeat,
+    var(--k4, #8fd0ea);
+}
+b {
+  padding: 3px 14px;
+  background: #ffffff;
+  font-size: 18px;
+}
+details[open] summary {
+  min-height: 40px;
+  background: #ffffff;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 118px;
+}
+.i p {
+  padding: 8px 8px 6px;
+  font-size: 14px;
+}
