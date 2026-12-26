@@ -8,7 +8,7 @@ test.describe("見せるモード", () => {
     const total = await page.locator(".grid > .card").count();
     const ids = await page.locator(".grid > .card").evaluateAll((l) => l.map((x) => x.id));
     const last = await page.locator(".grid > .card").last().getAttribute("id");
-    const start = page.getByRole("button", { name: "見せる" });
+    const start = page.getByRole("button", { name: "見せる", exact: true });
     await start.click();
     const bar = page.getByRole("group", { name: "見せるモード" });
     await expect(bar).toBeVisible();
@@ -35,14 +35,14 @@ test.describe("見せるモード", () => {
     const opt = await first.locator("option").nth(1).getAttribute("value");
     await first.selectOption(opt ?? "");
     const shown = await page.locator(".grid > .card:visible").count();
-    await page.getByRole("button", { name: "見せる" }).click();
+    await page.getByRole("button", { name: "見せる", exact: true }).click();
     await expect(page.getByRole("group", { name: "見せるモード" })).toContainText(`1 / ${shown}`);
   });
 
   test("見せている間もアクセシビリティ違反がない", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("page/page-top/");
-    await page.getByRole("button", { name: "見せる" }).click();
+    await page.getByRole("button", { name: "見せる", exact: true }).click();
     const r = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
       .analyze();
@@ -52,7 +52,7 @@ test.describe("見せるモード", () => {
   test("ボタンで送れる（スマホ）", async ({ page }) => {
     await page.goto("parts/button/");
     const second = await page.locator(".grid > .card").nth(1).getAttribute("id");
-    await page.getByRole("button", { name: "見せる" }).click();
+    await page.getByRole("button", { name: "見せる", exact: true }).click();
     await page.getByRole("button", { name: "次の見本" }).click();
     await expect(page.locator(".card[data-on]")).toHaveAttribute("id", second ?? "");
     await page.getByRole("button", { name: "戻る" }).click();
