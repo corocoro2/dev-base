@@ -1,0 +1,112 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "base64",
+);
+
+test("近いページから始め、形・色・動きを替えて、1つ戻せる", async ({ page }) => {
+  await page.goto("build/");
+  await page.getByRole("button", { name: /^町のパン屋/ }).click();
+  const hero = page.locator('[data-b-part="hero"] > dc-item');
+  await expect(hero.locator("h1")).toBeVisible();
+  const before = await hero.locator("h1").textContent();
+  // 形を替えると、左のページがすぐ替わる
+  await page.locator("[data-b-use]").nth(1).click();
+  await expect(page.locator("[data-b-use]").nth(1)).toHaveAttribute("aria-pressed", "true");
+  await expect(hero.locator("h1,h2").first()).not.toHaveText(before ?? "");
+  await page.getByRole("button", { name: "1つ戻す" }).click();
+  await expect(hero.locator("h1")).toHaveText(before ?? "");
+  // 区画を足して、外す
+  await page.locator('[data-b-add="price"]').click();
+  await expect(page.locator('[data-b-part="price"]')).toHaveCount(1);
+  await page.getByRole("button", { name: "× 外す" }).click();
+  await expect(page.locator('[data-b-part="price"]')).toHaveCount(0);
+  // 色
+  const main = () =>
+    page
+      .locator("[data-b-page]")
+      .evaluate((el) => (el as HTMLElement).style.getPropertyValue("--dc-main"));
+  const was = await main();
+  await page.getByRole("tab", { name: "色と書体" }).click();
+  await page.locator('[data-b-scheme][aria-pressed="false"]').nth(1).click();
+  await expect.poll(main).not.toBe(was);
+  // 動き
+  await page.getByRole("tab", { name: "動き" }).click();
+  await page.getByRole("button", { name: "下から" }).click();
+  await expect(page.getByRole("button", { name: "下から" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  const box = await new AxeBuilder({ page }).include("[data-build]").analyze();
+  expect(box.violations.map((v) => `${v.id} ${v.nodes[0]?.html}`)).toEqual([]);
+});
+
+test("名前・見出し・写真を入れると載り、URL には入らない", async ({ page }) => {
+  await page.goto("build/");
+  await page.getByRole("button", { name: /^町のパン屋/ }).click();
+  await page.getByRole("tab", { name: "言葉と写真" }).click();
+  await page.getByLabel("お店・会社の名前").fill("ひなた製パン");
+  await expect(page.locator('[data-b-part="header"] > dc-item')).toContainText("ひなた製パン");
+  await page.getByLabel("見出し（改行できます）").fill("あさいちばんの\nパンがあります");
+  const hero = page.locator('[data-b-part="hero"] > dc-item');
+  await expect(hero).toContainText("パンがあります");
+  await page
+    .locator("[data-b-photo]")
+    .first()
+    .setInputFiles({ name: "a.png", mimeType: "image/png", buffer: PNG });
+  await expect(hero.locator("img")).toHaveCount(1);
+  // 形を替えても、見出しは引き継ぐ
+  await page.getByRole("tab", { name: "形" }).click();
+  await page.locator("[data-b-use]").nth(1).click();
+  await expect(hero).toContainText("パンがあります");
+  await page.getByRole("tab", { name: "渡す" }).click();
+  await page.getByRole("button", { name: "URLをコピー" }).click();
+  const link = await page.locator("[data-b-link]").inputValue();
+  expect(link).toContain("web-top~blocks~");
+  expect(decodeURIComponent(link)).not.toContain("ひなた");
+  expect(link.length).toBeLessThan(700);
+  // 受け取った側：同じ形で開き、名前は入っていない
+  const other = await page.context().browser()?.newPage();
+  if (!other) throw new Error("ページを開けない");
+  await other.goto(link);
+  await expect(other.locator('[data-b-part="hero"] > dc-item')).toBeVisible();
+  await expect(other.locator("[data-b-page]")).not.toContainText("ひなた製パン");
+  await other.close();
+});
+
+test("案を分けて残し、大きく見ると中の部品に触れる", async ({ page }) => {
+  await page.goto("build/");
+  await page.getByRole("button", { name: /^美容室/ }).click();
+  await expect(page.locator('[data-b-part="hero"]')).toBeVisible();
+  await page.getByRole("button", { name: "＋ 別の案も作る" }).click();
+  await page.getByRole("button", { name: "× 外す" }).click();
+  await expect(page.locator('[data-b-part="hero"]')).toHaveCount(0);
+  await page.getByRole("button", { name: "案1" }).click();
+  await expect(page.locator('[data-b-part="hero"]')).toHaveCount(1);
+  await page.getByRole("button", { name: "大きく見る" }).click();
+  await expect(page.locator('[data-b-part="hero"] > dc-item')).not.toHaveAttribute("inert", "");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "大きく見る" })).toBeFocused();
+  // 開き直すと続きから
+  await page.reload();
+  await page.getByRole("button", { name: "前の続きから" }).click();
+  await expect(page.getByRole("button", { name: "案2" })).toBeVisible();
+});
+
+test("ヒアリングで選んだページに合わせて区画が並ぶ", async ({ page }) => {
+  await page.goto("hearing/web/");
+  await page.locator('[data-jump="pages"]').click();
+  const sec = page.locator('[data-hq="pages"]');
+  await sec.locator('[data-each="price"][data-to="y"]').click();
+  await sec.locator('[data-each="access"][data-to="y"]').click();
+  await page.locator('[data-jump="look"]').click();
+  await page.locator('[data-hq="look"] [data-hear-build]').click();
+  await page.getByRole("button", { name: /^工務店/ }).click();
+  await expect(page.locator("[data-b-part]")).toHaveCount(5);
+  await expect(page.locator('[data-b-part="price"]')).toHaveCount(1);
+  await page.goBack();
+  await page.locator('[data-jump="summary"]').click();
+  await expect(page.locator("[data-hear-sum]")).toContainText("案1：");
+});

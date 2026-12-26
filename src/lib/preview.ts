@@ -1,7 +1,7 @@
 // プレビュー（要件 §7）：お気に入りをひな形の枠に当てはめる決まりごと。
 // ブラウザ側（src/scripts/preview.ts）とテストから読む。カタログ本体は取り込まない
 
-import { contrast, luminance } from "./color/wcag";
+import { contrast, luminance, onColor } from "./color/wcag";
 import { DEFAULT_PICK } from "./share";
 
 export type SlotKind = "scheme" | "color" | "font" | "item";
@@ -177,10 +177,7 @@ export function initialColorIndexes(hexes: string[]): Record<ColorRole, number> 
   return out;
 }
 
-/** メインの上に載せる文字色：白と黒のうちコントラストが高いほう（自動で補う色） */
-export function onColor(hex: string): string {
-  return contrast(hex, "#ffffff") >= contrast(hex, "#000000") ? "#ffffff" : "#000000";
-}
+export { onColor };
 
 export interface ColorCheck {
   label: string;
@@ -265,6 +262,8 @@ export function resolvePick(t: Template, slot: Slot, ctx: PickContext): string |
   const { ids, fromFavorites } = slotCandidates(slot, ctx);
   const p = ctx.picks[pickKey(t, slot)];
   if (p && ids.includes(p)) return p;
+  // 組み立てる・完成例から届いた見本は、お気に入りに無くてもそのまま使う
+  if (p && slot.categories.includes(ctx.categoryOf(p) ?? "")) return p;
   if (slot.kind === "color") {
     const favIds = ids.filter((i) => i !== DEFAULT_PICK);
     const at = initialColorIndexes(favIds.map((i) => ctx.hexOf(i) ?? ""))[slot.key as ColorRole];

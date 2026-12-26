@@ -72,3 +72,8 @@ export function mixOklab(a: string, p: number, b: string): string {
 export function rgb255(hex: string): [number, number, number] {
   return channels(hex).map((v) => Math.round(v * 255)) as [number, number, number];
 }
+
+/** メインの上に載せる文字色：白と黒のうちコントラストが高いほう（自動で補う色） */
+export function onColor(hex: string): string {
+  return contrast(hex, "#ffffff") >= contrast(hex, "#000000") ? "#ffffff" : "#000000";
+}

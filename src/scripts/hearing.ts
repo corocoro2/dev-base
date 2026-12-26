@@ -9,6 +9,7 @@ import {
   encodeHearing,
   type Question,
 } from "../lib/hearing";
+import { DEFAULT_PICK, encodeShare } from "../lib/share";
 
 const KEY = "hearing:v1";
 const MODE_KEY = "hearing-mode:v1";
@@ -37,10 +38,13 @@ export function setupHearing(): void {
   const root = document.querySelector<HTMLElement>("[data-hearing]");
   if (!root) return;
   const purpose = root.dataset.hearing ?? "";
-  const when = JSON.parse(root.dataset.when ?? "{}") as Record<string, Question["when"]>;
+  const rules = JSON.parse(root.dataset.rules ?? "{}") as Record<
+    string,
+    Pick<Question, "when" | "unless" | "retired">
+  >;
   const sections = [...root.querySelectorAll<HTMLElement>("section[data-hq]")];
   const ids = sections.map((s) => s.dataset.hq ?? "");
-  const qOf = (id: string): Question => ({ id, when: when[id] }) as unknown as Question;
+  const qOf = (id: string) => ({ id, ...rules[id] });
   const titleOf = (id: string) =>
     root.querySelector(`#q-${CSS.escape(id)}`)?.textContent?.trim() ?? id;
 
@@ -69,6 +73,12 @@ export function setupHearing(): void {
   const sync = (id: string) => {
     const sec = root.querySelector<HTMLElement>(`section[data-hq="${id}"]`);
     if (!sec) return;
+    // 選んである見本は、はじめに出す数に入っていなくても見せる
+    for (const x of answers[id]?.v ?? [])
+      sec
+        .querySelector(`[data-hear-pick="${x}"]`)
+        ?.closest("[data-rest]")
+        ?.removeAttribute("data-rest");
     const a = answers[id];
     const v = new Set(a?.s === "d" ? (a.v ?? []) : []);
     for (const b of sec.querySelectorAll<HTMLButtonElement>("[data-opt]"))
@@ -152,8 +162,14 @@ export function setupHearing(): void {
     }
   };
 
+  /** 続きを聞くとき、もう答えた質問は通らない（一覧からは、いつでも開いて直せる） */
+  const passed = new Set<string>();
+  const pass = () => {
+    passed.clear();
+    for (const id of Object.keys(answers)) passed.add(id);
+  };
   const step = (d: number) => {
-    const on = live();
+    const on = d < 0 ? live() : live().filter((id) => id === now || !passed.has(id));
     const next = on[Math.min(on.length - 1, Math.max(0, on.indexOf(now) + d))];
     if (next) show(next);
   };
@@ -168,7 +184,7 @@ export function setupHearing(): void {
   // —— 答える操作 ——
   root.addEventListener("click", (e) => {
     const t = (e.target as Element).closest<HTMLElement>(
-      "[data-opt],[data-each],[data-hear-pick],[data-set],[data-go],[data-jump],[data-hear-mode],[data-hear-scope],[data-hear-copy],[data-hear-print],[data-hear-reset]",
+      "[data-opt],[data-each],[data-hear-pick],[data-set],[data-go],[data-jump],[data-hear-mode],[data-hear-scope],[data-hear-copy],[data-hear-more-items],[data-hear-rest-no],[data-hear-build],[data-hear-print],[data-hear-reset]",
     );
     if (!t) return;
     const sec = t.closest<HTMLElement>("section[data-hq]");
@@ -197,6 +213,20 @@ export function setupHearing(): void {
       // 選んだ見本はお気に入りにも入れる（プレビュー・書き出しにそのままつなぐ）。外すときは触らない
       const fav = t.closest(".card")?.querySelector<HTMLButtonElement>("[data-fav]");
       if (on && fav?.getAttribute("aria-pressed") === "false") fav.click();
+    } else if (t.hasAttribute("data-hear-more-items")) {
+      const box = t.closest<HTMLElement>("[data-few]");
+      box?.removeAttribute("data-few");
+      t.parentElement?.remove();
+      box?.querySelector<HTMLElement>("[data-rest] [data-hear-pick]")?.focus();
+    } else if (t.hasAttribute("data-hear-rest-no")) {
+      const each = eachOf(a?.s === "d" ? a : undefined);
+      for (const b of sec?.querySelectorAll<HTMLElement>('[data-to="n"]') ?? [])
+        each[b.dataset.each ?? ""] ??= "n";
+      set(id, { s: "d", v: Object.entries(each).map(([k, x]) => `${k}=${x}`) });
+      say("残りをすべて不要にしました");
+    } else if (t.hasAttribute("data-hear-build")) {
+      // 戻ってきたときに次の質問から始まるよう、答えとして残してから移る
+      if (sec?.dataset.kind === "build") set(id, { s: "d" });
     } else if (t.dataset.set) {
       const s = t.dataset.set as "l" | "n";
       set(id, a?.s === s ? undefined : { s });
@@ -210,6 +240,8 @@ export function setupHearing(): void {
       mode(t.dataset.hearMode);
     } else if (t.dataset.hearScope) {
       scope(t.dataset.hearScope === "all");
+      if (all) pass();
+      else passed.clear();
       // 全部にしたら、まだ聞いていない最初の質問へ。絞ったら、範囲の中に戻す
       const on = live();
       const rest = on.find((x) => x !== "summary" && !answers[x]);
@@ -319,6 +351,24 @@ export function setupHearing(): void {
     );
   }
 
+  /** 組み立てる画面で作った案。見本の番号だけの URL にして添える */
+  function built(): string {
+    try {
+      const b = JSON.parse(localStorage.getItem("build:v1") ?? "null") as {
+        plans?: Record<string, string>[];
+      } | null;
+      const at = new URL("../../build/", location.href);
+      return (b?.plans ?? [])
+        .map(
+          (picks, i) =>
+            `案${i + 1}：${at.origin}${at.pathname}${encodeShare({ favorites: [], picks }, DEFAULT_PICK)}`,
+        )
+        .join("\n");
+    } catch {
+      return "";
+    }
+  }
+
   /** メールやチャットに貼れる、答えの文章（書き込んだ文章も入る） */
   function asText(): string {
     const on = every().filter((x) => x !== "summary");
@@ -350,6 +400,7 @@ export function setupHearing(): void {
     const sec = root?.querySelector<HTMLElement>(`section[data-hq="${id}"]`);
     if (!a || !sec) return "";
     const label = (sel: string) => sec.querySelector(sel)?.textContent?.trim() ?? "";
+    if (sec.dataset.kind === "build") return built() || "組み立てはまだありません";
     const parts: string[] = [];
     for (const v of a.v ?? []) {
       const [k, x] = v.split("=");
@@ -363,6 +414,7 @@ export function setupHearing(): void {
               ?.closest(".card")
               ?.querySelector(".no a")
               ?.textContent?.trim() ||
+            label(`[data-name="${k}"]`) ||
             (k as string),
         );
       }
@@ -377,6 +429,11 @@ export function setupHearing(): void {
   for (const s of sections) sync(s.dataset.hq ?? "");
   // URL に答えを映しておく（コピーしやすいように）
   scope(all);
+  // 途中まで答えてあれば、まだ答えていない質問から始める
+  if (Object.keys(answers).length) {
+    pass();
+    now = live().find((id) => !answers[id]) ?? "summary";
+  }
   store();
   show(now, false);
   // 準備ができるまでは押せないようにしてある（先に押した答えが消えないように）

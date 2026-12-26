@@ -1,0 +1,956 @@
+---
+// 組み立てる：お客さんが、近い完成例から始めて、形・色・書体・動き・言葉・写真を自分で替える画面。
+// 押したことはすぐ左のページに出る。動かすのは src/scripts/build.ts
+import Composition from "../../components/Composition.astro";
+import ToolHead from "../../components/look/ToolHead.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { MOTIONS, SPEEDS } from "../../lib/build";
+import { catalog, itemsOf } from "../../lib/catalog";
+import { EXAMPLES, examplePicks, loadExample } from "../../lib/examples";
+import type { ColorRole } from "../../lib/preview";
+import { url } from "../../lib/url";
+
+const c = catalog();
+const starts = EXAMPLES.map((e) => ({ ex: loadExample(c, e), picks: examplePicks(e) }));
+const schemes = itemsOf(c, "scheme");
+const fonts = itemsOf(c, "font");
+const data = {
+  base: url(""),
+  schemes: Object.fromEntries(schemes.map((s) => [s.id, s.params])),
+  fonts: Object.fromEntries(
+    fonts.map((f) => [
+      f.id,
+      { family: f.params.family, pkg: f.params.package, typeface: f.attrs.typeface },
+    ]),
+  ),
+};
+const four = ["bg", "main", "accent", "ink"] as const;
+---
+<BaseLayout wide fetches title="組み立てる" description="近い見本から始めて、形・色・言葉・写真を替えながらページを組む">
+  <ToolHead id="build" title="組み立てる">
+    <p class="lead">近いページを1つ選んで、形・色・動きを替えていきます。店の名前や写真も入れられます。</p>
+  </ToolHead>
+
+  <div class="build" data-build data-step="start" data-wait inert>
+    <section class="start" aria-labelledby="b-start-h">
+      <div class="sh">
+        <h2 id="b-start-h">どのページから始めますか</h2>
+        <button type="button" class="btn" data-b-resume hidden>前の続きから</button>
+      </div>
+      <ul class="starts">
+        {starts.map(({ ex, picks }) => (
+          <li>
+            <div class="win"><Composition ex={ex} width={1024} take={3} quiet /></div>
+            <button type="button" data-b-start={JSON.stringify(picks)}><b>{ex.name}</b><span>{ex.text}</span></button>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="work" aria-label="組み立て">
+      <div class="top">
+        <div class="seg" role="group" aria-label="見る幅">
+          <button type="button" data-b-view="pc" aria-pressed="false">PC</button>
+          <button type="button" data-b-view="sp" aria-pressed="false">スマホ</button>
+        </div>
+        <div class="seg" role="group" aria-label="案" data-b-plans></div>
+        <p class="acts">
+          <button type="button" data-b-undo disabled>1つ戻す</button>
+          <button type="button" data-b-again>選び直す</button>
+          <button type="button" class="strong" data-b-full>大きく見る</button>
+        </p>
+      </div>
+      <div class="cols">
+        <div class="stage">
+          <div class="scroll" data-b-scroll><div class="page" data-b-page></div></div>
+          <button type="button" class="close" data-b-full data-b-close>戻る</button>
+        </div>
+        <div class="side">
+          <div class="tabs" role="tablist" aria-label="替えるもの">
+            {([["shape", "形"], ["color", "色と書体"], ["motion", "動き"], ["words", "言葉と写真"], ["send", "渡す"]] as const).map(([id, label], i) => (
+              <button type="button" role="tab" id={`b-tab-${id}`} aria-controls={`b-panel-${id}`} aria-selected={i === 0 ? "true" : "false"} data-b-tab={id}>{label}</button>
+            ))}
+          </div>
+          <p class="note" data-b-note></p>
+          <div role="tabpanel" id="b-panel-shape" aria-labelledby="b-tab-shape" data-b-panel="shape" class="panel"></div>
+          <div role="tabpanel" id="b-panel-color" aria-labelledby="b-tab-color" data-b-panel="color" class="panel" hidden>
+            <h2>色の組</h2>
+            <ul class="schemes">
+              {schemes.map((s) => (
+                <li>
+                  <button type="button" data-b-scheme={s.id} aria-pressed="false">
+                    <span class="four" aria-hidden="true">{four.map((k) => <i style={`background:${(s.params as Record<ColorRole, string>)[k]}`} />)}</span>
+                    <span>{s.name}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <label class="own"><span>会社の色・ロゴの色から決める</span><input type="color" value="#1f57ad" data-b-own /></label>
+            <p class="help">絵と写真の色は変わりません。</p>
+            <h2>見出しの書体</h2>
+            <ul class="faces">
+              {fonts.map((f) => (
+                <li><button type="button" data-b-font={f.id} aria-pressed="false"><span class="b-face">季節の便り</span><small>{f.name}</small></button></li>
+              ))}
+            </ul>
+          </div>
+          <div role="tabpanel" id="b-panel-motion" aria-labelledby="b-tab-motion" data-b-panel="motion" class="panel" hidden>
+            <h2>区画が出てくるときの動き</h2>
+            <ul class="moves">
+              {MOTIONS.map((m) => (
+                <li>
+                  <button type="button" data-b-motion={m.id} aria-pressed="false"><span class="demo" aria-hidden="true"><i class={`d-${m.id}`}></i></span><span>{m.label}</span></button>
+                </li>
+              ))}
+            </ul>
+            <h2>かける時間</h2>
+            <div class="seg" role="group" aria-label="かける時間">
+              {SPEEDS.map((s) => <button type="button" data-b-speed={s.id} aria-pressed="false">{s.label}</button>)}
+            </div>
+            <p><button type="button" class="btn" data-b-replay>もう一度動かす</button></p>
+            <p class="help">ページを下へ送ると、区画が見えたときに動きます。</p>
+          </div>
+          <div role="tabpanel" id="b-panel-words" aria-labelledby="b-tab-words" data-b-panel="words" class="panel" hidden></div>
+          <div role="tabpanel" id="b-panel-send" aria-labelledby="b-tab-send" data-b-panel="send" class="panel" hidden>
+            <h2>この組み立てを渡す</h2>
+            <p><button type="button" class="btn main" data-b-copy>URLをコピー</button></p>
+            <p class="help">URL に入るのは見本の番号と色だけです。名前・言葉・写真は入りません。</p>
+            <label class="b-field" hidden><span>渡す URL</span><input type="text" readonly data-b-link /></label>
+            <p><button type="button" class="btn" data-b-print>印刷・PDF にする</button></p>
+            <p class="help">印刷・PDF には、入れた名前・言葉・写真も載ります。</p>
+            <h2>選んだ見本</h2>
+            <ol class="chosen" data-b-chosen></ol>
+            <p class="links"><a href={url("hearing/web/")}>ヒアリングに戻る</a><a data-b-preview href={url("preview/")}>役割ごとの色まで細かく直す</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script type="application/json" id="build-data" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />
+</BaseLayout>
+
+<script>
+  void import("../../scripts/build").then((m) => m.setupBuild());
+</script>
+
+<style>
+  .build {
+    padding-top: 24px;
+  }
+  .build[data-step="start"] .work,
+  .build:not([data-step="start"]) .start {
+    display: none;
+  }
+  /* 組み始めたら見出しの帯をしまい、画面を広く使う（読み上げには残す） */
+  :global(main:has([data-build][data-step="build"]) > .band) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .build {
+    scroll-margin-top: var(--site-bar);
+  }
+  .sh {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .sh h2 {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 30px);
+  }
+  .starts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 32px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .starts li {
+    position: relative;
+    min-width: 0;
+  }
+  .win {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--site-line);
+    transition: box-shadow var(--site-motion-base) var(--site-ease);
+  }
+  .starts li:hover .win {
+    box-shadow: 0 0 0 4px var(--site-ink);
+  }
+  .starts button {
+    display: grid;
+    gap: 2px;
+    width: 100%;
+    padding: 12px 0 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .starts button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .starts button:focus-visible {
+    outline: none;
+  }
+  .starts button:focus-visible::after {
+    outline: 3px solid var(--site-accent);
+    outline-offset: 3px;
+  }
+  .starts b {
+    font-size: 20px;
+  }
+  .starts span {
+    color: var(--site-mute);
+    font-size: 14px;
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+    margin: 0 0 0 auto;
+  }
+  .top :global(button),
+  .seg button {
+    min-height: 44px;
+    padding: 0 2px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: var(--site-mute);
+    font: inherit;
+    cursor: pointer;
+  }
+  .top :global(button:hover:enabled) {
+    color: var(--site-ink);
+  }
+  .top :global(button:disabled) {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .top :global(button[aria-pressed="true"]),
+  .seg button[aria-pressed="true"] {
+    border-color: var(--site-accent);
+    color: var(--site-ink);
+    font-weight: 700;
+  }
+  .top .strong {
+    padding: 0 18px;
+    border: 0;
+    background: var(--site-ink);
+    color: var(--site-bg);
+    font-weight: 700;
+  }
+  .top .strong:hover:enabled {
+    color: var(--site-bg);
+    background: var(--site-accent);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 24px;
+    align-items: start;
+  }
+  .stage {
+    position: sticky;
+    top: calc(var(--site-bar) + 10px);
+    border: 1px solid var(--site-line);
+    background: var(--site-stage);
+  }
+  .scroll {
+    height: calc(100dvh - var(--site-bar) - 90px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .page {
+    margin-inline: auto;
+    container-type: inline-size;
+    overflow: hidden;
+    background: var(--dc-surface);
+    color: var(--dc-ink);
+    color-scheme: light;
+    font-synthesis: style;
+  }
+  .close {
+    display: none;
+  }
+  .side {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+  .tabs {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    border-bottom: 1px solid var(--site-line);
+  }
+  .tabs button {
+    min-height: 46px;
+    margin-bottom: -1px;
+    padding: 0 3px;
+    border: 0;
+    border-bottom: 4px solid transparent;
+    background: none;
+    color: var(--site-mute);
+    font: inherit;
+    font-size: 15px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tabs button[aria-selected="true"] {
+    border-color: var(--site-accent);
+    color: var(--site-ink);
+    font-weight: 700;
+  }
+  .note {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .note:empty {
+    display: none;
+  }
+  .panel {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+  }
+  .panel[hidden] {
+    display: none;
+  }
+  .panel :global(h2) {
+    margin: 0;
+    font-size: 16px;
+  }
+  .panel p {
+    margin: 0;
+  }
+  .help {
+    color: var(--site-mute);
+    font-size: 13px;
+  }
+  .btn.main {
+    background: var(--site-ink);
+    border-color: var(--site-ink);
+    color: var(--site-bg);
+    font-weight: 700;
+  }
+  .schemes,
+  .faces,
+  .moves,
+  .chosen {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .schemes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 10px;
+  }
+  .schemes button,
+  .faces button,
+  .moves button {
+    display: grid;
+    gap: 4px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+  }
+  .four {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr 1fr;
+    height: 44px;
+    outline: 1px solid var(--site-line);
+  }
+  .schemes button[aria-pressed="true"] .four {
+    outline: 4px solid var(--site-accent);
+    outline-offset: 2px;
+  }
+  .schemes button[aria-pressed="true"] {
+    font-weight: 700;
+  }
+  .own {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .own input {
+    width: 72px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--site-line);
+    background: none;
+    cursor: pointer;
+  }
+  .faces button {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    min-height: 52px;
+    border-bottom: 1px solid var(--site-line);
+  }
+  .b-face {
+    font-size: 24px;
+    line-height: 1.3;
+    font-synthesis: none;
+  }
+  .faces small {
+    color: var(--site-mute);
+  }
+  .faces button[aria-pressed="true"] {
+    box-shadow: inset 5px 0 0 var(--site-accent);
+    padding-left: 14px;
+  }
+  .moves {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 10px;
+  }
+  .demo {
+    display: grid;
+    place-items: center;
+    height: 72px;
+    overflow: hidden;
+    background: var(--site-stage);
+  }
+  .demo i {
+    width: 52%;
+    height: 34px;
+    background: var(--site-accent);
+  }
+  .moves button[aria-pressed="true"] {
+    font-weight: 700;
+  }
+  .moves button[aria-pressed="true"] .demo {
+    outline: 4px solid var(--site-accent);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .demo i {
+      animation: 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+    }
+    :global([data-paused]) .demo i {
+      animation: none;
+    }
+    .demo .d-fade {
+      animation-name: d-fade;
+    }
+    .demo .d-up {
+      animation-name: d-up;
+    }
+    .demo .d-side {
+      animation-name: d-side;
+    }
+    .demo .d-zoom {
+      animation-name: d-zoom;
+    }
+    .demo .d-wipe {
+      animation-name: d-wipe;
+    }
+    .demo .d-drop {
+      animation-name: d-drop;
+    }
+  }
+  @keyframes d-fade {
+    0% {
+      opacity: 0;
+    }
+    40%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes d-up {
+    0% {
+      opacity: 0;
+      translate: 0 40px;
+    }
+    40%,
+    100% {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes d-side {
+    0% {
+      opacity: 0;
+      translate: -60px 0;
+    }
+    40%,
+    100% {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes d-zoom {
+    0% {
+      opacity: 0;
+      scale: 0.4;
+    }
+    40%,
+    100% {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+  @keyframes d-wipe {
+    0% {
+      clip-path: inset(0 0 100% 0);
+    }
+    40%,
+    100% {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes d-drop {
+    0% {
+      opacity: 0;
+      translate: 0 -54px;
+    }
+    22% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    30% {
+      translate: 0 -14px;
+    }
+    40%,
+    100% {
+      translate: 0 0;
+    }
+  }
+  .chosen {
+    font-size: 14px;
+  }
+  .chosen :global(li) {
+    padding: 7px 0;
+    border-bottom: 1px solid var(--site-line);
+  }
+  .chosen :global(span) {
+    display: inline-block;
+    min-width: 7.5em;
+    color: var(--site-mute);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    font-size: 14px;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    color: inherit;
+  }
+
+  @media (max-width: 960px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    /* ページを上に残し、替えたことがすぐ見えるようにする */
+    .stage {
+      top: var(--site-bar);
+      z-index: 2;
+    }
+    .scroll {
+      height: 42svh;
+    }
+    .acts {
+      margin-left: 0;
+    }
+    .build:not([data-step="start"]) {
+      padding-top: 6px;
+    }
+    .top {
+      gap: 0 18px;
+      margin-bottom: 4px;
+    }
+    /* 上に残るページの裏へ、操作が隠れないように */
+    .side :global(:is(button, input, textarea, summary)) {
+      scroll-margin-top: calc(42svh + var(--site-bar) + 20px);
+    }
+  }
+  @media (max-width: 420px) {
+    .tabs button {
+      font-size: 14px;
+    }
+  }
+
+  /* 大きく見る：操作を消して、ページだけにする */
+  .build[data-full] .stage {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    border: 0;
+  }
+  .build[data-full] .scroll {
+    height: 100dvh;
+  }
+  .build[data-full] .close {
+    display: block;
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    min-height: 48px;
+    padding: 0 24px;
+    border: 2px solid #ffffff;
+    background: #14264a;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  @media print {
+    :global(main) > :global(:not(.build)),
+    .top,
+    .side,
+    .close {
+      display: none !important;
+    }
+    .starts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .starts li {
+      break-inside: avoid;
+    }
+    .win {
+      width: 332px;
+      height: 249px;
+      overflow: hidden !important;
+    }
+    .win :global(.vp) {
+      zoom: 0.32 !important;
+    }
+    .cols {
+      display: block;
+    }
+    .build,
+    .stage {
+      position: static;
+      padding: 0;
+      border: 0;
+    }
+    .scroll {
+      height: auto;
+      overflow: visible;
+    }
+    .page {
+      zoom: 0.68 !important;
+    }
+  }
+</style>
+
+<style is:global>
+  /* スクリプトが作る要素 */
+  .b-part {
+    position: relative;
+  }
+  .b-item {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+  .b-hit {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .b-hit:hover,
+  .b-part[data-now] > .b-hit {
+    box-shadow: inset 0 0 0 5px #1f57ad;
+  }
+  .b-hit:hover::after,
+  .b-part[data-now] > .b-hit::after {
+    content: attr(aria-label);
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 6px 16px;
+    background: #1f57ad;
+    color: #ffffff;
+    font: 700 clamp(14px, 2.2cqi, 22px) / 1.5 var(--site-font);
+  }
+  .b-part[data-now] > .b-hit::after {
+    content: "いま選んでいる区画";
+  }
+  .b-hit:focus-visible {
+    outline: 6px solid #ffcb2e;
+    outline-offset: -8px;
+  }
+  [data-full] .b-hit {
+    display: none;
+  }
+  /* 印刷：選んでいる印を出さず、区画の途中でページを切らない */
+  @media print {
+    .b-hit {
+      display: none;
+    }
+    .b-part {
+      break-inside: avoid;
+    }
+  }
+  html[data-b-full] {
+    overflow: hidden;
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    html:not([data-paused]) .b-part.wait > .b-item {
+      visibility: hidden;
+    }
+  }
+  .b-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .b-list button {
+    min-height: 38px;
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--site-mute);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .b-list button[aria-current] {
+    border-color: var(--site-accent);
+    color: var(--site-ink);
+    font-weight: 700;
+  }
+  .b-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    align-items: center;
+    padding-top: 6px;
+    border-top: 2px solid var(--site-ink);
+  }
+  .b-head h2 {
+    margin-right: auto !important;
+    font-size: 20px !important;
+  }
+  .b-act {
+    min-height: 40px;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    color: var(--site-ink);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .b-act:hover:enabled {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .b-act:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .b-cards {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .b-card {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .b-win {
+    display: block;
+    min-height: 40px;
+    max-height: 210px;
+    overflow: hidden;
+    outline: 1px solid var(--site-line);
+    background: var(--site-stage);
+    color-scheme: light;
+  }
+  .b-win .b-item {
+    background: var(--dc-surface);
+    color: var(--dc-ink);
+  }
+  .b-card:hover .b-win {
+    outline: 3px solid var(--site-ink);
+  }
+  .b-card[aria-pressed="true"] .b-win {
+    outline: 4px solid var(--site-accent);
+  }
+  .b-nm {
+    font-size: 14px;
+  }
+  .b-card[aria-pressed="true"] .b-nm {
+    font-weight: 700;
+  }
+  .b-card[aria-pressed="true"] .b-nm::after {
+    content: "（いまの形）";
+  }
+  .b-more {
+    min-height: 48px;
+    border: 0;
+    border-block: 1px solid var(--site-line);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .b-add {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .b-add button {
+    width: 100%;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--site-line);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .b-add button:hover {
+    border-color: var(--site-ink);
+  }
+  .b-field {
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .b-field[hidden] {
+    display: none;
+  }
+  .b-field > span {
+    color: var(--site-mute);
+    overflow-wrap: anywhere;
+  }
+  .b-field :is(input[type="text"], textarea) {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    padding: 8px 10px;
+    border: 1px solid var(--site-line);
+    border-radius: 0;
+    background: var(--site-surface);
+    color: var(--site-ink);
+    font: 16px/1.5 var(--site-font);
+  }
+  .b-field textarea {
+    min-height: 76px;
+    resize: vertical;
+  }
+  .b-field input[type="file"] {
+    width: 100%;
+    min-height: 44px;
+    font: 14px/1.5 var(--site-font);
+  }
+  .b-photo {
+    display: grid;
+    gap: 2px;
+    justify-items: start;
+  }
+  .b-texts {
+    display: grid;
+  }
+  .b-texts summary {
+    min-height: 44px;
+    padding-top: 10px;
+    box-sizing: border-box;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .b-texts .b-field {
+    margin-bottom: 10px;
+  }
+  @media (max-width: 960px) {
+    /* スマホ：形は横に送って選ぶ（上のページを見たまま替えられる） */
+    .b-cards {
+      grid-auto-flow: column;
+      grid-auto-columns: 158px;
+      gap: 14px;
+      margin-inline: calc(var(--site-pad) * -1);
+      padding: 6px var(--site-pad) 8px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: var(--site-pad);
+    }
+    .b-cards li {
+      scroll-snap-align: start;
+    }
+    .b-win {
+      max-height: 190px;
+    }
+    .b-list {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .b-list li {
+      flex: none;
+    }
+  }
+</style>

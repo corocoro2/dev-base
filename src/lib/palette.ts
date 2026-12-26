@@ -1,9 +1,8 @@
 // 1色から配色案をつくる。色相の関係（同じ・近い・反対…）という客観的な決め方だけを使う。
 // ブラウザでも動かすので、色ライブラリは使わない
 import { fitContrast, hexOf, type Lch, lchOf } from "./color/lite";
-import { contrast, mixOklab, WCAG } from "./color/wcag";
+import { contrast, mixOklab, onColor, WCAG } from "./color/wcag";
 import { DRESS_ROLES } from "./dress-pack";
-import { onColor } from "./preview";
 
 /** 1つの案に並べる役割（7色） */
 export const PALETTE_ROLES = [

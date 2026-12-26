@@ -13,11 +13,22 @@ export const getStaticPaths = (() =>
 
 const { p } = Astro.props as { p: Purpose };
 const c = catalog();
+// 質問の条件（続きの質問・重なる質問・もう聞かない質問）
+const rules = Object.fromEntries(
+  p.questions
+    .filter((q) => q.when || q.unless || q.retired)
+    .map((q) => [q.id, { when: q.when, unless: q.unless, retired: q.retired }]),
+);
+/** 見本で選ぶ質問で、はじめに出す数。残りは「ほかの見本も見る」で出す */
+const FEW = 8;
+/** 分類の全体から、間を空けて選ぶ（番号の近い、似たものばかりにならないように） */
+const few = (ids: string[]) =>
+  new Set(Array.from({ length: FEW }, (_, i) => ids[Math.floor((i * ids.length) / FEW)]));
 const firsts = p.questions.filter((q) => q.first).length;
 const cat = (id: string) => c.categories.find((x) => x.id === id);
 ---
 <BaseLayout title={`ヒアリング：${p.name}`} description={p.lead}>
-  <div class="hear" data-hearing={p.id} inert data-when={JSON.stringify(Object.fromEntries(p.questions.filter((q) => q.when).map((q) => [q.id, q.when])))}>
+  <div class="hear" data-hearing={p.id} inert data-rules={JSON.stringify(rules)}>
     <header class="hh">
       <p class="crumb"><a href={url("hearing/")}>ヒアリング</a></p>
       <h1>{p.name}</h1>
@@ -72,19 +83,37 @@ const cat = (id: string) => c.categories.find((x) => x.id === id);
                 ))}
               </ul>
             )}
+            {q.kind === "each" && (
+              <p class="morebtn"><button type="button" class="btn" data-hear-rest-no>残りはすべて不要にする</button></p>
+            )}
 
-            {q.kind === "items" &&
+            {q.kind === "items" && !q.retired &&
               q.categories?.map((id) => {
                 const k = cat(id);
-                return k ? (
-                  <div class="items">
+                if (!k) return null;
+                const list = itemsOf(c, id);
+                const top = few(list.map((x) => x.id));
+                return (
+                  <div class="items" data-few={list.length > FEW ? "" : undefined}>
                     <h3>{k.name}</h3>
                     <ol class="grid" data-mode={k.renderMode}>
-                      {itemsOf(c, id).map((item) => <ItemCard item={item} category={k} anyMedia pick />)}
+                      {list.map((item) => <ItemCard item={item} category={k} anyMedia pick rest={!top.has(item.id)} />)}
                     </ol>
+                    {list.length > FEW && (
+                      <p class="morebtn"><button type="button" class="btn" data-hear-more-items>ほかの見本も見る（あと {list.length - FEW}）</button></p>
+                    )}
                   </div>
-                ) : null;
+                );
               })}
+            {q.kind === "items" && q.retired && (
+              <ul hidden>
+                {q.categories?.flatMap((id) => itemsOf(c, id)).map((x) => <li data-name={x.id}>{x.name}</li>)}
+              </ul>
+            )}
+
+            {q.kind === "build" && (
+              <p class="go"><a class="gob" href={url("build/")} data-hear-build>組み立てる →</a></p>
+            )}
 
             {q.kind === "text" && (
               <textarea data-text rows="5" aria-labelledby={`q-${q.id}`}></textarea>
@@ -110,6 +139,7 @@ const cat = (id: string) => c.categories.find((x) => x.id === id);
           </p>
           <div class="cols" data-hear-sum></div>
           <p class="acts">
+            {p.questions.some((q) => q.kind === "build") && <a href={url("build/")} data-hear-build>組み立てたページを見る</a>}
             <button type="button" data-hear-copy="url">URL をコピー</button>
             <button type="button" data-hear-copy="text">答えを文章でコピー</button>
             <button type="button" data-hear-print>印刷・PDF にする</button>
@@ -245,6 +275,30 @@ const cat = (id: string) => c.categories.find((x) => x.id === id);
   }
   .q[hidden] {
     display: none;
+  }
+  .items[data-few] :global(.card[data-rest]) {
+    display: none;
+  }
+  .morebtn {
+    margin: 12px 0 0;
+  }
+  .go {
+    margin: 4px 0 8px;
+  }
+  .gob {
+    display: inline-flex;
+    align-items: center;
+    min-height: 60px;
+    padding: 0 32px;
+    background: var(--site-ink);
+    color: var(--site-bg);
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .gob:hover {
+    background: var(--site-accent);
+    color: var(--site-on-accent);
   }
   /* @made:qin */
   .q {
