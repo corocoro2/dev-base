@@ -353,11 +353,16 @@ export function setupHearing(): void {
 
   /** 組み立てる画面で作った案。見本の番号だけの URL にして添える */
   function built(): string {
+    const paper = root
+      ?.querySelector<HTMLAnchorElement>("a.gob")
+      ?.pathname.endsWith("/build/paper/");
     try {
-      const b = JSON.parse(localStorage.getItem("build:v1") ?? "null") as {
+      const b = JSON.parse(
+        localStorage.getItem(paper ? "build-paper:v1" : "build:v1") ?? "null",
+      ) as {
         plans?: Record<string, string>[];
       } | null;
-      const at = new URL("../../build/", location.href);
+      const at = new URL(paper ? "../../build/paper/" : "../../build/", location.href);
       return (b?.plans ?? [])
         .map(
           (picks, i) =>

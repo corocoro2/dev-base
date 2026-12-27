@@ -3,10 +3,14 @@ import type { APIRoute, GetStaticPaths } from "astro";
 import { BUILD_CATEGORIES, type Piece } from "../../../lib/build";
 import { catalog, itemNumber, itemsOf } from "../../../lib/catalog";
 import { isInfinite } from "../../../lib/extract";
+import { PAPER_CATEGORIES } from "../../../lib/paper-build";
 import { partHtml } from "../../../lib/preview";
+import { realSize } from "../../../lib/realsize";
 
 export const getStaticPaths = (() =>
-  BUILD_CATEGORIES.map((cat) => ({ params: { cat } }))) satisfies GetStaticPaths;
+  [...BUILD_CATEGORIES, ...PAPER_CATEGORIES].map((cat) => ({
+    params: { cat },
+  }))) satisfies GetStaticPaths;
 
 export const GET: APIRoute = ({ params }) => {
   const c = catalog();
@@ -16,6 +20,7 @@ export const GET: APIRoute = ({ params }) => {
     name: it.name,
     css: it.css,
     html: partHtml(it.html),
+    ...(it.category === "name-card" && realSize(it)?.w === 55 ? { tall: true } : {}),
     ...(isInfinite(it.css) ? { loop: true } : {}),
   }));
   return new Response(JSON.stringify(list), {

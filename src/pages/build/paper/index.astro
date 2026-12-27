@@ -1,0 +1,149 @@
+---
+// 紙を組み立てる：チラシ・品書き・名刺を1枚選び、形・色・言葉・写真・大きさ・うら面を自分で替える画面。
+// 動かすのは src/scripts/build-paper.ts
+import BuildKinds from "../../../components/BuildKinds.astro";
+import ToolHead from "../../../components/look/ToolHead.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { catalog, itemsOf } from "../../../lib/catalog";
+import { KINDS, PAPER_SIZES, sizeFromName } from "../../../lib/paper-build";
+import type { ColorRole } from "../../../lib/preview";
+import { url } from "../../../lib/url";
+import "../../../styles/build.css";
+import "../../../styles/build-paper.css";
+
+const c = catalog();
+const schemes = itemsOf(c, "scheme");
+const fonts = itemsOf(c, "font");
+const data = {
+  base: url(""),
+  schemes: Object.fromEntries(schemes.map((s) => [s.id, s.params])),
+  fonts: Object.fromEntries(
+    fonts.map((f) => [
+      f.id,
+      { family: f.params.family, pkg: f.params.package, typeface: f.attrs.typeface },
+    ]),
+  ),
+  // ヒアリングの「大きさは」の答えから始められるようにする
+  sizes: Object.fromEntries(
+    itemsOf(c, "paper-size").flatMap((x) => {
+      const id = sizeFromName(x.name);
+      return id ? [[x.id, id]] : [];
+    }),
+  ),
+};
+const four = ["bg", "main", "accent", "ink"] as const;
+const tabs = [
+  ["shape", "形"],
+  ["color", "色"],
+  ["words", "言葉と写真"],
+  ["back", "うら"],
+  ["size", "大きさ"],
+  ["send", "渡す"],
+] as const;
+---
+<BaseLayout wide fetches title="紙を組み立てる" description="チラシ・品書き・名刺を、形・色・言葉・写真・大きさを替えながら組む">
+  <ToolHead id="build" title="組み立てる">
+    <p class="lead">チラシ・品書き・名刺から近いものを1枚選んで、言葉・写真・色を替えていきます。うら面と大きさも決められます。</p>
+  </ToolHead>
+
+  <div class="build paper" data-build-paper data-step="start" data-wait inert>
+    <section class="start" aria-labelledby="p-start-h">
+      <BuildKinds now="paper" />
+      <div class="sh">
+        <h2 id="p-start-h">どの紙から始めますか</h2>
+        <button type="button" class="btn" data-p-resume hidden>前の続きから</button>
+      </div>
+      <div class="seg kinds" role="group" aria-label="紙の種類">
+        {KINDS.map((k) => <button type="button" data-p-kind={k.id} aria-pressed="false">{k.label}</button>)}
+      </div>
+      <ul class="b-cards all" data-p-grid></ul>
+    </section>
+
+    <section class="work" aria-label="組み立て">
+      <div class="top">
+        <div class="seg" role="group" aria-label="案" data-p-plans></div>
+        <p class="acts">
+          <button type="button" data-p-undo disabled>1つ戻す</button>
+          <button type="button" data-p-again>選び直す</button>
+          <button type="button" class="strong" data-p-full>大きく見る</button>
+        </p>
+      </div>
+      <div class="cols">
+        <div class="stage">
+          <div class="scroll" data-p-scroll tabindex="0" role="region" aria-label="組んでいる紙"><div class="desk" data-p-desk></div></div>
+          <button type="button" class="close" data-p-full data-p-close>戻る</button>
+        </div>
+        <div class="side">
+          <div class="tabs" role="tablist" aria-label="替えるもの">
+            {tabs.map(([id, label], i) => (
+              <button type="button" role="tab" id={`p-tab-${id}`} aria-controls={`p-panel-${id}`} aria-selected={i === 0 ? "true" : "false"} data-p-tab={id}>{label}</button>
+            ))}
+          </div>
+          <p class="note" data-p-note></p>
+          <div role="tabpanel" id="p-panel-shape" aria-labelledby="p-tab-shape" data-p-panel="shape" class="panel">
+            <div class="seg kinds" role="group" aria-label="紙の種類">
+              {KINDS.map((k) => <button type="button" data-p-kind={k.id} aria-pressed="false">{k.label}</button>)}
+            </div>
+            <ul class="b-cards two" data-p-shapes></ul>
+          </div>
+          <div role="tabpanel" id="p-panel-color" aria-labelledby="p-tab-color" data-p-panel="color" class="panel" hidden>
+            <h2>色の組</h2>
+            <p><button type="button" class="btn" data-p-plain aria-pressed="false">見本の色のまま</button></p>
+            <ul class="schemes">
+              {schemes.map((s) => (
+                <li>
+                  <button type="button" data-p-scheme={s.id} aria-pressed="false">
+                    <span class="four" aria-hidden="true">{four.map((k) => <i style={`background:${(s.params as Record<ColorRole, string>)[k]}`} />)}</span>
+                    <span>{s.name}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <label class="own"><span>会社の色・ロゴの色から決める</span><input type="color" value="#1f57ad" data-p-own /></label>
+            <p class="help">絵は、いちばん下に敷いた色だけが変わります。写真の色は変わりません。</p>
+            <h2>題の書体</h2>
+            <ul class="faces">
+              {fonts.map((f) => (
+                <li><button type="button" data-p-font={f.id} aria-pressed="false"><span class="b-face">季節の便り</span><small>{f.name}</small></button></li>
+              ))}
+            </ul>
+          </div>
+          <div role="tabpanel" id="p-panel-words" aria-labelledby="p-tab-words" data-p-panel="words" class="panel" hidden></div>
+          <div role="tabpanel" id="p-panel-back" aria-labelledby="p-tab-back" data-p-panel="back" class="panel" hidden></div>
+          <div role="tabpanel" id="p-panel-size" aria-labelledby="p-tab-size" data-p-panel="size" class="panel" hidden>
+            <h2>仕上がりの大きさ</h2>
+            <p data-p-card hidden>名刺は 91 × 55 mm です。</p>
+            <ul class="sizes" data-p-sizes>
+              {PAPER_SIZES.map((s) => (
+                <li>
+                  <button type="button" data-p-size={s.id} aria-pressed="false">
+                    <i style={`--w:${s.w};--h:${s.h}`} aria-hidden="true"></i>
+                    <span><b>{s.name}</b><small class="num">{s.w} × {s.h} mm</small></span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <p><button type="button" class="btn" data-p-real aria-pressed="false">実際の大きさで見る</button></p>
+            <p class="help">画面によって少しずれます。正しい大きさは、印刷して確かめてください。</p>
+          </div>
+          <div role="tabpanel" id="p-panel-send" aria-labelledby="p-tab-send" data-p-panel="send" class="panel" hidden>
+            <h2>この組み立てを渡す</h2>
+            <p><button type="button" class="btn main" data-p-copy>URLをコピー</button></p>
+            <p class="help">URL に入るのは見本の番号・色・大きさだけです。言葉・写真は入りません。</p>
+            <label class="b-field" hidden><span>渡す URL</span><input type="text" readonly data-p-link /></label>
+            <p><button type="button" class="btn" data-p-print>印刷・PDF にする</button></p>
+            <p class="help">選んだ大きさの紙で出ます。入れた言葉・写真も載ります。打ち合わせ用で、塗り足し（切り落とす余白）は付きません。</p>
+            <h2>選んだ見本</h2>
+            <ol class="chosen" data-p-chosen></ol>
+            <p class="links"><a href={url("hearing/flyer/")}>ヒアリングに戻る</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script type="application/json" id="build-data" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />
+</BaseLayout>
+
+<script>
+  void import("../../../scripts/build-paper").then((m) => m.setupBuildPaper());
+</script>

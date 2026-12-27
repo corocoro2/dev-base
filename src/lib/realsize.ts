@@ -15,7 +15,8 @@ const LEAST_MM = 80;
 export function realSize(item: LoadedItem): Size | undefined {
   if (A4.has(item.category)) return { w: 210, h: 297 };
   if (item.category === "name-card") {
-    return /class="c [pv]"/.test(item.html) ? { w: 55, h: 91 } : { w: 91, h: 55 };
+    const tall = /class="c [pv]"/.test(item.html) || !/aspect-ratio: 91 \/ 55/.test(item.css);
+    return tall ? { w: 55, h: 91 } : { w: 91, h: 55 };
   }
   if (!RATIO.has(item.category)) return undefined;
   const m = item.css.match(/aspect-ratio: (\d+) \/ (\d+)/);

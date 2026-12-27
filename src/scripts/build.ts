@@ -18,12 +18,27 @@ import {
   WORDS_KEY,
   withSections,
 } from "../lib/build";
-import { fitContrast, hexOf, lchOf } from "../lib/color/lite";
-import { fontFallback } from "../lib/fonts";
 import type { Answers } from "../lib/hearing";
-import { type ColorRole, DEFAULT_COLORS, DERIVED_MIX, onColor } from "../lib/preview";
-import { recolor, recolorVars } from "../lib/recolor";
+import { type ColorRole, DEFAULT_COLORS } from "../lib/preview";
 import { DEFAULT_PICK, decodeShare, encodeShare } from "../lib/share";
+import {
+  dressColors,
+  type FontData,
+  fitIn,
+  fontKit,
+  h,
+  headOf,
+  layers,
+  lines,
+  NAME,
+  own,
+  ownColors,
+  paint,
+  read,
+  shrink,
+  units,
+  write,
+} from "./build-core";
 
 type Picks = Record<string, string>;
 interface State {
@@ -40,11 +55,6 @@ interface Words {
   /** 区画ごとの写真（何枚目 → 縮めた画像）。形を替えても引き継ぐ */
   photos: Record<string, Record<string, string>>;
 }
-interface FontData {
-  family: string;
-  pkg: string;
-  typeface: string;
-}
 interface Data {
   base: string;
   schemes: Record<string, Record<ColorRole, string>>;
@@ -55,27 +65,6 @@ const WIDTH = { pc: 1024, sp: 375 } as const;
 /** 一度に出す形の数。多すぎると選べないので、残りは「ほかの形も見る」で出す */
 const FEW = 6;
 
-const h = (tag: string, attrs: Record<string, string> = {}, ...kids: (Node | string)[]) => {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-  el.append(...kids);
-  return el;
-};
-const read = <T>(k: string): T | null => {
-  try {
-    return JSON.parse(localStorage.getItem(k) ?? "null") as T | null;
-  } catch {
-    return null;
-  }
-};
-const write = (k: string, v: unknown): boolean => {
-  try {
-    localStorage.setItem(k, JSON.stringify(v));
-    return true;
-  } catch {
-    return false;
-  }
-};
 const say = (text: string) => document.getElementById("announce")?.replaceChildren(text);
 const still = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches ||
@@ -134,20 +123,7 @@ export async function setupBuild(): Promise<void> {
   // —— 色と書体 ——
   const colors = (): Record<ColorRole, string> => {
     const own = picks()[key("own")];
-    if (own && /^[0-9a-f]{6}$/.test(own)) {
-      const x = lchOf(`#${own}`);
-      const main = fitContrast(`#${own}`, "#ffffff", 4.5);
-      return {
-        bg: "#ffffff",
-        ink: "#22252b",
-        main,
-        accent: fitContrast(
-          hexOf({ l: 0.58, c: Math.max(0.06, x.c * 0.8), h: x.h + 160 }),
-          "#ffffff",
-          3,
-        ),
-      };
-    }
+    if (own && /^[0-9a-f]{6}$/.test(own)) return ownColors(`#${own}`);
     return data.schemes[picks()[key("scheme")] ?? ""] ?? { ...DEFAULT_COLORS };
   };
   /** 色を決めるまでは、見本の色のまま見せる */
@@ -157,31 +133,7 @@ export async function setupBuild(): Promise<void> {
     return Boolean(own || (s && s !== DEFAULT_PICK));
   };
   const font = (slot: string) => data.fonts[picks()[key(slot)] ?? ""];
-  // 一覧の見本が使う書体は、見本に出てくる文字だけに絞ってある。ここでは好きな言葉を入れられるので、
-  // 全部の文字が入ったものを別の名前（頭に B）で読み、混ざらないようにする
-  const fontJobs = new Set<string>();
-  const ensureFont = (f?: FontData) => {
-    if (!f || fontJobs.has(f.pkg)) return;
-    fontJobs.add(f.pkg);
-    const link = h("link", { rel: "stylesheet", href: `${data.base}fonts/${f.pkg}.all.css` });
-    link.addEventListener("error", () => {
-      fontJobs.delete(f.pkg);
-      link.remove();
-    });
-    document.head.append(link);
-  };
-  const stack = (f?: FontData) =>
-    f ? `"B ${f.family}", ${fontFallback(f.typeface)}` : "var(--site-font)";
-  /** 書き換えた区画では、見本の CSS の中の書体も、全部の文字が入ったものにする */
-  const widen = (css: string) => {
-    let out = css;
-    for (const f of Object.values(data.fonts)) {
-      if (!out.includes(`"${f.family}"`)) continue;
-      ensureFont(f);
-      out = out.replaceAll(`"${f.family}"`, `"B ${f.family}"`);
-    }
-    return out;
-  };
+  const { ensureFont, stack, widen } = fontKit(data.base, data.fonts);
   const touched = (k: string, it: Piece) =>
     Boolean(
       words.heads[k] || words.texts[it.id] || (words.name && (k === "header" || k === "footer")),
@@ -192,17 +144,7 @@ export async function setupBuild(): Promise<void> {
     const body = font("bodyFont");
     ensureFont(head);
     ensureFont(body);
-    const vars: Record<string, string> = {
-      surface: c.bg,
-      ink: c.ink,
-      main: c.main,
-      "on-main": onColor(c.main),
-      deep: `color-mix(in oklab, ${c.main} 65%, #000000)`,
-      sub: c.accent,
-    };
-    for (const [k, d] of Object.entries(DERIVED_MIX))
-      vars[k] = `color-mix(in oklab, ${c[d.from]} ${d.p * 100}%, ${c.bg})`;
-    for (const [k, v] of Object.entries(vars)) el.style.setProperty(`--dc-${k}`, v);
+    dressColors(el, c);
     if (head) el.style.setProperty("--pv-head", stack(head));
     else el.style.removeProperty("--pv-head");
     el.style.fontFamily = stack(body);
@@ -214,135 +156,12 @@ export async function setupBuild(): Promise<void> {
     shadow.innerHTML = `<style>${css}</style><style>${touched(k, it) ? widen(it.css) : it.css}</style>${it.html}`;
     el.toggleAttribute("data-loop", Boolean(it.loop));
     el.setAttribute("data-playing", "");
-    paint(el, it);
+    paint(el, it, tinted() ? colors() : null);
   };
-  /** 決めた色に合わせて、見本の中の色を寄せる */
-  const paint = (el: HTMLElement, it: Piece) => {
-    for (const p of [...el.style]) if (p.startsWith("--k")) el.style.removeProperty(p);
-    const map = tinted() ? recolor(it.css, it.html, colors()) : new Map<string, string>();
-    for (const [k, v] of recolorVars(it.css, map)) el.style.setProperty(k, v);
-    for (const x of el.shadowRoot?.querySelectorAll<HTMLElement>("[style]") ?? []) {
-      const from = x.dataset.from ?? x.getAttribute("style") ?? "";
-      x.dataset.from = from;
-      x.setAttribute(
-        "style",
-        from.replace(/(--[\w-]+:\s*)(#[0-9a-f]{6})\b/gi, (all, p: string, hex: string) => {
-          const to = map.get(hex.toLowerCase());
-          return to ? p + to : all;
-        }),
-      );
-    }
-  };
-
   // —— 言葉と写真 ——
-  const units = (shadow: ShadowRoot) => {
-    const out: Text[] = [];
-    const w = document.createTreeWalker(shadow, NodeFilter.SHOW_TEXT);
-    while (w.nextNode()) {
-      const t = w.currentNode as Text;
-      if (t.data.trim() && !t.parentElement?.closest("style,svg,option,textarea,.vh,.sr"))
-        out.push(t);
-    }
-    return out;
-  };
-  /** 見出し：文字と改行だけでできているもの（飾りの入った見出しは、ほかの言葉と同じに扱う） */
-  const headOf = (shadow: ShadowRoot): HTMLElement | null => {
-    const el = shadow.querySelector<HTMLElement>("h1:not(.vh,.sr),h2:not(.vh,.sr)");
-    if (!el) return null;
-    if (layers(el)) return el;
-    if (el.hasAttribute("aria-label")) return null;
-    return [...el.childNodes].every((n) => n.nodeType === 3 || n.nodeName === "BR") ? el : null;
-  };
-  /** 同じ言葉をずらして重ねた見出し。どの層にも同じ言葉を入れる */
-  const layers = (el: HTMLElement): HTMLElement[] | null => {
-    const all = [...el.children] as HTMLElement[];
-    return all.length > 1 &&
-      all.length === el.childNodes.length &&
-      all.every((x) => x.tagName === "SPAN" && x.textContent === all[0]?.textContent)
-      ? all
-      : null;
-  };
-  const lines = (el: HTMLElement) =>
-    [...(layers(el)?.[0] ?? el).childNodes]
-      .map((n) => (n.nodeName === "BR" ? "\n" : (n.textContent ?? "")))
-      .join("");
-  const NAME = ".lg,.logo,.brand";
-  /** 入れた言葉の、もとの中身。文字の大きさを決めるときに比べる */
-  const was = new WeakMap<HTMLElement, Node[]>();
-  const inside = (nodes: Node[]) =>
-    nodes.flatMap((n) => {
-      const range = document.createRange();
-      range.selectNodeContents(n);
-      // 書体の上下の空きは、文字が無いので除く
-      return [...range.getClientRects()].map((b) => ({
-        l: b.left,
-        r: b.right,
-        t: b.top + b.height * 0.18,
-        b: b.bottom - b.height * 0.18,
-      }));
-    });
-  /** ほかの文字への重なりと、区画からのはみ出しの数 */
-  const trouble = (el: HTMLElement, shadow: ShadowRoot, host: HTMLElement) => {
-    const mine = inside([el]);
-    const box = host.getBoundingClientRect();
-    const edge = box.width * 0.025;
-    const others = units(shadow).filter((t) => !el.contains(t));
-    const rects = others.flatMap((t) => {
-      const press = t.parentElement?.closest("a,button")?.getBoundingClientRect();
-      return press
-        ? [{ l: press.left, r: press.right, t: press.top, b: press.bottom }]
-        : inside([t]);
-    });
-    const hits = rects.filter((o) =>
-      mine.some((m) => m.l < o.r - 1 && m.r > o.l + 1 && m.t < o.b - 1 && m.b > o.t + 1),
-    ).length;
-    const out = mine.filter(
-      (m) =>
-        m.l < box.left + edge ||
-        m.r > box.right - edge ||
-        m.b > box.bottom + 1 ||
-        m.t < box.top - 1,
-    ).length;
-    return { hits, out };
-  };
-  /** 長い言葉を入れても重ならず、はみ出さない所まで、文字を小さくする */
-  const fitIn = (item: HTMLElement) => {
-    const shadow = item.shadowRoot;
-    for (const el of shadow?.querySelectorAll<HTMLElement>("[data-mine]") ?? []) {
-      const orig = was.get(el);
-      if (!shadow || !orig) continue;
-      el.style.removeProperty("font-size");
-      const now = [...el.childNodes];
-      el.replaceChildren(...orig.map((n) => n.cloneNode(true)));
-      const before = trouble(el, shadow, item);
-      const tall = el.getBoundingClientRect().height;
-      el.replaceChildren(...now);
-      const cs = getComputedStyle(el);
-      const size = Number.parseFloat(cs.fontSize);
-      // 見出しだけで区画が伸びすぎないよう、もとの高さの1.6倍までにする
-      const limit = cs.writingMode === "horizontal-tb" ? Math.max(tall, 1) * 1.6 : Infinity;
-      for (let f = 1; f > 0.3; f *= 0.92) {
-        if (f < 1) el.style.fontSize = `${size * f}px`;
-        const t = trouble(el, shadow, item);
-        if (
-          t.hits <= before.hits &&
-          t.out <= before.out &&
-          el.getBoundingClientRect().height <= limit
-        )
-          break;
-      }
-    }
-  };
   const fit = () => {
     for (const el of root.querySelectorAll<HTMLElement>("[data-b-page] dc-item, .b-card dc-item"))
       fitIn(el);
-  };
-  const own = (el: HTMLElement) => {
-    was.set(
-      el,
-      [...el.childNodes].map((n) => n.cloneNode(true)),
-    );
-    el.dataset.mine = "";
   };
   const fill = (el: HTMLElement, k: string, it: Piece) => {
     const shadow = el.shadowRoot;
@@ -513,7 +332,7 @@ export async function setupBuild(): Promise<void> {
         m.piece = it;
         mount(m.item, it, css, k);
         fill(m.item, k, it);
-      } else paint(m.item, it);
+      } else paint(m.item, it, tinted() ? colors() : null);
     });
     refill = false;
     const now = keys.flatMap((k) => made.get(k)?.el ?? []);
@@ -1062,15 +881,4 @@ export async function setupBuild(): Promise<void> {
     $("[data-b-resume]").hidden = state.plans.length === 0;
   }
   root.inert = false;
-}
-
-/** 写真を長い辺 1200px に縮める（端末の保存場所に収めるため） */
-async function shrink(file: File): Promise<string> {
-  const bmp = await createImageBitmap(file);
-  const k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
-  const c = document.createElement("canvas");
-  c.width = Math.round(bmp.width * k);
-  c.height = Math.round(bmp.height * k);
-  c.getContext("2d")?.drawImage(bmp, 0, 0, c.width, c.height);
-  return c.toDataURL("image/jpeg", 0.82);
 }
