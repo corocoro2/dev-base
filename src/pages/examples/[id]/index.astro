@@ -35,7 +35,7 @@ const ROLES = [
   <Band g={tool("examples").g} title={ex.name}>
     <p class="crumb" slot="crumb"><a href={url("examples/")}>完成例</a></p>
     <p>{ex.text}</p>
-    <p class="go"><a href={`${url("preview/")}${exampleHash(ex)}`}>この組み合わせをプレビューで開く →</a></p>
+    <p class="go"><a href={`${url("preview/")}${exampleHash(ex)}`}>この組み合わせをプレビューで開く →</a> <a href={`${url("build/")}?add${exampleHash(ex)}`} data-build-with>ここから組み立てる →</a></p>
   </Band>
   <div class="pair">
     <figure class="pc">
@@ -80,6 +80,9 @@ const ROLES = [
 <style>
   .crumb,
   .go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
     margin: 0;
     font-size: 14px;
     font-weight: 700;

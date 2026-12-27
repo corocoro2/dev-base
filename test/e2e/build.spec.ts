@@ -113,10 +113,10 @@ test("案を分けて残し、大きく見ると中の部品に触れる", async
   await expect(page.locator('[data-b-part="hero"]')).toHaveCount(0);
   await page.getByRole("button", { name: "案1" }).click();
   await expect(page.locator('[data-b-part="hero"]')).toHaveCount(1);
-  await page.getByRole("button", { name: "大きく見る" }).click();
+  await page.getByRole("button", { name: "大きく見て触る" }).click();
   await expect(page.locator('[data-b-part="hero"] > dc-item')).not.toHaveAttribute("inert", "");
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("button", { name: "大きく見る" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "大きく見て触る" })).toBeFocused();
   // 開き直すと続きから
   await page.reload();
   await page.getByRole("button", { name: "前の続きから" }).click();

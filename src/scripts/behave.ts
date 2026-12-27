@@ -1,5 +1,7 @@
 // 見本の中で押したときの動き（タブの切り替え・窓の開閉・画面の切り替え）。
 // 持ち帰り用の JavaScript（lib/code/behavior.ts）と同じ動きをする
+import { press, setupLive } from "./live";
+
 const tabOf = (e: Event): HTMLElement | undefined =>
   e
     .composedPath()
@@ -44,16 +46,17 @@ function closeDialog(dlg: HTMLElement): void {
   dlg.getRootNode().appendChild(open);
   open.focus();
 }
-function dialogClick(e: Event): void {
+/** 窓の中の操作として受けたら true */
+function dialogClick(e: Event): boolean {
   const path = e.composedPath().filter((n): n is HTMLElement => n instanceof HTMLElement);
   if (path[0]?.matches(".sc")) {
     const dlg = path[0].querySelector<HTMLElement>('[role="dialog"]');
     if (dlg) closeDialog(dlg);
-    return;
+    return true;
   }
   const btn = path.find((n) => n.localName === "button");
   const dlg = btn?.closest<HTMLElement>('[role="dialog"]');
-  if (!btn || !dlg || !(dlg.closest(".sc") || "close" in btn.dataset)) return;
+  if (!btn || !dlg || !(dlg.closest(".sc") || "close" in btn.dataset)) return false;
   // 1つを選ぶ窓（並び順など）は、選んだ印を移してから閉じる
   if (btn.hasAttribute("aria-pressed")) {
     const mark = dlg.querySelector('[aria-pressed="true"] > [aria-hidden]');
@@ -62,6 +65,7 @@ function dialogClick(e: Event): void {
     if (mark) btn.append(mark);
   }
   closeDialog(dlg);
+  return true;
 }
 
 /** 押して切り替わる部品（チェック・選択・開閉）を、実演で切り替える。見本の CSS は :checked / [open] を見ている */
@@ -81,6 +85,7 @@ function demoState(el: HTMLElement, on: boolean): void {
 }
 
 export function setupBehave(): void {
+  setupLive();
   document.addEventListener("dc-demo", (e) => {
     const el = e.target as HTMLElement;
     if (el.dataset.trigger === "クリック") demoState(el, (e as CustomEvent<boolean>).detail);
@@ -88,7 +93,7 @@ export function setupBehave(): void {
   document.addEventListener("click", (e) => {
     const tab = tabOf(e);
     if (tab) select(tab);
-    dialogClick(e);
+    else if (!dialogClick(e)) press(e);
     // 人が押して切り替えたら、自動の実演はしばらく休む（実演の切り替えでは click は起きない）
     const pressed = (e.target as Element | null)?.closest<HTMLElement>(
       'dc-item[data-trigger="クリック"]',

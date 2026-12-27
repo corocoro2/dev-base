@@ -871,7 +871,27 @@ export async function setupBuild(): Promise<void> {
 
   // 送られてきた組み立ては、新しい案として開く（手元の案は消さない）
   const shared = decodeShare(location.hash, DEFAULT_PICK)?.picks;
-  if (shared && Object.keys(shared).some((k) => k.startsWith("web-top:"))) {
+  if (shared && new URLSearchParams(location.search).has("add")) {
+    // 見本のページ・お気に入りから：いま組んでいるもの（無ければはじめのページ）に当てる
+    const first = $("[data-b-start]").dataset.bStart;
+    const from = state.plans.length ? picks() : (JSON.parse(first ?? "{}") as Picks);
+    const slots = PARTS.map((p) => p.key).filter((k) => key(k) in shared);
+    const next = withSections(
+      { ...from, ...shared },
+      // 区画の並びまで入っていれば（完成例から）その並びに、見本だけなら今の並びに足す
+      Object.keys(shared).some((k) => k.endsWith(":blocks"))
+        ? sections(shared)
+        : slots.reduce(addSection, sections(from)),
+    );
+    const had = state.plans.length > 0;
+    if (had) set(next);
+    else state = { plans: [next], at: 0 };
+    save();
+    history.replaceState(null, "", location.pathname);
+    open(`選んだ見本を入れました${had ? "。「1つ戻す」で前に戻せます" : ""}`);
+    const at = slots[0] ?? (key("footer") in shared ? "footer" : "header");
+    if (slots[0] || key("footer") in shared || key("header") in shared) select(at);
+  } else if (shared && Object.keys(shared).some((k) => k.startsWith("web-top:"))) {
     state.plans = [...state.plans, shared].slice(-PLANS_MAX);
     state.at = state.plans.length - 1;
     save();

@@ -394,3 +394,119 @@ html[data-media="print"] .media-note[data-when="print"] {
     break-after: avoid;
   }
 }
+
+/* 見本を押したあとの知らせ（scripts/live.ts） */
+#live-note {
+  position: fixed;
+  z-index: 80;
+  inset: auto 0 calc(20px + env(safe-area-inset-bottom)) 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: min(560px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 12px 18px;
+  background: #16191f;
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1.5;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 12px;
+  transition:
+    opacity 0.18s,
+    translate 0.18s,
+    visibility 0.18s;
+}
+#live-note[data-on] {
+  opacity: 1;
+  visibility: visible;
+  translate: 0;
+}
+#live-note p {
+  margin: 0;
+}
+#live-note button {
+  flex: none;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid currentColor;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+/* 縮小図は、押すと大きく触れるページへ進む */
+.scr:has(> .vp[inert]) {
+  cursor: zoom-in;
+}
+/* 写真を大きく見る（scripts/live-photo.ts） */
+.live-photo {
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0e1014;
+  color: #ffffff;
+  overflow: hidden;
+}
+.live-photo > div {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: calc(100dvh - 72px);
+  padding: 64px 16px 8px;
+  touch-action: pan-y;
+}
+.live-photo svg {
+  display: block;
+  width: min(100%, 1100px);
+  max-height: calc(100dvh - 144px);
+}
+.live-photo button {
+  position: absolute;
+  bottom: 12px;
+  width: 56px;
+  height: 48px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 24px;
+  cursor: pointer;
+}
+.live-photo button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+.live-photo button[aria-label="閉じる"] {
+  top: 8px;
+  right: 8px;
+  bottom: auto;
+}
+.live-photo button[aria-label="前の写真"] {
+  left: calc(50% - 116px);
+}
+.live-photo button[aria-label="次の写真"] {
+  left: calc(50% + 60px);
+}
+.live-photo p {
+  position: absolute;
+  inset: auto 0 24px;
+  margin: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+@media print {
+  #live-note {
+    display: none;
+  }
+}

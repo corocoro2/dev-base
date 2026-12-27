@@ -95,5 +95,43 @@ document.querySelectorAll(".dc-${id}").forEach((root) => {
   });
   show(false);
 });`;
+  if (/<header|<nav/.test(html) && /<button[^>]*class="mb"/.test(html))
+    return `// 3本線のボタンで、帯の下にメニューを開く。中身は帯の中のリンクから作る。Esc か、もう一度押すと閉じる
+document.querySelectorAll(".dc-${id}").forEach((root) => {
+  const button = root.querySelector(".mb");
+  const bar = button.closest("header, .i") ?? button.parentElement;
+  const inBar = bar.querySelectorAll("nav a");
+  const links = inBar.length ? inBar : root.querySelectorAll("nav a");
+  let ground = bar;
+  while (ground && getComputedStyle(ground).backgroundColor === "rgba(0, 0, 0, 0)") ground = ground.parentElement;
+  const menu = document.createElement("div");
+  menu.id = "menu-${id}";
+  menu.hidden = true;
+  menu.style.background = ground ? getComputedStyle(ground).backgroundColor : "#fff";
+  menu.style.color = getComputedStyle(button).color;
+  links.forEach((link) => {
+    const a = document.createElement("a");
+    a.href = link.getAttribute("href");
+    a.textContent = link.textContent;
+    a.style.cssText = "display:block;padding:15px 20px;border-top:1px solid;color:inherit;font-weight:700;text-decoration:none";
+    menu.append(a);
+  });
+  let after = bar;
+  while (after !== root && /flex|grid/.test(getComputedStyle(after.parentElement).display)) after = after.parentElement;
+  if (after === root) root.append(menu);
+  else after.after(menu);
+  button.setAttribute("aria-controls", menu.id);
+  const open = (on) => {
+    menu.hidden = !on;
+    button.setAttribute("aria-expanded", String(on));
+  };
+  open(false);
+  button.addEventListener("click", () => open(menu.hidden));
+  root.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || menu.hidden) return;
+    open(false);
+    button.focus();
+  });
+});`;
   return "";
 }

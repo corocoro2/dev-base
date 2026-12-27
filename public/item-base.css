@@ -72,3 +72,121 @@ button {
     opacity: var(--dc-tip, 1);
   }
 }
+/* —— 触ったときの反応（scripts/live.ts） —— */
+/* 開いたメニュー。見本の nav・a の指定に負けないよう ID で書く */
+#dc-nav {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 0fr;
+  justify-self: stretch;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  text-align: left;
+  transition: grid-template-rows 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#dc-nav[data-open] {
+  grid-template-rows: 1fr;
+}
+#dc-nav > div {
+  min-height: 0;
+  overflow: hidden;
+}
+#dc-nav a {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 0 20px;
+  border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#dc-nav a::after {
+  content: "→";
+  margin-left: auto;
+  font-weight: 400;
+}
+#dc-nav a[aria-current] {
+  box-shadow: inset 6px 0 currentColor;
+}
+#dc-nav a:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+#dc-nav a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+/* 開いている間のメニューボタン：3本線を × に */
+button[data-x] > * {
+  opacity: 0;
+}
+button[data-x]::before,
+button[data-x]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 22px;
+  height: 2px;
+  margin: auto;
+  border: 0;
+  border-radius: 0;
+  background: currentColor;
+  rotate: 45deg;
+}
+button[data-x]::after {
+  rotate: -45deg;
+}
+.dc-run {
+  display: block;
+  width: 1.1em;
+  height: 1.1em;
+  margin: auto;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  rotate: 0deg;
+}
+.dc-done {
+  display: block;
+  margin: auto;
+  white-space: nowrap;
+  text-align: center;
+}
+[data-ring] {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+th[aria-sort]::after {
+  content: "▲";
+  margin-left: 0.3em;
+  font-size: 0.7em;
+}
+th[aria-sort="descending"]::after {
+  content: "▼";
+}
+[data-hint] {
+  outline: 3px solid #e4572e;
+  outline-offset: 2px;
+}
+/* 触ると動く見本は、指の形で分かるようにする */
+:host([data-id^="gl"]) .pic {
+  cursor: zoom-in;
+}
+:host([data-id^="tb"]) thead th,
+:host([data-id^="to"]),
+:host([data-id^="nu"]),
+:host([data-id^="tl"]),
+:host([data-id^="st"]),
+:host([data-id^="bl"]) {
+  cursor: pointer;
+}
+@media print {
+  #dc-nav {
+    display: none;
+  }
+}
