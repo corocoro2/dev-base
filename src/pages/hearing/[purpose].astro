@@ -112,7 +112,7 @@ const cat = (id: string) => c.categories.find((x) => x.id === id);
             )}
 
             {q.kind === "build" && (
-              <p class="go"><a class="gob" href={url("build/")} data-hear-build>組み立てる →</a></p>
+              <p class="go"><a class="gob" href={url(q.to ?? "build/")} data-hear-build>組み立てる →</a></p>
             )}
 
             {q.kind === "text" && (
@@ -139,7 +139,7 @@ const cat = (id: string) => c.categories.find((x) => x.id === id);
           </p>
           <div class="cols" data-hear-sum></div>
           <p class="acts">
-            {p.questions.some((q) => q.kind === "build") && <a href={url("build/")} data-hear-build>組み立てたページを見る</a>}
+            {p.questions.filter((q) => q.kind === "build").map((q) => <a href={url(q.to ?? "build/")} data-hear-build>組み立てたものを見る</a>)}
             <button type="button" data-hear-copy="url">URL をコピー</button>
             <button type="button" data-hear-copy="text">答えを文章でコピー</button>
             <button type="button" data-hear-print>印刷・PDF にする</button>

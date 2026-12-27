@@ -67,14 +67,14 @@ test("書いた文章は URL に入らず、送った URL から答えが戻る"
 
 test("見本で選ぶ質問は8つから。残りは押すと出て、選ぶとお気に入りにも入る", async ({ page }) => {
   await page.goto("hearing/flyer/");
-  await page.locator('[data-jump="layout"]').click();
-  const box = page.locator('[data-hq="layout"] .items').first();
+  await page.locator('[data-jump="size"]').click();
+  const box = page.locator('[data-hq="size"] .items').first();
   await expect(box.locator(".card:visible")).toHaveCount(8);
   await box.getByRole("button", { name: /^ほかの見本も見る/ }).click();
   expect(await box.locator(".card:visible").count()).toBeGreaterThan(8);
   await box.locator("[data-hear-pick]").first().click();
   await expect(box.locator("[data-fav]").first()).toHaveAttribute("aria-pressed", "true");
-  expect(page.url()).toContain("layout.d.");
+  expect(page.url()).toContain("size.d.");
 });
 
 test("続きを聞くとき、答えた質問をもう一度聞かない", async ({ page }) => {

@@ -1,0 +1,216 @@
+/* 紙を組み立てる画面だけの見た目（骨組みは build.css） */
+.build.paper {
+  .kinds {
+    margin-bottom: 4px;
+  }
+  .start .kinds {
+    margin-bottom: 20px;
+  }
+  .b-cards.all {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fill, minmax(min(46%, 210px), 1fr));
+    gap: 28px 20px;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .b-cards.two {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 14px;
+  }
+  .b-win {
+    max-height: none;
+    aspect-ratio: var(--ar, 210 / 297);
+  }
+  .scroll {
+    display: grid;
+    overflow: auto;
+  }
+  .desk {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    margin: auto;
+    padding: 18px;
+  }
+  .p-side {
+    margin: 0;
+  }
+  .p-side figcaption {
+    height: 24px;
+    color: var(--site-mute);
+    font-size: 13px;
+  }
+  .p-sheet {
+    position: relative;
+    overflow: hidden;
+    background: var(--dc-surface, #ffffff);
+    color: var(--dc-ink, #22252b);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.25),
+      0 14px 34px rgb(0 0 0 / 0.2);
+    color-scheme: light;
+    font-synthesis: style;
+  }
+  .p-sheet .b-hit:hover {
+    box-shadow: inset 0 0 0 4px #1f57ad;
+  }
+  .p-sheet .b-hit:hover::after {
+    content: "押した所の言葉を直す";
+  }
+  .sizes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 12px;
+    align-items: end;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sizes button {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .sizes i {
+    width: calc(var(--w) * 0.32px);
+    height: calc(var(--h) * 0.32px);
+    background: #ffffff;
+    outline: 1px solid var(--site-mute);
+  }
+  .sizes span {
+    display: grid;
+  }
+  .sizes small {
+    color: var(--site-mute);
+    font-size: 12px;
+  }
+  .sizes button:hover i {
+    outline: 3px solid var(--site-ink);
+  }
+  .sizes button[aria-pressed="true"] i {
+    background: var(--site-accent);
+    outline: 4px solid var(--site-accent);
+  }
+  .btn[aria-pressed="true"] {
+    border-color: var(--site-accent);
+    box-shadow: inset 0 -4px 0 var(--site-accent);
+  }
+  .on {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .on li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--site-line);
+    font-size: 14px;
+  }
+  .b-cards.info .b-win {
+    aspect-ratio: auto;
+    min-height: 90px;
+    max-height: 240px;
+    background: #ffffff;
+  }
+  .b-cards.info .b-card[aria-pressed="true"] .b-nm::after {
+    content: "（載せた）";
+  }
+
+  @media (max-width: 960px) {
+    .b-cards.two {
+      grid-template-columns: none;
+      grid-auto-columns: 128px;
+    }
+    .desk {
+      gap: 14px;
+      padding: 10px;
+    }
+  }
+
+  @media print {
+    .desk {
+      display: block;
+      width: auto;
+      margin: 0;
+      padding: 0;
+    }
+    .p-side figcaption,
+    .p-sheet .b-hit {
+      display: none;
+    }
+    .p-side + .p-side {
+      break-before: page;
+    }
+    .p-sheet {
+      zoom: var(--pz, 1) !important;
+      box-shadow: none;
+      print-color-adjust: exact;
+    }
+    .scroll {
+      display: block;
+    }
+  }
+}
+/* 印刷は、紙そのものを1ページにする（サイトの余白を付けない） */
+@media print {
+  :is(html, body, main):has([data-build-paper][data-step="build"]),
+  [data-build-paper][data-step="build"],
+  main:has(> [data-build-paper][data-step="build"]) {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+/* うら面：題と、並べた情報 */
+.p-back {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.p-back > h2 {
+  flex: none;
+  margin: 0;
+  padding: 26px 44px 24px;
+  background: var(--dc-main, #22252b);
+  color: var(--dc-on-main, #ffffff);
+  font: 700 38px / 1.25 var(--pv-head, var(--site-font));
+}
+.p-back > div {
+  flex: 1;
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  min-height: 0;
+  padding: 26px 44px 30px;
+}
+.p-back ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* 余った高さは区切り線のあいだに等しく分け、すき間がまだらにならないようにする */
+.p-back li {
+  display: grid;
+  flex: 1 0 auto;
+  align-items: center;
+  padding-block: 18px;
+}
+.p-back li + li {
+  border-top: 2px solid var(--dc-main, #22252b);
+}

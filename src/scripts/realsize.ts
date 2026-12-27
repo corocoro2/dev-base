@@ -14,6 +14,9 @@ function saved(): number | undefined {
   }
 }
 
+/** この画面で 1mm にあたる点の数 */
+export const mmNow = (): number => saved() ?? guess();
+
 export function setupRealsize(): void {
   const box = document.querySelector<HTMLElement>("[data-real]");
   const show = document.querySelector<HTMLElement>("[data-detail] .show");

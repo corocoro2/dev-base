@@ -1,0 +1,48 @@
+---
+// 組み立てる：ホームページと紙の行き来
+import { url } from "../lib/url";
+
+interface Props {
+  now: "web" | "paper";
+}
+const { now } = Astro.props;
+const list = [
+  { id: "web", label: "ホームページ", href: url("build/") },
+  { id: "paper", label: "チラシ・品書き・名刺", href: url("build/paper/") },
+];
+---
+<nav aria-label="作るもの">
+  {list.map((x) => <a href={x.href} aria-current={x.id === now ? "page" : undefined}>{x.label}</a>)}
+</nav>
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--site-line);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    margin-bottom: -1px;
+    border-bottom: 4px solid transparent;
+    color: var(--site-mute);
+    font-size: 17px;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--site-ink);
+  }
+  a[aria-current] {
+    border-color: var(--site-accent);
+    color: var(--site-ink);
+    font-weight: 700;
+  }
+  @media print {
+    nav {
+      display: none;
+    }
+  }
+</style>

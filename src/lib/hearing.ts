@@ -30,6 +30,8 @@ export interface Question {
   first?: boolean;
   /** もう聞かない質問。前に送った URL の答えを、まとめに出すためだけに残す */
   retired?: boolean;
+  /** build：開く組み立ての画面（省くとホームページ） */
+  to?: string;
 }
 
 export interface Purpose {
@@ -351,6 +353,7 @@ export const PURPOSES: Purpose[] = [
         id: "color",
         stage: "見た目",
         q: "メインにしたい色は",
+        retired: true,
         memo: "画面の色はそのまま刷れない。鮮やかな色は印刷でくすむので、色見本で確かめる約束をする。",
         kind: "items",
         categories: ["color"],
@@ -365,8 +368,18 @@ export const PURPOSES: Purpose[] = [
         categories: ["font"],
       },
       {
-        id: "layout",
+        id: "look",
         first: true,
+        stage: "見た目",
+        q: "紙を組み立ててみてください",
+        help: "形・色・書体は、できあがりを見ながら選べます。題・日時・写真も入れられます。",
+        memo: "一緒に触るときは、近い1枚を選んでから、題と日時を本物に替えてもらう。印刷の色は画面より鮮やかさが落ちるので、色見本で確かめる約束をする。",
+        kind: "build",
+        to: "build/paper/",
+      },
+      {
+        id: "layout",
+        retired: true,
         stage: "見た目",
         q: "紙面の組み方は",
         kind: "items",

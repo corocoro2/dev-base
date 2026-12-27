@@ -16,6 +16,8 @@ export interface Piece {
   css: string;
   html: string;
   loop?: boolean;
+  /** 縦長の名刺 */
+  tall?: boolean;
 }
 
 export const WEB = TEMPLATES.find((t) => t.media === "web") as Template;
