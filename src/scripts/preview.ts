@@ -185,7 +185,7 @@ export function setupPreview(): void {
       fonts[s.key] = id ? data.items[id] : undefined;
     }
     const stack = (f?: ItemData) =>
-      f?.family ? `"${f.family}", ${fontFallback(f.typeface ?? "")}` : "var(--site-font)";
+      f?.family ? `"B ${f.family}", ${fontFallback(f.typeface ?? "")}` : "var(--site-font)";
     for (const f of Object.values(fonts)) if (f?.pkg) ensureFont(data.base, f.pkg);
     stage.style.cssText = [
       `--dc-surface:${colors.bg}`,
@@ -582,7 +582,7 @@ function mount(el: HTMLElement, base: string, it: ItemData): void {
 
 /** 書体の CSS を1回だけ読み込む */
 function ensureFont(base: string, pkg: string): void {
-  const href = `${base}fonts/${pkg}.css`;
+  const href = `${base}fonts/${pkg}.all.css`;
   if (document.querySelector(`link[data-pv-font="${pkg}"]`)) return;
   document.head.append(h("link", { rel: "stylesheet", href, "data-pv-font": pkg }));
 }

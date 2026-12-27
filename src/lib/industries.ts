@@ -17,6 +17,7 @@ export const INDUSTRIES: readonly Industry[] = [
     id: "cafe",
     name: "カフェ・飲食店",
     ask: "営業時間と休み、席の予約の有無、品書きを変える回数、持ち帰りの有無",
+    example: "cafe",
     rows: [
       ["色の組", ["pal06", "pal10", "pal25"]],
       ["見出しの書体", ["fn10", "fn17", "fn18"]],
@@ -100,6 +101,7 @@ export const INDUSTRIES: readonly Industry[] = [
     id: "school",
     name: "教室・習いごと",
     ask: "対象の年齢、曜日と時間、体験の有無、月謝か回数か、持ち物",
+    example: "school",
     rows: [
       ["色の組", ["pal09", "pal14", "pal08"]],
       ["見出しの書体", ["fn19", "fn05", "fn08"]],
@@ -154,6 +156,7 @@ export const INDUSTRIES: readonly Industry[] = [
     id: "estate",
     name: "不動産・賃貸",
     ask: "扱う地域と物件の数、見学の受け方、探す条件の優先順、手数料の表示",
+    example: "estate",
     rows: [
       ["色の組", ["pal30", "pal16", "pal02"]],
       ["見出しの書体", ["fn02", "fn03", "fn01"]],

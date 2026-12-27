@@ -3,6 +3,7 @@ import type { APIRoute, GetStaticPaths } from "astro";
 import { BUILD_CATEGORIES, type Piece } from "../../../lib/build";
 import { catalog, itemNumber, itemsOf } from "../../../lib/catalog";
 import { isInfinite } from "../../../lib/extract";
+import { partHtml } from "../../../lib/preview";
 
 export const getStaticPaths = (() =>
   BUILD_CATEGORIES.map((cat) => ({ params: { cat } }))) satisfies GetStaticPaths;
@@ -14,7 +15,7 @@ export const GET: APIRoute = ({ params }) => {
     no: itemNumber(c, it),
     name: it.name,
     css: it.css,
-    html: it.html,
+    html: partHtml(it.html),
     ...(isInfinite(it.css) ? { loop: true } : {}),
   }));
   return new Response(JSON.stringify(list), {

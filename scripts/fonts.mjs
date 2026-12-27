@@ -67,6 +67,11 @@ for (const dir of readdirSync(ITEMS)) {
       }
   }
   writeFileSync(join(OUT, `${pkg}.css`), `${css.join("\n")}\n`);
+  // 組んだページ用：見本の書体（字を絞ったもの・samples.css）と混ざらないよう、頭に B を付けた別の名前にする
+  writeFileSync(
+    join(OUT, `${pkg}.all.css`),
+    `${css.join("\n").replace(/font-family:\s*'/g, "font-family: 'B ")}\n`,
+  );
   writeFileSync(join(OUT, `${pkg}.sample.css`), `${sample.join("\n")}\n`);
 }
 

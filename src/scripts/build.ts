@@ -163,15 +163,12 @@ export async function setupBuild(): Promise<void> {
   const ensureFont = (f?: FontData) => {
     if (!f || fontJobs.has(f.pkg)) return;
     fontJobs.add(f.pkg);
-    fetch(`${data.base}fonts/${f.pkg}.css`)
-      .then((r) => r.text())
-      .then((css) => {
-        const named = css
-          .replace(/font-family:\s*'/g, "font-family: 'B ")
-          .replaceAll("url(./", `url(${data.base}fonts/`);
-        document.head.append(h("style", {}, named));
-      })
-      .catch(() => fontJobs.delete(f.pkg));
+    const link = h("link", { rel: "stylesheet", href: `${data.base}fonts/${f.pkg}.all.css` });
+    link.addEventListener("error", () => {
+      fontJobs.delete(f.pkg);
+      link.remove();
+    });
+    document.head.append(link);
   };
   const stack = (f?: FontData) =>
     f ? `"B ${f.family}", ${fontFallback(f.typeface)}` : "var(--site-font)";

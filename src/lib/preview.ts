@@ -69,6 +69,10 @@ const SECTIONS: Slot[] = [
   item("cta", "誘導の帯"),
 ];
 
+/** ページに組むときの見本。ヘッダーの見本に付いている仮の本文は、下に本物の区画が来るので外す */
+export const partHtml = (html: string): string =>
+  html.replace('<div class="p">ここに本文が入ります</div>', "");
+
 export const TEMPLATES: Template[] = [
   {
     id: "web-top",
