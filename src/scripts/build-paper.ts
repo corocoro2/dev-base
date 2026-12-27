@@ -884,7 +884,20 @@ export async function setupBuildPaper(): Promise<void> {
 
   // 送られてきた組み立ては、新しい案として開く（手元の案は消さない）
   const shared = decodeShare(location.hash, DEFAULT_PICK)?.picks;
-  if (shared && Object.keys(shared).some((k) => k.startsWith("paper:"))) {
+  if (shared && new URLSearchParams(location.search).has("add")) {
+    // 見本のページ・お気に入りから：いま組んでいる紙（無ければはじめの1枚）に当てる
+    const from: Picks = state.plans.length
+      ? picks()
+      : { [pkey("kind")]: "flyer", [pkey("sheet")]: "fl21" };
+    const back = [...new Set([...backOf(from), ...backOf(shared)])];
+    const next = withBack({ ...from, ...shared }, back);
+    const had = state.plans.length > 0;
+    if (had) set(next);
+    else state = { plans: [next], at: 0 };
+    save();
+    history.replaceState(null, "", location.pathname);
+    await open(`選んだ見本を入れました${had ? "。「1つ戻す」で前に戻せます" : ""}`);
+  } else if (shared && Object.keys(shared).some((k) => k.startsWith("paper:"))) {
     state.plans = [...state.plans, shared].slice(-PLANS_MAX);
     state.at = state.plans.length - 1;
     save();

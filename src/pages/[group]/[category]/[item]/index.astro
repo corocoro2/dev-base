@@ -18,6 +18,8 @@ import { paint } from "../../../../lib/code";
 import { aiPrompt, takeHome } from "../../../../lib/code/take";
 import { itemValue } from "../../../../lib/code/value";
 import { colorSetSpecs } from "../../../../lib/colorsets";
+import { TOUCH } from "../../../../lib/live";
+import { buildLinks } from "../../../../lib/pickup";
 import { realSize } from "../../../../lib/realsize";
 import { fontsIn } from "../../../../lib/sample-fonts";
 import { svgFile } from "../../../../lib/svgfile";
@@ -70,7 +72,12 @@ const hint = /role="tablist"/.test(item.html)
     ? "窓の中のボタンか Esc で閉じ、もう一度開けます。"
     : /role="tooltip"/.test(item.html) && /aria-describedby/.test(item.html)
       ? "説明は、印に重ねるか、キーで選ぶと出ます。"
-      : "";
+      : (TOUCH[cat.id] ?? "");
+// この見本を入れて組み立てる
+const links = buildLinks([{ id: item.id, cat: cat.id }]);
+const build = links.web || links.paper;
+/** 触ると動く分類 */
+const touch = /<(button|a|input|select|textarea|summary)[\s>]/.test(item.html) || cat.id in TOUCH;
 // 紙の見本の仕上がり寸法（分かるものだけ）
 const real = realSize(item);
 // 幅を変えて見る（snippet だけ）。0 は枠いっぱい
@@ -135,7 +142,12 @@ const WIDTHS: [number, string][] = [
         </>
       )}
     </div>
-    {hint && <p class="hint">{hint}</p>}
+    {(hint || touch) && (
+      <p class="hint">
+        {hint}
+        {touch && <button type="button" data-live-show>押せる所を光らせる</button>}
+      </p>
+    )}
     {cat.id === "color" && (
       <p class="to-pal">
         <a href={url(`palette/#c=${String((item.params as { hex: string }).hex).slice(1)}`)}>この色をメインに配色案をつくる →</a>
@@ -143,6 +155,11 @@ const WIDTHS: [number, string][] = [
     )}
 
     <div class="take">
+    {build && (
+      <p class="to-pal">
+        <a href={url(build)} data-build-with>この見本を入れて組み立てる →</a>
+      </p>
+    )}
     {cat.id === "scheme" && (
       <p class="to-pal">
         <a href={url(`preview/#v=1&f=&p=web-top~scheme~${item.id}`)}>この4色でプレビューする →</a>
@@ -315,6 +332,16 @@ const WIDTHS: [number, string][] = [
     margin: 0;
     font-size: 14px;
     color: var(--site-mute);
+  }
+  .hint button {
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    color: var(--site-accent);
+    font: inherit;
+    cursor: pointer;
   }
   .to-pal {
     margin: 0;

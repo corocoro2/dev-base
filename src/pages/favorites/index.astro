@@ -30,7 +30,9 @@ const start = START.flatMap((id) => {
       <button type="button" class="btn" data-share-act="close">読み込まない</button>
     </div>
   </section>
-  <div class="next">
+  <div class="next" data-base={url("")}>
+    <a class="btn primary" data-fav-build="web" hidden>☆の見本でページを組み立てる →</a>
+    <a class="btn primary" data-fav-build="paper" hidden>☆の見本で紙を組み立てる →</a>
     <a class="btn primary" href={url("book/")}>見本帳で見る →</a>
     <a class="btn" href={url("preview/")}>集めた見本でプレビューする →</a>
     <a class="btn" href={url("export/")}>定義書などを書き出す →</a>
@@ -131,6 +133,9 @@ const start = START.flatMap((id) => {
     color: var(--site-ink);
     font-weight: 700;
     text-underline-offset: 4px;
+  }
+  .next [hidden] {
+    display: none;
   }
   .next {
     display: flex;

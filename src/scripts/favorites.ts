@@ -46,6 +46,24 @@ function renderLists(): void {
   const wraps = document.querySelectorAll<HTMLElement>("[data-list]");
   if (wraps.length === 0) return;
   const index = loadIndex();
+  // 組み立てに使えるものがあれば、入れて開くリンクを出す（あとから付けたものを先に使う）
+  const buttons = document.querySelectorAll<HTMLAnchorElement>("[data-fav-build]");
+  if (buttons.length) {
+    const chosen = readList(FAV_KEY)
+      .flatMap((id) => {
+        const cat = index.get(id)?.href.split("/").at(-3);
+        return cat ? [{ id, cat }] : [];
+      })
+      .reverse();
+    void import("../lib/pickup").then(({ buildLinks }) => {
+      const links = buildLinks(chosen);
+      for (const a of buttons) {
+        const to = links[a.dataset.favBuild as "web" | "paper"];
+        a.hidden = !to;
+        a.href = `${a.parentElement?.dataset.base ?? ""}${to}`;
+      }
+    });
+  }
   for (const wrap of wraps) {
     const kind = wrap.dataset.list;
     const ids = readList(kind === "fav" ? FAV_KEY : RECENT_KEY);
