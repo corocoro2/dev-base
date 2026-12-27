@@ -78,6 +78,18 @@ test("完成例では、ヘッダーの言葉から、そのページの区画�
   await expect(page.locator('.pc dc-item[data-id^="acs"]')).toBeInViewport({ ratio: 0.5 });
 });
 
+test("スマホの完成例では、開いたメニューから選んだ区画の頭で止まる @mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("examples/cafe/");
+  const head = page.locator(".sp dc-item").first();
+  await head.getByRole("button", { name: "メニュー" }).click();
+  await head.locator("#dc-nav").getByRole("link", { name: "道順" }).click();
+  const top = () =>
+    page.locator('.sp dc-item[data-id^="acs"]').evaluate((x) => x.getBoundingClientRect().top);
+  await expect.poll(top).toBeGreaterThanOrEqual(0);
+  await expect.poll(top).toBeLessThan(140);
+});
+
 test("外した条件は、元に戻せる", async ({ page }) => {
   await page.goto("parts/tag/tg09/");
   const rows = page.locator(".show dc-item li:visible");
