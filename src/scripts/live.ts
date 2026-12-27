@@ -90,6 +90,13 @@ function goto(item: HTMLElement, label: string): boolean {
   const to = sectionFor(label, all.filter((x) => x !== item).map(kindOf));
   const at = to && all.find((x) => x !== item && kindOf(x) === to);
   if (!at) return false;
+  // 画面の上に貼り付いている帯の下に、区画の頭がそろうようにする
+  const bars = [...document.querySelectorAll<HTMLElement>(".bar, .mnav")].filter((x) =>
+    /sticky|fixed/.test(getComputedStyle(x).position),
+  );
+  at.style.scrollMarginTop = at.closest(".b-page, [data-b-page]")
+    ? "0"
+    : `${Math.max(0, ...bars.map((x) => x.offsetHeight + (Number.parseFloat(getComputedStyle(x).top) || 0)))}px`;
   at.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
   return true;
 }
@@ -772,11 +779,13 @@ function link(p: Press): void {
     return;
   }
   const moved = current(el);
+  const open = inNav ? root.querySelector<HTMLElement>('[aria-expanded="true"]') : null;
+  // 組んだページでは、メニューをたたみ終えてから動く（途中で縮むと、行き先を通り過ぎる）
+  if (open && stack(item).length > 1) {
+    menu({ ...p, el: open });
+    root.getElementById("dc-nav")?.remove();
+  } else if (open) void wait(180).then(() => menu({ ...p, el: open }));
   const went = goto(item, label);
-  if (inNav) {
-    const b = root.querySelector<HTMLElement>('[aria-expanded="true"]');
-    if (b) void wait(180).then(() => menu({ ...p, el: b }));
-  }
   if (went) return;
   if (kind === "pg") {
     if (/前|戻/.test(label) && turn(p, -1)) return;
