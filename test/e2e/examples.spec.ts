@@ -2,11 +2,11 @@ import { expect, test } from "@playwright/test";
 
 test("一覧から1件を開き、プレビューで同じ組み合わせが開く", async ({ page }) => {
   await page.goto("examples/");
-  await expect(page.locator(".exc")).toHaveCount(8);
+  await expect(page.locator(".exc")).toHaveCount(16);
   await page.getByRole("link", { name: "山の宿" }).click();
   await expect(page.locator("h1").first()).toHaveText("山の宿");
   // 書体は、枠が見えたページの分だけ読み込む
-  await expect(page.locator('head link[href$="fonts/shippori-mincho.css"]')).toHaveCount(1);
+  await expect(page.locator('head link[href$="fonts/shippori-mincho.all.css"]')).toHaveCount(1);
   await expect(page.locator('head link[href*="fonts/klee-one"]')).toHaveCount(0);
   // プレビューの枠は番号を持たないので、見本の中の文字で比べる
   const texts = (sel: string) =>

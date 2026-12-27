@@ -4,7 +4,7 @@ import ItemIndex from "../../components/ItemIndex.astro";
 import ToolHead from "../../components/look/ToolHead.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { catalog, categoryPath, itemLabel, itemsOf } from "../../lib/catalog";
-import { TEMPLATES } from "../../lib/preview";
+import { partHtml, TEMPLATES } from "../../lib/preview";
 import { url } from "../../lib/url";
 
 const c = catalog();
@@ -23,7 +23,7 @@ for (const id of cats) {
       no: itemLabel(c, it),
       category: id,
       css: it.css,
-      html: it.html,
+      html: id === "header" ? partHtml(it.html) : it.html,
       hex: typeof it.params.hex === "string" ? it.params.hex : undefined,
       scheme: id === "scheme" ? it.params : undefined,
       family: typeof it.params.family === "string" ? it.params.family : undefined,

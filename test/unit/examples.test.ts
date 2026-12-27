@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { catalog } from "../../src/lib/catalog";
 import { contrast } from "../../src/lib/color/wcag";
 import { EXAMPLES, exampleHash, examplePicks, loadExample } from "../../src/lib/examples";
+import { partHtml } from "../../src/lib/preview";
 import { DEFAULT_PICK, decodeShare } from "../../src/lib/share";
 
 const c = catalog();
@@ -25,6 +26,10 @@ describe("完成例", () => {
       expect(decodeShare(exampleHash(e), DEFAULT_PICK)?.picks).toEqual(examplePicks(e));
     },
   );
+  it("ヘッダーの見本の仮の本文は、ページに組むと消える", () => {
+    for (const i of c.items.filter((x) => x.category === "header"))
+      expect(partHtml(i.html), i.id).not.toContain("ここに本文が入ります");
+  });
   it("無い見本を指していたら止める", () => {
     const [first] = EXAMPLES;
     if (!first) throw new Error("完成例がありません");
