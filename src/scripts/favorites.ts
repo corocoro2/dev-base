@@ -58,7 +58,7 @@ function renderLists(): void {
     void import("../lib/pickup").then(({ buildLinks }) => {
       const links = buildLinks(chosen);
       for (const a of buttons) {
-        const to = links[a.dataset.favBuild as "web" | "paper"];
+        const to = links[a.dataset.favBuild as "web" | "paper" | "try"];
         a.hidden = !to;
         a.href = `${a.parentElement?.dataset.base ?? ""}${to}`;
       }

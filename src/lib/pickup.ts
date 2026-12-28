@@ -3,6 +3,7 @@
 import { BUILD_CATEGORIES, FOOTER, HEADER, key, PARTS } from "./build";
 import { BACK_CATEGORY, BACK_MAX, KINDS, pkey } from "./paper-build";
 import { DEFAULT_PICK, encodeShare } from "./share";
+import { tryLink } from "./try";
 
 export interface Chosen {
   id: string;
@@ -37,11 +38,12 @@ export function paperPicks(list: Chosen[]): Record<string, string> {
     ...(back.length ? { [pkey("back")]: back.slice(0, BACK_MAX).join("-") } : {}),
   };
 }
-export function buildLinks(list: Chosen[]): { web: string; paper: string } {
+export function buildLinks(list: Chosen[]): { web: string; paper: string; try: string } {
   const web = webPicks(list);
   const paper = paperPicks(list);
   return {
     web: Object.keys(web).length ? share("build/", web) : "",
     paper: Object.keys(paper).length ? share("build/paper/", paper) : "",
+    try: tryLink(list),
   };
 }
