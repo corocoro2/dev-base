@@ -324,6 +324,21 @@ const here = curGroup
       overscroll-behavior: contain;
       padding: 4px 16px 20px;
     }
+    /* 下の帯の「分類」から開いたとき：いまの画面に重ねて出す */
+    .mnav[data-over][open] {
+      position: fixed;
+      inset: var(--site-bar) 0 var(--site-nav);
+      z-index: 5;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      border: 0;
+    }
+    .mnav[data-over][open]::details-content {
+      display: contents;
+    }
+    .mnav[data-over] nav {
+      max-height: calc(100dvh - var(--site-bar) - var(--site-nav) - 72px);
+    }
     .mnav section + section {
       border-top: 1px solid var(--site-line);
     }

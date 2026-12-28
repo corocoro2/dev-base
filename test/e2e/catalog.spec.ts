@@ -56,6 +56,33 @@ test.describe("分類ページ", () => {
     await expect(page.locator(".mnav summary")).toContainText("03 形 › 角丸");
   });
 
+  test("スマホでは、ページの途中からでも下の帯で分類を開いて移れる @mobile", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, "スマホの帯だけ");
+    await page.goto("parts/button/");
+    await page.evaluate(() => scrollTo(0, 3000));
+    const foot = page.getByRole("navigation", { name: "主な行き先" });
+    await expect(foot).toBeInViewport({ ratio: 1 });
+    const at = await page.evaluate(() => scrollY);
+    const cats = foot.getByRole("button", { name: "分類" });
+    await cats.tap();
+    await expect(page.locator(".mnav nav")).toBeInViewport();
+    await cats.tap();
+    await expect(page.locator(".mnav nav")).toBeHidden();
+    expect(Math.abs((await page.evaluate(() => scrollY)) - at)).toBeLessThan(4);
+    await cats.tap();
+    await page.locator(".mnav").getByRole("link", { name: "角丸" }).tap();
+    await expect(page.getByRole("heading", { level: 1, name: "角丸" })).toBeVisible();
+    await foot.getByRole("link", { name: "さがす" }).tap();
+    await expect(page).toHaveURL(/search/);
+    await expect(foot.getByRole("link", { name: "さがす" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+  });
+
   test("すべて停止は名前を変えずに押下状態だけ切り替わる", async ({ page }) => {
     await page.goto("motion/loading/");
     const stop = page.getByRole("button", { name: "すべて停止" });

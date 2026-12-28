@@ -127,6 +127,27 @@ select {
 main {
   padding: var(--site-top) var(--site-pad) 72px;
 }
+/* スマホの下の帯（components/BottomNav.astro）の高さ。PC では 0 */
+:root {
+  --site-nav: 0px;
+}
+@media (max-width: 820px) {
+  :root {
+    --site-nav: calc(58px + env(safe-area-inset-bottom));
+  }
+  html {
+    scroll-padding-bottom: var(--site-nav);
+  }
+  main {
+    padding-bottom: calc(48px + var(--site-nav));
+  }
+  html[data-menu] {
+    overflow: hidden;
+  }
+  html:is([data-present], [data-b-full]) .foot {
+    display: none;
+  }
+}
 @media (min-width: 821px) {
   .layout.wide {
     grid-template-columns: minmax(0, 1fr);
@@ -342,6 +363,7 @@ html[data-media="print"] .media-note[data-when="print"] {
   .bar,
   .tree,
   .mnav,
+  .foot,
   .skip,
   .fav,
   .dress,
@@ -399,7 +421,7 @@ html[data-media="print"] .media-note[data-when="print"] {
 #live-note {
   position: fixed;
   z-index: 80;
-  inset: auto 0 calc(20px + env(safe-area-inset-bottom)) 0;
+  inset: auto 0 calc(20px + max(var(--site-nav), env(safe-area-inset-bottom))) 0;
   display: flex;
   align-items: center;
   gap: 18px;
