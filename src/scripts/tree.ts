@@ -5,7 +5,26 @@ const KEY = "tree-scroll:v1";
 export function setupTree(): void {
   // スマホの開閉式：開いたら今の分類が見える位置へ
   const mnav = document.querySelector<HTMLDetailsElement>("details.mnav");
+  // 下の帯の「分類」：ページの途中でも、その場に重ねて開く。もう一度押すと閉じる
+  const open = document.querySelector<HTMLButtonElement>("[data-mnav]");
+  open?.addEventListener("click", () => {
+    if (!mnav) return;
+    const to = !mnav.open;
+    mnav.toggleAttribute("data-over", to);
+    mnav.open = to;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !mnav?.open || !mnav.hasAttribute("data-over")) return;
+    mnav.open = false;
+    open?.focus();
+  });
   mnav?.addEventListener("toggle", () => {
+    open?.setAttribute("aria-expanded", String(mnav.open));
+    if (!mnav.open) mnav.removeAttribute("data-over");
+    document.documentElement.toggleAttribute(
+      "data-menu",
+      mnav.open && mnav.hasAttribute("data-over"),
+    );
     const box = mnav.querySelector<HTMLElement>("nav");
     const cur = box?.querySelector<HTMLElement>('section a[aria-current="page"]');
     if (!mnav.open || !box || !cur) return;
