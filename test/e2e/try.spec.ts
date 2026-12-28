@@ -129,6 +129,16 @@ test("画面・紙・動きの場面にも、全部の見本が入る", async ({
   await expect(item).toHaveAttribute("data-demo", /.*/);
 });
 
+test("通信が途切れても、取り直して開く", async ({ page }) => {
+  let cut = 0;
+  await page.route("**/try/first/home.json", (route) =>
+    cut++ ? route.continue() : route.abort("connectionreset"),
+  );
+  await ready(page);
+  expect(cut).toBe(2);
+  await expect(on(page, "a", "button")).toHaveAttribute("data-id", "bt30");
+});
+
 test("角丸などの値は、ページの要素に当たる", async ({ page }) => {
   await ready(page);
   await page.locator("[data-t-part]").selectOption("radius");

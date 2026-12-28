@@ -190,11 +190,18 @@ export async function setupTry(): Promise<void> {
   };
 
   // —— 見本を取り寄せる ——
-  const get = (path: string) =>
-    fetch(`${data.base}${path}`).then((r) => {
+  // 通信が途切れたり、返事が来ないままになったりしたら、2回まで取り直す
+  const get = async (path: string, left = 2): Promise<Response> => {
+    try {
+      const r = await fetch(`${data.base}${path}`, { signal: AbortSignal.timeout(12000) });
       if (!r.ok) throw new Error(String(r.status));
       return r;
-    });
+    } catch (e) {
+      if (!left) throw e;
+      await new Promise((go) => setTimeout(go, 500));
+      return get(path, left - 1);
+    }
+  };
   const css = get("item-base.css").then((r) => r.text());
   const firstOf = new Map<SceneId, Promise<Record<string, Piece>>>();
   const first = (id: SceneId) => {
