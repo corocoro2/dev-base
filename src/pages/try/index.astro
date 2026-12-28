@@ -5,20 +5,30 @@ import ToolHead from "../../components/look/ToolHead.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { catalog, categoryPath, itemsOf } from "../../lib/catalog";
 import type { ColorRole } from "../../lib/preview";
-import { TRY_CATEGORIES, TRY_GROUPS, TRY_PARTS } from "../../lib/try";
+import { sceneOf, TRY_CATEGORIES, TRY_GROUPS, TRY_PARTS, TRY_SCENES } from "../../lib/try";
 import { url } from "../../lib/url";
 import "../../styles/try.css";
 
 const c = catalog();
 const schemes = itemsOf(c, "scheme");
+const darks = itemsOf(c, "dark-mode");
+const colors = itemsOf(c, "color");
 const fonts = itemsOf(c, "font");
 const pathOf = (id: string) => {
   const cat = c.categories.find((x) => x.id === id);
   return cat ? categoryPath(cat) : "";
 };
+/** 暗い画面の組：差し色は主色と同じにする */
+const darkOf = (s: (typeof darks)[number]) => {
+  const d = (s.params as { dark: { bg: string; ink: string; main: string } }).dark;
+  return { ...d, accent: d.main };
+};
 const data = {
   base: url(""),
-  schemes: Object.fromEntries(schemes.map((s) => [s.id, { name: s.name, colors: s.params }])),
+  schemes: Object.fromEntries([
+    ...schemes.map((s) => [s.id, { name: s.name, colors: s.params }]),
+    ...darks.map((s) => [s.id, { name: s.name, colors: darkOf(s) }]),
+  ]),
   fonts: Object.fromEntries(
     fonts.map((f) => [
       f.id,
@@ -39,13 +49,19 @@ const data = {
 };
 const four = ["bg", "main", "accent", "ink"] as const;
 const countOf = (id: string) => itemsOf(c, id).length;
-const total = TRY_PARTS.reduce((n, p) => n + countOf(p.cat), 0);
+const looks = ["font", "scheme", "dark-mode", "color"];
+const kinds = TRY_PARTS.length + looks.length;
+const total = [...TRY_CATEGORIES, ...looks].reduce((n, id) => n + countOf(id), 0);
+const sceneName = (cat: string) => TRY_SCENES.find((s) => s.id === sceneOf(cat))?.label ?? "";
 ---
 <BaseLayout wide fetches title="テストページ" description="1枚のページに入った全部の部品を、好きな見本・書体・色に替えて見比べる">
   <ToolHead id="try" title="テストページ">
-    <p class="lead">1枚のページに{TRY_PARTS.length}種類の部品が入っています。{total.toLocaleString("en-US")}の見本から選ぶと、その場で替わります。</p>
+    <p class="lead">全{kinds}分類・{total.toLocaleString("en-US")}の見本を、ページに入れて試せます。押すと、その場で替わります。</p>
   </ToolHead>
   <div class="try" data-try data-wait inert>
+    <div class="scenes" role="group" aria-label="見せる場面">
+      {TRY_SCENES.map((s, i) => <button type="button" data-t-to={s.id} aria-pressed={i === 0 ? "true" : "false"}>{s.label}</button>)}
+    </div>
     <div class="top">
       <div class="seg" role="group" aria-label="見比べる組">
         <button type="button" data-t-side="a" aria-pressed="true">A</button>
@@ -58,6 +74,7 @@ const total = TRY_PARTS.reduce((n, p) => n + countOf(p.cat), 0);
       </div>
       <p class="acts">
         <button type="button" data-t-undo disabled>1つ戻す</button>
+        <button type="button" class="draw" data-t-drawer aria-expanded="false">見本を選ぶ</button>
         <button type="button" class="strong" data-t-full>大きく見る</button>
       </p>
     </div>
@@ -76,13 +93,18 @@ const total = TRY_PARTS.reduce((n, p) => n + countOf(p.cat), 0);
         </div>
         <div class="now">
           <p><span data-t-what></span><b data-t-name></b><small class="num" data-t-count></small></p>
+          <button type="button" data-t-again hidden>もう一度</button>
           <button type="button" data-t-step="-1">← 前</button>
           <button type="button" data-t-step="1">次 →</button>
         </div>
       </div>
       <div class="side">
+        <div class="find">
+          <label><span>名前・番号で探して入れる</span><input type="search" data-t-find autocomplete="off" placeholder="明朝、赤い、名刺 など" /></label>
+          <ul class="hits" data-t-hits></ul>
+        </div>
         <div class="tabs" role="tablist" aria-label="替えるもの">
-          {([["part", "部品"], ["font", "書体"], ["color", "色"], ["send", "渡す"]] as const).map(([id, label], i) => (
+          {([["part", "部品"], ["font", "書体"], ["color", "色"], ["words", "言葉"], ["send", "渡す"]] as const).map(([id, label], i) => (
             <button type="button" role="tab" id={`t-tab-${id}`} aria-controls={`t-panel-${id}`} aria-selected={i === 0 ? "true" : "false"} data-t-tab={id}>{label}</button>
           ))}
         </div>
@@ -92,7 +114,7 @@ const total = TRY_PARTS.reduce((n, p) => n + countOf(p.cat), 0);
             <span>替える部品</span>
             <select data-t-part>
               {TRY_GROUPS.map((g) => (
-                <optgroup label={g.name}>
+                <optgroup label={g.scene === "home" ? g.name : `${sceneName(g.parts[0]?.cat ?? "")}：${g.name}`}>
                   {g.parts.map((p) => <option value={p.cat}>{`${p.label}（${countOf(p.cat)}）`}</option>)}
                 </optgroup>
               ))}
@@ -130,11 +152,35 @@ const total = TRY_PARTS.reduce((n, p) => n + countOf(p.cat), 0);
               </li>
             ))}
           </ul>
+          <h2>1色から決める</h2>
+          <ul class="chips">
+            {colors.map((x) => {
+              const hex = String((x.params as { hex: string }).hex).toLowerCase();
+              return <li><button type="button" data-t-hex={hex.slice(1)} data-t-color={x.id}><i style={`background:${hex}`}></i><span>{x.name}</span></button></li>;
+            })}
+          </ul>
+          <h2>暗い画面の組</h2>
+          <ul class="schemes">
+            {darks.map((s) => (
+              <li>
+                <button type="button" class="t-scheme" data-t-use={s.id} aria-pressed="false">
+                  <span class="four" aria-hidden="true">{four.map((k) => <i style={`background:${darkOf(s)[k]}`} />)}</span>
+                  <span>{s.name}</span>
+                </button>
+                <button type="button" class="t-vs" data-t-vs={s.id} aria-label={`${s.name}（暗い画面）を今のものと並べて比べる`}>並べて比べる</button>
+              </li>
+            ))}
+          </ul>
           <p><button type="button" class="btn" data-t-plain>見本のもとの色で見る</button></p>
+        </div>
+        <div role="tabpanel" id="t-panel-words" aria-labelledby="t-tab-words" data-t-panel="words" class="panel" hidden>
+          <label class="t-field"><span>お店・会社の名前</span><input type="text" maxlength="24" autocomplete="off" data-t-word="name" /></label>
+          <label class="t-field"><span>見出しに入れる言葉（改行できます）</span><textarea rows="2" maxlength="60" data-t-word="head"></textarea></label>
+          <p class="help">入れた言葉は、書体の一覧にも出ます。この端末の中だけに残り、渡すURLには入りません。</p>
         </div>
         <div role="tabpanel" id="t-panel-send" aria-labelledby="t-tab-send" data-t-panel="send" class="panel" hidden>
           <p><button type="button" class="btn main" data-t-copy>この組のURLをコピー</button></p>
-          <p class="help">URLに入るのは見本の番号と色だけです。AとBがあれば両方入ります。</p>
+          <p class="help">URLに入るのは見本の番号と色だけで、お客さまの言葉は入りません。AとBがあれば両方入ります。</p>
           <label class="t-field" hidden><span>渡す URL</span><input type="text" readonly data-t-link /></label>
           <h2>替えた部品</h2>
           <ol class="chosen" data-t-chosen></ol>
@@ -142,7 +188,7 @@ const total = TRY_PARTS.reduce((n, p) => n + countOf(p.cat), 0);
         </div>
       </div>
     </div>
-    <template>
+    <template data-t-scene="home">
       <div data-part="header"></div>
       <div data-part="hero"></div>
       <div class="in">
@@ -165,7 +211,36 @@ const total = TRY_PARTS.reduce((n, p) => n + countOf(p.cat), 0);
         <div data-part="pagination"></div>
       </div>
       <div data-part="feature"></div>
+      <div class="in">
+        <div data-part="heading" data-word="教室のようす"></div>
+        <div class="two">
+          <div data-part="illust"></div>
+          <div class="col">
+            <p class="big">窓の広い2階で、朝から手を動かします。</p>
+            <p>道具の名前がわからなくても大丈夫です。はじめの10分で、使う順にお見せします。</p>
+            <div class="pair"><div data-part="spot"></div><div data-part="icon"></div></div>
+          </div>
+        </div>
+        <div class="three"><div data-part="photo-crop"></div><div data-part="frame"></div><div data-part="lettering"></div></div>
+      </div>
       <div data-part="gallery"></div>
+      <div class="in">
+        <div data-part="heading" data-word="時間と人数"></div>
+        <div class="cells" data-part="spacing" data-tk="spacing">
+          {[["10時の回", "材料は当日の朝に届きます。", "あと3席"], ["13時の回", "お子さま連れの方が多い回です。", "あと6席"], ["16時の回", "日が落ちるまでに仕上げます。", "あと1席"]].map(([a, b, n]) => (
+            <div class="cell" data-part="radius shadow border" data-tk="radius shadow border"><b>{a}</b><span>{b}</span><strong>{n}</strong></div>
+          ))}
+        </div>
+        <div class="two">
+          <div class="chart" data-part="chart-colors" data-tk="chart-colors">
+            <b>月ごとの参加（人）</b>
+            <div>{[48, 72, 60, 90, 66, 100].map((v, i) => <i style={`height:${v}%;background:var(--c${i + 1})`}><span>{v}</span></i>)}</div>
+            <small>{["7月", "8月", "9月", "10月", "11月", "12月"].map((m) => <span>{m}</span>)}</small>
+          </div>
+          <p data-part="type-scale" data-tk="type-scale">朝の光が入る、小さな教室です。木の机は、近くの工房で30年前に作られたものをゆずり受けました。</p>
+        </div>
+      </div>
+      <div class="ground" data-part="gradient" data-tk="gradient"><p>冬の教室は、1月8日に受付が始まります。</p></div>
       <div class="in">
         <div class="two">
           <div class="col">
@@ -194,6 +269,11 @@ const total = TRY_PARTS.reduce((n, p) => n + countOf(p.cat), 0);
         <div data-part="heading" data-word="よくある質問"></div>
         <div class="three"><div data-part="accordion"></div><div data-part="tabs"></div><div class="col"><div data-part="balloon"></div><div data-part="tooltip"></div></div></div>
       </div>
+      <div class="in">
+        <div data-part="heading" data-word="切符と決まりごと"></div>
+        <div class="three"><div data-part="ticket"></div><div data-part="state"></div><div data-part="pattern"></div></div>
+        <div data-part="typeset"></div>
+      </div>
       <div data-part="news"></div>
       <div data-part="logos"></div>
       <div data-part="access"></div>
@@ -206,6 +286,44 @@ const total = TRY_PARTS.reduce((n, p) => n + countOf(p.cat), 0);
       </div>
       <div data-part="cta"></div>
       <div data-part="footer"></div>
+    </template>
+    <template data-t-scene="screen">
+      <div class="in"><div class="shots">
+        <div class="shot"><p class="cap">トップ</p><div data-part="page-top" data-page></div></div>
+        <div class="shot"><p class="cap">一覧</p><div data-part="page-list" data-page></div></div>
+        <div class="shot"><p class="cap">詳細</p><div data-part="page-detail" data-page></div></div>
+        <div class="shot"><p class="cap">料金表</p><div data-part="page-pricing" data-page></div></div>
+        <div class="shot"><p class="cap">申し込み</p><div data-part="page-form" data-page></div></div>
+        <div class="shot"><p class="cap">ログイン</p><div data-part="page-login" data-page></div></div>
+        <div class="shot"><p class="cap">よくある質問</p><div data-part="page-faq" data-page></div></div>
+        <div class="shot"><p class="cap">管理画面</p><div data-part="page-admin" data-page></div></div>
+        <div class="shot"><p class="cap">区切り方</p><div data-part="layout" data-page></div></div>
+        <div class="shot"><p class="cap">エラー画面</p><div data-part="error-page"></div></div>
+      </div></div>
+    </template>
+    <template data-t-scene="paper">
+      <div class="in"><div class="shots">
+        <div class="shot"><p class="cap">チラシ</p><div data-part="flyer" data-page="paper"></div></div>
+        <div class="shot"><p class="cap">お品書き</p><div data-part="menu-card" data-page="paper"></div></div>
+        <div class="shot"><p class="cap">名刺・店のカード</p><div data-part="name-card"></div></div>
+        <div class="shot"><p class="cap">はがき・封筒</p><div data-part="postcard"></div></div>
+        <div class="shot"><p class="cap">店頭の掲示</p><div data-part="shop-sign"></div></div>
+        <div class="shot"><p class="cap">載せる情報</p><div data-part="info-block"></div></div>
+        <div class="shot full"><p class="cap">折りパンフレット</p><div data-part="leaflet"></div></div>
+        <div class="shot"><p class="cap">紙面の組み方</p><div data-part="print-layout" data-page="paper"></div></div>
+        <div class="shot"><p class="cap">紙の大きさ</p><div data-part="paper-size" data-page="paper"></div></div>
+      </div></div>
+    </template>
+    <template data-t-scene="motion">
+      <div class="in"><div class="three moves">
+        <div class="shot"><p class="cap">重ねると動く</p><div data-part="hover"></div></div>
+        <div class="shot"><p class="cap">押すと動く</p><div data-part="click"></div></div>
+        <div class="shot"><p class="cap">押すと画面が替わる</p><div data-part="transition"></div></div>
+        <div class="shot"><p class="cap">出てくるときに動く</p><div data-part="appear"></div></div>
+        <div class="shot"><p class="cap">文字が動く</p><div data-part="text-motion"></div></div>
+        <div class="shot"><p class="cap">気づいてもらう</p><div data-part="attention"></div></div>
+        <div class="shot"><p class="cap">枠の中を送ると動く</p><div data-part="scroll"></div></div>
+      </div></div>
     </template>
   </div>
   <script type="application/json" id="try-data" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />

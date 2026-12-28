@@ -28,13 +28,13 @@ import {
   fontKit,
   h,
   headOf,
-  layers,
   lines,
   NAME,
-  own,
   ownColors,
   paint,
   read,
+  rename,
+  retitle,
   shrink,
   units,
   write,
@@ -166,27 +166,10 @@ export async function setupBuild(): Promise<void> {
   const fill = (el: HTMLElement, k: string, it: Piece) => {
     const shadow = el.shadowRoot;
     if (!shadow) return;
-    if (words.name && (k === "header" || k === "footer")) {
-      for (const x of shadow.querySelectorAll<HTMLElement>(NAME))
-        if (!x.children.length && x.textContent?.trim()) {
-          own(x);
-          x.textContent = words.name;
-        }
-      for (const t of units(shadow)) {
-        const year = /^(\s*©\s*(?:\d{4}\s+)?)\S/.exec(t.data);
-        if (year) t.data = `${year[1]}${words.name}`;
-      }
-    }
+    if (words.name && (k === "header" || k === "footer")) rename(shadow, words.name);
     const head = headOf(shadow);
     const mine = words.heads[k];
-    if (head && mine) {
-      own(head);
-      if (head.hasAttribute("aria-label")) head.setAttribute("aria-label", mine.replace(/\n/g, ""));
-      for (const x of layers(head) ?? [head])
-        x.replaceChildren(
-          ...mine.split("\n").flatMap((l, i) => (i ? [document.createElement("br"), l] : [l])),
-        );
-    }
+    if (head && mine) retitle(head, mine);
     const swap = words.texts[it.id];
     if (swap)
       for (const t of units(shadow)) {

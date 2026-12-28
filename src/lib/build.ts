@@ -16,6 +16,10 @@ export interface Piece {
   css: string;
   html: string;
   loop?: boolean;
+  /** 動く見本のきっかけ（ホバー・画面切替など） */
+  trigger?: string;
+  /** 値だけの見本：ページの要素に当てる CSS の宣言 */
+  token?: string;
   /** 縦長の名刺 */
   tall?: boolean;
 }
