@@ -255,6 +255,42 @@ export const fitIn = (item: HTMLElement) => {
     }
   }
 };
+/** 店の名前を入れる（ロゴの文字と © の行） */
+export const rename = (shadow: ShadowRoot, name: string) => {
+  for (const x of shadow.querySelectorAll<HTMLElement>(NAME)) {
+    const was = x.textContent?.trim();
+    if (!was) continue;
+    if (!x.children.length) {
+      own(x);
+      x.textContent = name;
+      continue;
+    }
+    // 印の付いたロゴは、印を残して文字だけ替える
+    const walk = document.createTreeWalker(x, NodeFilter.SHOW_TEXT);
+    let first = true;
+    while (walk.nextNode()) {
+      const t = walk.currentNode as Text;
+      if (!t.data.trim()) continue;
+      t.data = first ? name : "";
+      first = false;
+    }
+    const label = x.getAttribute("aria-label");
+    if (label) x.setAttribute("aria-label", label.replace(was, name));
+  }
+  for (const t of units(shadow)) {
+    const year = /^(\s*©\s*(?:\d{4}\s+)?)\S/.exec(t.data);
+    if (year) t.data = `${year[1]}${name}`;
+  }
+};
+/** 見出しの言葉を入れ替える。改行はそのまま改行になる */
+export const retitle = (head: HTMLElement, text: string) => {
+  own(head);
+  if (head.hasAttribute("aria-label")) head.setAttribute("aria-label", text.replace(/\n/g, ""));
+  for (const x of layers(head) ?? [head])
+    x.replaceChildren(
+      ...text.split("\n").flatMap((l, i) => (i ? [document.createElement("br"), l] : [l])),
+    );
+};
 export const own = (el: HTMLElement) => {
   was.set(
     el,

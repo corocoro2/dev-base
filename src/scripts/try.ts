@@ -7,11 +7,16 @@ import {
   differ,
   firstPicks,
   mix,
+  partsIn,
   readTry,
+  type SceneId,
   type Side,
+  sceneOf,
+  TOKENS,
   TRY_CATEGORIES,
   TRY_KEY,
   TRY_PARTS,
+  TRY_SCENES,
   type TryPicks,
   tryHash,
 } from "../lib/try";
@@ -22,11 +27,11 @@ import {
   fontKit,
   h,
   headOf,
-  layers,
-  own,
   ownColors,
   paint,
   read,
+  rename,
+  retitle,
   units,
   write,
 } from "./build-core";
@@ -37,7 +42,18 @@ interface State {
   on: Side;
   pair: boolean;
   view?: "pc" | "sp" | undefined;
+  scene?: SceneId | undefined;
 }
+/** お客さまの言葉。端末の中だけに置き、URL には入れない */
+interface Words {
+  name?: string;
+  head?: string;
+}
+const WORDS = "try-words:v1";
+/** 見出しの言葉を入れる見本 */
+const TITLED = new Set(["hero", "page-top", "flyer", "menu-card", "cta"]);
+/** [分類, ID, 番号, 名前, 探す言葉] */
+type Name = [string, string, string, string, string];
 interface Data {
   base: string;
   schemes: Record<string, { name: string; colors: Record<ColorRole, string> }>;
@@ -130,6 +146,17 @@ const letters = (css: string) =>
 /** 中央にそろえておくもの。ほかは文章の左端にそろえる */
 const MIDDLE = new Set(["divider", "pagination", "loading", "empty"]);
 
+/** 決まった縦横比の1枚で見せる見本 */
+const PAGES = new Set([
+  ...partsIn("screen")
+    .map((x) => x.cat)
+    .filter((x) => x !== "error-page"),
+  "flyer",
+  "menu-card",
+  "print-layout",
+  "paper-size",
+]);
+
 export async function setupTry(): Promise<void> {
   const root = document.querySelector<HTMLElement>("[data-try]");
   const data = JSON.parse(document.getElementById("try-data")?.textContent ?? "null") as Data;
@@ -140,19 +167,22 @@ export async function setupTry(): Promise<void> {
   // —— 状態 ——
   const saved = read<State>(TRY_KEY);
   let state: State = saved?.a ? saved : { a: firstPicks(), on: "a", pair: false };
+  // 前に開いたときより後に増えた部品にも、はじめの見本を入れておく
+  const { scheme: _, ...firsts } = firstPicks();
+  state.a = { ...firsts, ...state.a };
+  if (state.b) state.b = { ...firsts, ...state.b };
+  const words: Words = read<Words>(WORDS) ?? {};
+  const scene = (): SceneId => state.scene ?? "home";
   const undo: string[] = [];
   let part = "button";
   let tab = "part";
   let face: Face = "both";
-  /** 見本に触れている間だけ、替えて見せるもの */
-  let peek: TryPicks | null = null;
   const save = () => write(TRY_KEY, state);
   const keep = () => {
     undo.push(JSON.stringify(state));
     if (undo.length > 60) undo.shift();
   };
   const mine = (s: Side): TryPicks => state[s] ?? state.a;
-  const seen = (s: Side): TryPicks => (peek && s === state.on ? { ...mine(s), ...peek } : mine(s));
   const sides = (): Side[] => (state.b ? ["a", "b"] : ["a"]);
   const note = (text: string) => {
     $("[data-t-note]").textContent = text;
@@ -160,13 +190,38 @@ export async function setupTry(): Promise<void> {
   };
 
   // —— 見本を取り寄せる ——
-  const get = (path: string) =>
-    fetch(`${data.base}${path}`).then((r) => {
+  // 通信が途切れたり、返事が来ないままになったりしたら、2回まで取り直す
+  const get = async (path: string, left = 2): Promise<Response> => {
+    try {
+      const r = await fetch(`${data.base}${path}`, { signal: AbortSignal.timeout(12000) });
       if (!r.ok) throw new Error(String(r.status));
       return r;
-    });
+    } catch (e) {
+      if (!left) throw e;
+      await new Promise((go) => setTimeout(go, 500));
+      return get(path, left - 1);
+    }
+  };
   const css = get("item-base.css").then((r) => r.text());
-  const first = get("try/first.json").then((r) => r.json() as Promise<Record<string, Piece>>);
+  const firstOf = new Map<SceneId, Promise<Record<string, Piece>>>();
+  const first = (id: SceneId) => {
+    let p = firstOf.get(id);
+    if (!p) {
+      p = get(`try/first/${id}.json`).then((r) => r.json() as Promise<Record<string, Piece>>);
+      p.catch(() => firstOf.delete(id));
+      firstOf.set(id, p);
+    }
+    return p;
+  };
+  let namesJob: Promise<Name[]> | undefined;
+  const nameList = () => {
+    namesJob ??= get("try/names.json").then((r) => r.json() as Promise<Name[]>);
+    namesJob.catch(() => {
+      namesJob = undefined;
+    });
+    return namesJob;
+  };
+  const names = new Map<string, string>();
   const packs = new Map<string, Promise<Piece[]>>();
   const pack = (cat: string) => {
     let p = packs.get(cat);
@@ -178,7 +233,7 @@ export async function setupTry(): Promise<void> {
     return p;
   };
   const pieceOf = async (cat: string, id: string | undefined): Promise<Piece | undefined> => {
-    const f = (await first)[cat];
+    const f = (await first(sceneOf(cat)))[cat];
     if (!id || f?.id === id) return f;
     return (await pack(cat)).find((x) => x.id === id) ?? f;
   };
@@ -204,13 +259,25 @@ export async function setupTry(): Promise<void> {
   // —— 見本を入れる ——
   const mount = (el: HTMLElement, it: Piece, base: string, cat: string, word: string) => {
     const shadow = el.shadowRoot ?? el.attachShadow({ mode: "open" });
-    const swaps = word !== "";
+    const title = TITLED.has(cat) ? (words.head ?? "") : "";
+    const swaps = Boolean(word || title || words.name);
     const text = swaps ? widen(it.css) : it.css;
     shadow.innerHTML = `<style>${base}${HEADS}</style><style>${letters(text)}</style>${it.html}`;
     el.dataset.id = it.id;
     el.toggleAttribute("data-loop", Boolean(it.loop));
     el.setAttribute("data-playing", "");
-    if (!swaps) return;
+    delete el.dataset.fit;
+    // 押して切り替わる見本は、共通の仕掛け（scripts/behave.ts）が印を見て動かす
+    if (it.trigger === "画面切替") el.dataset.trigger = it.trigger;
+    if (words.name) rename(shadow, words.name);
+    if (title) {
+      const head = headOf(shadow);
+      if (head) {
+        retitle(head, title);
+        el.dataset.fit = "";
+      }
+    }
+    if (!word) return;
     if (cat === "button") {
       const one = oneButton(shadow, word);
       el.toggleAttribute("data-one", one);
@@ -218,28 +285,54 @@ export async function setupTry(): Promise<void> {
     } else {
       const head = headOf(shadow, ["h1", "h2", "h3"]) ?? shadow.querySelector<HTMLElement>(".ja");
       if (!head) return;
-      own(head);
-      for (const x of layers(head) ?? [head]) x.textContent = word;
-      if (head.hasAttribute("aria-label")) head.setAttribute("aria-label", word);
+      retitle(head, word);
       el.dataset.fit = "";
     }
   };
 
   // —— ページ ——
-  const tpl = $<HTMLTemplateElement>("template");
   const panes = {} as Record<Side, { box: HTMLElement; scroll: HTMLElement; page: HTMLElement }>;
+  const pages = new Map<string, HTMLElement>();
+  const pageOf = (s: Side) => {
+    const k = `${s}/${scene()}`;
+    let page = pages.get(k);
+    if (!page) {
+      const tpl = $<HTMLTemplateElement>(`template[data-t-scene="${scene()}"]`);
+      page = h("div", { class: "page", "data-b-page": "" }, tpl.content.cloneNode(true));
+      for (const x of page.querySelectorAll<HTMLElement>("[data-part]:not([data-tk])"))
+        x.append(h("dc-item", { class: "t-item" }));
+      pages.set(k, page);
+    }
+    return page;
+  };
   for (const s of ["a", "b"] as const) {
     const box = $(`[data-t-pane="${s}"]`);
     const scroll = box.querySelector<HTMLElement>("[data-t-scroll]") as HTMLElement;
-    const page = h("div", { class: "page", "data-b-page": "" }, tpl.content.cloneNode(true));
-    for (const x of page.querySelectorAll<HTMLElement>("[data-part]"))
-      x.append(h("dc-item", { class: "t-item" }));
+    const page = pageOf(s);
     scroll.append(page);
     panes[s] = { box, scroll, page };
   }
   const spots = (s: Side, cat: string) => [
-    ...panes[s].page.querySelectorAll<HTMLElement>(`[data-part="${cat}"]`),
+    ...panes[s].page.querySelectorAll<HTMLElement>(`[data-part~="${cat}"]`),
   ];
+
+  // —— 1回だけの動き：見えるたびに、はじめから動かす ——
+  const still = () =>
+    matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.hasAttribute("data-paused");
+  const replay = (el: HTMLElement) => {
+    if (still()) return;
+    el.removeAttribute("data-playing");
+    requestAnimationFrame(() => requestAnimationFrame(() => el.setAttribute("data-playing", "")));
+  };
+  const enter = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries)
+        if (e.isIntersecting && !e.target.hasAttribute("data-loop"))
+          replay(e.target as HTMLElement);
+    },
+    { threshold: 0.4 },
+  );
 
   // 見ている場所：何番目のかたまりの、どのあたりか。高さの違う A と B で同じ所を見るために使う
   interface Place {
@@ -312,6 +405,7 @@ export async function setupTry(): Promise<void> {
 
   const shown: Record<Side, Map<string, string>> = { a: new Map(), b: new Map() };
   const pieces: Record<Side, Map<string, Piece>> = { a: new Map(), b: new Map() };
+  const tokens: Record<Side, Map<string, string>> = { a: new Map(), b: new Map() };
   let turn = 0;
   const render = async () => {
     const job = ++turn;
@@ -321,8 +415,8 @@ export async function setupTry(): Promise<void> {
       base = await css;
       await Promise.all(
         sides().flatMap((s) =>
-          TRY_CATEGORIES.map(async (cat) => {
-            want.push([s, cat, await pieceOf(cat, seen(s)[cat])]);
+          partsIn(scene()).map(async ({ cat }) => {
+            want.push([s, cat, await pieceOf(cat, mine(s)[cat])]);
           }),
         ),
       );
@@ -338,11 +432,15 @@ export async function setupTry(): Promise<void> {
         const b = panes[s].scroll.getBoundingClientRect();
         return r.bottom > b.top && r.top < b.bottom;
       });
-      return { s, el: shown[s].size ? el : undefined, top: el?.getBoundingClientRect().top ?? 0 };
+      return {
+        s,
+        el: panes[s].page.dataset.ink !== undefined ? el : undefined,
+        top: el?.getBoundingClientRect().top ?? 0,
+      };
     });
     for (const s of sides()) {
       const { page } = panes[s];
-      const p = seen(s);
+      const p = mine(s);
       const ink = `${p.scheme ?? ""}/${p.own ?? ""}`;
       const recolor = page.dataset.ink !== ink;
       const c = colorsOf(p);
@@ -354,9 +452,19 @@ export async function setupTry(): Promise<void> {
         if (!fresh && !recolor) continue;
         shown[s].set(cat, it.id);
         pieces[s].set(cat, it);
+        if (TOKENS.has(cat)) {
+          tokens[s].set(cat, it.token ?? "");
+          for (const x of page.querySelectorAll<HTMLElement>(`[data-tk~="${cat}"]`))
+            x.style.cssText = (x.dataset.tk ?? "")
+              .split(" ")
+              .map((k) => tokens[s].get(k) ?? "")
+              .join(" ");
+          continue;
+        }
         for (const spot of spots(s, cat)) {
           const item = spot.querySelector<HTMLElement>("dc-item") as HTMLElement;
           if (fresh) {
+            if (scene() === "motion" && !it.loop) enter.observe(item);
             mount(item, it, base, cat, spot.dataset.word ?? "");
             if (spot.closest(".in") && cat !== "button")
               for (const x of item.shadowRoot?.children ?? [])
@@ -396,7 +504,10 @@ export async function setupTry(): Promise<void> {
   const mark = () => {
     for (const s of sides())
       for (const x of panes[s].page.querySelectorAll<HTMLElement>("[data-part]"))
-        x.toggleAttribute("data-now", tab === "part" && x.dataset.part === part);
+        x.toggleAttribute(
+          "data-now",
+          tab === "part" && (x.dataset.part ?? "").split(" ").includes(part),
+        );
   };
 
   // —— いま替えているもの（部品・書体・色）——
@@ -413,7 +524,7 @@ export async function setupTry(): Promise<void> {
     if (k === "scheme" || k === "own")
       return p.own ? `#${p.own}` : (data.schemes[p.scheme ?? ""]?.name ?? "見本のまま");
     if (k === "headFont" || k === "bodyFont") return data.fonts[p[k] ?? ""]?.name ?? "はじめの書体";
-    return pieces[s].get(k)?.name ?? "";
+    return names.get(p[k] ?? "") ?? pieces[s].get(k)?.name ?? "";
   };
   const choices = async (): Promise<Choice[]> => {
     if (tab === "color")
@@ -454,7 +565,6 @@ export async function setupTry(): Promise<void> {
   };
 
   const choose = async (add: TryPicks) => {
-    peek = null;
     keep();
     state = { ...state, [state.on]: mix(mine(state.on), add) };
     save();
@@ -464,6 +574,23 @@ export async function setupTry(): Promise<void> {
     heads();
     await bar();
     say(`${$("[data-t-what]").textContent}を「${$("[data-t-name]").textContent}」に替えました`);
+  };
+
+  // —— 場面 ——
+  const toScene = async (id: SceneId) => {
+    if (id === scene()) return;
+    state = { ...state, scene: id };
+    save();
+    for (const s of ["a", "b"] as const) {
+      const page = pageOf(s);
+      panes[s].scroll.replaceChildren(page);
+      panes[s].page = page;
+      jump(s, 0);
+    }
+    if (sceneOf(part) !== id) part = partsIn(id)[0]?.cat ?? part;
+    rescale();
+    await render();
+    for (const s of sides()) jump(s, 0);
   };
 
   // —— 上の列と、A・B の頭 ——
@@ -489,6 +616,9 @@ export async function setupTry(): Promise<void> {
       b.setAttribute("aria-pressed", String(b.dataset.tUse === cur));
     for (const b of $$("[data-t-side]"))
       b.setAttribute("aria-pressed", String(!state.pair && b.dataset.tSide === state.on));
+    for (const b of $$("[data-t-to]"))
+      b.setAttribute("aria-pressed", String(b.dataset.tTo === scene()));
+    $("[data-t-again]").hidden = tab !== "part" || scene() !== "motion";
     $("[data-t-pair]").setAttribute("aria-pressed", String(state.pair));
     for (const b of $$("[data-t-view]"))
       b.setAttribute("aria-pressed", String(b.dataset.tView === view()));
@@ -501,7 +631,10 @@ export async function setupTry(): Promise<void> {
   };
   /** A・B の出し方を画面に合わせる。同じ場所を見たままにする */
   const arrange = async (from: Side = state.on) => {
-    const at = shown[from].size && panes[from].scroll.clientHeight ? where(from) : null;
+    const at =
+      panes[from].page.dataset.ink !== undefined && panes[from].scroll.clientHeight
+        ? where(from)
+        : null;
     root.toggleAttribute("data-pair", state.pair);
     for (const s of ["a", "b"] as const) panes[s].box.hidden = !state.pair && s !== state.on;
     rescale();
@@ -572,16 +705,23 @@ export async function setupTry(): Promise<void> {
     if (my !== job) return;
     filled = want;
     const ul = $("[data-t-cards]");
-    ul.dataset.size = p.w >= 1000 ? "wide" : "small";
+    ul.dataset.size =
+      p.w >= 1000 ? "wide" : sceneOf(part) === "screen" || part === "flyer" ? "tall" : "small";
+    ul.dataset.cat = part;
     const word = part === "button" ? "申し込む" : part === "heading" ? "はじめての方へ" : "";
     // 新しいものから
     ul.replaceChildren(
       ...[...list].reverse().map((it) => {
         const item = h("dc-item", { class: "t-item" });
-        item.style.width = `${p.w}px`;
-        const win = h("span", { class: "t-win", inert: "", "aria-hidden": "true" }, item);
+        const pad = h(
+          "span",
+          { class: "t-pad", ...(PAGES.has(part) ? { "data-page": "" } : {}) },
+          item,
+        );
+        pad.style.width = `${p.w}px`;
+        const win = h("span", { class: "t-win", inert: "", "aria-hidden": "true" }, pad);
         (win as HTMLElement & { fillIn?: () => void }).fillIn = () => {
-          item.style.zoom = String((win.clientWidth || 160) / p.w);
+          pad.style.zoom = String((win.clientWidth || 160) / p.w);
           mount(item, it, base, part, word);
           paint(item, it, colorsOf(mine(state.on)));
           (item as HTMLElement & { piece?: Piece }).piece = it;
@@ -630,7 +770,10 @@ export async function setupTry(): Promise<void> {
         const f = data.fonts[b.dataset.tUse ?? ""];
         ensureFont(f);
         const nm = b.querySelector<HTMLElement>(".t-face");
-        if (f && nm) nm.style.fontFamily = stack(f);
+        if (f && nm) {
+          nm.style.fontFamily = stack(f);
+          nm.textContent = words.head?.split("\n")[0]?.slice(0, 14) || words.name || "季節の便り";
+        }
       }
     else if (tab === "send") {
       const d = differ(firstPicks(), mine(state.on));
@@ -657,6 +800,7 @@ export async function setupTry(): Promise<void> {
   const select = async (cat: string, move: boolean) => {
     part = cat;
     tab = "part";
+    await toScene(sceneOf(cat));
     if (move) reveal(true);
     await panel();
   };
@@ -669,28 +813,59 @@ export async function setupTry(): Promise<void> {
     rescale();
     fitAll();
     for (const s of sides()) if (panes[s].scroll.clientHeight) go(s, at);
-    $("[data-t-full]").textContent = on ? "選ぶ欄に戻る" : "大きく見る";
+    root.removeAttribute("data-drawer");
+    $("[data-t-drawer]").setAttribute("aria-expanded", "false");
+    $("[data-t-full]").textContent = on ? "もとの大きさ" : "大きく見る";
   };
   root.addEventListener("click", async (e) => {
     const target = e.target as Element;
     const spot = target.closest<HTMLElement>("[data-part]");
     if (spot) {
       // ページの部品を押すと、その部品の選ぶ欄が開く（部品そのものも動く）
+      const own = (spot.dataset.part ?? "").split(" ");
       const s = spot.closest<HTMLElement>("[data-t-pane]")?.dataset.tPane as Side;
       if (s !== state.on) {
         state = { ...state, on: s };
         save();
         heads();
       }
-      if (!root.hasAttribute("data-full") && (spot.dataset.part !== part || tab !== "part"))
-        await select(spot.dataset.part ?? part, false);
+      if (!root.hasAttribute("data-full") && (tab !== "part" || !own.includes(part)))
+        await select(own.includes(part) ? part : (own[0] ?? part), false);
       else press();
       return;
     }
     const t = target.closest<HTMLElement>("button");
     if (!t) return;
     const d = t.dataset;
-    if (d.tUse) {
+    if (d.tTo) {
+      await toScene(d.tTo as SceneId);
+      tab = "part";
+      await panel();
+      heads();
+    } else if (d.tAgain !== undefined)
+      for (const s of sides())
+        for (const x of spots(s, part)) {
+          const item = x.querySelector<HTMLElement>("dc-item");
+          if (item) replay(item);
+        }
+    else if (d.tKind) {
+      find.value = "";
+      hits.replaceChildren();
+      await select(d.tKind, true);
+      $('[data-t-tab="part"]').focus({ preventScroll: true });
+    } else if (d.tHit) await pick(d.tHit, d.tId ?? "");
+    else if (d.tDrawer !== undefined) {
+      // ページの幅が変わっても、見ていた場所のままにする
+      const at = where(state.on);
+      root.toggleAttribute("data-drawer");
+      rescale();
+      fitAll();
+      for (const s of sides()) if (panes[s].scroll.clientHeight) go(s, at);
+      t.setAttribute("aria-expanded", String(root.hasAttribute("data-drawer")));
+    } else if (d.tHex) {
+      await choose({ own: d.tHex });
+      redress();
+    } else if (d.tUse) {
       await choose(asPicks(d.tUse));
       if (tab !== "part") redress();
     } else if (d.tVs) {
@@ -732,14 +907,17 @@ export async function setupTry(): Promise<void> {
     } else if (d.tUndo !== undefined) {
       const last = undo.pop();
       if (!last) return;
-      state = JSON.parse(last) as State;
+      const now = scene();
+      const next = JSON.parse(last) as State;
+      state = { ...next, scene: now };
+      await toScene(next.scene ?? "home");
       save();
       await arrange();
       redress();
       note("1つ前に戻しました");
     } else if (d.tReset !== undefined) {
       keep();
-      state = { a: firstPicks(), on: "a", pair: false, view: state.view };
+      state = { a: firstPicks(), on: "a", pair: false, view: state.view, scene: state.scene };
       save();
       await arrange();
       await panel();
@@ -749,7 +927,7 @@ export async function setupTry(): Promise<void> {
       redress();
     } else if (d.tFull !== undefined) enlarge(!root.hasAttribute("data-full"));
     else if (d.tCopy !== undefined) {
-      const link = `${location.origin}${location.pathname}${tryHash({ a: state.a, ...(state.b ? { b: state.b } : {}) })}`;
+      const link = `${location.origin}${location.pathname}${tryHash({ a: state.a, ...(state.b ? { b: state.b } : {}) }, scene())}`;
       const box = $<HTMLInputElement>("[data-t-link]");
       box.value = link;
       (box.closest(".t-field") as HTMLElement).hidden = false;
@@ -775,31 +953,121 @@ export async function setupTry(): Promise<void> {
     }, 120);
   });
 
-  // 見本にカーソルを載せている間、ページに仮に入れて見せる
-  let waiting = 0;
-  const preview = (next: TryPicks | null) => {
-    clearTimeout(waiting);
-    if (!next && !peek) return;
-    waiting = window.setTimeout(
-      async () => {
-        peek = next;
-        await render();
-        if (next && tab === "part") reveal();
-      },
-      next ? 110 : 60,
+  // —— 名前・番号から探して、その場で入れる ——
+  const plain = (x: string) =>
+    x
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+      .replace(/\s+/g, " ")
+      .trim();
+  const find = $<HTMLInputElement>("[data-t-find]");
+  const hits = $("[data-t-hits]");
+  let asked = 0;
+  const seek = async () => {
+    const my = ++asked;
+    const q = plain(find.value).split(" ").filter(Boolean);
+    if (!q.length) {
+      hits.replaceChildren();
+      return;
+    }
+    const list = await nameList().catch(() => [] as Name[]);
+    if (my !== asked) return;
+    const got = list
+      .map((x) => {
+        const name = plain(x[3]);
+        const all = `${x[1]} ${x[2]} ${name} ${plain(x[4])}`;
+        if (!q.every((w) => all.includes(w))) return { x, n: 0 };
+        return {
+          x,
+          n:
+            name === q[0] || x[1] === q[0] || x[2] === q[0] ? 3 : name.includes(q[0] ?? "") ? 2 : 1,
+        };
+      })
+      .filter((r) => r.n)
+      .sort((a, b) => b.n - a.n);
+    // 「名刺」「ボタン」のような分類の名前は、見本より先に出す
+    const kinds = TRY_PARTS.filter((x) => q.every((w) => plain(x.label).includes(w)));
+    hits.replaceChildren(
+      ...kinds.map((x) =>
+        h(
+          "li",
+          {},
+          button({ "data-t-kind": x.cat }, h("b", {}, `${x.label}を選ぶ`), h("small", {}, "分類")),
+        ),
+      ),
+      ...got
+        .slice(0, 12)
+        .map(({ x: [cat, id, no, name] }) =>
+          h(
+            "li",
+            {},
+            button(
+              { "data-t-hit": cat, "data-t-id": id },
+              h("b", {}, name),
+              h("small", {}, `${kindName(cat)} ${no}`),
+            ),
+          ),
+        ),
+      ...(got.length > 12 ? [h("li", { class: "rest" }, `ほか${got.length - 12}件`)] : []),
+      ...(got.length || kinds.length ? [] : [h("li", { class: "rest" }, "見つかりません")]),
     );
   };
-  root.addEventListener("pointerover", (e) => {
-    if (e.pointerType !== "mouse") return;
-    const b = (e.target as Element).closest<HTMLElement>("[data-t-use]");
-    if (b?.dataset.tUse !== current()) preview(b?.dataset.tUse ? asPicks(b.dataset.tUse) : null);
-    else preview(null);
+  const kindName = (cat: string) =>
+    ({ font: "書体", scheme: "色の組", "dark-mode": "暗い画面の色", color: "色" })[cat] ??
+    labelOf(cat);
+  const pick = async (cat: string, id: string) => {
+    find.value = "";
+    hits.replaceChildren();
+    if (cat === "font") tab = "font";
+    else if (cat === "scheme" || cat === "dark-mode" || cat === "color") tab = "color";
+    else {
+      part = cat;
+      tab = "part";
+      await toScene(sceneOf(cat));
+    }
+    if (cat === "color") {
+      const hex = $(`[data-t-color="${id}"]`).dataset.tHex;
+      await choose({ own: hex ?? "" });
+    } else await choose(asPicks(id));
+    if (tab === "part") reveal(true);
+    await panel();
+    $(`[data-t-tab="${tab}"]`).focus({ preventScroll: true });
+  };
+  find.addEventListener("focus", () => void nameList().catch(() => {}));
+  find.addEventListener("input", () => void seek());
+  find.addEventListener("keydown", (e) => {
+    if (e.isComposing) return;
+    if (e.key === "Enter") hits.querySelector("button")?.click();
+    else if (e.key === "Escape" && find.value) {
+      e.stopPropagation();
+      find.value = "";
+      hits.replaceChildren();
+    }
   });
-  root.addEventListener("pointerleave", () => preview(null));
-  root.addEventListener("pointerdown", () => clearTimeout(waiting));
+
+  // —— お客さまの言葉 ——
+  let writing = 0;
+  for (const k of ["name", "head"] as const) {
+    const el = $<HTMLInputElement>(`[data-t-word="${k}"]`);
+    el.value = words[k] ?? "";
+    el.addEventListener("input", () => {
+      words[k] = el.value.trim();
+      clearTimeout(writing);
+      writing = window.setTimeout(async () => {
+        write(WORDS, words);
+        for (const s of ["a", "b"] as const) shown[s].clear();
+        filled = "";
+        await render();
+      }, 200);
+    });
+  }
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && root.hasAttribute("data-full")) enlarge(false);
+    if (e.key === "Escape" && root.hasAttribute("data-full")) {
+      if (root.hasAttribute("data-drawer")) $("[data-t-drawer]").click();
+      else enlarge(false);
+    }
   });
   new ResizeObserver(() => {
     rescale();
@@ -809,6 +1077,7 @@ export async function setupTry(): Promise<void> {
   // 見本のページ・お気に入りから、または送られてきた組
   const shared = decodeShare(location.hash, DEFAULT_PICK)?.picks;
   let text = "";
+  let jumpTo: SceneId | undefined;
   if (shared && Object.keys(shared).some((k) => k.startsWith("try"))) {
     if (saved) keep();
     if (new URLSearchParams(location.search).has("add")) {
@@ -818,19 +1087,30 @@ export async function setupTry(): Promise<void> {
       const cat = hit.find((k) => TRY_CATEGORIES.includes(k));
       if (cat) part = cat;
       else if (hit.includes("headFont")) tab = "font";
-      else if (hit.includes("scheme")) tab = "color";
+      else if (hit.includes("scheme") || hit.includes("own")) tab = "color";
+      jumpTo = cat ? sceneOf(cat) : undefined;
       text = "選んだ見本を入れました";
     } else {
       const got = readTry(shared);
       state = { a: got.a, b: got.b, on: "a", pair: Boolean(got.b) };
+      jumpTo = TRY_SCENES.find((x) => x.id === shared["try:scene"])?.id;
       text = "送られてきた組を開きました";
     }
     save();
     history.replaceState(null, "", location.pathname);
   }
+  if (jumpTo && jumpTo !== scene()) await toScene(jumpTo);
+  if (sceneOf(part) !== scene()) part = partsIn(scene())[0]?.cat ?? part;
   await arrange();
-  if (part !== "button") reveal(true);
+  if (shared && part !== "button") reveal(true);
   await panel();
   if (text) note(text);
   root.inert = false;
+  // A と B の違いを名前で書けるように、目録を後から読む
+  void nameList()
+    .then((list) => {
+      for (const [, id, , name] of list) names.set(id, name);
+      heads();
+    })
+    .catch(() => {});
 }

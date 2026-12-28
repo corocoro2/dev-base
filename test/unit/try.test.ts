@@ -21,6 +21,13 @@ describe("テストページの割り当て", () => {
       expect(items.find((x) => x.id === p.first)?.category, p.cat).toBe(p.cat);
     expect(new Set(TRY_CATEGORIES).size).toBe(TRY_CATEGORIES.length);
   });
+  it("カタログの分類は、全部テストページで試せる", () => {
+    const looks = ["font", "scheme", "dark-mode", "color"];
+    const missing = catalog().categories.filter(
+      (c) => !TRY_CATEGORIES.includes(c.id) && !looks.includes(c.id),
+    );
+    expect(missing.map((c) => c.id)).toEqual([]);
+  });
   it("A と B が URL で往復する", () => {
     const a = mix(firstPicks(), { button: "bt51", "price-section": "prs03", headFont: "fn07" });
     const b = mix(a, { button: "bt12", scheme: "" });
@@ -49,6 +56,10 @@ describe("テストページの割り当て", () => {
     expect(to.startsWith("try/?add#")).toBe(true);
     const a = open(to.slice(to.indexOf("#"))).a;
     expect([a.button, a.headFont]).toEqual(["bt51", "fn07"]);
-    expect(tryLink([{ id: "fl01", cat: "flyer" }])).toBe("");
+    const dark = tryLink([{ id: "dm03", cat: "dark-mode" }]);
+    expect(open(dark.slice(dark.indexOf("#"))).a.scheme).toBe("dm03");
+    const own = tryLink([{ id: "c02", cat: "color", hex: "#1F57AD" }]);
+    expect(open(own.slice(own.indexOf("#"))).a.own).toBe("1f57ad");
+    expect(tryLink([{ id: "x01", cat: "nothing" }])).toBe("");
   });
 });

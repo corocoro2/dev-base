@@ -68,7 +68,7 @@ if (document.querySelector("[data-real]")) void import("./realsize").then((m) =>
 if (document.querySelector("[data-tempo]")) void import("./tempo").then((m) => m.setupTempo());
 if (document.querySelector("[data-sheet]")) void import("./poster").then((m) => m.setupPoster());
 if (document.querySelector("[data-play]")) void import("./play").then((m) => m.setupPlay());
-if (document.querySelector("dc-item, [data-later]"))
+if (document.querySelector("dc-item, [data-later], [data-try]"))
   void import("./behave").then((m) => m.setupBehave());
 if (document.querySelector("[data-detail]")) void import("./widths").then((m) => m.setupWidths());
 if (document.querySelector("[data-font]")) void import("./examples");

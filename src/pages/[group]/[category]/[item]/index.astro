@@ -74,7 +74,13 @@ const hint = /role="tablist"/.test(item.html)
       ? "説明は、印に重ねるか、キーで選ぶと出ます。"
       : (TOUCH[cat.id] ?? "");
 // この見本を入れて組み立てる
-const links = buildLinks([{ id: item.id, cat: cat.id }]);
+const links = buildLinks([
+  {
+    id: item.id,
+    cat: cat.id,
+    ...(cat.id === "color" ? { hex: String((item.params as { hex: string }).hex) } : {}),
+  },
+]);
 const build = links.web || links.paper;
 /** 触ると動く分類 */
 const touch = /<(button|a|input|select|textarea|summary)[\s>]/.test(item.html) || cat.id in TOUCH;

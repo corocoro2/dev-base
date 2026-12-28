@@ -92,6 +92,94 @@ test("見本のページから、その見本を入れて開く", async ({ page 
   await expect(page.locator("[data-t-part]")).toHaveValue("card");
 });
 
+test("カーソルを載せただけでは替わらず、押すと替わる", async ({ page, isMobile }) => {
+  test.skip(isMobile, "カーソルの無い端末");
+  await ready(page);
+  const button = on(page, "a", "button");
+  const card = page.locator('[data-t-use="bt57"]');
+  await card.hover();
+  await page.waitForTimeout(500);
+  await expect(button).toHaveAttribute("data-id", "bt30");
+  await card.click();
+  await expect(button).toHaveAttribute("data-id", "bt57");
+});
+
+test("画面・紙・動きの場面にも、全部の見本が入る", async ({ page }) => {
+  await ready(page);
+  for (const [scene, n] of [
+    ["画面", 10],
+    ["紙", 9],
+    ["動き", 7],
+  ] as const) {
+    await page
+      .getByRole("group", { name: "見せる場面" })
+      .getByRole("button", { name: scene })
+      .click();
+    const items = page.locator('[data-t-pane="a"] [data-part] > dc-item[data-id]');
+    await expect(items).toHaveCount(n);
+    const empty = await items.evaluateAll(
+      (list) => list.filter((x) => !(x as HTMLElement).offsetHeight).length,
+    );
+    expect(empty).toBe(0);
+  }
+  // 画面切替は、押すと次の画面になる
+  await page.locator("[data-t-part]").selectOption("transition");
+  const item = on(page, "a", "transition");
+  await item.click();
+  await expect(item).toHaveAttribute("data-demo", /.*/);
+});
+
+test("通信が途切れても、取り直して開く", async ({ page }) => {
+  let cut = 0;
+  await page.route("**/try/first/home.json", (route) =>
+    cut++ ? route.continue() : route.abort("connectionreset"),
+  );
+  await ready(page);
+  expect(cut).toBe(2);
+  await expect(on(page, "a", "button")).toHaveAttribute("data-id", "bt30");
+});
+
+test("角丸などの値は、ページの要素に当たる", async ({ page }) => {
+  await ready(page);
+  await page.locator("[data-t-part]").selectOption("radius");
+  const cell = page.locator('[data-t-pane="a"] .cell').first();
+  const round = () => cell.evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
+  await page.locator('[data-t-use="r01"]').click();
+  await expect.poll(round).toBe("0px");
+  await page.locator('[data-t-use="r07"]').click();
+  await expect.poll(round).not.toBe("0px");
+});
+
+test("大きく見たまま、名前で探して書体を替え、お客さまの言葉で見せる", async ({ page }) => {
+  await ready(page);
+  await page.getByRole("button", { name: "大きく見る" }).click();
+  await page.getByRole("button", { name: "見本を選ぶ" }).click();
+  await page.locator("[data-t-find]").fill("shippori");
+  await page.locator('[data-t-hit="font"]').first().click();
+  const face = () =>
+    page.locator('[data-t-pane="a"] .page').evaluate((el) => getComputedStyle(el).fontFamily);
+  await expect.poll(face).toContain("Shippori Mincho");
+  await page.getByRole("tab", { name: "言葉" }).click();
+  await page.locator('[data-t-word="name"]').fill("喫茶みなと");
+  await page.locator('[data-t-word="head"]').fill("朝ごはんの店");
+  await expect(on(page, "a", "header")).toContainText("喫茶みなと");
+  await expect(on(page, "a", "hero")).toContainText("朝ごはんの店");
+  // 言葉は URL に入らない
+  await page.getByRole("tab", { name: "渡す" }).click();
+  await page.getByRole("button", { name: "この組のURLをコピー" }).click();
+  const link = decodeURIComponent(await page.locator("[data-t-link]").inputValue());
+  expect(link).toContain("fn07");
+  expect(link).not.toMatch(/喫茶|朝ごはん/);
+});
+
+test("分類の名前で探すと、その分類が開く", async ({ page }) => {
+  await ready(page);
+  await page.locator("[data-t-find]").fill("名刺");
+  await page.locator('[data-t-kind="name-card"]').click();
+  await expect(page.locator("[data-t-part]")).toHaveValue("name-card");
+  await expect(on(page, "a", "name-card")).toBeInViewport();
+});
+
 test("読み上げと画面幅の検査", async ({ page }) => {
   await ready(page);
   await page.locator('[data-t-vs="bt57"]').click();
@@ -101,7 +189,7 @@ test("読み上げと画面幅の検査", async ({ page }) => {
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
   expect(await over()).toBeLessThanOrEqual(0);
-  for (const tab of ["部品", "書体", "色", "渡す"]) {
+  for (const tab of ["部品", "書体", "色", "言葉", "渡す"]) {
     await page.getByRole("tab", { name: tab, exact: true }).click();
     const r = await new AxeBuilder({ page })
       .include("[data-try]")

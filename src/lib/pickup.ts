@@ -9,6 +9,8 @@ export interface Chosen {
   id: string;
   /** 分類 ID */
   cat: string;
+  /** 単色の見本の色 */
+  hex?: string;
 }
 const share = (path: string, picks: Record<string, string>) =>
   `${path}?add${encodeShare({ favorites: [], picks }, DEFAULT_PICK)}`;
