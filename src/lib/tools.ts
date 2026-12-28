@@ -16,6 +16,12 @@ export const TOOLS: readonly Tool[] = [
     g: "page",
   },
   {
+    id: "try",
+    label: "テストページ",
+    icon: "M2 2h12v12H2zM2 5.5h12M4.5 8h3v3.5h-3zM10 8h1.5M10 11.5h1.5M8.5 5.5V14",
+    g: "parts",
+  },
+  {
     id: "search",
     label: "言葉で探す",
     icon: "M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM10.5 10.5 14 14",

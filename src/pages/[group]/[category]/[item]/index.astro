@@ -155,9 +155,10 @@ const WIDTHS: [number, string][] = [
     )}
 
     <div class="take">
-    {build && (
-      <p class="to-pal">
-        <a href={url(build)} data-build-with>この見本を入れて組み立てる →</a>
+    {(links.try || build) && (
+      <p class="go">
+        {links.try && <a href={url(links.try)} data-try-with>テストページに入れてみる →</a>}
+        {build && <a href={url(build)} data-build-with>この見本を入れて組み立てる →</a>}
       </p>
     )}
     {cat.id === "scheme" && (

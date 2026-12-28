@@ -1,0 +1,216 @@
+---
+import ToolHead from "../../components/look/ToolHead.astro";
+// テストページ：1枚のページに全部の部品が入っていて、好きな見本・書体・色を選ぶとその場で反映される。
+// 動かすのは src/scripts/try.ts
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { catalog, categoryPath, itemsOf } from "../../lib/catalog";
+import type { ColorRole } from "../../lib/preview";
+import { TRY_CATEGORIES, TRY_GROUPS, TRY_PARTS } from "../../lib/try";
+import { url } from "../../lib/url";
+import "../../styles/try.css";
+
+const c = catalog();
+const schemes = itemsOf(c, "scheme");
+const fonts = itemsOf(c, "font");
+const pathOf = (id: string) => {
+  const cat = c.categories.find((x) => x.id === id);
+  return cat ? categoryPath(cat) : "";
+};
+const data = {
+  base: url(""),
+  schemes: Object.fromEntries(schemes.map((s) => [s.id, { name: s.name, colors: s.params }])),
+  fonts: Object.fromEntries(
+    fonts.map((f) => [
+      f.id,
+      {
+        name: f.name,
+        family: f.params.family,
+        pkg: f.params.package,
+        typeface: f.attrs.typeface,
+      },
+    ]),
+  ),
+  paths: {
+    ...Object.fromEntries(TRY_CATEGORIES.map((id) => [id, pathOf(id)])),
+    scheme: pathOf("scheme"),
+    headFont: pathOf("font"),
+    bodyFont: pathOf("font"),
+  },
+};
+const four = ["bg", "main", "accent", "ink"] as const;
+const countOf = (id: string) => itemsOf(c, id).length;
+const total = TRY_PARTS.reduce((n, p) => n + countOf(p.cat), 0);
+---
+<BaseLayout wide fetches title="テストページ" description="1枚のページに入った全部の部品を、好きな見本・書体・色に替えて見比べる">
+  <ToolHead id="try" title="テストページ">
+    <p class="lead">1枚のページに{TRY_PARTS.length}種類の部品が入っています。{total.toLocaleString("en-US")}の見本から選ぶと、その場で替わります。</p>
+  </ToolHead>
+  <div class="try" data-try data-wait inert>
+    <div class="top">
+      <div class="seg" role="group" aria-label="見比べる組">
+        <button type="button" data-t-side="a" aria-pressed="true">A</button>
+        <button type="button" data-t-side="b" aria-pressed="false">B</button>
+        <button type="button" data-t-pair aria-pressed="false">並べる</button>
+      </div>
+      <div class="seg" role="group" aria-label="見る幅">
+        <button type="button" data-t-view="pc" aria-pressed="false">PC</button>
+        <button type="button" data-t-view="sp" aria-pressed="false">スマホ</button>
+      </div>
+      <p class="acts">
+        <button type="button" data-t-undo disabled>1つ戻す</button>
+        <button type="button" class="strong" data-t-full>大きく見る</button>
+      </p>
+    </div>
+    <div class="cols">
+      <div class="stage" data-t-stage>
+        <div class="panes">
+          {(["a", "b"] as const).map((s) => (
+            <section class="pane" data-t-pane={s} aria-label={`テストページ ${s.toUpperCase()}`} hidden={s === "b"}>
+              <div class="hd">
+                <button type="button" class="who" data-t-on={s}><b>{s.toUpperCase()}</b><span data-t-diff></span></button>
+                <button type="button" class="keep" data-t-keep={s}>こちらに決める</button>
+              </div>
+              <div class="scroll" data-t-scroll tabindex="0" role="region" aria-label={`${s.toUpperCase()}のページ`}></div>
+            </section>
+          ))}
+        </div>
+        <div class="now">
+          <p><span data-t-what></span><b data-t-name></b><small class="num" data-t-count></small></p>
+          <button type="button" data-t-step="-1">← 前</button>
+          <button type="button" data-t-step="1">次 →</button>
+        </div>
+      </div>
+      <div class="side">
+        <div class="tabs" role="tablist" aria-label="替えるもの">
+          {([["part", "部品"], ["font", "書体"], ["color", "色"], ["send", "渡す"]] as const).map(([id, label], i) => (
+            <button type="button" role="tab" id={`t-tab-${id}`} aria-controls={`t-panel-${id}`} aria-selected={i === 0 ? "true" : "false"} data-t-tab={id}>{label}</button>
+          ))}
+        </div>
+        <p class="note" data-t-note></p>
+        <div role="tabpanel" id="t-panel-part" aria-labelledby="t-tab-part" data-t-panel="part" class="panel">
+          <label class="pick">
+            <span>替える部品</span>
+            <select data-t-part>
+              {TRY_GROUPS.map((g) => (
+                <optgroup label={g.name}>
+                  {g.parts.map((p) => <option value={p.cat}>{`${p.label}（${countOf(p.cat)}）`}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+          <p class="help">ページの中の部品を押しても選べます。<span data-t-into></span></p>
+          <ul class="t-cards" data-t-cards></ul>
+          <p class="links"><a data-t-more href={url("")}>一覧を見る</a></p>
+        </div>
+        <div role="tabpanel" id="t-panel-font" aria-labelledby="t-tab-font" data-t-panel="font" class="panel" hidden>
+          <div class="seg" role="group" aria-label="替える文字">
+            <button type="button" data-t-face="both" aria-pressed="true">両方</button>
+            <button type="button" data-t-face="headFont" aria-pressed="false">見出しだけ</button>
+            <button type="button" data-t-face="bodyFont" aria-pressed="false">本文だけ</button>
+          </div>
+          <ul class="faces">
+            {fonts.map((f) => (
+              <li>
+                <button type="button" class="t-font" data-t-use={f.id} aria-pressed="false"><span class="t-face">季節の便り</span><small>{f.name}</small></button>
+                <button type="button" class="t-vs" data-t-vs={f.id} aria-label={`${f.name}を今のものと並べて比べる`}>並べて比べる</button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div role="tabpanel" id="t-panel-color" aria-labelledby="t-tab-color" data-t-panel="color" class="panel" hidden>
+          <label class="own"><span>会社の色・ロゴの色から決める</span><input type="color" value="#1f57ad" data-t-own /></label>
+          <ul class="schemes">
+            {schemes.map((s) => (
+              <li>
+                <button type="button" class="t-scheme" data-t-use={s.id} aria-pressed="false">
+                  <span class="four" aria-hidden="true">{four.map((k) => <i style={`background:${(s.params as Record<ColorRole, string>)[k]}`} />)}</span>
+                  <span>{s.name}</span>
+                </button>
+                <button type="button" class="t-vs" data-t-vs={s.id} aria-label={`${s.name}を今のものと並べて比べる`}>並べて比べる</button>
+              </li>
+            ))}
+          </ul>
+          <p><button type="button" class="btn" data-t-plain>見本のもとの色で見る</button></p>
+        </div>
+        <div role="tabpanel" id="t-panel-send" aria-labelledby="t-tab-send" data-t-panel="send" class="panel" hidden>
+          <p><button type="button" class="btn main" data-t-copy>この組のURLをコピー</button></p>
+          <p class="help">URLに入るのは見本の番号と色だけです。AとBがあれば両方入ります。</p>
+          <label class="t-field" hidden><span>渡す URL</span><input type="text" readonly data-t-link /></label>
+          <h2>替えた部品</h2>
+          <ol class="chosen" data-t-chosen></ol>
+          <p><button type="button" class="btn" data-t-reset>はじめの組に戻す</button></p>
+        </div>
+      </div>
+    </div>
+    <template>
+      <div data-part="header"></div>
+      <div data-part="hero"></div>
+      <div class="in">
+        <div data-part="breadcrumb"></div>
+        <div class="two rail">
+          <div data-part="sidebar"></div>
+          <div class="col">
+            <div data-part="heading" data-word="はじめての方へ"></div>
+            <p class="big">道具はすべてお貸しします。手ぶらでお越しください。</p>
+            <p>教室は毎週 火曜と土曜の 10時から。1回 90分で、作ったものはその日に持ち帰れます。お子さま連れの方は、奥の広い机をお使いください。雨の日は駅まで車でお迎えに行きます。</p>
+            <div class="btns"><div data-part="button" data-word="申し込む"></div><div data-part="button" data-word="料金を見る" data-more></div></div>
+            <div data-part="tag"></div>
+          </div>
+        </div>
+      </div>
+      <div class="in"><div data-part="divider"></div></div>
+      <div class="in">
+        <div data-part="heading" data-word="今月の品"></div>
+        <div class="three"><div data-part="card"></div><div data-part="card"></div><div data-part="card"></div></div>
+        <div data-part="pagination"></div>
+      </div>
+      <div data-part="feature"></div>
+      <div data-part="gallery"></div>
+      <div class="in">
+        <div class="two">
+          <div class="col">
+            <div data-part="heading" data-word="料金のこと"></div>
+            <p>表示の金額は、材料費と消費税を含みます。3名さま以上でお申し込みのときは、1名につき 300円引きです。</p>
+            <div class="btns"><div data-part="button" data-word="くわしく見る" data-more></div></div>
+          </div>
+          <div data-part="table"></div>
+        </div>
+      </div>
+      <div data-part="price-section"></div>
+      <div data-part="stats"></div>
+      <div class="in">
+        <div data-part="heading" data-word="お申し込み"></div>
+        <div class="three">
+          <div class="col"><div data-part="stepper"></div><div data-part="input"></div></div>
+          <div data-part="choice"></div>
+          <div data-part="calendar"></div>
+        </div>
+        <div class="btns"><div data-part="button" data-word="送信する" data-more></div></div>
+      </div>
+      <div data-part="testimonial"></div>
+      <div data-part="team"></div>
+      <div data-part="timeline"></div>
+      <div class="in">
+        <div data-part="heading" data-word="よくある質問"></div>
+        <div class="three"><div data-part="accordion"></div><div data-part="tabs"></div><div class="col"><div data-part="balloon"></div><div data-part="tooltip"></div></div></div>
+      </div>
+      <div data-part="news"></div>
+      <div data-part="logos"></div>
+      <div data-part="access"></div>
+      <div class="in">
+        <div data-part="heading" data-word="窓と知らせ"></div>
+        <div class="three">
+          <div data-part="modal"></div><div data-part="menu"></div><div data-part="toast"></div>
+          <div data-part="empty"></div><div data-part="skeleton"></div><div data-part="loading"></div>
+        </div>
+      </div>
+      <div data-part="cta"></div>
+      <div data-part="footer"></div>
+    </template>
+  </div>
+  <script type="application/json" id="try-data" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />
+</BaseLayout>
+
+<script>
+  void import("../../scripts/try").then((m) => m.setupTry());
+</script>
