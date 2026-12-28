@@ -146,6 +146,9 @@ const letters = (css: string) =>
 /** 中央にそろえておくもの。ほかは文章の左端にそろえる */
 const MIDDLE = new Set(["divider", "pagination", "loading", "empty"]);
 
+/** この幅までは、ページ・見本の列・道具を1画面に収めたスマホの形にする（try.css と同じ幅） */
+const phone = matchMedia("(max-width: 700px)");
+
 /** 決まった縦横比の1枚で見せる見本 */
 const PAGES = new Set([
   ...partsIn("screen")
@@ -184,9 +187,17 @@ export async function setupTry(): Promise<void> {
   };
   const mine = (s: Side): TryPicks => state[s] ?? state.a;
   const sides = (): Side[] => (state.b ? ["a", "b"] : ["a"]);
+  let fading = 0;
   const note = (text: string) => {
-    $("[data-t-note]").textContent = text;
+    const el = $("[data-t-note]");
+    el.textContent = text;
     say(text);
+    // スマホではページの上に重ねて出すので、読み終わるころに消す
+    clearTimeout(fading);
+    if (phone.matches && text)
+      fading = window.setTimeout(() => {
+        el.textContent = "";
+      }, 4500);
   };
 
   // —— 見本を取り寄せる ——
@@ -389,7 +400,10 @@ export async function setupTry(): Promise<void> {
       const w = view() === "pc" ? Math.max(1024, root.hasAttribute("data-full") ? 0 : room) : 375;
       page.style.width = `${w}px`;
       page.style.zoom = String(
-        Math.min(root.hasAttribute("data-full") && view() === "pc" ? 1.6 : 1, room / w),
+        Math.min(
+          phone.matches ? 1.3 : root.hasAttribute("data-full") && view() === "pc" ? 1.6 : 1,
+          room / w,
+        ),
       );
     }
   };
@@ -530,7 +544,8 @@ export async function setupTry(): Promise<void> {
     if (tab === "color")
       return Object.entries(data.schemes).map(([id, s]) => ({ id, name: s.name }));
     if (tab === "font") return Object.entries(data.fonts).map(([id, f]) => ({ id, name: f.name }));
-    return pack(part);
+    // 選ぶ欄と同じ、新しいものからの並び
+    return [...(await pack(part))].reverse();
   };
   /** 選んだ見本1つを、割り当ての形にする */
   const asPicks = (id: string): TryPicks => {
@@ -571,9 +586,60 @@ export async function setupTry(): Promise<void> {
     await render();
     if (tab === "part") reveal();
     press();
+    if (sheet === "all") setSheet("strip");
+    else center(true);
     heads();
     await bar();
     say(`${$("[data-t-what]").textContent}を「${$("[data-t-name]").textContent}」に替えました`);
+  };
+
+  // —— スマホの形：下の見本の列（strip）・全部の一覧（all）・たたむ（none） ——
+  type Sheet = "strip" | "all" | "none";
+  let sheet: Sheet = "strip";
+  /** いま使っている見本を、横の列のまん中へ */
+  const center = (smooth = false) => {
+    if (!phone.matches || sheet !== "strip") return;
+    const el = $(`[data-t-panel="${tab}"]`).querySelector<HTMLElement>(
+      '[aria-pressed="true"][data-t-use]',
+    );
+    const row = el?.closest<HTMLElement>("[data-t-row]");
+    if (!el || !row) return;
+    const r = el.getBoundingClientRect();
+    const b = row.getBoundingClientRect();
+    row.scrollTo({
+      left: row.scrollLeft + r.left + r.width / 2 - b.left - b.width / 2,
+      behavior: smooth && !still() ? "smooth" : "instant",
+    });
+  };
+  const setSheet = (to: Sheet) => {
+    sheet = to;
+    root.dataset.sheet = to;
+    // 列と一覧では見本の幅が違う
+    for (const pad of $$(".t-pad[data-w]")) {
+      const w = (pad.parentElement as HTMLElement).clientWidth;
+      if (w) pad.style.zoom = String(w / Number(pad.dataset.w));
+    }
+    $("[data-t-panels]").scrollTop = 0;
+    center();
+  };
+  /** 部品の名前と A・B を、スマホでは親指の届く所へ移す */
+  const homes = (["[data-t-pick]", "[data-t-ab]"] as const).map((q) => {
+    const el = $(q);
+    const mark = document.createComment("");
+    el.before(mark);
+    return { el, mark };
+  });
+  const place = () => {
+    const [pick, ab] = homes;
+    if (!pick || !ab) return;
+    if (phone.matches) {
+      $(".now").prepend(pick.el);
+      $("[data-t-stage]").append(ab.el);
+      // 2枚を並べると小さすぎて読めないので、同じ場所で入れ替えて比べる
+      if (state.pair) state = { ...state, pair: false };
+      if (root.hasAttribute("data-full")) enlarge(false);
+    } else for (const x of homes) x.mark.after(x.el);
+    setSheet("strip");
   };
 
   // —— 場面 ——
@@ -624,6 +690,7 @@ export async function setupTry(): Promise<void> {
       b.setAttribute("aria-pressed", String(b.dataset.tView === view()));
     for (const b of $$("[data-t-face]"))
       b.setAttribute("aria-pressed", String(b.dataset.tFace === face));
+    root.toggleAttribute("data-two", Boolean(state.b));
     $<HTMLButtonElement>("[data-t-undo]").disabled = undo.length === 0;
     $("[data-t-into]").textContent = state.b
       ? `押すと ${state.on.toUpperCase()} に入ります`
@@ -681,7 +748,7 @@ export async function setupTry(): Promise<void> {
         (e.target as HTMLElement & { fillIn?: () => void }).fillIn?.();
       }
     },
-    { rootMargin: "300px" },
+    { rootMargin: "300px", scrollMargin: "300px" } as IntersectionObserverInit,
   );
   let filled = "";
   let job = 0;
@@ -721,6 +788,7 @@ export async function setupTry(): Promise<void> {
         pad.style.width = `${p.w}px`;
         const win = h("span", { class: "t-win", inert: "", "aria-hidden": "true" }, pad);
         (win as HTMLElement & { fillIn?: () => void }).fillIn = () => {
+          pad.dataset.w = String(p.w);
           pad.style.zoom = String((win.clientWidth || 160) / p.w);
           mount(item, it, base, part, word);
           paint(item, it, colorsOf(mine(state.on)));
@@ -749,6 +817,7 @@ export async function setupTry(): Promise<void> {
     );
     dress(ul, mine(state.on));
     press();
+    center();
   };
   /** 選ぶ欄の見本も、いまの色と書体にそろえる */
   const redress = () => {
@@ -759,6 +828,7 @@ export async function setupTry(): Promise<void> {
       if (el.piece) paint(el, el.piece, c);
   };
   const panel = async () => {
+    root.dataset.tab = tab;
     for (const b of $$("[data-t-tab]"))
       b.setAttribute("aria-selected", String(b.dataset.tTab === tab));
     for (const b of $$("[data-t-panel]")) b.hidden = b.dataset.tPanel !== tab;
@@ -795,6 +865,7 @@ export async function setupTry(): Promise<void> {
     }
     mark();
     press();
+    center();
     await bar();
   };
   const select = async (cat: string, move: boolean) => {
@@ -804,6 +875,10 @@ export async function setupTry(): Promise<void> {
     if (move) reveal(true);
     await panel();
   };
+
+  const address = () =>
+    `${location.origin}${location.pathname}${tryHash({ a: state.a, ...(state.b ? { b: state.b } : {}) }, scene())}`;
+  $("[data-t-share]").hidden = !("share" in navigator && phone.matches);
 
   // —— 操作 ——
   const enlarge = (on: boolean) => {
@@ -821,6 +896,8 @@ export async function setupTry(): Promise<void> {
     const target = e.target as Element;
     const spot = target.closest<HTMLElement>("[data-part]");
     if (spot) {
+      // たたんでいる間はページを見せている時なので、選ぶ欄は動かさない
+      if (phone.matches && sheet === "none") return;
       // ページの部品を押すと、その部品の選ぶ欄が開く（部品そのものも動く）
       const own = (spot.dataset.part ?? "").split(" ");
       const s = spot.closest<HTMLElement>("[data-t-pane]")?.dataset.tPane as Side;
@@ -851,10 +928,22 @@ export async function setupTry(): Promise<void> {
     else if (d.tKind) {
       find.value = "";
       hits.replaceChildren();
+      setSheet("strip");
       await select(d.tKind, true);
       $('[data-t-tab="part"]').focus({ preventScroll: true });
     } else if (d.tHit) await pick(d.tHit, d.tId ?? "");
-    else if (d.tDrawer !== undefined) {
+    else if (d.tAll !== undefined) {
+      setSheet("all");
+      await nameList().catch(() => {});
+    } else if (d.tShut !== undefined) {
+      find.value = "";
+      hits.replaceChildren();
+      setSheet("strip");
+    } else if (d.tFlip !== undefined) {
+      const made = !state.b;
+      await toSide(state.on === "a" ? "b" : "a");
+      if (made) note("Aがいままでの組、Bがこれから選ぶ組です");
+    } else if (d.tDrawer !== undefined) {
       // ページの幅が変わっても、見ていた場所のままにする
       const at = where(state.on);
       root.toggleAttribute("data-drawer");
@@ -875,6 +964,8 @@ export async function setupTry(): Promise<void> {
       note("左がいまのもの（A）、右が選んだもの（B）です。良いほうの「こちらに決める」を押します");
     } else if (d.tStep) await step(d.tStep === "1" ? 1 : -1);
     else if (d.tTab) {
+      // スマホでは、開いている所をもう一度押すとたたむ
+      if (phone.matches) setSheet(d.tTab === tab && sheet !== "none" ? "none" : "strip");
       tab = d.tTab;
       await panel();
     } else if (d.tFace) {
@@ -888,7 +979,7 @@ export async function setupTry(): Promise<void> {
     else if (d.tOn) await toSide(d.tOn as Side);
     else if (d.tKeep) {
       keep();
-      const s = d.tKeep as Side;
+      const s = d.tKeep === "on" ? state.on : (d.tKeep as Side);
       const at = where(s);
       state = { ...state, a: mine(s), b: undefined, on: "a", pair: false };
       save();
@@ -926,8 +1017,11 @@ export async function setupTry(): Promise<void> {
       await choose({ scheme: "", own: "" });
       redress();
     } else if (d.tFull !== undefined) enlarge(!root.hasAttribute("data-full"));
+    else if (d.tShare !== undefined)
+      // 送り先を選ぶ画面を閉じただけのときも失敗として返るので、何もしない
+      await navigator.share({ title: document.title, url: address() }).catch(() => {});
     else if (d.tCopy !== undefined) {
-      const link = `${location.origin}${location.pathname}${tryHash({ a: state.a, ...(state.b ? { b: state.b } : {}) }, scene())}`;
+      const link = address();
       const box = $<HTMLInputElement>("[data-t-link]");
       box.value = link;
       (box.closest(".t-field") as HTMLElement).hidden = false;
@@ -1069,6 +1163,35 @@ export async function setupTry(): Promise<void> {
       else enlarge(false);
     }
   });
+  // スマホ：道具の行を上へはじくと一覧、下へはじくとたたむ
+  let from: [number, number] | null = null;
+  const grip = $(".now");
+  grip.addEventListener("pointerdown", (e) => {
+    from = [e.clientX, e.clientY];
+  });
+  grip.addEventListener("pointerup", (e) => {
+    if (!from || !phone.matches) return;
+    const dy = e.clientY - from[1];
+    const flat = Math.abs(e.clientX - from[0]) > Math.abs(dy);
+    from = null;
+    if (flat || Math.abs(dy) < 24) return;
+    if (dy > 0) setSheet("none");
+    else setSheet(sheet === "none" ? "strip" : "all");
+  });
+  // 文字を打つ間は、キーボードの上に残った高さへ全体を収める
+  const vv = window.visualViewport;
+  const seat = () => {
+    const typing = Boolean(vv && phone.matches && innerHeight - vv.height > 120 && vv.scale === 1);
+    root.toggleAttribute("data-typing", typing);
+    root.style.setProperty("--try-h", typing && vv ? `${vv.height}px` : "100dvh");
+    root.style.setProperty("--try-y", typing && vv ? `${vv.offsetTop}px` : "0px");
+  };
+  vv?.addEventListener("resize", seat);
+  vv?.addEventListener("scroll", seat);
+  phone.addEventListener("change", async () => {
+    place();
+    await arrange();
+  });
   new ResizeObserver(() => {
     rescale();
     press();
@@ -1101,6 +1224,7 @@ export async function setupTry(): Promise<void> {
   }
   if (jumpTo && jumpTo !== scene()) await toScene(jumpTo);
   if (sceneOf(part) !== scene()) part = partsIn(scene())[0]?.cat ?? part;
+  place();
   await arrange();
   if (shared && part !== "button") reveal(true);
   await panel();
