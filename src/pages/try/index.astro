@@ -59,16 +59,18 @@ const sceneName = (cat: string) => TRY_SCENES.find((s) => s.id === sceneOf(cat))
     <p class="lead">全{kinds}分類・{total.toLocaleString("en-US")}の見本を、ページに入れて試せます。押すと、その場で替わります。</p>
   </ToolHead>
   <div class="try" data-try data-wait inert>
+    <a class="back" href={url("")} aria-label="カタログへ戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></a>
     <div class="scenes" role="group" aria-label="見せる場面">
       {TRY_SCENES.map((s, i) => <button type="button" data-t-to={s.id} aria-pressed={i === 0 ? "true" : "false"}>{s.label}</button>)}
     </div>
     <div class="top">
-      <div class="seg" role="group" aria-label="見比べる組">
+      <div class="seg ab" role="group" aria-label="見比べる組" data-t-ab>
         <button type="button" data-t-side="a" aria-pressed="true">A</button>
         <button type="button" data-t-side="b" aria-pressed="false">B</button>
         <button type="button" data-t-pair aria-pressed="false">並べる</button>
+        <button type="button" class="ph" data-t-keep="on">これに決める</button>
       </div>
-      <div class="seg" role="group" aria-label="見る幅">
+      <div class="seg wide" role="group" aria-label="見る幅">
         <button type="button" data-t-view="pc" aria-pressed="false">PC</button>
         <button type="button" data-t-view="sp" aria-pressed="false">スマホ</button>
       </div>
@@ -94,34 +96,40 @@ const sceneName = (cat: string) => TRY_SCENES.find((s) => s.id === sceneOf(cat))
         <div class="now">
           <p><span data-t-what></span><b data-t-name></b><small class="num" data-t-count></small></p>
           <button type="button" data-t-again hidden>もう一度</button>
-          <button type="button" data-t-step="-1">← 前</button>
-          <button type="button" data-t-step="1">次 →</button>
+          <button type="button" data-t-step="-1">←<span> 前</span></button>
+          <button type="button" data-t-step="1"><span>次 </span>→</button>
+          <button type="button" class="ph" data-t-all>さがす</button>
         </div>
       </div>
       <div class="side">
         <div class="find">
-          <label><span>名前・番号で探して入れる</span><input type="search" data-t-find autocomplete="off" placeholder="明朝、赤い、名刺 など" /></label>
+          <label><span>名前・番号で探して入れる</span><input type="search" data-t-find autocomplete="off" enterkeyhint="search" placeholder="明朝、赤い、名刺 など" /></label>
+          <button type="button" class="ph" data-t-shut>閉じる</button>
           <ul class="hits" data-t-hits></ul>
         </div>
+        <div class="dock">
         <div class="tabs" role="tablist" aria-label="替えるもの">
           {([["part", "部品"], ["font", "書体"], ["color", "色"], ["words", "言葉"], ["send", "渡す"]] as const).map(([id, label], i) => (
             <button type="button" role="tab" id={`t-tab-${id}`} aria-controls={`t-panel-${id}`} aria-selected={i === 0 ? "true" : "false"} data-t-tab={id}>{label}</button>
           ))}
         </div>
+        <button type="button" class="ph" data-t-flip>くらべる</button>
+        </div>
         <p class="note" data-t-note></p>
+        <div class="panels" data-t-panels>
         <div role="tabpanel" id="t-panel-part" aria-labelledby="t-tab-part" data-t-panel="part" class="panel">
-          <label class="pick">
+          <label class="pick" data-t-pick>
             <span>替える部品</span>
             <select data-t-part>
               {TRY_GROUPS.map((g) => (
                 <optgroup label={g.scene === "home" ? g.name : `${sceneName(g.parts[0]?.cat ?? "")}：${g.name}`}>
-                  {g.parts.map((p) => <option value={p.cat}>{`${p.label}（${countOf(p.cat)}）`}</option>)}
+                  {g.parts.map((p) => <option value={p.cat}>{p.label}</option>)}
                 </optgroup>
               ))}
             </select>
           </label>
           <p class="help">ページの中の部品を押しても選べます。<span data-t-into></span></p>
-          <ul class="t-cards" data-t-cards></ul>
+          <ul class="t-cards" data-t-cards data-t-row></ul>
           <p class="links"><a data-t-more href={url("")}>一覧を見る</a></p>
         </div>
         <div role="tabpanel" id="t-panel-font" aria-labelledby="t-tab-font" data-t-panel="font" class="panel" hidden>
@@ -130,7 +138,7 @@ const sceneName = (cat: string) => TRY_SCENES.find((s) => s.id === sceneOf(cat))
             <button type="button" data-t-face="headFont" aria-pressed="false">見出しだけ</button>
             <button type="button" data-t-face="bodyFont" aria-pressed="false">本文だけ</button>
           </div>
-          <ul class="faces">
+          <ul class="faces" data-t-row>
             {fonts.map((f) => (
               <li>
                 <button type="button" class="t-font" data-t-use={f.id} aria-pressed="false"><span class="t-face">季節の便り</span><small>{f.name}</small></button>
@@ -139,7 +147,7 @@ const sceneName = (cat: string) => TRY_SCENES.find((s) => s.id === sceneOf(cat))
             ))}
           </ul>
         </div>
-        <div role="tabpanel" id="t-panel-color" aria-labelledby="t-tab-color" data-t-panel="color" class="panel" hidden>
+        <div role="tabpanel" id="t-panel-color" aria-labelledby="t-tab-color" data-t-panel="color" data-t-row class="panel" hidden>
           <label class="own"><span>会社の色・ロゴの色から決める</span><input type="color" value="#1f57ad" data-t-own /></label>
           <ul class="schemes">
             {schemes.map((s) => (
@@ -179,12 +187,13 @@ const sceneName = (cat: string) => TRY_SCENES.find((s) => s.id === sceneOf(cat))
           <p class="help">入れた言葉は、書体の一覧にも出ます。この端末の中だけに残り、渡すURLには入りません。</p>
         </div>
         <div role="tabpanel" id="t-panel-send" aria-labelledby="t-tab-send" data-t-panel="send" class="panel" hidden>
-          <p><button type="button" class="btn main" data-t-copy>この組のURLをコピー</button></p>
+          <p><button type="button" class="btn main" data-t-copy>この組のURLをコピー</button> <button type="button" class="btn" data-t-share hidden>LINE・メールで送る</button></p>
           <p class="help">URLに入るのは見本の番号と色だけで、お客さまの言葉は入りません。AとBがあれば両方入ります。</p>
           <label class="t-field" hidden><span>渡す URL</span><input type="text" readonly data-t-link /></label>
           <h2>替えた部品</h2>
           <ol class="chosen" data-t-chosen></ol>
           <p><button type="button" class="btn" data-t-reset>はじめの組に戻す</button></p>
+        </div>
         </div>
       </div>
     </div>

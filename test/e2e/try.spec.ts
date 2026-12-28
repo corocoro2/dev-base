@@ -23,7 +23,7 @@ test("全部の部品が入っていて、選ぶとその場で替わり、1つ�
     await expect(x).toHaveAttribute("data-id", "bt57");
   await expect(button).toContainText("申し込む");
   await page.locator('[data-t-step="1"]').click();
-  await expect(button).toHaveAttribute("data-id", "bt58");
+  await expect(button).toHaveAttribute("data-id", "bt56");
   await page.getByRole("button", { name: "1つ戻す" }).click();
   await expect(button).toHaveAttribute("data-id", "bt57");
   // 別の部品
@@ -57,7 +57,8 @@ test("書体と色が、ページ全体に効く", async ({ page }) => {
   await expect.poll(async () => (await look())[1]).not.toBe(bg);
 });
 
-test("2つを並べて比べ、良いほうに決める。URL でも渡せる", async ({ page }) => {
+test("2つを並べて比べ、良いほうに決める。URL でも渡せる", async ({ page, isMobile }) => {
+  test.skip(isMobile, "スマホでは並べず、同じ場所で入れ替える");
   await ready(page);
   await page.locator('[data-t-vs="bt57"]').click();
   await expect(on(page, "a", "button")).toHaveAttribute("data-id", "bt30");
@@ -129,6 +130,69 @@ test("画面・紙・動きの場面にも、全部の見本が入る", async ({
   await expect(item).toHaveAttribute("data-demo", /.*/);
 });
 
+test("スマホ：画面を送らずに、選ぶ・くらべる・決める・たたむができる", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "スマホの形だけ");
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 600 });
+    await ready(page);
+    // 道具は全部、最初から画面の中にあって、指で押せる大きさ
+    const small = await page.evaluate(() =>
+      [
+        ...document.querySelectorAll<HTMLElement>(
+          ".back, .scenes button, .seg.wide button, [data-t-undo], .now button, .now select, .dock button",
+        ),
+      ]
+        .filter((el) => el.offsetHeight)
+        .map((el) => ({ el, r: el.getBoundingClientRect() }))
+        .filter(
+          ({ r }) =>
+            r.height < 44 ||
+            r.width < 36 ||
+            r.top < 0 ||
+            r.bottom > innerHeight + 1 ||
+            r.right > innerWidth + 1,
+        )
+        .map(({ el, r }) => `${el.textContent} ${r.width}x${r.height} ${r.right}`),
+    );
+    // 場面の名前も、送らずに全部読める
+    expect(
+      await page.locator(".scenes").evaluate((el) => el.scrollWidth - el.clientWidth),
+    ).toBeLessThanOrEqual(0);
+    expect(small).toEqual([]);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY)).toBe(
+      "hidden",
+    );
+  }
+  const seen = () =>
+    page
+      .locator('[data-t-pane="a"], [data-t-pane="b"]')
+      .evaluateAll((list) =>
+        list
+          .filter((x) => (x as HTMLElement).offsetHeight)
+          .map((x) => x.querySelector('[data-part="button"] > dc-item')?.getAttribute("data-id")),
+      );
+  await page.getByRole("button", { name: "くらべる" }).tap();
+  await page.locator('[data-t-use="bt57"]').tap();
+  await expect.poll(seen).toEqual(["bt57"]);
+  await page.getByRole("button", { name: "A", exact: true }).tap();
+  await expect.poll(seen).toEqual(["bt30"]);
+  await page.getByRole("button", { name: "くらべる" }).tap();
+  await expect.poll(seen).toEqual(["bt57"]);
+  await page.getByRole("button", { name: "これに決める" }).tap();
+  await expect(page.getByRole("button", { name: "これに決める" })).toBeHidden();
+  await expect.poll(seen).toEqual(["bt57"]);
+  // 同じ所をもう一度押すとたたみ、ページが広がる
+  const tall = () => page.locator("[data-t-stage]").evaluate((el) => el.clientHeight);
+  const was = await tall();
+  await page.getByRole("tab", { name: "部品" }).tap();
+  await expect.poll(tall).toBeGreaterThan(was + 100);
+  await page.getByRole("tab", { name: "書体" }).tap();
+  await expect(page.locator('[data-t-use="fn07"]')).toBeVisible();
+});
+
 test("通信が途切れても、取り直して開く", async ({ page }) => {
   let cut = 0;
   await page.route("**/try/first/home.json", (route) =>
@@ -150,10 +214,16 @@ test("角丸などの値は、ページの要素に当たる", async ({ page }) 
   await expect.poll(round).not.toBe("0px");
 });
 
-test("大きく見たまま、名前で探して書体を替え、お客さまの言葉で見せる", async ({ page }) => {
+test("大きく見たまま、名前で探して書体を替え、お客さまの言葉で見せる", async ({
+  page,
+  isMobile,
+}) => {
   await ready(page);
-  await page.getByRole("button", { name: "大きく見る" }).click();
-  await page.getByRole("button", { name: "見本を選ぶ" }).click();
+  if (isMobile) await page.getByRole("button", { name: "さがす" }).click();
+  else {
+    await page.getByRole("button", { name: "大きく見る" }).click();
+    await page.getByRole("button", { name: "見本を選ぶ" }).click();
+  }
   await page.locator("[data-t-find]").fill("shippori");
   await page.locator('[data-t-hit="font"]').first().click();
   const face = () =>
@@ -172,17 +242,19 @@ test("大きく見たまま、名前で探して書体を替え、お客さま�
   expect(link).not.toMatch(/喫茶|朝ごはん/);
 });
 
-test("分類の名前で探すと、その分類が開く", async ({ page }) => {
+test("分類の名前で探すと、その分類が開く", async ({ page, isMobile }) => {
   await ready(page);
+  if (isMobile) await page.getByRole("button", { name: "さがす" }).click();
   await page.locator("[data-t-find]").fill("名刺");
   await page.locator('[data-t-kind="name-card"]').click();
   await expect(page.locator("[data-t-part]")).toHaveValue("name-card");
   await expect(on(page, "a", "name-card")).toBeInViewport();
 });
 
-test("読み上げと画面幅の検査", async ({ page }) => {
+test("読み上げと画面幅の検査", async ({ page, isMobile }) => {
   await ready(page);
-  await page.locator('[data-t-vs="bt57"]').click();
+  if (isMobile) await page.getByRole("button", { name: "くらべる" }).click();
+  await page.locator(isMobile ? '[data-t-use="bt57"]' : '[data-t-vs="bt57"]').click();
   await expect(on(page, "b", "button")).toHaveAttribute("data-id", "bt57");
   const over = () =>
     page.evaluate(
