@@ -200,36 +200,81 @@ importers:
       '@fontsource/hachi-maru-pop':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/hina-mincho':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/ibm-plex-mono':
         specifier: ^5.3.2
         version: 5.3.2
+      '@fontsource/ibm-plex-sans-jp':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/kaisei-decol':
         specifier: ^5.3.2
         version: 5.3.2
+      '@fontsource/kaisei-opti':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/kaisei-tokumin':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/kiwi-maru':
         specifier: ^5.3.2
         version: 5.3.2
       '@fontsource/klee-one':
         specifier: ^5.3.2
         version: 5.3.2
+      '@fontsource/line-seed-jp':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource/m-plus-1p':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/m-plus-rounded-1c':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/mochiy-pop-one':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/new-tegomin':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/noto-sans-jp':
         specifier: ^5.3.2
         version: 5.3.2
       '@fontsource/noto-serif-jp':
         specifier: ^5.3.2
         version: 5.3.2
+      '@fontsource/potta-one':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/rampart-one':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/reggae-one':
         specifier: ^5.3.2
         version: 5.3.2
       '@fontsource/rocknroll-one':
         specifier: ^5.3.2
         version: 5.3.2
+      '@fontsource/shippori-antique':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/shippori-mincho':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/stick':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/wdxl-lubrifont-jp-n':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/yomogi':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/yuji-boku':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/yuji-syuku':
         specifier: ^5.3.2
         version: 5.3.2
@@ -242,6 +287,9 @@ importers:
       '@fontsource/zen-kaku-gothic-new':
         specifier: ^5.3.2
         version: 5.3.2
+      '@fontsource/zen-kurenaido':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/zen-maru-gothic':
         specifier: ^5.3.2
         version: 5.3.2
@@ -632,11 +680,23 @@ packages:
   '@fontsource/hachi-maru-pop@5.3.1':
     resolution: {integrity: sha512-gm2ErYdVYs7ru+8Oz0/VHXjymGj2QV7TLpghocuDj+FL3oNhTVHuFUhraA0CkDlRWSAY+FfkH7ISDwPb8NpHYA==}
 
+  '@fontsource/hina-mincho@6.0.0':
+    resolution: {integrity: sha512-TOzqvMJwJGplowc7f/eGXXt7BMIxCvGn2q56iuBKOhrZe9j/COkdzu8YfMAtA5n0vHqlnnA/jIkewQjCuTuQTw==}
+
   '@fontsource/ibm-plex-mono@5.3.2':
     resolution: {integrity: sha512-FTiS2Eikv25AeMo5qslJhEAV4VWzREQE37VzgXCd3ekccNCGaegEhJdj+rPTvAIxNbshImF1GzOcLFQR9d6T/w==}
 
+  '@fontsource/ibm-plex-sans-jp@6.0.0':
+    resolution: {integrity: sha512-7ZgVpOEYgAj9oPHLo8IkNlMN5FJKSAoPwc0d7nMrEX7FqzmnaqPmIjLQl+DSCpj49Qec5CYnZBpPG1Ns7z8YXA==}
+
   '@fontsource/kaisei-decol@5.3.2':
     resolution: {integrity: sha512-nonrnW1T/VjXxCBnMSFYXTfDQbrIEwARhP9PotcelHF4kgmu7lEAS6pXpJ85UmWfcXUrJcDaNCprbPiW7CEgtw==}
+
+  '@fontsource/kaisei-opti@6.0.0':
+    resolution: {integrity: sha512-TtrLycY6GSFFNdM30ptnYkMv0P3qB9pYNhTTbT64qpvB4skWHLk1SFNlIAD5P/kSOJ3iq6dUSbgqczJ4uFcqPA==}
+
+  '@fontsource/kaisei-tokumin@6.0.0':
+    resolution: {integrity: sha512-bhJw2iJuwK1v71OTvrTDRTtra4mhOZOjpNR45Bb6RomN8Tqalcxvb+Xk6WUaq4nXqEYjCALhEFs6OlKscyp9IQ==}
 
   '@fontsource/kiwi-maru@5.3.2':
     resolution: {integrity: sha512-keOak1bZMge3/x+j2Z0cb2jZ+NLIJdmKUjMt00qTwEV1nN0xteWdshZkYSGC+b27R4RADgYIE2Y4xMi2MUlX2w==}
@@ -644,8 +704,20 @@ packages:
   '@fontsource/klee-one@5.3.2':
     resolution: {integrity: sha512-YdLqyxH9u84kdFD4juuz3LlHCFIKGjPkLPOYID2+emWkMPCjIueTC1xDlB+aSUAS34Ecj5Pb4udYNaJ8M61suA==}
 
+  '@fontsource/line-seed-jp@6.0.1':
+    resolution: {integrity: sha512-ke3NpcmasAFKhOM0oo1Ghj4BbGUi9x6gaweNBRf03y3rWJXwregWeJJ8AZZ3nJSleXPpzqdS6dhZwdT/zMS/2Q==}
+
+  '@fontsource/m-plus-1p@6.0.0':
+    resolution: {integrity: sha512-ZgXSmNBBNMV8SzKKieM+zFKBbSP/wNbuWSY5UY1DFlHkjIGDptJnDpQUwUDXaDrP0TzVCbat36oKumWRmL7aZg==}
+
   '@fontsource/m-plus-rounded-1c@5.3.1':
     resolution: {integrity: sha512-G6Ta2plpcS/OD2h2djA3kpxeuyhd36b8WEdNpb1poyhKF7PMTFC2jTuWGb250Ds6QeIZm7hB0ztlVITgZ5E/Pw==}
+
+  '@fontsource/mochiy-pop-one@6.0.0':
+    resolution: {integrity: sha512-IRM8ujjpGhONmcuuiXRoIsPAa7MiIftgIGXc2ATNE0PBOn/XIeUu+AFuzTsh5T3sLZXyVN1NlEX/w2A+V/YINg==}
+
+  '@fontsource/new-tegomin@6.0.0':
+    resolution: {integrity: sha512-TAUPwzXPYM9yoGf+Z3e/dO98WkzeuPEu2WkJehMQW7E0TwCT4Y0hFbACTdh8RBnLHPW4hPcuQ2y2xCsfN4gtyA==}
 
   '@fontsource/noto-sans-jp@5.3.2':
     resolution: {integrity: sha512-u0L7ctzYPVNcNXSgnclPMaf/VTTmT5bE4FucRZFpQKnezCx9Q2HNFBgMGy6U6FfYkxdymu5WWstp3dxicyRsnA==}
@@ -653,14 +725,35 @@ packages:
   '@fontsource/noto-serif-jp@5.3.2':
     resolution: {integrity: sha512-vlykINRu2R4UgPfbf/Mh5KtgV+QWsAy6C0hMnLweIJdBAk05N5kim/MWG25R4TJRMbIDW03wQ+kKl/OyiX2L4Q==}
 
+  '@fontsource/potta-one@6.0.0':
+    resolution: {integrity: sha512-uzMnzVteRH990IPsp7kmkbhDEn0J0repf62eW6IoP+YpeXSh6R2K/85ua11/QIFLtbJI8a577O0CkRUziX48Uw==}
+
+  '@fontsource/rampart-one@6.0.0':
+    resolution: {integrity: sha512-ExDIBZ80oHki8IPQBhDWtT38ZI2VR8Yq/axg0dGk6Vo1kFqu49Q76wWs5K9jQ1PCkWHY8ziGgKgJzGp0T9Cc0Q==}
+
   '@fontsource/reggae-one@5.3.2':
     resolution: {integrity: sha512-NAR5823qEpIXQlv4ymFesVzUs0F+idlGkY1TIVL0Oo43RDHYPe/RcjeGJ9ls0Cy+XuagEWLb7B7BNQMt6BFsKQ==}
 
   '@fontsource/rocknroll-one@5.3.2':
     resolution: {integrity: sha512-qKsJLDrG71IB/+D45WXgd98qAjdRwku/Bt5hJUqlD3+eh5QhRTzVDC8pvPXKlkxxuDLC/xcDg5JzIv2XDXvyWA==}
 
+  '@fontsource/shippori-antique@6.0.0':
+    resolution: {integrity: sha512-WiQVTYHRmtCSmfUtkvlxNbY/GcW2Vu84FTQP4kUfst/TiQlO4ten8qk/VKM0AYb1782k4ZSxT2CdLpm6dWFFgQ==}
+
   '@fontsource/shippori-mincho@5.3.1':
     resolution: {integrity: sha512-DaXHjE31B2TG8iuP7iW/RxwpzAa2pcPOQ6VHJDGkRIETO3gw5aLOHycL2Va1Kdft9t5TUyeBQqdrnjQK/57Ebw==}
+
+  '@fontsource/stick@6.0.0':
+    resolution: {integrity: sha512-oQtq51PWA2MmDJO0O10c6rwj43zeW50AP7XgELu9ixv40APtJUShO0EdN7uLNPU4QJ4xHwhdnzfltTpNbfRRfA==}
+
+  '@fontsource/wdxl-lubrifont-jp-n@6.0.0':
+    resolution: {integrity: sha512-V28cKU1kERQ5Yi0k98ZmGh2JH/Re7DEB9tWScVi0lReR47NrY8GeLi20jdwJ96OnjbvpVU+4lWQSLvGDvMyK0Q==}
+
+  '@fontsource/yomogi@6.0.0':
+    resolution: {integrity: sha512-hrqd8G82JGFOVeuwFW0Ar1Mapc1M2zp1MhgTzSZp0PkZ9tIf57VoaTpoTcVqmS6grhZmmvOJq2+uSNziFQ7l+g==}
+
+  '@fontsource/yuji-boku@6.0.0':
+    resolution: {integrity: sha512-mHNopgYemhVqlQywPTzn0KKnyIHjGCeQchDifA/4FZR/I3Mdui9vYXitP86NbZv7KsbGwK6DrCNwyUpPS7YtAA==}
 
   '@fontsource/yuji-syuku@5.3.2':
     resolution: {integrity: sha512-ohrKEU5iy9F3hYWtqEpdaE/xy9u9qjrcz9RUz5ZKrbhN/iabQAdTPeQfUTYEa5CHk49PaUZcWGDKRdftwAQ2uA==}
@@ -673,6 +766,9 @@ packages:
 
   '@fontsource/zen-kaku-gothic-new@5.3.2':
     resolution: {integrity: sha512-D4UUDvElaDcuuMmVooVkwfYOOsEl56T/W2DG7hj0YhM8telEXJVULVIzAg3ZEMkTHfN4QOVEvfrn47GOeSsmpQ==}
+
+  '@fontsource/zen-kurenaido@6.0.0':
+    resolution: {integrity: sha512-Hhj5upJfEgyfWzLeAi26hrrW/NC9m+u1Nv4zF9+KV18eNRbSYyCXm5CM/Q+54pgLtoi+Cezs5dkleYVdDhQ3gA==}
 
   '@fontsource/zen-maru-gothic@5.3.2':
     resolution: {integrity: sha512-BNKQgqMbC8MMmmCOM1yNXteK4LgMVrA8XE1I201ZS2lTrkmcJT7AsyyM5/rNkCLGYphxlMS2uaVBtpP4m4Od7g==}
@@ -2513,25 +2609,55 @@ snapshots:
 
   '@fontsource/hachi-maru-pop@5.3.1': {}
 
+  '@fontsource/hina-mincho@6.0.0': {}
+
   '@fontsource/ibm-plex-mono@5.3.2': {}
 
+  '@fontsource/ibm-plex-sans-jp@6.0.0': {}
+
   '@fontsource/kaisei-decol@5.3.2': {}
+
+  '@fontsource/kaisei-opti@6.0.0': {}
+
+  '@fontsource/kaisei-tokumin@6.0.0': {}
 
   '@fontsource/kiwi-maru@5.3.2': {}
 
   '@fontsource/klee-one@5.3.2': {}
 
+  '@fontsource/line-seed-jp@6.0.1': {}
+
+  '@fontsource/m-plus-1p@6.0.0': {}
+
   '@fontsource/m-plus-rounded-1c@5.3.1': {}
+
+  '@fontsource/mochiy-pop-one@6.0.0': {}
+
+  '@fontsource/new-tegomin@6.0.0': {}
 
   '@fontsource/noto-sans-jp@5.3.2': {}
 
   '@fontsource/noto-serif-jp@5.3.2': {}
 
+  '@fontsource/potta-one@6.0.0': {}
+
+  '@fontsource/rampart-one@6.0.0': {}
+
   '@fontsource/reggae-one@5.3.2': {}
 
   '@fontsource/rocknroll-one@5.3.2': {}
 
+  '@fontsource/shippori-antique@6.0.0': {}
+
   '@fontsource/shippori-mincho@5.3.1': {}
+
+  '@fontsource/stick@6.0.0': {}
+
+  '@fontsource/wdxl-lubrifont-jp-n@6.0.0': {}
+
+  '@fontsource/yomogi@6.0.0': {}
+
+  '@fontsource/yuji-boku@6.0.0': {}
 
   '@fontsource/yuji-syuku@5.3.2': {}
 
@@ -2540,6 +2666,8 @@ snapshots:
   '@fontsource/zen-antique@5.3.2': {}
 
   '@fontsource/zen-kaku-gothic-new@5.3.2': {}
+
+  '@fontsource/zen-kurenaido@6.0.0': {}
 
   '@fontsource/zen-maru-gothic@5.3.2': {}
 

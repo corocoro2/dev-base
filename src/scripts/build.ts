@@ -30,8 +30,10 @@ import {
   headOf,
   lines,
   NAME,
+  onSight,
   ownColors,
   paint,
+  phoneSheet,
   read,
   rename,
   retitle,
@@ -841,16 +843,17 @@ export async function setupBuild(): Promise<void> {
   root.querySelector('[data-b-tab="color"]')?.addEventListener(
     "click",
     () => {
-      for (const b of root.querySelectorAll<HTMLElement>("[data-b-font]")) {
+      onSight(root.querySelectorAll<HTMLElement>("[data-b-font]"), (b) => {
         const f = data.fonts[b.dataset.bFont ?? ""];
         ensureFont(f);
         const nm = b.querySelector<HTMLElement>(".b-face");
         if (f && nm) nm.style.fontFamily = stack(f);
-      }
+      });
     },
     { once: true },
   );
   new ResizeObserver(rescale).observe(scroller);
+  phoneSheet(root);
 
   // 送られてきた組み立ては、新しい案として開く（手元の案は消さない）
   const shared = decodeShare(location.hash, DEFAULT_PICK)?.picks;

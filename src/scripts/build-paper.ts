@@ -27,9 +27,11 @@ import {
   headOf,
   layers,
   lines,
+  onSight,
   own,
   ownColors,
   paint,
+  phoneSheet,
   read,
   shrink,
   units,
@@ -871,16 +873,17 @@ export async function setupBuildPaper(): Promise<void> {
   root.querySelector('[data-p-tab="color"]')?.addEventListener(
     "click",
     () => {
-      for (const b of all("[data-p-font]")) {
+      onSight(all("[data-p-font]"), (b) => {
         const f = data.fonts[b.dataset.pFont ?? ""];
         ensureFont(f);
         const nm = b.querySelector<HTMLElement>(".b-face");
         if (f && nm) nm.style.fontFamily = stack(f);
-      }
+      });
     },
     { once: true },
   );
   new ResizeObserver(rescale).observe(scroller);
+  phoneSheet(root);
 
   // 送られてきた組み立ては、新しい案として開く（手元の案は消さない）
   const shared = decodeShare(location.hash, DEFAULT_PICK)?.picks;

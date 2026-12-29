@@ -1,0 +1,32 @@
+{
+  "id": "fn34",
+  "no": 34,
+  "name": "Yomogi",
+  "params": {
+    "family": "Yomogi",
+    "package": "yomogi",
+    "weights": [400],
+    "familyWeights": 1
+  },
+  "attrs": {
+    "typeface": "手書き"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2020 The Yomogi Project Authors (https://github.com/satsuyako/YomogiFont), all rights reserved.",
+    "version": "Version 3.206（@fontsource/yomogi 6.0.0）",
+    "verifiedAt": "2026-12-29",
+    "desktopDownload": "https://fonts.google.com/specimen/Yomogi",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-29",
+  "use": "鉛筆書きのような、子ども向けの案内や地図"
+}

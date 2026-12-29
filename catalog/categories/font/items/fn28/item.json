@@ -1,0 +1,32 @@
+{
+  "id": "fn28",
+  "no": 28,
+  "name": "Kaisei Opti",
+  "params": {
+    "family": "Kaisei Opti",
+    "package": "kaisei-opti",
+    "weights": [400, 700],
+    "familyWeights": 3
+  },
+  "attrs": {
+    "typeface": "明朝"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2020 The Kaisei Project Authors (https://github.com/Font-Kai/Kaisei)",
+    "version": "Version 5.003（@fontsource/kaisei-opti 6.0.0）",
+    "verifiedAt": "2026-12-29",
+    "desktopDownload": "https://fonts.google.com/specimen/Kaisei+Opti",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-29",
+  "use": "はらいの先が丸い、化粧品や菓子の見出し"
+}

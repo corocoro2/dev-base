@@ -1,0 +1,32 @@
+{
+  "id": "fn22",
+  "no": 22,
+  "name": "LINE Seed JP",
+  "params": {
+    "family": "LINE Seed JP",
+    "package": "line-seed-jp",
+    "weights": [400, 700, 800],
+    "familyWeights": 4
+  },
+  "attrs": {
+    "typeface": "ゴシック"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "© LY Corporation",
+    "version": "Version 1.016（@fontsource/line-seed-jp 6.0.1）",
+    "verifiedAt": "2026-12-29",
+    "desktopDownload": "https://fonts.google.com/specimen/LINE+Seed+JP",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-29",
+  "use": "アプリやお知らせ。角が立たない太字の見出し"
+}

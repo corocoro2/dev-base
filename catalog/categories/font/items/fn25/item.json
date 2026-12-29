@@ -1,0 +1,32 @@
+{
+  "id": "fn25",
+  "no": 25,
+  "name": "Shippori Antique",
+  "params": {
+    "family": "Shippori Antique",
+    "package": "shippori-antique",
+    "weights": [400],
+    "familyWeights": 1
+  },
+  "attrs": {
+    "typeface": "アンチック体"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2020 The Shippori Antique Project Authors (https://github.com/fontdasu/ShipporiAntique)",
+    "version": "Version 2.001（@fontsource/shippori-antique 6.0.0）",
+    "verifiedAt": "2026-12-29",
+    "desktopDownload": "https://fonts.google.com/specimen/Shippori+Antique",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-29",
+  "use": "漫画のせりふのような、かなが太い読みもの"
+}

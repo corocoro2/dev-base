@@ -27,6 +27,7 @@ import {
   fontKit,
   h,
   headOf,
+  onSight,
   ownColors,
   paint,
   read,
@@ -838,12 +839,13 @@ export async function setupTry(): Promise<void> {
     } else if (tab === "font")
       for (const b of $$("[data-t-panel='font'] [data-t-use]")) {
         const f = data.fonts[b.dataset.tUse ?? ""];
-        ensureFont(f);
         const nm = b.querySelector<HTMLElement>(".t-face");
-        if (f && nm) {
-          nm.style.fontFamily = stack(f);
+        if (f && nm)
           nm.textContent = words.head?.split("\n")[0]?.slice(0, 14) || words.name || "季節の便り";
-        }
+        onSight([b], () => {
+          ensureFont(f);
+          if (f && nm) nm.style.fontFamily = stack(f);
+        });
       }
     else if (tab === "send") {
       const d = differ(firstPicks(), mine(state.on));

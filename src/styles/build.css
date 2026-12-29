@@ -414,6 +414,205 @@ main:has(.build[data-step="build"]) > .band {
     }
   }
 
+  /* スマホ：上に道具、まん中に組んでいる物、下に替える物。ページ全体は動かさず、指の届く所で全部済ませる */
+  @media screen and (max-width: 700px) {
+    &[data-step="build"] {
+      visibility: visible;
+      padding: 0;
+    }
+    .work {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 60;
+      display: grid;
+      grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+      height: var(--phone-h, 100dvh);
+      background: var(--site-bg);
+      translate: 0 var(--phone-y, 0);
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .work button:active {
+      opacity: 0.55;
+    }
+    .top {
+      gap: 0;
+      margin: 0;
+      padding-inline: 6px;
+      border-bottom: 1px solid var(--site-line);
+    }
+    .acts {
+      display: contents;
+    }
+    .top button {
+      min-height: 48px;
+      padding: 0 8px;
+      color: var(--site-ink);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .top :is([data-b-again], [data-p-again]) {
+      order: 1;
+      margin-right: auto;
+    }
+    .top :is([data-b-again], [data-p-again])::before {
+      content: "← ";
+    }
+    /* 見る幅は、いまと違う方だけを出す */
+    .top .seg:has([data-b-view]) {
+      order: 2;
+    }
+    [data-b-view][aria-pressed="true"] {
+      display: none;
+    }
+    .top :is([data-b-undo], [data-p-undo]) {
+      order: 3;
+    }
+    .top .strong {
+      order: 4;
+      min-height: 40px;
+      padding: 0 12px;
+      color: var(--site-bg);
+    }
+    .top :is([data-b-plans], [data-p-plans]) {
+      order: 5;
+      flex: 1 0 100%;
+      flex-wrap: nowrap;
+      gap: 0 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .top :is([data-b-plans], [data-p-plans]) button {
+      flex: none;
+      min-height: 44px;
+      border-bottom-width: 4px;
+    }
+    .cols {
+      grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+      align-items: stretch;
+      gap: 0;
+      min-height: 0;
+    }
+    .stage {
+      position: relative;
+      top: 0;
+      min-height: 0;
+      border: 0;
+    }
+    .scroll {
+      height: 100%;
+    }
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--site-line);
+    }
+    .tabs {
+      order: 9;
+      gap: 0;
+      border-top: 1px solid var(--site-line);
+      border-bottom: 0;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .tabs button {
+      flex: 1 0 auto;
+      min-height: 52px;
+      margin: 0;
+      padding: 0 4px;
+      border-top: 4px solid transparent;
+      border-bottom: 0;
+      font-size: 14px;
+    }
+    .tabs button[aria-selected="true"] {
+      border-color: var(--site-accent);
+    }
+    .note {
+      padding: 8px var(--site-pad) 0;
+    }
+    .panel {
+      grid-auto-rows: max-content;
+      align-content: start;
+      gap: 10px;
+      max-height: min(42dvh, 300px);
+      box-sizing: border-box;
+      padding: 8px var(--site-pad) 12px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+    &[data-fold] :is(.panel, .note) {
+      display: none;
+    }
+    .side :is(button, input, textarea, summary) {
+      scroll-margin-block: 12px;
+    }
+    .b-list button {
+      min-height: 44px;
+    }
+    .b-head {
+      padding: 0;
+      border: 0;
+    }
+    .b-head h2 {
+      font-size: 16px !important;
+    }
+    .b-cards {
+      grid-auto-columns: 132px;
+      gap: 12px;
+    }
+    .b-win {
+      max-height: 112px;
+    }
+    .b-nm {
+      overflow: hidden;
+      font-size: 13px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .b-card[aria-pressed="true"] .b-nm::after {
+      content: none;
+    }
+    /* 色と書体も、横に送って選ぶ */
+    .schemes {
+      grid-template: auto auto / none;
+      grid-auto-flow: column;
+      grid-auto-columns: 92px;
+    }
+    .faces {
+      display: flex;
+      gap: 6px;
+    }
+    .schemes,
+    .faces {
+      margin-inline: calc(var(--site-pad) * -1);
+      padding: 6px var(--site-pad);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    .faces li {
+      flex: none;
+    }
+    .faces button {
+      grid-template-columns: auto;
+      gap: 0;
+      padding: 4px 10px 8px;
+      white-space: nowrap;
+    }
+    .faces button[aria-pressed="true"] {
+      padding-left: 10px;
+      box-shadow: inset 0 -4px 0 var(--site-accent);
+    }
+    /* 文字を打つ間は、紙と欄だけにする */
+    &[data-typing] :is(.top, .tabs) {
+      display: none;
+    }
+    &[data-typing] .panel {
+      max-height: calc(var(--phone-h, 100dvh) * 0.6);
+    }
+  }
+
   /* 大きく見る：操作を消して、ページだけにする */
   &[data-full] .stage {
     position: fixed;
@@ -481,6 +680,17 @@ main:has(.build[data-step="build"]) > .band {
 @media print {
   main:has(> .build) > :not(.build) {
     display: none !important;
+  }
+}
+@media screen and (max-width: 700px) {
+  html:has(.build[data-step="build"]) {
+    overflow: hidden;
+  }
+  html:has(.build[data-step="build"]) body {
+    visibility: hidden;
+  }
+  html:has(.build[data-step="build"]) :is(#announce, h1) {
+    visibility: visible;
   }
 }
 @keyframes d-fade {

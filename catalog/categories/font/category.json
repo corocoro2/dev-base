@@ -8,7 +8,7 @@
   "definition": "書体の見本と利用条件",
   "media": ["web", "print"],
   "renderMode": "type-specimen",
-  "targetCount": 20,
+  "targetCount": 36,
   "attributes": [
     {
       "key": "typeface",
