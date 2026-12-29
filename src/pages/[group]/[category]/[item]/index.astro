@@ -274,7 +274,7 @@ const WIDTHS: [number, string][] = [
     <section class="more">
       <h2>{cat.name}のほかの見本</h2>
       <ol data-mode={cat.renderMode}>
-        {more.map((x) => <ItemCard item={x} category={cat} anyMedia />)}
+        {more.map((x) => <ItemCard item={x} category={cat} anyMedia mini={cat.renderMode === "sheet"} />)}
       </ol>
     </section>
   )}

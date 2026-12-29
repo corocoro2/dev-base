@@ -15,14 +15,22 @@ const deaf = (page: Page) =>
       for (const el of r.querySelectorAll<HTMLElement>("button:not(:disabled), a[href]")) {
         // いまいる所を押しても、何も変わらないのが正しい
         if (!el.isConnected || !el.checkVisibility() || el.hasAttribute("aria-current")) continue;
+        // 1つだけ選ぶ並びで、もう選ばれているものも同じ
+        const on = el.parentElement?.querySelectorAll('[aria-pressed="true"]').length;
+        const mates = el.parentElement?.querySelectorAll("[aria-pressed]").length ?? 0;
+        if (el.ariaPressed === "true" && on === 1 && mates > 1) continue;
         const name = el.ariaLabel ?? el.textContent?.trim() ?? "";
         // 電卓は 9けたで止まるので、続けて押すと変わらない所がある
-        if (it.dataset.id === "in32") continue;
+        // 暗証番号は 4けたで止まる
+        if (it.dataset.id === "in32" || it.dataset.id === "lgn10") continue;
         document.getElementById("live-note")?.remove();
         const was = snap();
         const y = scrollY;
         el.click();
         await new Promise((f) => setTimeout(f, 5));
+        // 計算の要る見本は、初めて押したときに動きを読む
+        for (let i = 0; i < 20 && was === snap() && !document.getElementById("live-note"); i++)
+          await new Promise((f) => setTimeout(f, 10));
         const note = document.getElementById("live-note")?.hasAttribute("data-on");
         if (was === snap() && !note && !r.getAnimations().length && y === scrollY)
           out.push(`${it.dataset.id} ${name}`);
@@ -46,6 +54,12 @@ for (const path of [
   "page/page-form/",
   "page/page-login/",
   "page/page-admin/",
+  "page/page-top/",
+  "page/page-detail/",
+  "page/page-list/",
+  "page/page-faq/",
+  "page/page-pricing/",
+  "shape/layout/",
   "status/toast/",
   "status/tooltip/",
   "status/empty/",
@@ -155,4 +169,30 @@ test("持ち帰ったヘッダーのコードでも、メニューが開く @des
   await expect(own.getByRole("link", { name: "運賃" })).toBeVisible();
   await own.keyboard.press("Escape");
   await expect(own.getByRole("link", { name: "運賃" })).toBeHidden();
+});
+
+test("見積もりは、数を変えると行と合計が一緒に変わる", async ({ page }) => {
+  await page.goto("page/page-form/fm11/");
+  const it = page.locator("main dc-item").first();
+  await it.getByRole("button", { name: "名刺を増やす" }).click();
+  await expect(it.locator(".r > b").first()).toHaveText("13,200円");
+  await expect(it.locator(".u b")).toHaveText("52,800円");
+});
+
+test("貸し小屋の表は、見出しを押すと並び替わり、もう一度で逆になる", async ({ page }) => {
+  await page.goto("page/page-list/ls14/");
+  const it = page.locator("main dc-item").first();
+  const first = it.locator(".r:not(.h)").first();
+  await it.getByRole("button", { name: "駅から近い順" }).click();
+  await expect(first).toContainText("舟の小屋");
+  await it.getByRole("button", { name: "駅から近い順" }).click();
+  await expect(first).toContainText("もみの家");
+});
+
+test("見本のページの下に小さく並ぶページの見本は、押すとその見本へ移る", async ({ page }) => {
+  await page.goto("page/page-login/lgn01/");
+  const card = page.locator(".more [data-mini]").first();
+  const id = await card.getAttribute("id");
+  await card.locator(".stage").click({ force: true });
+  await expect(page).toHaveURL(new RegExp(`/${id}/$`));
 });

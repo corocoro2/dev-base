@@ -1,3 +1,17 @@
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
 :host {
   container-type: inline-size;
   display: block;
@@ -144,6 +158,10 @@ h2 {
   border: 0.5cqw solid var(--dc-warn, #8a5300);
   font-size: 2.9cqw;
 }
-.w b {
+.w :is(b, button) {
   color: var(--dc-warn, #8a5300);
+}
+
+.w button {
+  font-weight: 700;
 }

@@ -9,10 +9,12 @@ interface Props {
   item: LoadedItem;
   label: string;
   sheet?: "web" | "paper" | undefined;
+  /** 中を押せなくする（小さく並べて、押すと見本のページへ移る所） */
+  still?: boolean;
 }
-const { item, label, sheet } = Astro.props;
+const { item, label, sheet, still = false } = Astro.props;
 ---
-<div class:list={["stage", sheet ? "" : "fit", sheet && `sheet ${sheet}`]}>
+<div class:list={["stage", sheet ? "" : "fit", sheet && `sheet ${sheet}`]} inert={still}>
   {sheet === "web" && <span class="chrome" aria-hidden="true"><i /><i /><i /></span>}
   <ItemFrame id={item.id} css={item.css} html={item.html} loop={isInfinite(item.css)} label={label} />
 </div>

@@ -1,3 +1,7 @@
+a {
+  color: inherit;
+  text-decoration: none;
+}
 :host {
   container-type: inline-size;
   display: block;
@@ -107,7 +111,7 @@ h3 {
   padding: 4cqw 3cqw;
   font-size: 3.8cqw;
 }
-.n li {
+.n a {
   padding: 2.4cqw 3cqw;
   font-size: 3.6cqw;
 }
@@ -156,4 +160,8 @@ i {
 .g {
   background: var(--k7, #cfe6d3);
   color: var(--k8, #15452a);
+}
+
+.n a {
+  display: block;
 }

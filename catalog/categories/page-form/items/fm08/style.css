@@ -1,3 +1,13 @@
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
 :host {
   container-type: inline-size;
   display: block;
@@ -108,7 +118,7 @@ h1 {
   gap: 2.4cqw;
   margin-top: 4cqw;
 }
-.op div {
+.op button {
   border: 0.4cqw solid var(--dc-line, #b9b0a4);
   font-size: 3.2cqw;
   font-weight: 700;
@@ -117,14 +127,14 @@ h1 {
   height: 23cqw;
   border: 0;
 }
-.op p {
+.op .t {
   padding: 1.8cqw 2.4cqw;
 }
 .op .on {
   border-color: var(--dc-main, #1f3a5f);
   outline: 0.6cqw solid var(--dc-main, #1f3a5f);
 }
-.op .on p {
+.op .on .t {
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
 }
@@ -140,4 +150,12 @@ h1 {
 }
 .go .bt {
   padding: 2.4cqw 8cqw;
+}
+
+.go .bk {
+  text-decoration: underline;
+}
+
+.op span {
+  display: block;
 }

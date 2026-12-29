@@ -1,3 +1,17 @@
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
 :host {
   container-type: inline-size;
   display: block;
@@ -97,13 +111,13 @@ h2 {
   gap: 1cqw;
   padding: 0 3cqw;
 }
-.g div {
+.g button {
   position: relative;
 }
 .g .f {
   height: 20cqw;
 }
-.g .o .f {
+.g [aria-pressed="true"] .f {
   outline: 1cqw solid var(--dc-main, #1f3a5f);
   outline-offset: -1cqw;
 }
@@ -119,7 +133,7 @@ h2 {
   border: 0.4cqw solid var(--dc-ink, #22252b);
   background: var(--dc-surface, #ffffff);
 }
-.g .o i {
+.g [aria-pressed="true"] i {
   background: var(--dc-main, #1f3a5f);
   color: var(--dc-on-main, #ffffff);
   border-color: var(--dc-main, #1f3a5f);
@@ -143,4 +157,11 @@ h2 {
 .b b {
   margin-right: auto;
   font-size: 3.6cqw;
+}
+
+.g .f {
+  display: block;
+}
+.g [aria-pressed="false"] i svg {
+  visibility: hidden;
 }

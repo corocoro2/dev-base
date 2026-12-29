@@ -3,7 +3,7 @@
 // 本物ではページが替わる所は、下の帯で「次に何が起きるか」を知らせる
 import { doneWord, linkWord, rowOrder, sectionFor } from "../lib/live";
 
-interface Press {
+export interface Press {
   item: HTMLElement;
   root: ShadowRoot;
   /** 分類の頭文字（hd・pg など）。組んだページの中では区画の名前から決める */
@@ -27,7 +27,7 @@ const move = (el: Element, frames: Keyframe[], ms: number, o: KeyframeAnimationO
 let bar: HTMLElement | undefined;
 let gone = 0;
 /** 押した結果を画面の下に出す。act があれば、戻すなどのボタンを添える */
-function note(text: string, act?: { label: string; run: () => void }): void {
+export function note(text: string, act?: { label: string; run: () => void }): void {
   if (!bar?.isConnected) {
     bar = document.createElement("div");
     bar.id = "live-note";
@@ -183,19 +183,24 @@ function menu({ el, root, item }: Press): void {
 /** aria-current の付いた印を、同じ並びの中で押した所へ移す */
 function current(el: HTMLElement): boolean {
   let box: HTMLElement | null = el.parentElement;
-  while (box && !box.querySelector("[aria-current]")) box = box.parentElement;
+  // 上のメニューを押しても、下のページ番号などの印は動かさない
+  const nav = el.closest("nav");
+  while (box && !box.querySelector("[aria-current]")) box = box === nav ? null : box.parentElement;
   const now = box?.querySelector<HTMLElement>("[aria-current]");
   if (!box || !now || now.localName !== el.localName || box.localName === "header") return false;
   if (now === el) return true;
   el.setAttribute("aria-current", now.getAttribute("aria-current") ?? "page");
   now.removeAttribute("aria-current");
-  // class で印を付けている見本は、class も移す
-  for (const c of ["on", "is-current"])
-    if (now.classList.contains(c)) {
-      now.classList.remove(c);
-      el.classList.add(c);
-    }
+  mark(now, el);
   return true;
+}
+/** class で印を付けている見本は、class も移す（z は、選んでいない側の印） */
+function mark(now: HTMLElement, el: HTMLElement): void {
+  for (const c of ["on", "is-current", "z"]) {
+    const [a, b] = [now.classList.contains(c), el.classList.contains(c)];
+    now.classList.toggle(c, b);
+    el.classList.toggle(c, a);
+  }
 }
 /** 押した印（aria-pressed）を切り替える。1つだけ選ぶ並びなら、印を移す */
 function pressed(el: HTMLElement): void {
@@ -204,8 +209,11 @@ function pressed(el: HTMLElement): void {
   while (box?.parentElement && box.querySelectorAll("button").length < 2) box = box.parentElement;
   const mates = [...(box?.querySelectorAll<HTMLElement>("button[aria-pressed]") ?? [])];
   const single = mates.length > 1 && mates.filter((b) => b.ariaPressed === "true").length === 1;
-  if (single && !on) for (const b of mates) b.setAttribute("aria-pressed", String(b === el));
-  else if (!single) el.setAttribute("aria-pressed", String(!on));
+  if (single && !on) {
+    const now = mates.find((b) => b.ariaPressed === "true");
+    if (now) mark(now, el);
+    for (const b of mates) b.setAttribute("aria-pressed", String(b === el));
+  } else if (!single) el.setAttribute("aria-pressed", String(!on));
 }
 /** 前へ・次へ：番号の並びか「3 / 12」の数字を1つ動かす */
 function turn({ root, el }: Press, d: 1 | -1): boolean {
@@ -709,7 +717,14 @@ function slide(item: HTMLElement, root: ShadowRoot, f: HTMLInputElement): void {
 /** 状態の見本帳・押したときの見本は、ブラウザの反応そのものを見せているので触らない */
 const RAW = new Set(["sg", "ck", "hv"]);
 
+/** 並びや数を計算し直すページの見本（live-page.ts が受け持つ） */
+const PAGE = new Set("ls07 ls08 ls14 dt01 dt08 lgn10 fm10 fm11 fm13 ad13 fq10".split(" "));
+
 function button(p: Press): void {
+  if (PAGE.has(p.id)) void import("./live-page").then((m) => m.page(p) || common(p));
+  else common(p);
+}
+function common(p: Press): void {
   const { el, root, label, kind, item } = p;
   if (!el) return;
   if (isMenu(el, label)) {
@@ -839,7 +854,16 @@ export function press(e: Event): void {
   const kind = kindOf(item);
   if (RAW.has(kind)) return;
   const p: Press = { item, root, kind, id, path, el, label: el ? linkWord(el) : "" };
-  if (!el) surface(p);
+  if (id === "fm15" && path.some((n) => n.matches(".b")))
+    void import("./live-page").then((m) =>
+      m.mark(
+        e as MouseEvent,
+        path.find((n) => n.matches(".b")) as HTMLElement,
+        path.find((n) => n.localName === "i"),
+      ),
+    );
+  else if (el?.localName === "summary" && id === "fq10") button(p);
+  else if (!el) surface(p);
   else if (el.localName === "button") button(p);
   else if (el.localName === "a") link(p);
 }
@@ -861,6 +885,12 @@ export function setupLive(): void {
   // 縮小図（小さすぎて押せない枠）は、大きく触れる見本のページへつなぐ
   document.addEventListener("click", (e) => {
     const t = e.target as Element | null;
+    const mini = t?.closest("a, button") ? null : t?.closest<HTMLElement>("[data-mini]");
+    const page = mini?.querySelector<HTMLAnchorElement>(".no a");
+    if (page) {
+      location.assign(page.href);
+      return;
+    }
     const scr = t?.closest<HTMLElement>(".scr");
     if (!scr?.querySelector(":scope > .vp[inert]")) return;
     const to = scr.closest(".card")?.querySelector<HTMLAnchorElement>(".no a");
