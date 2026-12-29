@@ -15,6 +15,10 @@ const deaf = (page: Page) =>
       for (const el of r.querySelectorAll<HTMLElement>("button:not(:disabled), a[href]")) {
         // いまいる所を押しても、何も変わらないのが正しい
         if (!el.isConnected || !el.checkVisibility() || el.hasAttribute("aria-current")) continue;
+        // 1つだけ選ぶ並びで、もう選ばれているものも同じ
+        const on = el.parentElement?.querySelectorAll('[aria-pressed="true"]').length;
+        const mates = el.parentElement?.querySelectorAll("[aria-pressed]").length ?? 0;
+        if (el.ariaPressed === "true" && on === 1 && mates > 1) continue;
         const name = el.ariaLabel ?? el.textContent?.trim() ?? "";
         // 電卓は 9けたで止まるので、続けて押すと変わらない所がある
         // 暗証番号は 4けたで止まる
