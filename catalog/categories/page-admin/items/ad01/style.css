@@ -1,3 +1,7 @@
+a {
+  color: inherit;
+  text-decoration: none;
+}
 :host {
   container-type: inline-size;
   display: block;
@@ -72,7 +76,7 @@ h3 {
   font-size: 4.8cqw;
   line-height: 1.5;
 }
-.n li {
+.n a {
   padding: 2.6cqw 4cqw;
   font-size: 4.2cqw;
 }
@@ -124,4 +128,8 @@ h3 {
   right: 0;
   font-size: 3.4cqw;
   text-align: center;
+}
+
+.n a {
+  display: block;
 }

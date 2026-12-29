@@ -1,3 +1,7 @@
+a {
+  color: inherit;
+  text-decoration: none;
+}
 :host {
   container-type: inline-size;
   display: block;
@@ -90,7 +94,7 @@ h3 {
   border-top: 2px solid var(--dc-ink, #22252b);
 }
 
-.ls div {
+.ls a {
   display: grid;
   grid-template-columns: 8cqw 1fr auto;
   gap: 2cqw;

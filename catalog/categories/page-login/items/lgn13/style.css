@@ -1,3 +1,31 @@
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+input,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
 :host {
   container-type: inline-size;
   display: block;
@@ -133,9 +161,13 @@ h1 {
   border-top: 1px solid var(--dc-line, #b9b0a4);
   font-size: 2.8cqw;
 }
-.x span {
+.x a {
   display: flex;
   justify-content: space-between;
   padding: 2.2cqw 0;
   border-bottom: 1px solid var(--dc-line, #b9b0a4);
+}
+
+.in {
+  line-height: 1.45;
 }

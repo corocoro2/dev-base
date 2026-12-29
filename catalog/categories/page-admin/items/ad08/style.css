@@ -1,3 +1,21 @@
+a {
+  color: inherit;
+  text-decoration: none;
+}
+input,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
 :host {
   container-type: inline-size;
   display: block;
@@ -69,7 +87,7 @@ h3 {
   padding: 0 2.6cqw 3cqw;
   font-size: 3.2cqw;
 }
-.sd span {
+.sd a {
   padding: 1.6cqw 2.6cqw;
 }
 .sd .on {
@@ -130,7 +148,7 @@ h2 {
   font-size: 2.2cqw;
   color: var(--dc-mute, #5b5750);
 }
-.td div {
+.td label {
   display: grid;
   grid-template-columns: 3.4cqw 1fr auto;
   gap: 1.6cqw;
@@ -139,16 +157,16 @@ h2 {
   border-bottom: 1px solid var(--dc-soft, #d8cfc3);
   font-size: 2.7cqw;
 }
-.td i {
+.td input {
   width: 2.8cqw;
   height: 2.8cqw;
   box-sizing: border-box;
   border: 0.4cqw solid var(--dc-main, #1f3a5f);
 }
-.td .dn i {
+.td input:checked {
   background: var(--dc-main, #1f3a5f);
 }
-.td .dn {
+.td label:has(:checked) {
   color: var(--dc-mute, #5b5750);
   text-decoration: line-through;
 }
@@ -157,4 +175,36 @@ h2 {
   font-size: 2.3cqw;
   color: var(--dc-error, #b3261e);
   font-weight: 700;
+}
+
+.td label {
+  cursor: pointer;
+}
+.td input {
+  appearance: none;
+  cursor: pointer;
+}
+
+.td label {
+  padding: 0.4cqw 0;
+}
+.td input,
+.td input:checked {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: -8px;
+  border: 0;
+  background: none;
+}
+.td input::before {
+  content: "";
+  box-sizing: border-box;
+  width: 2.8cqw;
+  height: 2.8cqw;
+  border: 0.4cqw solid var(--dc-main, #1f3a5f);
+}
+.td input:checked::before {
+  background: var(--dc-main, #1f3a5f);
 }

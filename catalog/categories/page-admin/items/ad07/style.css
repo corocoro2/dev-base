@@ -1,3 +1,7 @@
+a {
+  color: inherit;
+  text-decoration: none;
+}
 :host {
   container-type: inline-size;
   display: block;
@@ -110,10 +114,10 @@ a {
   display: grid;
   grid-template-columns: 38% 62%;
 }
-ul {
+nav {
   background: var(--k4, #f2e6d2);
 }
-li {
+nav a {
   display: flex;
   gap: 2cqw;
   align-items: center;
@@ -122,11 +126,11 @@ li {
   font-size: 3.2cqw;
   line-height: 1.4;
 }
-li b {
+nav a b {
   display: block;
   font-size: 4.2cqw;
 }
-li .im {
+nav a .im {
   flex: none;
   display: block;
   width: 11cqw;

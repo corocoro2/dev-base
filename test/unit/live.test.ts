@@ -43,3 +43,35 @@ test("触り方の1行は、ある分類にだけ付ける", () => {
   const ids = catalog().categories.map((c) => c.id);
   for (const id of Object.keys(TOUCH)) expect(ids).toContain(id);
 });
+
+const all = catalog().items;
+
+test("押せる見た目のものは、本物のボタンかリンクで作る", () => {
+  const fake = all.filter((i) =>
+    /<(span|b|i|div) class="(bt|btn)"|<(span|div) class="nv">/.test(i.html),
+  );
+  expect(all.length).toBeGreaterThan(2000);
+  expect(fake.map((i) => i.id)).toEqual([]);
+});
+
+test("開いた質問の中は、空にしない", () => {
+  const empty = all.filter((i) => /<\/summary>\s*(<p[^>]*>\s*<\/p>|<\/details>)/.test(i.html));
+  expect(empty.map((i) => i.id)).toEqual([]);
+});
+
+test("日付に添えた曜日は、2026年か2027年の暦と合う", () => {
+  const wrong: string[] = [];
+  const re =
+    /(1[0-2]|[1-9])(?:月(\d{1,2})日|\/(\d{1,2}))\s*[（( ]?\s*([日月火水木金土])(?=[）) 曜])/g;
+  for (const i of all) {
+    const text = i.html.replace(/<(style|svg)[\s\S]*?<\/\1>|<[^>]+>/g, " ");
+    for (const m of text.matchAll(re)) {
+      const ok = [2026, 2027].some(
+        (y) =>
+          "日月火水木金土"[new Date(y, Number(m[1]) - 1, Number(m[2] ?? m[3])).getDay()] === m[4],
+      );
+      if (!ok) wrong.push(`${i.id} ${m[0].trim()}`);
+    }
+  }
+  expect(wrong).toEqual([]);
+});

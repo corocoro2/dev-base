@@ -1,3 +1,17 @@
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
 :host {
   container-type: inline-size;
   display: block;
@@ -138,15 +152,15 @@ h1 {
   display: flex;
   gap: 1.4cqw;
 }
-.cl i {
+.cl button {
   width: 6cqw;
   height: 6cqw;
   background: var(--dc-main, #1f3a5f);
 }
-.cl i:nth-child(2) {
+.cl button:nth-child(2) {
   background: var(--dc-sub, #8c6f5a);
 }
-.cl i:nth-child(3) {
+.cl button:nth-child(3) {
   background: var(--dc-ink, #22252b);
 }
 .cl .on {

@@ -1,3 +1,17 @@
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
 :host {
   container-type: inline-size;
   display: block;
@@ -164,7 +178,7 @@ h2 {
   font-size: 3cqw;
   font-weight: 700;
 }
-.tm span {
+.tm button {
   padding: 1.8cqw 0;
   border: 1px solid var(--dc-ink, #22252b);
 }
@@ -175,4 +189,25 @@ h2 {
   display: block;
   margin-top: 2.6cqw;
   padding: 2.4cqw;
+}
+
+.mo button {
+  min-width: 26px;
+  height: 24px;
+  margin: -4px 0;
+  text-align: center;
+}
+.tm button {
+  text-align: center;
+}
+.d {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+}
+
+.bt {
+  box-sizing: border-box;
+  width: 100%;
+  text-align: center;
 }

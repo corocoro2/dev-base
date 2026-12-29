@@ -1,3 +1,7 @@
+a {
+  color: inherit;
+  text-decoration: none;
+}
 :host {
   container-type: inline-size;
   display: block;
@@ -70,7 +74,7 @@ h1 {
   color: var(--dc-mute, #5b5750);
 }
 
-.mo b {
+.mo .on {
   color: var(--dc-ink, #22252b);
   border-bottom: 0.6cqw solid var(--dc-main, #1f3a5f);
 }
@@ -128,4 +132,8 @@ h1 {
 .st.x {
   border-color: var(--dc-line, #b9b0a4);
   color: var(--dc-mute, #5b5750);
+}
+
+.mo .on {
+  font-weight: 700;
 }

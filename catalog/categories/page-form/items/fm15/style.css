@@ -1,3 +1,17 @@
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
 :host {
   container-type: inline-size;
   display: block;
@@ -163,7 +177,7 @@ h1 {
 .p b {
   font-size: 3cqw;
 }
-.p span {
+.p button {
   padding: 1.8cqw 2cqw;
   border: 1px solid var(--dc-line, #b9b0a4);
 }

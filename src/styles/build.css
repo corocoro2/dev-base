@@ -573,6 +573,10 @@ main:has(.build[data-step="build"]) > .band {
     .b-card[aria-pressed="true"] .b-nm::after {
       content: none;
     }
+    /* 書体を上に出し、下へ送らなくても色と両方が見えるようにする */
+    :is([data-b-panel="color"], [data-p-panel="color"]) :is(h2:has(+ .faces), .faces) {
+      order: -1;
+    }
     /* 色と書体も、横に送って選ぶ */
     .schemes {
       grid-template: auto auto / none;

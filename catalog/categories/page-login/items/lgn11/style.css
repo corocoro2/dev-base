@@ -1,3 +1,27 @@
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+input,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
 :host {
   container-type: inline-size;
   display: block;
@@ -98,7 +122,7 @@ h1 {
   gap: 1.4cqw;
   justify-content: start;
 }
-.n i {
+.n input {
   display: grid;
   place-items: center;
   width: 7cqw;
@@ -124,4 +148,15 @@ p {
 }
 .bt {
   padding: 2.6cqw;
+}
+
+.n input {
+  text-align: center;
+}
+
+.c .n {
+  gap: 1.2cqw;
+}
+.n input {
+  width: max(7cqw, 24px);
 }

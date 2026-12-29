@@ -1,3 +1,13 @@
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
 :host {
   container-type: inline-size;
   display: block;
@@ -86,7 +96,7 @@ h1 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
 }
-.ky span {
+.ky button {
   display: grid;
   place-items: center;
   border-right: 1px solid var(--dc-line, #b9b0a4);
@@ -98,4 +108,8 @@ h1 {
 .ky .s {
   font-size: 3cqw;
   background: color-mix(in srgb, var(--dc-soft, #d8cfc3) 40%, var(--dc-surface, #ffffff));
+}
+
+.ky button {
+  border-width: 0 1px 1px 0;
 }

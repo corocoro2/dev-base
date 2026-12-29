@@ -1,3 +1,13 @@
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
 :host {
   container-type: inline-size;
   display: block;
@@ -96,7 +106,11 @@ h1 {
   gap: 10cqw;
   font-size: 2.8cqw;
 }
-.b span {
+.b button {
   padding-bottom: 0.6cqw;
   border-bottom: 1px solid currentColor;
+}
+
+.b button {
+  border-width: 0 0 1px;
 }

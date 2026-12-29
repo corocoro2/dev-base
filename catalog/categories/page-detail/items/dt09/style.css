@@ -1,3 +1,7 @@
+a {
+  color: inherit;
+  text-decoration: none;
+}
 :host {
   container-type: inline-size;
   display: block;
@@ -133,7 +137,7 @@ h1 {
   margin-top: auto;
   padding: 0 4cqw 3cqw;
 }
-.st div {
+.st a {
   font-size: 2.3cqw;
 }
 .st .f {
@@ -147,4 +151,8 @@ h1 {
 .st .on .f {
   opacity: 1;
   outline: 0.7cqw solid var(--dc-main, #1f3a5f);
+}
+
+.st .f {
+  display: block;
 }
