@@ -1,0 +1,32 @@
+{
+  "id": "fn23",
+  "no": 23,
+  "name": "M PLUS 1p",
+  "params": {
+    "family": "M PLUS 1p",
+    "package": "m-plus-1p",
+    "weights": [400, 700, 900],
+    "familyWeights": 7
+  },
+  "attrs": {
+    "typeface": "ゴシック"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2016 The M+ Project Authors.",
+    "version": "Version 1.062（@fontsource/m-plus-1p 6.0.0）",
+    "verifiedAt": "2026-12-29",
+    "desktopDownload": "https://fonts.google.com/specimen/M+PLUS+1p",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-29",
+  "use": "直線の多い本文と、強く見せたい数字"
+}

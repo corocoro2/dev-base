@@ -1,0 +1,53 @@
+:host {
+  display: grid;
+  place-items: stretch;
+  min-height: 190px;
+  padding: 0;
+  overflow: hidden;
+}
+p,
+h3 {
+  margin: 0;
+  font-weight: 400;
+}
+.z {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  min-height: 190px;
+  padding: 16px 10px;
+  overflow: hidden;
+  text-align: center;
+}
+.z > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.z > :not(svg) {
+  position: relative;
+}
+h3 {
+  color: var(--k1, #fff3f6);
+  font:
+    400 50px / 1.25 "Zen Maru Gothic",
+    sans-serif;
+  text-shadow:
+    0 0 4px var(--k2, #ff6d98),
+    0 0 12px var(--k3, #ff3b75),
+    0 0 30px var(--k3, #ff3b75);
+}
+p {
+  color: var(--k4, #e9fffd);
+  font:
+    400 19px / 1.3 "Zen Maru Gothic",
+    sans-serif;
+  letter-spacing: 0.1em;
+  text-shadow:
+    0 0 4px var(--k5, #38d6cc),
+    0 0 14px var(--k6, #17b3a8);
+}

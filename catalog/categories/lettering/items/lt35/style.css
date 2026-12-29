@@ -1,0 +1,54 @@
+:host {
+  display: grid;
+  place-items: stretch;
+  min-height: 190px;
+  padding: 0;
+  overflow: hidden;
+}
+p,
+h3 {
+  margin: 0;
+  font-weight: 400;
+}
+.z {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  min-height: 190px;
+  padding: 16px 10px;
+  overflow: hidden;
+  text-align: center;
+}
+.z > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.z > :not(svg) {
+  position: relative;
+}
+h3 {
+  display: flex;
+  gap: 4px;
+  color: var(--k1, #fff6e2);
+  font:
+    400 50px / 1.2 "Stick",
+    sans-serif;
+  text-shadow: 3px 3px 0 var(--k2, #1d5f55);
+}
+span:nth-child(odd) {
+  rotate: -7deg;
+}
+span:nth-child(even) {
+  rotate: 6deg;
+}
+p {
+  color: var(--k3, #0f3a33);
+  font:
+    400 18px / 1.5 "Stick",
+    sans-serif;
+}

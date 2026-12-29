@@ -1,0 +1,32 @@
+{
+  "id": "fn29",
+  "no": 29,
+  "name": "New Tegomin",
+  "params": {
+    "family": "New Tegomin",
+    "package": "new-tegomin",
+    "weights": [400],
+    "familyWeights": 1
+  },
+  "attrs": {
+    "typeface": "明朝"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2020 The New Tegomin Project Authors (https://github.com/nagamaki008/NewTegomin)",
+    "version": "Version 1.000（@fontsource/new-tegomin 6.0.0）",
+    "verifiedAt": "2026-12-29",
+    "desktopDownload": "https://fonts.google.com/specimen/New+Tegomin",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-29",
+  "use": "版画のように線が揺れる、手作り品や昔話の題"
+}

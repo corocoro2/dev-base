@@ -33,6 +33,46 @@ export const write = (k: string, v: unknown): boolean => {
   }
 };
 
+/** 書体の見本は、見えたものから読む（1書体ずつが重いので、全部は一度に読まない） */
+export const onSight = (els: Iterable<HTMLElement>, show: (el: HTMLElement) => void) => {
+  const io = new IntersectionObserver(
+    (seen) => {
+      for (const x of seen)
+        if (x.isIntersecting) {
+          io.unobserve(x.target);
+          show(x.target as HTMLElement);
+        }
+    },
+    { rootMargin: "120px" },
+  );
+  for (const el of els) io.observe(el);
+};
+
+/** スマホの1画面の作り：開いている札をもう一度押すとたたみ、文字を打つ間はキーボードの上の高さに収める */
+export const phoneSheet = (root: HTMLElement) => {
+  const phone = matchMedia("(max-width: 700px)");
+  root.addEventListener("click", (e) => {
+    const tab = (e.target as Element).closest('[role="tab"]');
+    if (tab)
+      root.toggleAttribute(
+        "data-fold",
+        phone.matches && root.dataset.open === tab.id && !root.hasAttribute("data-fold"),
+      );
+    else if ((e.target as Element).closest(".b-hit")) root.removeAttribute("data-fold");
+    root.dataset.open = root.querySelector('[role="tab"][aria-selected="true"]')?.id ?? "";
+  });
+  const vv = window.visualViewport;
+  const seat = () => {
+    const typing = Boolean(vv && phone.matches && innerHeight - vv.height > 120 && vv.scale === 1);
+    root.toggleAttribute("data-typing", typing);
+    root.style.setProperty("--phone-h", typing && vv ? `${vv.height}px` : "100dvh");
+    root.style.setProperty("--phone-y", typing && vv ? `${vv.offsetTop}px` : "0px");
+    if (typing) document.activeElement?.scrollIntoView({ block: "nearest" });
+  };
+  vv?.addEventListener("resize", seat);
+  vv?.addEventListener("scroll", seat);
+};
+
 /** 会社の色から、読める4色を作る */
 export const ownColors = (hex: string): Record<ColorRole, string> => {
   const x = lchOf(hex);

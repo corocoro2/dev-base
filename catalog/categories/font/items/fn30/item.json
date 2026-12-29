@@ -1,0 +1,32 @@
+{
+  "id": "fn30",
+  "no": 30,
+  "name": "Mochiy Pop One",
+  "params": {
+    "family": "Mochiy Pop One",
+    "package": "mochiy-pop-one",
+    "weights": [400],
+    "familyWeights": 1
+  },
+  "attrs": {
+    "typeface": "極太ゴシック"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2020 The Mochiypop Project Authors (https://github.com/fontdasu/Mochiypop)",
+    "version": "Version 2.000（@fontsource/mochiy-pop-one 6.0.0）",
+    "verifiedAt": "2026-12-29",
+    "desktopDownload": "https://fonts.google.com/specimen/Mochiy+Pop+One",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-29",
+  "use": "値札やお菓子の袋。丸く太い題"
+}

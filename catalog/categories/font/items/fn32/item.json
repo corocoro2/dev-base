@@ -1,0 +1,32 @@
+{
+  "id": "fn32",
+  "no": 32,
+  "name": "Yuji Boku",
+  "params": {
+    "family": "Yuji Boku",
+    "package": "yuji-boku",
+    "weights": [400],
+    "familyWeights": 1
+  },
+  "attrs": {
+    "typeface": "筆文字"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2021 The Yuji Project Authors (https://github.com/Kinutafontfactory/Yuji)",
+    "version": "Version 3.002（@fontsource/yuji-boku 6.0.0）",
+    "verifiedAt": "2026-12-29",
+    "desktopDownload": "https://fonts.google.com/specimen/Yuji+Boku",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-29",
+  "use": "のれんや品書き。筆の動きが残る題"
+}

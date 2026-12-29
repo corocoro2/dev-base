@@ -1,0 +1,48 @@
+:host {
+  display: grid;
+  place-items: stretch;
+  min-height: 190px;
+  padding: 0;
+  overflow: hidden;
+}
+p,
+h3 {
+  margin: 0;
+  font-weight: 400;
+}
+.z {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  min-height: 190px;
+  padding: 16px 10px;
+  overflow: hidden;
+  text-align: center;
+}
+.z {
+  background: linear-gradient(
+    var(--k1, #f2c9a8) 0,
+    var(--k2, #f7e3cc) 50%,
+    var(--k3, #3e7486) 50%,
+    var(--k4, #1f4a5c)
+  );
+}
+h3,
+p {
+  color: var(--k5, #1f3947);
+  font:
+    400 62px / 1.2 "Hina Mincho",
+    serif;
+  letter-spacing: 0.1em;
+  text-indent: 0.1em;
+}
+p {
+  background: repeating-linear-gradient(var(--k2, #f7e3cc) 0 4px, var(--k6, #f7e3cc59) 4px 7px);
+  background-clip: text;
+  color: transparent;
+  scale: 1 -1;
+  opacity: 0.75;
+}

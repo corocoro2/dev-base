@@ -138,3 +138,38 @@ test("ヒアリングで選んだページに合わせて区画が並ぶ", async
   await page.locator('[data-jump="summary"]').click();
   await expect(page.locator("[data-hear-sum]")).toContainText("案1：");
 });
+
+test("スマホ：1画面に収まり、下の札で替え、もう一度押すとたたむ", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "スマホの作りだけ");
+  await page.goto("build/");
+  await page.getByRole("button", { name: /^町のパン屋/ }).click();
+  await expect(page.locator('[data-b-part="hero"] h1')).toBeVisible();
+  const seen = () =>
+    page.evaluate(() => {
+      const out = [...document.querySelectorAll<HTMLElement>(".top button, .tabs button")].filter(
+        (b) => {
+          const r = b.getBoundingClientRect();
+          return (
+            b.checkVisibility() &&
+            (r.left < 0 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1)
+          );
+        },
+      );
+      const thin = [...document.querySelectorAll<HTMLElement>(".panel:not([hidden]) > *")].filter(
+        (x) => x.scrollHeight > x.clientHeight + 4 && getComputedStyle(x).overflowX === "auto",
+      );
+      return [...out, ...thin].map((x) => x.className || x.textContent);
+    });
+  for (const name of ["形", "色と書体", "動き"]) {
+    const tab = page.getByRole("tab", { name, exact: true });
+    if ((await tab.getAttribute("aria-selected")) !== "true") await tab.click();
+    await expect.poll(seen).toEqual([]);
+  }
+  const panel = page.locator('[data-b-panel="motion"]');
+  await page.getByRole("tab", { name: "動き" }).click();
+  await expect(panel).toBeHidden();
+  await page.getByRole("tab", { name: "動き" }).click();
+  await expect(panel).toBeVisible();
+  await page.getByRole("button", { name: "選び直す" }).click();
+  await expect(page.locator("[data-b-start]").first()).toBeVisible();
+});

@@ -1,0 +1,32 @@
+{
+  "id": "fn27",
+  "no": 27,
+  "name": "Kaisei Tokumin",
+  "params": {
+    "family": "Kaisei Tokumin",
+    "package": "kaisei-tokumin",
+    "weights": [400, 700, 800],
+    "familyWeights": 4
+  },
+  "attrs": {
+    "typeface": "明朝"
+  },
+  "font": {
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts",
+    "copyright": "Copyright 2020 The Kaisei Project Authors (https://github.com/Font-Kai/Kaisei)",
+    "version": "Version 5.003（@fontsource/kaisei-tokumin 6.0.0）",
+    "verifiedAt": "2026-12-29",
+    "desktopDownload": "https://fonts.google.com/specimen/Kaisei+Tokumin",
+    "web": "yes",
+    "print": "yes",
+    "pdfEmbed": "yes",
+    "logo": "yes",
+    "outline": "yes",
+    "goods": "yes",
+    "redistribute": "conditional"
+  },
+  "createdBy": "human",
+  "addedAt": "2026-12-29",
+  "use": "太くして目立たせる和風の題"
+}

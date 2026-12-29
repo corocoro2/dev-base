@@ -1,0 +1,52 @@
+:host {
+  display: grid;
+  place-items: stretch;
+  min-height: 190px;
+  padding: 0;
+  overflow: hidden;
+}
+p,
+h3 {
+  margin: 0;
+  font-weight: 400;
+}
+.z {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  min-height: 190px;
+  padding: 16px 10px;
+  overflow: hidden;
+  text-align: center;
+}
+.z > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.z > :not(svg) {
+  position: relative;
+}
+.z {
+  align-content: start;
+  justify-items: start;
+  padding: 58px 0 0 52px;
+}
+h3 {
+  color: var(--k1, #3c4046);
+  font:
+    400 40px / 44px "Yomogi",
+    sans-serif;
+  white-space: nowrap;
+}
+p {
+  margin-top: 6px;
+  color: var(--k1, #3c4046);
+  font:
+    400 21px / 32px "Yomogi",
+    sans-serif;
+}
