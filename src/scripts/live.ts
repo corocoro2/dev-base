@@ -885,6 +885,12 @@ export function setupLive(): void {
   // 縮小図（小さすぎて押せない枠）は、大きく触れる見本のページへつなぐ
   document.addEventListener("click", (e) => {
     const t = e.target as Element | null;
+    const mini = t?.closest("a, button") ? null : t?.closest<HTMLElement>("[data-mini]");
+    const page = mini?.querySelector<HTMLAnchorElement>(".no a");
+    if (page) {
+      location.assign(page.href);
+      return;
+    }
     const scr = t?.closest<HTMLElement>(".scr");
     if (!scr?.querySelector(":scope > .vp[inert]")) return;
     const to = scr.closest(".card")?.querySelector<HTMLAnchorElement>(".no a");

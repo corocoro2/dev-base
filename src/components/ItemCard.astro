@@ -34,6 +34,8 @@ interface Props {
   later?: boolean;
   /** 用途を名前のすぐ下に出す（業種の入口では、何に使うかを先に読む） */
   useFirst?: boolean;
+  /** 1画面ぶんの見本を小さく並べる。中は押せない大きさなので、押すとその見本のページへ移る */
+  mini?: boolean;
 }
 const {
   item,
@@ -46,6 +48,7 @@ const {
   lead = false,
   useFirst = false,
   later = false,
+  mini = false,
 } = Astro.props;
 const c = catalog();
 const no = itemNumber(c, item);
@@ -62,7 +65,7 @@ const facets = Object.fromEntries(
   Object.entries(facetsOf(item, category)).map(([k, v]) => [`data-${k}`, v]),
 );
 ---
-<li class:list={["card", { lead }]} id={item.id} data-rest={rest ? "" : undefined} data-for-media={anyMedia ? undefined : media.join(" ")} data-q={q} data-names={names} data-alias={names === undefined ? undefined : [item.name, ...item.aliases].join("|")} {...facets}>
+<li class:list={["card", { lead }]} id={item.id} data-mini={mini ? "" : undefined} data-rest={rest ? "" : undefined} data-for-media={anyMedia ? undefined : media.join(" ")} data-q={q} data-names={names} data-alias={names === undefined ? undefined : [item.name, ...item.aliases].join("|")} {...facets}>
   {later && (
     <>
       <p class="no"><a href={url(`${categoryPath(category)}${item.id}/`)}><b>{item.name}</b> <span class="num">{no}</span></a></p>
@@ -92,7 +95,7 @@ const facets = Object.fromEntries(
   {category.renderMode === "snippet" &&
     (category.viewports ? <Devices item={item} label={label} /> : <Frame item={item} label={label} />)}
   {category.renderMode === "sheet" && (
-    <Frame item={item} label={label} sheet={category.media.includes("web") ? "web" : "paper"} />
+    <Frame item={item} label={label} sheet={category.media.includes("web") ? "web" : "paper"} still={mini} />
   )}
   {category.renderMode === "type-specimen" && (
     <Specimen params={item.params} attrs={item.attrs} font={item.font} />
@@ -116,6 +119,9 @@ const facets = Object.fromEntries(
   .card:has(> :global(.fit)) {
     display: flex;
     flex-direction: column;
+  }
+  .card[data-mini] {
+    cursor: pointer;
   }
   .card:hover {
     border-color: var(--site-ink);

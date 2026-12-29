@@ -188,3 +188,11 @@ test("貸し小屋の表は、見出しを押すと並び替わり、もう一�
   await it.getByRole("button", { name: "駅から近い順" }).click();
   await expect(first).toContainText("もみの家");
 });
+
+test("見本のページの下に小さく並ぶページの見本は、押すとその見本へ移る", async ({ page }) => {
+  await page.goto("page/page-login/lgn01/");
+  const card = page.locator(".more [data-mini]").first();
+  const id = await card.getAttribute("id");
+  await card.locator(".stage").click({ force: true });
+  await expect(page).toHaveURL(new RegExp(`/${id}/$`));
+});
