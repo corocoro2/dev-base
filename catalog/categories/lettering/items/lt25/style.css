@@ -1,0 +1,61 @@
+:host {
+  display: grid;
+  place-items: stretch;
+  min-height: 190px;
+  padding: 0;
+  overflow: hidden;
+}
+p,
+h3 {
+  margin: 0;
+  font-weight: 400;
+}
+.z {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  min-height: 190px;
+  padding: 16px 10px;
+  overflow: hidden;
+  text-align: center;
+}
+.z {
+  background: var(--k1, #3b4a52);
+}
+.m {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0 10px;
+  align-items: center;
+  padding: 12px 14px 10px;
+  border: 7px solid var(--k2, #15191c);
+  background: linear-gradient(#ffffff 0 49%, var(--k3, #e3e6e4) 50% 51%, var(--k4, #f7f8f5) 52%);
+  box-shadow:
+    inset 0 7px 9px rgb(0 0 0 / 0.3),
+    0 3px 0 var(--k5, #74858d);
+  color: var(--k6, #14264a);
+}
+span {
+  grid-row: span 2;
+  padding: 9px 7px;
+  background: var(--k7, #cf2a1e);
+  color: #ffffff;
+  font:
+    400 27px / 1.1 "WDXL Lubrifont JP N",
+    sans-serif;
+}
+h3 {
+  font:
+    400 38px / 1.1 "WDXL Lubrifont JP N",
+    sans-serif;
+  white-space: nowrap;
+}
+p {
+  font:
+    400 15px / 1.3 "WDXL Lubrifont JP N",
+    sans-serif;
+  letter-spacing: 0.2em;
+}

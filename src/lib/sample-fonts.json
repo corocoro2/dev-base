@@ -12,5 +12,13 @@
   "DotGothic16": { "package": "dotgothic16", "weights": [[400, "400 900"]] },
   "Zen Maru Gothic": { "package": "zen-maru-gothic", "weights": [[700, "400 900"]] },
   "Kaisei Decol": { "package": "kaisei-decol", "weights": [[700, "400 900"]] },
-  "Zen Antique": { "package": "zen-antique", "weights": [[400, "400 900"]] }
+  "Zen Antique": { "package": "zen-antique", "weights": [[400, "400 900"]] },
+  "WDXL Lubrifont JP N": { "package": "wdxl-lubrifont-jp-n", "weights": [[400, "400 900"]] },
+  "Mochiy Pop One": { "package": "mochiy-pop-one", "weights": [[400, "400 900"]] },
+  "Potta One": { "package": "potta-one", "weights": [[400, "400 900"]] },
+  "Rampart One": { "package": "rampart-one", "weights": [[400, "400 900"]] },
+  "New Tegomin": { "package": "new-tegomin", "weights": [[400, "400 900"]] },
+  "Hina Mincho": { "package": "hina-mincho", "weights": [[400, "400 900"]] },
+  "Stick": { "package": "stick", "weights": [[400, "400 900"]] },
+  "Yomogi": { "package": "yomogi", "weights": [[400, "400 900"]] }
 }

@@ -1,0 +1,56 @@
+:host {
+  display: grid;
+  place-items: stretch;
+  min-height: 190px;
+  padding: 0;
+  overflow: hidden;
+}
+p,
+h3 {
+  margin: 0;
+  font-weight: 400;
+}
+.z {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  min-height: 190px;
+  padding: 16px 10px;
+  overflow: hidden;
+  text-align: center;
+}
+.z {
+  align-content: end;
+  padding: 0;
+  background: linear-gradient(
+    var(--k1, #a8d3e6) 0 44px,
+    var(--k2, #7fa65f) 44px 58px,
+    var(--k3, #6f9553) 58px
+  );
+  perspective: 240px;
+}
+.r {
+  box-sizing: border-box;
+  width: 250px;
+  height: 196px;
+  margin-bottom: -16px;
+  padding-top: 22px;
+  border-inline: 9px solid #ffffff;
+  background:
+    radial-gradient(circle, var(--k4, #63686d) 1px, transparent 1.5px) 0 0 / 7px 7px,
+    var(--k5, #4b5055);
+  rotate: x 38deg;
+  transform-origin: 50% 100%;
+}
+h3 {
+  color: #ffffff;
+  font:
+    400 62px / 1.1 "WDXL Lubrifont JP N",
+    sans-serif;
+  letter-spacing: 0.08em;
+  scale: 1 1.9;
+  transform-origin: 50% 0;
+}

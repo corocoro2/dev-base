@@ -1,0 +1,74 @@
+:host {
+  display: grid;
+  place-items: stretch;
+  min-height: 190px;
+  padding: 0;
+  overflow: hidden;
+}
+p,
+h3 {
+  margin: 0;
+  font-weight: 400;
+}
+.z {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  min-height: 190px;
+  padding: 16px 10px;
+  overflow: hidden;
+  text-align: center;
+}
+.z {
+  align-content: end;
+  padding-block: 12px 0;
+  background: linear-gradient(var(--k1, #e9dfcf) 0 174px, var(--k2, #8a5a36) 174px);
+}
+h3 {
+  display: flex;
+  align-items: end;
+  height: 162px;
+  margin-bottom: 16px;
+  font:
+    400 27px / 1.2 "Hina Mincho",
+    serif;
+}
+span {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 100%;
+  border-block: 9px double var(--k3, #f1dfae);
+  background: linear-gradient(
+    90deg,
+    var(--k4, #6d1f22),
+    var(--k5, #96363a) 30%,
+    var(--k6, #7b262a)
+  );
+  color: var(--k7, #fff4dc);
+  writing-mode: vertical-rl;
+}
+span:nth-child(2) {
+  width: 66px;
+  height: 90%;
+  background: linear-gradient(
+    90deg,
+    var(--k8, #1b3f4b),
+    var(--k9, #2f6170) 30%,
+    var(--k10, #22505d)
+  );
+}
+span:nth-child(3) {
+  width: 52px;
+  height: 96%;
+  background: linear-gradient(
+    90deg,
+    var(--k11, #3e4a24),
+    var(--k12, #5b6a37) 30%,
+    var(--k13, #48562b)
+  );
+}
