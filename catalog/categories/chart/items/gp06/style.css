@@ -1,0 +1,120 @@
+:host {
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.g {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 440px;
+  padding: 18px 16px 16px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-variant-numeric: tabular-nums;
+}
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+h3 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.u {
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+label {
+  position: relative;
+  cursor: pointer;
+}
+input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+label:has(:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.b,
+.x {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  text-align: center;
+}
+.b {
+  height: 150px;
+  align-items: end;
+  border-bottom: 1px solid currentColor;
+}
+.b div {
+  display: grid;
+  gap: 2px;
+}
+i {
+  height: calc(var(--v) * 1.35px);
+  transition: height 0.3s;
+}
+.b i:first-child {
+  border-radius: 4px 4px 0 0;
+}
+.s1,
+.c1 span::before {
+  background: var(--k1, #e8662a);
+}
+.s2,
+.c2 span::before {
+  background: var(--k2, #2360b8);
+}
+.s3,
+.c3 span::before {
+  background: var(--k3, #1fa187);
+}
+.g:has(.c1 input:not(:checked)) .s1 {
+  height: 0;
+}
+.g:has(.c2 input:not(:checked)) .s2 {
+  height: 0;
+}
+.g:has(.c3 input:not(:checked)) .s3 {
+  height: 0;
+}
+.x {
+  padding: 5px 0 10px;
+}
+.l {
+  display: flex;
+  justify-content: space-between;
+}
+label {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+}
+label span::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 5px;
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+input:not(:checked) + span {
+  text-decoration: line-through;
+}
+input:not(:checked) + span::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px currentColor;
+}

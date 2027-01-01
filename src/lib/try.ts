@@ -48,6 +48,7 @@ export const TRY_GROUPS: { name: string; scene: SceneId; parts: TryPart[] }[] = 
       p("accordion", "開閉", "ac01"),
       p("ticket", "チケット", "tk31"),
       p("state", "部品の状態", "sg10"),
+      p("chart", "グラフ", "gp01"),
     ],
   },
   {

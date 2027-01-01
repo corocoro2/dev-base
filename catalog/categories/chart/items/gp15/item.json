@@ -1,0 +1,9 @@
+{
+  "id": "gp15",
+  "no": 15,
+  "name": "1つだけ外れた点がある散らばり",
+  "aliases": ["散布図", "相関", "外れ値", "scatter plot"],
+  "use": "2つの数の関わり",
+  "createdBy": "human",
+  "addedAt": "2027-01-01"
+}

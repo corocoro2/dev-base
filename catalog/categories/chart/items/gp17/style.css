@@ -1,0 +1,80 @@
+:host {
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.g {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 440px;
+  padding: 18px 16px 16px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-variant-numeric: tabular-nums;
+}
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+h3 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.u {
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+.b {
+  display: flex;
+  height: 150px;
+  margin-inline: -16px;
+}
+.b i {
+  flex: 1;
+}
+.x {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0 10px;
+}
+.k {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+}
+.k i {
+  width: 16px;
+  height: 10px;
+}
+.k span:first-child {
+  margin-right: 6px;
+}
+.k span:last-child {
+  margin-left: 6px;
+}
+.s0 {
+  background: var(--k1, #1c4f94);
+}
+.s1 {
+  background: var(--k2, #4f86c6);
+}
+.s2 {
+  background: var(--k3, #a3c3e6);
+}
+.s3 {
+  background: #dedede;
+}
+.s4 {
+  background: var(--k4, #f3bd9f);
+}
+.s5 {
+  background: var(--k5, #e07b48);
+}
+.s6 {
+  background: var(--k6, #a83c12);
+}

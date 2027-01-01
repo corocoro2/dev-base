@@ -1,0 +1,77 @@
+:host {
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.g {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 440px;
+  padding: 18px 16px 16px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-variant-numeric: tabular-nums;
+}
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+h3 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.u {
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+.t {
+  position: relative;
+  height: 220px;
+}
+.t li {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid var(--dc-surface, #ffffff);
+  background: var(--k1, #cfe0f5);
+  color: var(--k2, #16233a);
+  line-height: 1.25;
+}
+.t b {
+  display: block;
+  font-size: 20px;
+}
+.t .a {
+  inset: 0 45% 45.45% 0;
+  background: var(--k3, #1c5299);
+  color: #ffffff;
+}
+.t .a b {
+  font-size: 40px;
+}
+.t .b {
+  inset: 54.55% 45% 0 0;
+  background: var(--k4, #2f66ad);
+  color: #ffffff;
+}
+.t .b b {
+  font-size: 34px;
+}
+.t .c {
+  inset: 0 18% 33.33% 55%;
+}
+.t .d {
+  inset: 0 0 33.33% 82%;
+}
+.t .e {
+  inset: 66.67% 15% 0 55%;
+}
+.t .f {
+  inset: 66.67% 0 0 85%;
+  padding-inline: 6px;
+}

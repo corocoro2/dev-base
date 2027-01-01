@@ -196,3 +196,41 @@ test("見本のページの下に小さく並ぶページの見本は、押す�
   await card.locator(".stage").click({ force: true });
   await expect(page).toHaveURL(new RegExp(`/${id}/$`));
 });
+
+test("仕掛けを読み終わる前に押しても、1回目の押しが無駄にならない", async ({ page }) => {
+  await page.route(/behave/, async (route) => {
+    await new Promise((r) => setTimeout(r, 1500));
+    await route.continue();
+  });
+  await page.goto("page/page-form/fm11/", { waitUntil: "domcontentloaded" });
+  const item = page.locator("main dc-item").first();
+  const sum = item.locator(".u b");
+  const before = await sum.innerText();
+  await page.waitForTimeout(600);
+  await item.getByRole("button", { name: "名刺を増やす" }).click();
+  await expect(sum).not.toHaveText(before);
+});
+
+test("見本のページのコードは、見本の横の同じ高さから始まる", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const path of ["motion/hover/hv10/", "parts/chart/gp06/", "color/color/c01/"]) {
+    await page.goto(path);
+    const show = await page.locator(".detail .show").boundingBox();
+    const take = await page.locator(".detail .take").boundingBox();
+    expect(Math.abs((show?.y ?? 0) - (take?.y ?? 99)), path).toBeLessThan(2);
+  }
+});
+
+test("グラフは、印を外すと段が消え、名前を押すと数が変わる", async ({ page }) => {
+  await page.goto("parts/chart/gp06/");
+  const a = page.locator("main dc-item").first();
+  await a.getByRole("checkbox", { name: "冷たい" }).uncheck();
+  await expect
+    .poll(async () => (await a.locator(".s2").first().boundingBox())?.height ?? 0)
+    .toBe(0);
+  await page.goto("parts/chart/gp09/");
+  const b = page.locator("main dc-item").first();
+  await b.getByRole("radio", { name: "食費" }).check();
+  await expect(b.locator(".m2")).toBeVisible();
+  await expect(b.locator(".m1")).toBeHidden();
+});
