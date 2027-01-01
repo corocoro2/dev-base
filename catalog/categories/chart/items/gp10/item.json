@@ -1,0 +1,9 @@
+{
+  "id": "gp10",
+  "no": 10,
+  "name": "2本ずつ並べた棒",
+  "aliases": ["棒グラフ", "並べる", "平日と休日", "grouped bar"],
+  "use": "2つの場合の比べ",
+  "createdBy": "human",
+  "addedAt": "2027-01-01"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "gp11",
+  "no": 11,
+  "name": "0の線から上下に伸びる棒",
+  "aliases": ["棒グラフ", "増減", "プラスマイナス", "diverging bar"],
+  "use": "前の月との差",
+  "createdBy": "human",
+  "addedAt": "2027-01-01"
+}

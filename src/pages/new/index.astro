@@ -9,6 +9,8 @@ import { catalog, categoryPath } from "../../lib/catalog";
 import { url } from "../../lib/url";
 
 const NEW_LIMIT = 36;
+/** 同じ日に1つの分類から並べる数。残りは日付の下の一覧から分類のページで見る */
+const PER_DAY = 8;
 const c = catalog();
 const order = new Map(c.categories.map((x, i) => [x.id, i]));
 const place = (x: string) => order.get(x) ?? 0;
@@ -20,7 +22,8 @@ for (const i of [...c.items].sort((a, b) => b.no - a.no)) {
   turn.set(i.id, seen.get(k) ?? 0);
   seen.set(k, (seen.get(k) ?? 0) + 1);
 }
-const latest = [...c.items]
+const latest = c.items
+  .filter((i) => (turn.get(i.id) ?? 0) < PER_DAY)
   .sort(
     (a, b) =>
       b.addedAt.localeCompare(a.addedAt) ||

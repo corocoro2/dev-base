@@ -1,0 +1,9 @@
+{
+  "id": "gp02",
+  "no": 2,
+  "name": "長い順の横棒",
+  "aliases": ["横棒グラフ", "順位", "割合", "horizontal bar"],
+  "use": "答えの多い順",
+  "createdBy": "human",
+  "addedAt": "2027-01-01"
+}

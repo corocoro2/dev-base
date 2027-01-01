@@ -68,8 +68,23 @@ if (document.querySelector("[data-real]")) void import("./realsize").then((m) =>
 if (document.querySelector("[data-tempo]")) void import("./tempo").then((m) => m.setupTempo());
 if (document.querySelector("[data-sheet]")) void import("./poster").then((m) => m.setupPoster());
 if (document.querySelector("[data-play]")) void import("./play").then((m) => m.setupPlay());
-if (document.querySelector("dc-item, [data-later], [data-try]"))
-  void import("./behave").then((m) => m.setupBehave());
+if (document.querySelector("dc-item, [data-later], [data-try]")) {
+  // 読み終わる前に押されたボタンとリンクを覚えておき、動くようになったら押し直す（1回目の押しを無駄にしない）
+  const early: HTMLElement[] = [];
+  const keep = (e: MouseEvent): void => {
+    const from = e.composedPath()[0];
+    const el = from instanceof Element ? from.closest<HTMLElement>("button, a") : null;
+    if (!(el?.getRootNode() instanceof ShadowRoot)) return;
+    e.preventDefault();
+    early.push(el);
+  };
+  document.addEventListener("click", keep);
+  void import("./behave").then((m) => {
+    document.removeEventListener("click", keep);
+    m.setupBehave();
+    for (const el of early) el.click();
+  });
+}
 if (document.querySelector("[data-detail]")) void import("./widths").then((m) => m.setupWidths());
 if (document.querySelector("[data-font]")) void import("./examples");
 void import("./fx").then((m) => m.setupFx());

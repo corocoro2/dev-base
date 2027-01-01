@@ -1,0 +1,9 @@
+{
+  "id": "gp08",
+  "no": 8,
+  "name": "押した切れが飛び出す円",
+  "aliases": ["円グラフ", "割合", "選ぶ", "pie chart"],
+  "use": "全体のうちの割合",
+  "createdBy": "human",
+  "addedAt": "2027-01-01"
+}

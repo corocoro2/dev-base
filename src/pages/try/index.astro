@@ -246,6 +246,7 @@ const sceneName = (cat: string) => TRY_SCENES.find((s) => s.id === sceneOf(cat))
             <div>{[48, 72, 60, 90, 66, 100].map((v, i) => <i style={`height:${v}%;background:var(--c${i + 1})`}><span>{v}</span></i>)}</div>
             <small>{["7月", "8月", "9月", "10月", "11月", "12月"].map((m) => <span>{m}</span>)}</small>
           </div>
+          <div data-part="chart"></div>
           <p data-part="type-scale" data-tk="type-scale">朝の光が入る、小さな教室です。木の机は、近くの工房で30年前に作られたものをゆずり受けました。</p>
         </div>
       </div>

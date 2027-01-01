@@ -134,6 +134,7 @@ const WIDTHS: [number, string][] = [
         </div>
       </div>
     )}
+    <div class="left">
     <div class="show" data-mode={cat.renderMode}>
       {cat.renderMode === "swatch" &&
     (colorSetSpecs[cat.id] ? <ColorSet categoryId={cat.id} params={item.params} /> : <Swatch params={item.params} />)}
@@ -159,6 +160,7 @@ const WIDTHS: [number, string][] = [
         <a href={url(`palette/#c=${String((item.params as { hex: string }).hex).slice(1)}`)}>この色をメインに配色案をつくる →</a>
       </p>
     )}
+    </div>
 
     <div class="take">
     {(links.try || build) && (
@@ -324,6 +326,12 @@ const WIDTHS: [number, string][] = [
     gap: 24px;
     align-items: start;
   }
+  /* 見本と案内をひとまとめにして、コードの欄が見本の横の同じ高さから始まるようにする */
+  .left {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
   .show {
     --dc-tip: 0;
     view-transition-name: sample;
@@ -335,7 +343,6 @@ const WIDTHS: [number, string][] = [
   }
   /* 幅を変えて見る：ボタンで決めた幅（--w）か、右下のつまみで変える。見本は @container でこの幅を読む */
   .hint {
-    grid-column: 1;
     margin: 0;
     font-size: 14px;
     color: var(--site-mute);

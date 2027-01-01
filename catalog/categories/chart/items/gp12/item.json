@@ -1,0 +1,9 @@
+{
+  "id": "gp12",
+  "no": 12,
+  "name": "目標の線を引いた棒",
+  "aliases": ["棒グラフ", "目標", "達成", "target line"],
+  "use": "目標に届いたかを見せる",
+  "createdBy": "human",
+  "addedAt": "2027-01-01"
+}

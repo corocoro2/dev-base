@@ -1,0 +1,71 @@
+:host {
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.g {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 440px;
+  padding: 18px 16px 16px;
+  background: var(--dc-surface, #ffffff);
+  color: var(--dc-ink, #22252b);
+  font-variant-numeric: tabular-nums;
+}
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+h3 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.u {
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+.w {
+  position: relative;
+  max-width: 260px;
+  margin: 0 auto;
+}
+svg {
+  display: block;
+  width: 100%;
+}
+path {
+  fill: none;
+  stroke-width: 16;
+}
+.t {
+  stroke: var(--k1, #d5e3f4);
+}
+.v {
+  stroke: var(--k2, #2360b8);
+}
+.w b {
+  position: absolute;
+  inset: auto 0 0;
+  font-size: 50px;
+  line-height: 1;
+  text-align: center;
+}
+.w small {
+  font-size: 22px;
+}
+.x {
+  display: flex;
+  justify-content: space-between;
+  box-sizing: border-box;
+  max-width: 260px;
+  margin: 2px auto 8px;
+  padding: 0 14px;
+}
+.k {
+  text-align: center;
+}

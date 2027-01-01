@@ -1,0 +1,9 @@
+{
+  "id": "gp05",
+  "no": 5,
+  "name": "3つの層を重ねた面",
+  "aliases": ["面グラフ", "積み上げ", "層", "area chart"],
+  "use": "内わけの移り変わり",
+  "createdBy": "human",
+  "addedAt": "2027-01-01"
+}
